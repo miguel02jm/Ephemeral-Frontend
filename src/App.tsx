@@ -1,15 +1,25 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
+// src/App.tsx
+import Header from "./components/Header";
+import { AuthInitializer } from "./components/AuthInitializer";
 import "./App.css";
+import { useAuthStore } from "./stores/authStore";
 
-function App() {
+export default function App() {
+  // ✅ Acceso directo al store de Zustand
+  const user = useAuthStore((state) => state.user);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
   return (
-    <div className="bg-amber-300 p-6">
-      <p className="text-4xl font-primary text-blue-700 ">Hola Mundo!</p>
-      <p className="text-4xl font-secondary text-blue-700 mt-4">EPHEMERAL</p>
+    <div>
+      <AuthInitializer />
+      <Header />
+      <main className="pt-20 p-6">
+        {isAuthenticated && user ? (
+          <h1 className="text-2xl font-bold">Welcome back, {user.username}!</h1>
+        ) : (
+          <h1 className="text-2xl font-bold">Welcome to Ephemeral</h1>
+        )}
+      </main>
     </div>
   );
 }
-
-export default App;
