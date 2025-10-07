@@ -1,4 +1,11 @@
 @import "tailwindcss";
+@import "@fontsource/micro-5";
+@import "@fontsource-variable/onest";
+
+@theme {
+  --font-primary: "Onest Variable", sans-serif;
+  --font-secondary: "Micro 5", sans-serif;
+}
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
