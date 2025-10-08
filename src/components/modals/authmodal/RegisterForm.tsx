@@ -12,6 +12,7 @@ import type { RegisterFormValues } from "../../../schemas/authSchema";
 import { registerSchema } from "../../../schemas/authSchema";
 import ErrorMessage from "../../ErrorMessage";
 import { redirectToGoogleLogin } from "../../../routes/AuthRoutes";
+import Divider from "../../Divider";
 
 interface RegisterFormProps {
   switchView: (view: "login" | "register" | "otp" | "email") => void;
@@ -100,6 +101,8 @@ export default function RegisterForm({
             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
           }`}
         ></PrimaryButton>
+
+        <Divider></Divider>
 
         <PrimaryButton
           type="button"

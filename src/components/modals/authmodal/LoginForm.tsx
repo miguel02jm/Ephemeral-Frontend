@@ -13,6 +13,7 @@ import type { LoginFormValues } from "../../../schemas/authSchema";
 import { loginSchema } from "../../../schemas/authSchema";
 import ErrorMessage from "../../ErrorMessage";
 import { redirectToGoogleLogin } from "../../../routes/AuthRoutes";
+import Divider from "../../Divider";
 
 interface LoginFormProps {
   switchView: (view: "register" | "email") => void;
@@ -104,6 +105,8 @@ export default function LoginForm({ switchView, closeModal }: LoginFormProps) {
             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
           }`}
         />
+
+        <Divider></Divider>
 
         <PrimaryButton
           type="button"
