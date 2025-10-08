@@ -5,9 +5,7 @@
 @theme {
   --font-primary: "Onest Variable", sans-serif;
   --font-secondary: "Micro 5", sans-serif;
-}
 
-@theme {
   /* Main colors */
   --color-primary: #ffca2c;
   --color-secondary: #c7a082;

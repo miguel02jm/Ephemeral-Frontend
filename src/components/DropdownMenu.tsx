@@ -1,0 +1,102 @@
+import { useEffect, useRef } from "react";
+import { motion } from "motion/react";
+import { Link } from "react-router-dom";
+
+import { cn } from "../lib/utils";
+
+interface HoveredLinkProps {
+  children: React.ReactNode;
+  to?: string;
+  onClick?: () => void;
+  className?: string;
+}
+
+export const MenuItem = ({
+  setActive,
+  active,
+  itemKey,
+  trigger,
+  children,
+}: {
+  setActive: (item: string | null) => void;
+  active: string | null;
+  itemKey: string;
+  trigger: React.ReactNode;
+  children?: React.ReactNode;
+}) => {
+  const menuRef = useRef<HTMLDivElement>(null);
+  const isActive = active === itemKey;
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setActive(isActive ? null : itemKey);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: Event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setActive(null);
+      }
+    };
+
+    if (isActive) {
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("touchstart", handleClickOutside);
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+        document.removeEventListener("touchstart", handleClickOutside);
+      };
+    }
+  }, [isActive, setActive]);
+
+  return (
+    <div ref={menuRef} className="relative">
+      <div
+        onClick={handleClick}
+        onMouseEnter={() => window.innerWidth >= 768 && setActive(itemKey)}
+        className="cursor-pointer"
+      >
+        {trigger}
+      </div>
+
+      {isActive && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="absolute right-0 mt-2 z-[100] min-w-[180px]"
+          onMouseLeave={() => window.innerWidth >= 768 && setActive(null)}
+        >
+          <div className="bg-bg-secondary rounded shadow-xl border border-primary/50 overflow-hidden">
+            <div className="py-2">{children}</div>
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+};
+
+export const HoveredLink = ({
+  children,
+  to,
+  onClick,
+  className,
+}: HoveredLinkProps) => {
+  const baseClasses =
+    "px-4 py-2.5 text-text-primary hover:text-primary transition-all duration-150 cursor-pointer";
+
+  if (to) {
+    return (
+      <Link to={to} className={cn(baseClasses, className)} onClick={onClick}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={cn(baseClasses, className)} onClick={onClick}>
+      {children}
+    </div>
+  );
+};
