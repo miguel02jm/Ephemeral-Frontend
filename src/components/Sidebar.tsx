@@ -1,4 +1,3 @@
-"use client";
 import { cn } from "../lib/utils";
 import React, { useState, createContext, useContext } from "react";
 import { Link } from "react-router-dom";
@@ -8,7 +7,7 @@ import { IconMenu2, IconX, IconChevronRight } from "@tabler/icons-react";
 interface Links {
   label: string;
   href: string;
-  icon: React.JSX.Element | React.ReactNode;
+  icon: React.ReactNode;
 }
 
 interface SidebarContextProps {
@@ -108,16 +107,21 @@ export const DesktopSidebar = ({
         {!open && (
           <div className="flex items-center justify-center h-full">
             <IconChevronRight
-              className="text-neutral-600 dark:text-neutral-400 animate-pulse"
-              size={24}
+              className="text-text-primary animate-pulse"
+              size={32}
             />
           </div>
         )}
 
         {open && (
-          <motion.div className="flex flex-col h-full" layout={false}>
-            {children}
-          </motion.div>
+          <>
+            <div className="flex justify-between items-center px-4 mb-5">
+              <h2 className="text-3xl font-bold text-text-primary font-secondary">
+                MENU
+              </h2>
+            </div>
+            <motion.div className="flex-1">{children}</motion.div>
+          </>
         )}
       </motion.div>
     </>
@@ -134,26 +138,16 @@ export const MobileSidebar = ({
     <>
       <div
         className={cn(
-          "h-16 px-4 py-3 flex flex-row md:hidden items-center justify-between bg-bg-secondary w-full fixed bottom-0 left-0 right-0 z-40 shadow-lg border-t border-gray-200 dark:border-gray-700"
+          "py-2 flex flex-row md:hidden items-center justify-center bg-bg-secondary w-full fixed bottom-0 z-40"
         )}
         {...props}
       >
-        <div className="flex justify-center items-center z-20 w-full">
-          <button
-            onClick={() => setOpen(!open)}
-            className="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-            aria-label="Toggle menu"
-          >
-            <IconMenu2
-              className="text-neutral-800 dark:text-neutral-200"
-              size={24}
-            />
-          </button>
-        </div>
+        <button onClick={() => setOpen(!open)} className="cursor-pointer">
+          <IconMenu2 className="text-text-primary" size={32} />
+        </button>
         <AnimatePresence>
           {open && (
             <>
-              {/* Overlay */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -162,7 +156,6 @@ export const MobileSidebar = ({
                 className="fixed inset-0 bg-black/50 z-[90]"
                 onClick={() => setOpen(false)}
               />
-              {/* Sidebar */}
               <motion.div
                 initial={{ x: "-100%", opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
@@ -172,18 +165,20 @@ export const MobileSidebar = ({
                   ease: "easeInOut",
                 }}
                 className={cn(
-                  "fixed h-full w-[280px] max-w-[80vw] left-0 top-0 bg-bg-secondary pt-20 px-6 pb-6 z-[100] flex flex-col",
+                  "fixed h-full w-[280px] max-w-[80vw] left-0 top-0 bg-bg-secondary pt-16 z-[100] flex flex-col",
                   className
                 )}
               >
-                <div className="flex justify-between items-center mb-8">
-                  <h2 className="text-xl font-bold text-text-primary">Menu</h2>
+                <div className="flex justify-between items-center px-4 mb-5">
+                  <h2 className="text-3xl font-bold text-text-primary font-secondary">
+                    MENU
+                  </h2>
                   <button
-                    className="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-neutral-800 dark:text-neutral-200"
+                    className="text-text-primary cursor-pointer"
                     onClick={() => setOpen(false)}
                     aria-label="Close menu"
                   >
-                    <IconX size={24} />
+                    <IconX size={32} />
                   </button>
                 </div>
                 <div className="flex-1 overflow-y-auto">{children}</div>
@@ -192,7 +187,6 @@ export const MobileSidebar = ({
           )}
         </AnimatePresence>
       </div>
-      <div className="h-16 md:hidden shrink-0" />
     </>
   );
 };
@@ -208,10 +202,7 @@ export const SidebarLink = ({
   const { open, animate, setOpen } = useSidebar();
 
   const handleClick = () => {
-    // Cerrar el sidebar en móvil al hacer click en un link
-    if (window.innerWidth < 768) {
-      setOpen(false);
-    }
+    setOpen(false);
   };
 
   return (
@@ -219,7 +210,7 @@ export const SidebarLink = ({
       to={link.href}
       onClick={handleClick}
       className={cn(
-        "flex items-center justify-start gap-3 group/sidebar py-3 px-3 text-text-primary rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors",
+        "flex items-center justify-start gap-3 group/sidebar py-3 px-3 text-text-primary hover:text-text-secondary hover:bg-primary transition-colors",
         className
       )}
       {...props}
@@ -231,7 +222,7 @@ export const SidebarLink = ({
           display: animate ? (open ? "inline-block" : "none") : "inline-block",
           opacity: animate ? (open ? 1 : 0) : 1,
         }}
-        className="text-text-primary group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0 text-sm md:text-base"
+        className="group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0 text-sm md:text-base"
       >
         {link.label}
       </motion.span>
