@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useTranslation } from "react-i18next";
 
 import PrimaryButton from "../../buttons/PrimaryButton";
 import PasswordInput from "../../inputs/PasswordInput";
@@ -20,6 +21,8 @@ export default function ResetPasswordForm({
   closeModal,
 }: ResetPasswordProps) {
   const [error, setError] = useState<string | null>(null);
+
+  const { t } = useTranslation();
 
   const {
     handleSubmit,
@@ -44,11 +47,11 @@ export default function ResetPasswordForm({
 
   return (
     <div className="flex flex-col">
-      <DialogTitle className="text-3xl font-bold text-text-primary mb-2">
-        Password Reset
+      <DialogTitle className="text-3xl font-bold text-text-primary font-secondary uppercase mb-2">
+        {t("reset_password")}
       </DialogTitle>
       <DialogDescription className="text-text-tertiary mb-4">
-        Create a new password for your account
+        {t("password_reset_description")}
       </DialogDescription>
 
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -57,7 +60,11 @@ export default function ResetPasswordForm({
           control={control}
           defaultValue=""
           render={({ field }) => (
-            <PasswordInput placeholder="Password" className="mb-4" {...field} />
+            <PasswordInput
+              placeholder={t("password")}
+              className="mb-4"
+              {...field}
+            />
           )}
         />
 
@@ -66,13 +73,13 @@ export default function ResetPasswordForm({
         )}
         {error && <ErrorMessage message={error} />}
         <PrimaryButton
-          text="Confirm new password"
+          text={t("confirm_new_password")}
           className="px-4 py-2 bg-primary text-text-secondary rounded mb-4 w-full block"
         ></PrimaryButton>
       </form>
 
       <div className="flex gap-2 text-text-tertiary">
-        <p>Don´t have an account?</p>
+        <p>{t("signup_question")}</p>
         <a
           href="#"
           onClick={(e) => {
@@ -81,7 +88,7 @@ export default function ResetPasswordForm({
           }}
           className="hover:underline cursor-pointer"
         >
-          Sign Up
+          {t("signup")}
         </a>
       </div>
     </div>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import PrimaryButton from "../../buttons/PrimaryButton";
 import PrimaryInput from "../../inputs/PrimaryInput";
@@ -21,6 +22,8 @@ interface Props {
 
 export default function EmailForm({ switchView, setMode }: Props) {
   const [error, setError] = useState<string | null>(null);
+
+  const { t } = useTranslation();
 
   const {
     register,
@@ -51,18 +54,18 @@ export default function EmailForm({ switchView, setMode }: Props) {
 
   return (
     <div className="flex flex-col">
-      <DialogTitle className="text-3xl font-bold text-text-primary mb-2">
-        Recovery Email
+      <DialogTitle className="text-3xl font-bold text-text-primary font-secondary uppercase mb-2">
+        {t("recovery_email")}
       </DialogTitle>
       <DialogDescription className="text-text-tertiary mb-4">
-        Enter your email address to send you a code
+        {t("recovery_email_description")}
       </DialogDescription>
 
       <form onSubmit={handleSubmit(onSubmit)}>
         <PrimaryInput
-          placeholder="Email"
+          placeholder={t("email")}
           {...register("email")}
-          className="mb-2"
+          className="mb-4"
         />
         {errors.email?.message && (
           <ErrorMessage message={errors.email.message}></ErrorMessage>
@@ -71,7 +74,7 @@ export default function EmailForm({ switchView, setMode }: Props) {
 
         <PrimaryButton
           type="submit"
-          text="Send Code"
+          text={t("send_code")}
           disabled={isSubmitting}
           className={`px-4 py-2 bg-primary text-text-secondary font-bold mb-2 block w-full ${
             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
@@ -80,7 +83,7 @@ export default function EmailForm({ switchView, setMode }: Props) {
       </form>
 
       <div className="flex gap-2 text-text-tertiary">
-        <p>Don´t have an account?</p>
+        <p>{t("signup_question")}</p>
         <a
           href="#"
           onClick={(e) => {
@@ -89,7 +92,7 @@ export default function EmailForm({ switchView, setMode }: Props) {
           }}
           className="hover:underline cursor-pointer"
         >
-          Sign Up
+          {t("signup")}
         </a>
       </div>
     </div>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm, Controller } from "react-hook-form";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
+import { useTranslation } from "react-i18next";
 
 import { useAuthStore } from "../../../stores/authStore";
 import PrimaryButton from "../../buttons/PrimaryButton";
@@ -23,6 +24,7 @@ export default function RegisterForm({
   switchView,
   closeModal,
 }: RegisterFormProps) {
+  const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
 
   const {
@@ -59,21 +61,21 @@ export default function RegisterForm({
 
   return (
     <div className="flex flex-col">
-      <DialogTitle className="text-3xl text-text-primary font-bold mb-2">
-        Sign Up
+      <DialogTitle className="text-3xl text-text-primary font-bold font-secondary uppercase mb-2">
+        {t("signup")}
       </DialogTitle>
       <DialogDescription className="text-gray-500 mb-4">
-        Create your new account
+        {t("signup_description")}
       </DialogDescription>
 
       <form onSubmit={handleSubmit(onSubmit)}>
         <PrimaryInput
-          placeholder="Email"
+          placeholder={t("email")}
           {...register("email")}
           className="mb-2"
         />
         <PrimaryInput
-          placeholder="Username"
+          placeholder={t("username")}
           {...register("username")}
           className="mb-2"
         />
@@ -83,7 +85,11 @@ export default function RegisterForm({
           control={control}
           defaultValue=""
           render={({ field }) => (
-            <PasswordInput placeholder="Password" className="mb-4" {...field} />
+            <PasswordInput
+              placeholder={t("password")}
+              className="mb-4"
+              {...field}
+            />
           )}
         />
         {(errors.email?.message ||
@@ -95,14 +101,14 @@ export default function RegisterForm({
 
         <PrimaryButton
           type="submit"
-          text="Sign Up"
+          text={t("signup")}
           disabled={isSubmitting}
           className={`px-4 py-2 bg-primary text-text-secondary font-bold mb-2 block w-full ${
             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
           }`}
         ></PrimaryButton>
 
-        <Divider></Divider>
+        <Divider text={t("or")}></Divider>
 
         <PrimaryButton
           type="button"
@@ -113,7 +119,7 @@ export default function RegisterForm({
       </form>
 
       <div className="flex gap-1">
-        <p className="text-text-tertiary">Do you have an account?</p>
+        <p className="text-text-tertiary">{t("login_description")}</p>
         <a
           href="#"
           onClick={(e) => {
@@ -122,7 +128,7 @@ export default function RegisterForm({
           }}
           className="hover:underline cursor-pointer text-text-tertiary"
         >
-          Sign In
+          {t("login")}
         </a>
       </div>
     </div>

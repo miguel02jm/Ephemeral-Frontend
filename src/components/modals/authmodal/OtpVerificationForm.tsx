@@ -3,6 +3,7 @@ import PrimaryButton from "../../../components/buttons/PrimaryButton";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useTranslation } from "react-i18next";
 
 import { useAuthStore } from "../../../stores/authStore";
 import type { OtpFormValues } from "../../../schemas/otpSchema";
@@ -23,6 +24,8 @@ export default function OtpVerificationForm({
   mode,
 }: CodeVerificationFormProps) {
   const [error, setError] = useState<string | null>(null);
+
+  const { t } = useTranslation();
 
   const {
     register,
@@ -95,11 +98,11 @@ export default function OtpVerificationForm({
 
   return (
     <div className="flex flex-col">
-      <DialogTitle className="text-3xl font-bold text-text-primary mb-2">
-        Verification Code
+      <DialogTitle className="text-3xl font-bold text-text-primary font-secondary uppercase mb-2">
+        {t("verification_code")}
       </DialogTitle>
       <DialogDescription className="text-text-tertiary mb-4">
-        We’ve sent a verification code to your email.
+        {t("verification_code_description")}
       </DialogDescription>
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="flex justify-center gap-2 mb-2">
@@ -134,7 +137,7 @@ export default function OtpVerificationForm({
       </form>
 
       <div className="flex gap-2 text-text-tertiary">
-        <p>Don´t have an account?</p>
+        <p>Don´t have an account? {t("signup_question")}</p>
         <a
           href="#"
           onClick={(e) => {
@@ -144,6 +147,7 @@ export default function OtpVerificationForm({
           className="hover:underline cursor-pointer"
         >
           Sign Up
+          {t("signup")}
         </a>
       </div>
     </div>

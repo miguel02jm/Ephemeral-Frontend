@@ -1,0 +1,46 @@
+{
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "language": "Language",
+  "english": "English",
+  "spanish": "Spanish",
+
+  "feed": "Feed",
+  "my_ephers": "My Ephers",
+  "communities": "Communities",
+  "aboutus": "About us",
+
+  "login": "Log In",
+  "signup": "Sign Up",
+  "login_description": "Enter your credentials",
+  "signup_description": "Create your new account",
+  "logout": "Log out",
+  "my_profile": "My profile",
+  "suscription": "Suscription",
+
+  "username": "Username",
+  "email": "Email",
+  "password": "Password",
+
+  "reset_credential_question": "Did you forgot your credentials?",
+  "click_here": "Click here",
+
+  "signup_question": "Don´t have an account?",
+  "login_question": "Do you have an account?",
+  "or": "or",
+
+  "recovery_email": "Recovery Email",
+  "recovery_email_description": "Enter your email address to send you a code",
+  "send_code": "Send Code",
+
+  "verification_code": "Verification Code",
+  "verification_code_description": "We’ve sent a verification code to your email.",
+
+  "reset_password": "Reset Password",
+  "reset_password_description": "Create a new password for your account",
+  "confirm_new_password": "Confirm new password"
+}

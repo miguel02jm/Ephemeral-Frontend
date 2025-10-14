@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm, Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { useAuthStore } from "../../../stores/authStore";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
@@ -22,6 +23,8 @@ interface LoginFormProps {
 }
 
 export default function LoginForm({ switchView, closeModal }: LoginFormProps) {
+  const { t } = useTranslation();
+
   const [error, setError] = useState<string | null>(null);
 
   const {
@@ -56,16 +59,16 @@ export default function LoginForm({ switchView, closeModal }: LoginFormProps) {
 
   return (
     <div className="flex flex-col">
-      <DialogTitle className="text-3xl text-text-primary font-bold mb-2">
-        Sign In
+      <DialogTitle className="text-4xl text-text-primary font-bold font-secondary uppercase mb-2">
+        {t("login")}
       </DialogTitle>
       <DialogDescription className="text-text-tertiary mb-4">
-        Enter your credentials
+        {t("login_description")}
       </DialogDescription>
 
       <form onSubmit={handleSubmit(onSubmit)} className="">
         <PrimaryInput
-          placeholder="Username"
+          placeholder={t("username")}
           {...register("username")}
           className="mb-2"
         />
@@ -75,7 +78,11 @@ export default function LoginForm({ switchView, closeModal }: LoginFormProps) {
           control={control}
           defaultValue=""
           render={({ field }) => (
-            <PasswordInput placeholder="Password" className="mb-2" {...field} />
+            <PasswordInput
+              placeholder={t("password")}
+              className="mb-2"
+              {...field}
+            />
           )}
         />
         {(errors.username?.message || errors.password?.message) && (
@@ -84,7 +91,7 @@ export default function LoginForm({ switchView, closeModal }: LoginFormProps) {
         {error && <ErrorMessage message={error} />}
 
         <div className="flex gap-1">
-          <p className="text-text-tertiary">Did you forgot your credentials?</p>
+          <p className="text-text-tertiary">{t("reset_credential_question")}</p>
           <a
             href="#"
             onClick={(e) => {
@@ -93,20 +100,20 @@ export default function LoginForm({ switchView, closeModal }: LoginFormProps) {
             }}
             className="hover:underline cursor-pointer text-text-tertiary mb-4"
           >
-            Click Here
+            {t("click_here")}
           </a>
         </div>
 
         <PrimaryButton
           type="submit"
-          text="Sign In"
+          text={t("login")}
           disabled={isSubmitting}
           className={`px-4 py-2 bg-primary text-text-secondary font-bold mb-2 block w-full ${
             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
           }`}
         />
 
-        <Divider></Divider>
+        <Divider text={t("or")}></Divider>
 
         <PrimaryButton
           type="button"
@@ -117,7 +124,7 @@ export default function LoginForm({ switchView, closeModal }: LoginFormProps) {
       </form>
 
       <div className="flex gap-1">
-        <p className="text-text-tertiary">Don´t have an account?</p>
+        <p className="text-text-tertiary">{t("signup_question")}</p>
         <a
           href="#"
           onClick={(e) => {
@@ -126,7 +133,7 @@ export default function LoginForm({ switchView, closeModal }: LoginFormProps) {
           }}
           className="hover:underline cursor-pointer text-text-tertiary"
         >
-          Sign Up
+          {t("signup")}
         </a>
       </div>
     </div>

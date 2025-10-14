@@ -3,6 +3,7 @@ import React, { useState, createContext, useContext } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { IconMenu2, IconX, IconChevronRight } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 
 interface Links {
   label: string;
@@ -199,6 +200,8 @@ export const SidebarLink = ({
   link: Links;
   className?: string;
 }) => {
+  const { t } = useTranslation();
+
   const { open, animate, setOpen } = useSidebar();
 
   const handleClick = () => {
@@ -224,7 +227,7 @@ export const SidebarLink = ({
         }}
         className="group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0 text-sm md:text-base"
       >
-        {link.label}
+        {t(link.label)}
       </motion.span>
     </Link>
   );

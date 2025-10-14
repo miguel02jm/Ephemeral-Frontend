@@ -10,8 +10,11 @@ import { LettersPullUp } from "./animations/LettersPullUp";
 import { IconUserCircle } from "@tabler/icons-react";
 import { IconCrown } from "@tabler/icons-react";
 import { IconLogout2 } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 
 export default function Header() {
+  const { t } = useTranslation();
+
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
 
@@ -46,7 +49,7 @@ export default function Header() {
             <PrimaryButton
               onClick={openModal}
               className="bg-primary text-text-secondary font-bold px-3 py-1 rounded"
-              text="Sign In"
+              text={t("login")}
             />
           ) : (
             <div className="flex items-center gap-4 md:gap-5">
@@ -69,21 +72,21 @@ export default function Header() {
                     className="flex items-center gap-2"
                   >
                     <IconUserCircle />
-                    My Profile
+                    {t("my_profile")}
                   </HoveredLink>
                   <HoveredLink
                     to="/Suscription"
                     className="flex items-center gap-2"
                   >
                     <IconCrown />
-                    Suscription
+                    {t("suscription")}
                   </HoveredLink>
                   <HoveredLink
                     onClick={handleLogout}
                     className="flex items-center gap-2"
                   >
                     <IconLogout2 />
-                    Log Out
+                    {t("logout")}
                   </HoveredLink>
                 </div>
               </MenuItem>
