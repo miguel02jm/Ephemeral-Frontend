@@ -7,6 +7,7 @@ export async function verifyRegisterOtp(otpRequest: OtpRequest) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: otpRequest.email, otp: otpRequest.otp }),
+    credentials: "include",
   });
   if (!res.ok) {
     let errorMsg = "Account verification failed";

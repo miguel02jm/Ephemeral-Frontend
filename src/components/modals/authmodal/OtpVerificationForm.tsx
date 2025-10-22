@@ -28,11 +28,10 @@ export default function OtpVerificationForm({
   const { t } = useTranslation();
 
   const {
-    register,
     handleSubmit,
     setValue,
     watch,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<OtpFormValues>({
     resolver: yupResolver(otpSchema),
     mode: "onSubmit",
@@ -137,7 +136,7 @@ export default function OtpVerificationForm({
       </form>
 
       <div className="flex gap-2 text-text-tertiary">
-        <p>Don´t have an account? {t("signup_question")}</p>
+        <p>{t("signup_question")}</p>
         <a
           href="#"
           onClick={(e) => {
@@ -146,7 +145,6 @@ export default function OtpVerificationForm({
           }}
           className="hover:underline cursor-pointer"
         >
-          Sign Up
           {t("signup")}
         </a>
       </div>

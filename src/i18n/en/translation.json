@@ -19,7 +19,6 @@
   "login_description": "Enter your credentials",
   "signup_description": "Create your new account",
   "logout": "Log out",
-  "my_profile": "My profile",
   "suscription": "Suscription",
 
   "username": "Username",
@@ -42,5 +41,17 @@
 
   "reset_password": "Reset Password",
   "reset_password_description": "Create a new password for your account",
-  "confirm_new_password": "Confirm new password"
+  "confirm_new_password": "Confirm new password",
+
+  "my_profile": "My profile",
+  "description": "Description",
+  "delete_account": "Delete account",
+  "delete_account_description": "Are you sure you want delete your account?",
+  "edit_profile": "Edit profile",
+  "following": "Following",
+  "followers": "Followers",
+  "joined": "Joined",
+  "confirm_changes": "Confirm changes",
+  "profile_picture": "Profile Picture",
+  "header_picture": "Header Picture"
 }

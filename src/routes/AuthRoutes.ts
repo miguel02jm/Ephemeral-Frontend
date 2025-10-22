@@ -1,4 +1,5 @@
 import type { LoginRequest, RegisterRequest } from "../types/Auth";
+import { useAuthStore } from "../stores/authStore";
 
 export const API_URL = import.meta.env.VITE_API_URL;
 
@@ -75,18 +76,20 @@ export async function refresh() {
 }
 
 export async function logout(accessToken: string | null) {
-  const res = await fetch(`${API_URL}/auth/logout`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-    credentials: "include",
-  });
+  try {
+    const res = await fetch(`${API_URL}/auth/logout`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      credentials: "include",
+    });
 
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => null);
-    throw new Error(errorData?.message || "Login failed");
+    return await res.json();
+  } catch (err) {
+    console.warn("Logout failed, but user state will be cleared anyway", err);
+    return { msg: "Logged out" };
+  } finally {
+    useAuthStore.getState().logout();
   }
-
-  return await res.json();
 }

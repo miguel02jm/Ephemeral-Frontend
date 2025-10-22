@@ -1,7 +1,5 @@
-// src/App.tsx
 import { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import i18n from "./i18n";
 
 import Header from "./components/Header";
 import { AuthInitializer } from "./components/AuthInitializer";
@@ -35,7 +33,6 @@ export default function App() {
   ];
 
   const theme = useSettingsStore((state) => state.theme);
-  const language = useSettingsStore((state) => state.language);
 
   useEffect(() => {
     const root = document.documentElement;

@@ -1,18 +1,15 @@
-// src/stores/authStore.ts
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { User } from "../types/User";
 import type { LoginRequest, OtpRequest, RegisterRequest } from "../types/Auth";
 import type { ResetPasswordRequest } from "../types/User";
 import * as authApi from "../routes/AuthRoutes";
 import * as userApi from "../routes/UserRoutes";
 import * as otpApi from "../routes/OtpRoutes";
+import { useUserStore } from "./userStore";
 
 interface AuthState {
-  user: User | null;
   accessToken: string | null;
   isAuthenticated: boolean;
-  setUser: (user: User | null) => void;
   setAccessToken: (token: string | null) => void;
   setIsAuthenticated: (auth: boolean) => void;
 
@@ -44,10 +41,8 @@ interface AuthState {
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
-      user: null,
       accessToken: null,
       isAuthenticated: false,
-      setUser: (user) => set({ user }),
       setAccessToken: (token) => set({ accessToken: token }),
       setIsAuthenticated: (auth) => set({ isAuthenticated: auth }),
 
@@ -68,8 +63,9 @@ export const useAuthStore = create<AuthState>()(
           const token = await authApi.login(loginRequest);
           set({ accessToken: token });
 
-          const profile = await userApi.getProfile(token);
-          set({ user: profile, isAuthenticated: true });
+          const profile = await userApi.getProfile();
+          useUserStore.getState().setUser(profile);
+          set({ isAuthenticated: true });
 
           return { success: true };
         } catch (err: any) {
@@ -85,10 +81,11 @@ export const useAuthStore = create<AuthState>()(
             await authApi.logout(token);
           }
 
-          set({ user: null, accessToken: null, isAuthenticated: false });
+          set({ accessToken: null, isAuthenticated: false });
+          useUserStore.getState().clearUser();
+
           return { success: true };
         } catch (err: any) {
-          set({ user: null, accessToken: null, isAuthenticated: false });
           return { success: false, error: err.message || "Logout failed" };
         }
       },
@@ -96,18 +93,19 @@ export const useAuthStore = create<AuthState>()(
       refresh: async () => {
         try {
           const token = await authApi.refresh();
-
           set({ accessToken: token });
 
           if (token) {
-            const profile = await userApi.getProfile(token);
-            set({ user: profile, isAuthenticated: true });
+            const profile = await userApi.getProfile();
+            useUserStore.getState().setUser(profile);
+            set({ isAuthenticated: true });
           }
 
           return token;
         } catch (err) {
           console.error("❌ Error en refresh:", err);
-          set({ accessToken: null, user: null, isAuthenticated: false });
+          useUserStore.getState().clearUser();
+          set({ accessToken: null, isAuthenticated: false });
           return null;
         }
       },
@@ -117,8 +115,9 @@ export const useAuthStore = create<AuthState>()(
           const token = await otpApi.verifyRegisterOtp(otpRequest);
           set({ accessToken: token });
 
-          const profile = await userApi.getProfile(token);
-          set({ user: profile, isAuthenticated: true });
+          const profile = await userApi.getProfile();
+          useUserStore.getState().setUser(profile);
+          set({ isAuthenticated: true });
 
           return { success: true };
         } catch (err: any) {
@@ -167,7 +166,6 @@ export const useAuthStore = create<AuthState>()(
       name: "auth-storage",
       partialize: (state) => ({
         accessToken: state.accessToken,
-        user: state.user,
         isAuthenticated: state.isAuthenticated,
       }),
     }

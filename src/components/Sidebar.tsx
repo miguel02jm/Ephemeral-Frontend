@@ -90,7 +90,7 @@ export const DesktopSidebar = ({
     <>
       <motion.div
         className={cn(
-          "fixed top-16 bottom-0 left-0 px-4 py-6 hidden md:flex md:flex-col bg-bg-secondary z-30 overflow-hidden",
+          "fixed top-16 bottom-0 left-0 px-4 py-6 hidden lg:flex lg:flex-col bg-bg-secondary z-30 overflow-hidden",
           className
         )}
         initial={false}
@@ -139,7 +139,7 @@ export const MobileSidebar = ({
     <>
       <div
         className={cn(
-          "py-2 flex flex-row md:hidden items-center justify-center bg-bg-secondary w-full fixed bottom-0 z-40"
+          "py-2 flex flex-row lg:hidden items-center justify-center bg-bg-secondary w-full fixed bottom-0 z-40"
         )}
         {...props}
       >
