@@ -5,10 +5,10 @@ import Header from "./components/Header";
 import { AuthInitializer } from "./components/AuthInitializer";
 import { Sidebar, SidebarBody, SidebarLink } from "./components/Sidebar";
 import {
-  IconFlame,
+  IconBrandFeedly,
   IconGhost3,
   IconSettings,
-  IconUsersGroup,
+  IconBrandHipchat,
   IconInfoSquareRounded,
 } from "@tabler/icons-react";
 import "./App.css";
@@ -17,7 +17,7 @@ import Settings from "./pages/Settings";
 import MyEphers from "./pages/Ephers";
 import Feed from "./pages/Feed";
 import Suscription from "./pages/Suscription";
-import Communities from "./pages/Communities";
+import Chat from "./pages/Chat";
 import About from "./pages/About";
 import AuthCallback from "./pages/AuthCallback";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
@@ -25,9 +25,9 @@ import { useSettingsStore } from "./stores/settingsStore";
 
 export default function App() {
   const sidebarLinks = [
-    { label: "feed", href: "/", icon: <IconFlame /> },
+    { label: "feed", href: "/", icon: <IconBrandFeedly /> },
+    { label: "chat", href: "/Chat", icon: <IconBrandHipchat /> },
     { label: "my_ephers", href: "/myEphers", icon: <IconGhost3 /> },
-    { label: "communities", href: "/Communities", icon: <IconUsersGroup /> },
     { label: "aboutus", href: "/About", icon: <IconInfoSquareRounded /> },
     { label: "settings", href: "/Settings", icon: <IconSettings /> },
   ];
@@ -81,7 +81,7 @@ export default function App() {
               <Route path="/myEphers" element={<MyEphers />} />
               <Route path="/myProfile" element={<UserProfile />} />
               <Route path="/Suscription" element={<Suscription />} />
-              <Route path="/Communities" element={<Communities />} />
+              <Route path="/Chat" element={<Chat />} />
               <Route path="/About" element={<About />} />
               <Route path="/Settings" element={<Settings />} />
               <Route path="/auth/callback" element={<AuthCallback />} />

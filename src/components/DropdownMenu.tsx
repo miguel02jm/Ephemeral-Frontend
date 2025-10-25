@@ -50,12 +50,13 @@ export const MenuItem = ({
   }, [isActive, setActive]);
 
   return (
-    <div ref={menuRef} className="relative">
-      <div
-        onClick={handleClick}
-        onMouseEnter={() => window.innerWidth >= 768 && setActive(itemKey)}
-        className="cursor-pointer"
-      >
+    <div
+      ref={menuRef}
+      className="relative"
+      onMouseEnter={() => window.innerWidth >= 768 && setActive(itemKey)}
+      onMouseLeave={() => window.innerWidth >= 768 && setActive(null)}
+    >
+      <div onClick={handleClick} className="cursor-pointer">
         {trigger}
       </div>
 
@@ -65,8 +66,7 @@ export const MenuItem = ({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="absolute right-0 mt-2 z-[100] min-w-[180px]"
-          onMouseLeave={() => window.innerWidth >= 768 && setActive(null)}
+          className="absolute right-0 top-full pt-2 z-[100] min-w-[180px]"
         >
           <div className="bg-bg-secondary rounded shadow-xl border border-primary/50 overflow-hidden">
             <div className="py-2">{children}</div>

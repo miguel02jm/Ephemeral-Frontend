@@ -10,7 +10,6 @@
   "spanish": "Spanish",
 
   "feed": "Feed",
-  "my_ephers": "My Ephers",
   "communities": "Communities",
   "aboutus": "About us",
 
@@ -53,5 +52,18 @@
   "joined": "Joined",
   "confirm_changes": "Confirm changes",
   "profile_picture": "Profile Picture",
-  "header_picture": "Header Picture"
+  "header_picture": "Header Picture",
+
+   "my_ephers": "My Ephers",
+   "years_old": "years old",
+   "personality": "Personality",
+   "create_epher": "Create new Epher",
+   "aspect": "Aspect",
+   "aspect_description": "Make an aspect description to create the avatar",
+   "generate_avatar": "Generate Avatar",
+   "name": "Write its name",
+   "personality_description": "Describe the personality of your new Epher",
+   "confirm_epher": "Confirm new Epher",
+   "edit_epher": "Edit Epher",
+   "delete_epher": "Delete Epher"
 }
