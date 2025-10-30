@@ -6,22 +6,37 @@ import { IconDotsVertical, IconMicrophone } from "@tabler/icons-react";
 import { MenuItem, HoveredLink } from "../DropdownMenu";
 import { IconTrash, IconPencil } from "@tabler/icons-react";
 
+const API_BASE_URL = "http://localhost:8000";
+
 interface ProfileCardProps {
   name: string;
-  age: number;
-  image: string;
+  profile_image?: string | null;
   personality: string;
+  onDelete: () => Promise<any>;
+  onEdit: () => void;
 }
 
 export default function EpherCard({
   name,
-  age,
-  image,
+  profile_image,
   personality,
+  onDelete,
+  onEdit,
 }: ProfileCardProps) {
   const { t } = useTranslation();
 
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
+
+  const firstLetter = name.charAt(0) || "?";
+  const placeholderUrl = `https://placehold.co/150x150/1a1a1a/ffffff?text=${firstLetter.toUpperCase()}`;
+
+  const finalImageUrl = profile_image
+    ? `${API_BASE_URL}/${profile_image}`
+    : placeholderUrl;
+
+  const handleDeleteClick = () => {
+    onDelete();
+  };
 
   const audioBarHeights = useMemo(
     () => Array.from({ length: 40 }).map(() => Math.random() * 100),
@@ -44,7 +59,7 @@ export default function EpherCard({
     >
       <div className="relative">
         <img
-          src={image}
+          src={finalImageUrl}
           alt={name}
           className="w-full aspect-square object-cover"
         />
@@ -61,11 +76,14 @@ export default function EpherCard({
             }
           >
             <div className="flex flex-col space-y-2">
-              <HoveredLink className="flex items-center gap-2">
+              <HoveredLink onClick={onEdit} className="flex items-center gap-2">
                 <IconPencil />
                 {t("edit_epher")}
               </HoveredLink>
-              <HoveredLink className="flex items-center gap-2">
+              <HoveredLink
+                onClick={handleDeleteClick}
+                className="flex items-center gap-2"
+              >
                 <IconTrash />
                 {t("delete_epher")}
               </HoveredLink>
@@ -79,9 +97,6 @@ export default function EpherCard({
           <h3 className="text-xl font-semibold font-primary text-text-primary">
             {name}
           </h3>
-          <p className="text-sm font-primary text-text-tertiary">
-            {age} {t("years_old")}
-          </p>
         </div>
 
         <div className="mb-4 flex items-center gap-3 rounded-lg border border-primary/40 bg-bg-primary p-3">
