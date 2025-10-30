@@ -15,7 +15,7 @@ import "./App.css";
 import UserProfile from "./pages/UserProfile";
 import Settings from "./pages/Settings";
 import MyEphers from "./pages/Ephers";
-import Feed from "./pages/Feed";
+import Feed from "./pages/SocialFeed";
 import Suscription from "./pages/Suscription";
 import Chat from "./pages/Chat";
 import About from "./pages/About";
