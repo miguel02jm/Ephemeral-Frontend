@@ -1,17 +1,24 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+
 import type { Speaker } from "../types/Speaker";
 import * as speakerApi from "../routes/speakerRoutes";
+import type {
+  CreateSpeakerData,
+  EditSpeakerData,
+  PresignedUrlResponse,
+} from "../types/Speaker";
 
 interface SpeakerState {
   speakers: Speaker[];
+  getPresignedUploadUrl: (contentType: string) => Promise<PresignedUrlResponse>;
   getSpeakers: () => Promise<void>;
   createSpeaker: (
-    formData: FormData
+    speakerData: CreateSpeakerData
   ) => Promise<{ success: boolean; error?: string }>;
   editSpeaker: (
     speakerId: number,
-    formData: FormData
+    speakerData: EditSpeakerData
   ) => Promise<{ success: boolean; error?: string }>;
   deleteSpeaker: (
     speakerId: number
@@ -21,14 +28,26 @@ interface SpeakerState {
 
 export const useSpeakerStore = create<SpeakerState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       speakers: [],
 
       clearSpeakers: () => set({ speakers: [] }),
 
+      getPresignedUploadUrl: async (contentType: string) => {
+        try {
+          const response = await speakerApi.getPresignedUploadUrl(contentType);
+          return response;
+        } catch (err: any) {
+          throw new Error(
+            err.message || "Failed to get presigned URL from store"
+          );
+        }
+      },
+
       getSpeakers: async () => {
         try {
           const fetchedSpeakers = await speakerApi.getSpeakers();
+          console.log("Speakers recibidos desde la API:", fetchedSpeakers);
           set({ speakers: fetchedSpeakers });
         } catch (err) {
           console.error("Failed to fetch speakers:", err);
@@ -36,17 +55,11 @@ export const useSpeakerStore = create<SpeakerState>()(
         }
       },
 
-      createSpeaker: async (formData: FormData) => {
+      createSpeaker: async (speakerData: CreateSpeakerData) => {
         try {
-          const newSpeaker = await speakerApi.createSpeaker(formData);
+          await speakerApi.createSpeaker(speakerData);
 
-          if (newSpeaker.profile_image) {
-            newSpeaker.profile_image += `?ts=${Date.now()}`;
-          }
-
-          set((state) => ({
-            speakers: [...state.speakers, newSpeaker],
-          }));
+          await get().getSpeakers();
 
           return { success: true };
         } catch (err: any) {
@@ -57,22 +70,11 @@ export const useSpeakerStore = create<SpeakerState>()(
         }
       },
 
-      editSpeaker: async (speakerId: number, formData: FormData) => {
+      editSpeaker: async (speakerId: number, speakerData: EditSpeakerData) => {
         try {
-          const updatedSpeaker = await speakerApi.editSpeaker(
-            speakerId,
-            formData
-          );
+          await speakerApi.editSpeaker(speakerId, speakerData);
 
-          if (updatedSpeaker.profile_image) {
-            updatedSpeaker.profile_image += `?ts=${Date.now()}`;
-          }
-
-          set((state) => ({
-            speakers: state.speakers.map((s) =>
-              s.speaker_id === speakerId ? updatedSpeaker : s
-            ),
-          }));
+          await get().getSpeakers();
 
           return { success: true };
         } catch (err: any) {
@@ -87,9 +89,7 @@ export const useSpeakerStore = create<SpeakerState>()(
         try {
           await speakerApi.deleteSpeaker(speakerId);
 
-          set((state) => ({
-            speakers: state.speakers.filter((s) => s.speaker_id !== speakerId),
-          }));
+          await get().getSpeakers();
 
           return { success: true };
         } catch (err: any) {

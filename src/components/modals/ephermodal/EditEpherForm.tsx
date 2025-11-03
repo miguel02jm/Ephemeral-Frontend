@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-
 import { DialogTitle } from "@headlessui/react";
 import { Mic } from "lucide-react";
-import { IconPhotoScan } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+
 import PrimaryTextarea from "../../inputs/PrimaryTextArea";
 import PrimaryButton from "../../buttons/PrimaryButton";
 import PrimaryInput from "../../inputs/PrimaryInput";
@@ -13,12 +12,8 @@ import { useSpeakerStore } from "../../../stores/speakerStore";
 import ErrorMessage from "../../ErrorMessage";
 import { editSpeakerSchema } from "../../../schemas/speakerSchema";
 import type { EditSpeakerFormValues } from "../../../schemas/speakerSchema";
-
-// --- (Asegúrate de importar tu tipo Speaker) ---
 import type { Speaker } from "../../../types/Speaker";
-
-// (Asumo que esta es la URL base de tu API)
-const API_BASE_URL = "http://localhost:8000";
+import { IconPhotoScan } from "@tabler/icons-react";
 
 interface EditEpherProps {
   closeModal: () => void;
@@ -30,13 +25,14 @@ export default function EditEpherForm({ closeModal, speaker }: EditEpherProps) {
 
   const [error, setError] = useState<string | null>(null);
 
-  // --- 3. ESTADO INICIAL (pre-poblado) ---
   const [profilePreview, setProfilePreview] = useState<string | null>(
-    speaker.profile_image ? `${API_BASE_URL}/${speaker.profile_image}` : null
+    speaker.profile_image || null
   );
 
-  // --- 4. HOOK DE ZUSTAND (edit) ---
   const editSpeaker = useSpeakerStore((state) => state.editSpeaker);
+  const getPresignedUploadUrl = useSpeakerStore(
+    (state) => state.getPresignedUploadUrl
+  );
 
   const {
     register,
@@ -44,13 +40,12 @@ export default function EditEpherForm({ closeModal, speaker }: EditEpherProps) {
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<EditSpeakerFormValues>({
-    resolver: yupResolver(editSpeakerSchema) as any, // (Si te da error, usa 'as any')
+    resolver: yupResolver(editSpeakerSchema) as any,
     mode: "onSubmit",
-    // --- 5. VALORES POR DEFECTO (pre-poblados) ---
     defaultValues: {
       name: speaker.name || "",
       personality: speaker.personality || "",
-      profilePicture: null, // El input de archivo siempre empieza en null
+      profilePicture: null,
     },
   });
 
@@ -63,31 +58,40 @@ export default function EditEpherForm({ closeModal, speaker }: EditEpherProps) {
       reader.onloadend = () => setProfilePreview(reader.result as string);
       reader.readAsDataURL(file);
     } else {
-      // Si el usuario cancela, vuelve a la imagen original del speaker
-      setProfilePreview(
-        speaker.profile_image
-          ? `${API_BASE_URL}/${speaker.profile_image}`
-          : null
-      );
+      setProfilePreview(speaker.profile_image || null);
     }
   };
 
-  // --- 6. LÓGICA DE SUBMIT (edit) ---
   const onSubmit: SubmitHandler<EditSpeakerFormValues> = async (data) => {
     setError(null);
-
-    const formData = new FormData();
-    formData.append("name", data.name);
-    formData.append("personality", data.personality);
-
-    // Solo añade la imagen si el usuario ha subido una nueva
-    if (data.profilePicture) {
-      formData.append("profilePicture", data.profilePicture);
-    }
+    let finalFileKey: string | null = speaker.profile_image_key || null;
 
     try {
-      // Llama a editSpeaker con el ID
-      const response = await editSpeaker(speaker.speaker_id, formData);
+      if (data.profilePicture) {
+        const file = data.profilePicture;
+
+        const presignResponse = await getPresignedUploadUrl(file.type);
+
+        const s3Response = await fetch(presignResponse.upload_url, {
+          method: "PUT",
+          headers: { "Content-Type": file.type },
+          body: file,
+        });
+
+        if (!s3Response.ok) {
+          throw new Error("Error al subir la nueva imagen.");
+        }
+
+        finalFileKey = presignResponse.file_key;
+      }
+
+      const speakerPayload = {
+        name: data.name,
+        personality: data.personality,
+        profile_image_key: finalFileKey,
+      };
+
+      const response = await editSpeaker(speaker.speaker_id, speakerPayload);
       if (!response.success) {
         throw new Error(response.error || "Error updating the speaker");
       }

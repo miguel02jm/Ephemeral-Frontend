@@ -24,6 +24,9 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
   const [error, setError] = useState<string | null>(null);
   const [profilePreview, setProfilePreview] = useState<string | null>(null);
   const createSpeaker = useSpeakerStore((state) => state.createSpeaker);
+  const getPresignedUploadUrl = useSpeakerStore(
+    (state) => state.getPresignedUploadUrl
+  );
 
   const {
     register,
@@ -55,17 +58,41 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
 
   const onSubmit: SubmitHandler<CreateSpeakerFormValues> = async (data) => {
     setError(null);
-
-    const formData = new FormData();
-    formData.append("name", data.name);
-    formData.append("personality", data.personality);
-
-    if (data.profilePicture) {
-      formData.append("profilePicture", data.profilePicture);
-    }
-
+    let fileKey: string | null = null;
     try {
-      const response = await createSpeaker(formData);
+      if (data.profilePicture) {
+        const file = data.profilePicture;
+
+        if (!file.type) {
+          setError("We don´t recognize the file´s type.");
+          return;
+        }
+
+        const presignResponse = await getPresignedUploadUrl(file.type);
+
+        const s3Response = await fetch(presignResponse.upload_url, {
+          method: "PUT",
+          headers: {
+            "Content-Type": file.type,
+          },
+          body: file,
+        });
+
+        if (!s3Response.ok) {
+          throw new Error("Error uploading your image. Please Try again.");
+        }
+
+        fileKey = presignResponse.file_key;
+      }
+
+      const speakerPayload = {
+        name: data.name,
+        personality: data.personality,
+        profile_image_key: fileKey,
+      };
+
+      const response = await createSpeaker(speakerPayload);
+
       if (!response.success) {
         throw new Error(response.error || "Error creating the speaker");
       }

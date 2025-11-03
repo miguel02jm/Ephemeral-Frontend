@@ -30,10 +30,7 @@ export default function EpherCard({
   const firstLetter = name.charAt(0) || "?";
   const placeholderUrl = `https://placehold.co/150x150/1a1a1a/ffffff?text=${firstLetter.toUpperCase()}`;
 
-  const finalImageUrl = profile_image
-    ? `${API_BASE_URL}/${profile_image}`
-    : placeholderUrl;
-
+  const finalImageUrl = profile_image ? profile_image : placeholderUrl;
   const handleDeleteClick = () => {
     onDelete();
   };
