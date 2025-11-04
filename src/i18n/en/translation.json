@@ -65,5 +65,7 @@
    "personality_description": "Describe the personality of your new Epher",
    "confirm_epher": "Confirm new Epher",
    "edit_epher": "Edit Epher",
-   "delete_epher": "Delete Epher"
+   "delete_epher": "Delete Epher",
+
+   "publish_podcast": "Publish Podcast"
 }
