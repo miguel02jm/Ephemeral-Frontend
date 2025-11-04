@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+
 import { DialogTitle } from "@headlessui/react";
 import { Mic } from "lucide-react";
 import { IconPhotoScan } from "@tabler/icons-react";
@@ -5,6 +9,10 @@ import { useTranslation } from "react-i18next";
 import PrimaryTextarea from "../../inputs/PrimaryTextArea";
 import PrimaryButton from "../../buttons/PrimaryButton";
 import PrimaryInput from "../../inputs/PrimaryInput";
+import { useSpeakerStore } from "../../../stores/speakerStore";
+import ErrorMessage from "../../ErrorMessage";
+import { createSpeakerSchema } from "../../../schemas/speakerSchema";
+import type { CreateSpeakerFormValues } from "../../../schemas/speakerSchema";
 
 interface CreateEpherProps {
   closeModal: () => void;
@@ -13,8 +21,89 @@ interface CreateEpherProps {
 export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
   const { t } = useTranslation();
 
+  const [error, setError] = useState<string | null>(null);
+  const [profilePreview, setProfilePreview] = useState<string | null>(null);
+  const createSpeaker = useSpeakerStore((state) => state.createSpeaker);
+  const getPresignedUploadUrl = useSpeakerStore(
+    (state) => state.getPresignedUploadUrl
+  );
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm<CreateSpeakerFormValues>({
+    resolver: yupResolver(createSpeakerSchema) as any,
+    mode: "onSubmit",
+    defaultValues: {
+      name: "",
+      personality: "",
+      profilePicture: null,
+    },
+  });
+
+  const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null;
+    setValue("profilePicture", file, { shouldValidate: true });
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => setProfilePreview(reader.result as string);
+      reader.readAsDataURL(file);
+    } else {
+      setProfilePreview(null);
+    }
+  };
+
+  const onSubmit: SubmitHandler<CreateSpeakerFormValues> = async (data) => {
+    setError(null);
+    let fileKey: string | null = null;
+    try {
+      if (data.profilePicture) {
+        const file = data.profilePicture;
+
+        if (!file.type) {
+          setError("We don´t recognize the file´s type.");
+          return;
+        }
+
+        const presignResponse = await getPresignedUploadUrl(file.type);
+
+        const s3Response = await fetch(presignResponse.upload_url, {
+          method: "PUT",
+          headers: {
+            "Content-Type": file.type,
+          },
+          body: file,
+        });
+
+        if (!s3Response.ok) {
+          throw new Error("Error uploading your image. Please Try again.");
+        }
+
+        fileKey = presignResponse.file_key;
+      }
+
+      const speakerPayload = {
+        name: data.name,
+        personality: data.personality,
+        profile_image_key: fileKey,
+      };
+
+      const response = await createSpeaker(speakerPayload);
+
+      if (!response.success) {
+        throw new Error(response.error || "Error creating the speaker");
+      }
+      closeModal();
+    } catch (err: any) {
+      setError(err.message || "An unexpected error happened.");
+    }
+  };
+
   return (
-    <div className="flex flex-col">
+    <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
       <DialogTitle className="text-3xl sm:text-4xl font-secondary font-bold text-text-primary uppercase mb-6">
         {t("create_epher")}
       </DialogTitle>
@@ -26,46 +115,84 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
             {t("aspect")}
           </h2>
 
-          <div className="border border-dashed border-text-tertiary rounded-lg mb-5 flex items-center justify-center min-h-[280px] bg-bg-secondary/30">
-            <IconPhotoScan
-              stroke={1}
-              className="h-24 w-24 text-text-tertiary opacity-70"
-            />
-          </div>
+          <label
+            htmlFor="profile-upload"
+            className="cursor-pointer border border-dashed border-text-tertiary rounded-lg 
+             bg-bg-secondary/30 overflow-hidden h-[280px]"
+          >
+            {profilePreview ? (
+              <img
+                src={profilePreview}
+                alt="Profile Preview"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <IconPhotoScan
+                  stroke={1}
+                  className="h-24 w-24 text-text-tertiary opacity-70"
+                />
+              </div>
+            )}
+          </label>
 
-          <PrimaryTextarea
-            placeholder={t("aspect_description")}
-            className="w-full min-h-[120px] mb-5 resize-none"
+          <input
+            id="profile-upload"
+            type="file"
+            accept="image/*"
+            onChange={handleProfileImageUpload}
+            className="hidden"
           />
+          <ErrorMessage message={errors.profilePicture?.message} />
 
           <PrimaryButton
             text={t("generate_avatar")}
-            type="submit"
-            className="bg-primary text-text-primary font-bold py-3 rounded w-full"
+            type="button"
+            disabled
+            className="bg-primary text-text-primary font-bold py-3 rounded w-full mt-5"
           />
         </div>
 
         {/* Right Panel */}
         <div className="lg:col-span-2 flex flex-col gap-4">
-          <PrimaryInput placeholder={t("name")} />
+          <div>
+            <PrimaryInput
+              placeholder={t("name")}
+              {...register("name")}
+              aria-invalid={errors.name ? "true" : "false"}
+            />
+            <ErrorMessage message={errors.name?.message} />
+          </div>
 
-          <PrimaryTextarea
-            placeholder={t("personality_description")}
-            className="w-full min-h-[140px] md:min-h-[160px] resize-none"
-          />
+          <div>
+            <PrimaryTextarea
+              placeholder={t("personality_description")}
+              {...register("personality")}
+              className="w-full min-h-[140px] md:min-h-[160px] resize-none"
+              aria-invalid={errors.personality ? "true" : "false"}
+            />
+            <ErrorMessage message={errors.personality?.message} />
+          </div>
 
           <div className="flex justify-end">
-            <button className="h-14 w-14 rounded-full border-2 border-primary hover:bg-primary/10 flex items-center justify-center transition">
+            <button
+              type="button"
+              className="h-14 w-14 rounded-full border-2 border-primary hover:bg-primary/10 flex items-center justify-center transition"
+            >
               <Mic className="h-7 w-7 text-primary" />
             </button>
           </div>
         </div>
       </div>
 
+      {error && <ErrorMessage message={error} />}
+
       <PrimaryButton
-        text={t("confirm_epher")}
+        text={isSubmitting ? t("creating...") : t("confirm_epher")}
+        type="submit"
+        disabled={isSubmitting}
         className="w-full max-w-md mx-auto bg-primary rounded text-text-primary font-primary font-semibold py-4"
       />
-    </div>
+    </form>
   );
 }

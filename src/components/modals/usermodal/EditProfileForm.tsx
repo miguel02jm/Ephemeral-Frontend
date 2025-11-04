@@ -14,31 +14,27 @@ import { editProfileSchema } from "../../../schemas/userSchema";
 import ErrorMessage from "../../ErrorMessage";
 import { useUserStore } from "../../../stores/userStore";
 import ProfilePicture from "../../ProfilePicture";
-import { useAuthStore } from "../../../stores/authStore";
 
 interface EditProfileProps {
   closeModal: () => void;
 }
 
 export default function EditProfileForm({ closeModal }: EditProfileProps) {
+  const { t } = useTranslation();
+
   const user = useUserStore((state) => state.user);
   const [error, setError] = useState<string | null>(null);
   const [profilePreview, setProfilePreview] = useState<string | null>(
-    user?.profile_image
-      ? `http://localhost:8000/uploads/${user.profile_image}`
-      : null
+    user?.profile_image ? user.profile_image : null
   );
-
   const [headerPreview, setHeaderPreview] = useState<string | null>(
-    user?.header_image
-      ? `http://localhost:8000/uploads/${user.header_image}`
-      : null
+    user?.header_image ? user.header_image : null
   );
-
-  const { t } = useTranslation();
 
   const editProfile = useUserStore((state) => state.editProfile);
-  const accessToken = useAuthStore((state) => state.accessToken);
+  const getPresignedUploadUrl = useUserStore(
+    (state) => state.getPresignedUploadUrl
+  );
 
   const {
     register,
@@ -47,37 +43,79 @@ export default function EditProfileForm({ closeModal }: EditProfileProps) {
     setValue,
     formState: { errors },
   } = useForm<EditProfileFormValues>({
-    resolver: yupResolver(editProfileSchema) as any,
     mode: "onSubmit",
+    resolver: yupResolver(editProfileSchema) as any, // <-- Añadido resolver
     defaultValues: {
-      email: user?.email,
-      username: user?.username,
+      email: user?.email || "",
+      username: user?.username || "",
       password: "",
-      description: user?.description,
+      description: user?.description || "",
       profilePicture: null,
       headerPicture: null,
     },
   });
 
   const onSubmit: SubmitHandler<EditProfileFormValues> = async (data) => {
-    const formData = new FormData();
-    formData.append("email", data.email);
-    formData.append("username", data.username);
-    formData.append("password", data.password);
+    setError(null);
+    let profileKey: string | null = user?.profile_image_key || null;
+    let headerKey: string | null = user?.header_image_key || null;
 
-    formData.append(
-      "description",
-      data.description || user?.description || "Hello, I'm using Ephemeral"
-    );
+    try {
+      if (data.profilePicture) {
+        const file = data.profilePicture;
 
-    if (data.profilePicture)
-      formData.append("profilePicture", data.profilePicture);
-    if (data.headerPicture)
-      formData.append("headerPicture", data.headerPicture);
+        const presignResponse = await getPresignedUploadUrl(file.type);
 
-    const response = await editProfile(formData, accessToken);
-    if (!response.success) throw new Error(response.error);
-    closeModal();
+        const s3Response = await fetch(presignResponse.upload_url, {
+          method: "PUT",
+          headers: { "Content-Type": file.type },
+          body: file,
+        });
+
+        if (!s3Response.ok) {
+          throw new Error("Error uploading profile image.");
+        }
+
+        profileKey = presignResponse.file_key;
+      }
+
+      if (data.headerPicture) {
+        const file = data.headerPicture;
+
+        const presignResponse = await getPresignedUploadUrl(file.type);
+
+        const s3Response = await fetch(presignResponse.upload_url, {
+          method: "PUT",
+          headers: { "Content-Type": file.type },
+          body: file,
+        });
+
+        if (!s3Response.ok) {
+          throw new Error("Error uploading header picture.");
+        }
+
+        headerKey = presignResponse.file_key;
+      }
+
+      const payload = {
+        email: data.email,
+        username: data.username,
+        password: data.password ? data.password : null,
+        description: data.description || "",
+        profile_image_key: profileKey,
+        header_image_key: headerKey,
+      };
+
+      const response = await editProfile(payload);
+
+      if (!response.success) {
+        throw new Error(response.error || "Error updating your profile.");
+      }
+
+      closeModal();
+    } catch (err: any) {
+      setError(err.message || "An unexpected error happened.");
+    }
   };
 
   const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {

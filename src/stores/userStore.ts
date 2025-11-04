@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { User } from "../types/User";
+import type {
+  User,
+  EditProfileData,
+  PresignedUrlResponse,
+} from "../types/User";
 import * as userApi from "../routes/UserRoutes";
 import { useAuthStore } from "./authStore";
 
@@ -8,34 +12,49 @@ interface UserState {
   user: User | null;
   setUser: (user: User | null) => void;
   clearUser: () => void;
+  fetchUser: () => Promise<void>;
+  getPresignedUploadUrl: (contentType: string) => Promise<PresignedUrlResponse>;
   editProfile: (
-    formData: FormData,
-    accessToken: string | null
+    userData: EditProfileData
   ) => Promise<{ success: boolean; error?: string }>;
-  deleteAccount: (
-    accessToken: string | null
-  ) => Promise<{ success: boolean; error?: string }>;
+  deleteAccount: () => Promise<{ success: boolean; error?: string }>;
 }
 
 export const useUserStore = create<UserState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       setUser: (user) => set({ user }),
       clearUser: () => set({ user: null }),
 
-      editProfile: async (formData: FormData) => {
+      fetchUser: async () => {
         try {
-          const updatedUser = await userApi.editProfile(formData);
+          const fetchedUser = await userApi.getProfile();
+          set({ user: fetchedUser });
+        } catch (err) {
+          console.error("Failed to fetch user:", err);
+          get().clearUser();
+          useAuthStore.getState().logout();
+        }
+      },
 
-          if (updatedUser.profile_image) {
-            updatedUser.profile_image += `?ts=${Date.now()}`;
-          }
-          if (updatedUser.header_image) {
-            updatedUser.header_image += `?ts=${Date.now()}`;
-          }
+      getPresignedUploadUrl: async (contentType: string) => {
+        try {
+          const response = await userApi.getPresignedUploadUrl(contentType);
+          return response;
+        } catch (err: any) {
+          throw new Error(
+            err.message || "Failed to get presigned URL from store"
+          );
+        }
+      },
 
-          set({ user: updatedUser });
+      editProfile: async (userData: EditProfileData) => {
+        try {
+          await userApi.editProfile(userData);
+
+          await get().fetchUser();
+
           return { success: true };
         } catch (err: any) {
           return {

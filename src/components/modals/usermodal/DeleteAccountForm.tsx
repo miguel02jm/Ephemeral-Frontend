@@ -3,7 +3,6 @@ import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 
 import PrimaryButton from "../../buttons/PrimaryButton";
-import { useAuthStore } from "../../../stores/authStore";
 import { useUserStore } from "../../../stores/userStore";
 import ErrorMessage from "../../ErrorMessage";
 
@@ -18,12 +17,11 @@ export default function DeleteAccountForm({
 
   const { t } = useTranslation();
 
-  const accessToken = useAuthStore((state) => state.accessToken);
   const deleteAccount = useUserStore((state) => state.deleteAccount);
 
   const onSubmit = async () => {
     try {
-      await deleteAccount(accessToken);
+      await deleteAccount();
       closeModal();
     } catch (err: any) {
       setError(err.message || "We couldn´t delete your account. Try again");

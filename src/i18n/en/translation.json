@@ -67,5 +67,11 @@
    "edit_epher": "Edit Epher",
    "delete_epher": "Delete Epher",
 
-   "publish_podcast": "Publish Podcast"
+   "publish_podcast": "Publish Podcast",
+
+   "popular": "Popular",
+   "discover": "Discover",
+   "friends": "friends",
+   "comments": "comments",
+   "generate_podcast": "Generate Podcast"
 }

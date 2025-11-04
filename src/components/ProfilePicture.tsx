@@ -18,7 +18,7 @@ export default function ProfilePicture({
     <div className={containerClassName}>
       {user?.profile_image ? (
         <img
-          src={`http://localhost:8000/uploads/${user?.profile_image}`}
+          src={user?.profile_image}
           alt="Cover"
           className={clsx("rounded-full", imgClassName)}
         />
