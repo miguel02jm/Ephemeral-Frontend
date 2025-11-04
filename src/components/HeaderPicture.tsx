@@ -11,11 +11,7 @@ export default function HeaderPicture({ imgClassName }: HeaderPictureProps) {
   return (
     <div>
       {user?.header_image ? (
-        <img
-          src={`http://localhost:8000/uploads/${user?.header_image}`}
-          alt="Profile"
-          className={imgClassName}
-        />
+        <img src={user?.header_image} alt="Profile" className={imgClassName} />
       ) : (
         <img src={defaultBanner} alt="Profile" className={imgClassName} />
       )}

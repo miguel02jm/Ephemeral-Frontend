@@ -1,7 +1,24 @@
 import type { ResetPasswordRequest } from "../types/User";
 import { fetchWithAuth } from "./fetchWithAuth";
+import type { EditProfileData } from "../types/User";
 
 export const API_URL = import.meta.env.VITE_API_URL;
+
+export async function getPresignedUploadUrl(contentType: string) {
+  const res = await fetchWithAuth(`${API_URL}/user/generate-upload-url`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content_type: contentType }),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => null);
+    throw new Error(errorData?.message || "Failed to get upload URL");
+  }
+
+  const data = await res.json();
+  return data;
+}
 
 export async function getProfile() {
   const res = await fetchWithAuth(`${API_URL}/user/me`, { method: "GET" });
@@ -14,10 +31,11 @@ export async function getProfile() {
   return data;
 }
 
-export async function editProfile(formData: FormData) {
+export async function editProfile(userData: EditProfileData) {
   const res = await fetchWithAuth(`${API_URL}/user/edit-profile`, {
     method: "PATCH",
-    body: formData,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(userData),
   });
 
   if (!res.ok) {
