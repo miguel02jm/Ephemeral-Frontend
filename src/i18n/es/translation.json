@@ -74,5 +74,20 @@
   "discover": "Descubrir",
   "friends": "Amigos",
   "comments": "Comentarios",
-  "generate_podcast": "Generar Podcast"
+  "generate_podcast": "Generar Podcast",
+
+  "debate": "debate",
+  "chat_initial_greeting": "Hola de nuevo, ¿Cómo estás?",
+  "chat_initial_description": "Envíame una noticia o tema de interés para comenzar el debate entre tus Ephers",
+  "edit_title": "Editar título",
+  "delete_conversation": "Borrar conversación",
+  "conversations_initial_description": "Inicia una nueva conversación con tus Ephers",
+  "sources_initial_description": "Selecciona una fuente de información para enriquecer el conocimiento de tus Ephers",
+
+  "add_source": "Añadir Fuente",
+   "add_text": "Añadir Texto",
+   "add_youtube": "Añadir Video de YouTube",
+   "add_document": "Añadir Documento",
+   "add_image": "Añadir Imagen",
+   "click_to_upload": "Click para subir"
 } 

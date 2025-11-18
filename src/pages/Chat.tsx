@@ -1,103 +1,129 @@
-import { useState, useRef } from "react";
-import Messages, { type Message } from "../components/Messages/Messages";
+import { useState, useRef, useEffect } from "react";
+import MessagesContainer from "../components/chatMessages/MessagesContainer";
 import SecondaryInput from "../components/inputs/SecondaryInput";
-import profileRachel from "../assets/images/profile-rachel.jpg";
-import profileStewart from "../assets/images/profile-stewart.jpg";
-import Divider from "../components/Divider";
-import { IconArrowBackUp, IconPlayerPause } from "@tabler/icons-react";
-import PrimaryButton from "../components/buttons/PrimaryButton";
 import { useTranslation } from "react-i18next";
+
+import type { Message } from "../types/Message";
+import { useChatStore } from "../stores/chatStore";
+import StuffContainer from "../components/chatStuff/StuffContainer";
+
+export type ModalView =
+  | { type: "addSource" }
+  | { type: "addText" }
+  | { type: "addYoutube" }
+  | { type: "addDocument" }
+  | { type: "addImage" };
 
 export default function Chat() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-
+  const [isTyping, setIsTyping] = useState(false);
+  const messageIdCounter = useRef(0);
   const { t } = useTranslation();
 
-  const ephers = [
-    {
-      name: "Rachel",
-      age: 31,
-      image: profileRachel,
-      personality:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisl tincidunt eget nullam non. Commodo odio aenean sed adipiscing diam donec",
-    },
-    {
-      name: "Stewart",
-      age: 43,
-      image: profileStewart,
-      personality:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisl tincidunt eget nullam non. Commodo odio aenean sed adipiscing diam donec",
-    },
-  ];
+  const sendMessage = useChatStore((state) => state.sendMessage);
+  const getMessages = useChatStore((state) => state.getMessages);
+  const selectedConversationId = useChatStore(
+    (state) => state.selectedConversationId
+  );
+
+  // Cargar mensajes cuando se selecciona una conversación
+  useEffect(() => {
+    const loadMessages = async () => {
+      if (selectedConversationId) {
+        const { success, data, error } = await getMessages(
+          selectedConversationId
+        );
+        if (success && data) {
+          setMessages(data);
+        } else {
+          console.error("Error loading messages:", error);
+          setMessages([]);
+        }
+      } else {
+        setMessages([]);
+      }
+    };
+    loadMessages();
+  }, [selectedConversationId, getMessages]);
+
+  const triggerBotResponse = async (userText: string) => {
+    setIsTyping(true);
+
+    const { success, data, error } = await sendMessage({ text: userText });
+
+    setIsTyping(false);
+
+    if (success && data) {
+      const botMessage: Message = {
+        message_id: messageIdCounter.current++,
+        text: data.content,
+        sender: "bot",
+        timestamp: new Date(),
+      };
+      setMessages((prevMessages) => [...prevMessages, botMessage]);
+    } else {
+      console.error("Failed to get bot response:", error);
+      const errorMessage: Message = {
+        message_id: messageIdCounter.current++,
+        text: "Lo siento, no pude obtener una respuesta. Inténtalo de nuevo.",
+        sender: "bot",
+        timestamp: new Date(),
+      };
+      setMessages((prevMessages) => [...prevMessages, errorMessage]);
+    }
+  };
+
+  useEffect(() => {
+    const lastMessage = messages[messages.length - 1];
+
+    if (lastMessage && lastMessage.sender === "user" && !isTyping) {
+      triggerBotResponse(lastMessage.text);
+    }
+  }, [messages, isTyping]);
 
   return (
     <div className="min-h-screen bg-bg-primary p-3 sm:p-4 md:p-6">
       <div className="max-w-7xl mx-auto">
-        {/* Título responsive */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl text-text-primary font-secondary uppercase mb-2 text-center md:text-left">
-          DEBATE
-        </h1>
-
-        {/* Ephers - responsive grid */}
-        <div className="flex flex-col sm:flex-row justify-center gap-8 sm:gap-12 md:gap-20 mb-4">
-          {ephers.map((epher, index) => (
-            <div key={index} className="flex flex-col items-center text-center">
-              <img
-                src={epher.image}
-                alt={epher.name}
-                className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 object-cover rounded-full border border-primary shadow-md"
-              />
-              <p className="mt-2 text-text-primary font-primary text-sm sm:text-base">
-                {epher.name}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Podcast controls */}
-        <div className="flex w-full justify-center">
-          <div className="flex flex-col items-center py-2">
-            <div className="flex pb-2 sm:pb-4 gap-2">
-              <IconArrowBackUp className="w-5 h-5 sm:w-6 sm:h-6" />
-              <IconPlayerPause className="w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
-            <PrimaryButton
-              className="bg-primary text-text-secondary font-bold px-3 py-1 rounded text-sm sm:text-base"
-              text={t("publish_podcast")}
-            />
-          </div>
-        </div>
-
-        <Divider />
-
-        {/* Layout responsive - columna única en móvil, dos columnas en desktop */}
         <div className="flex flex-col lg:flex-row gap-4 w-full">
           {/* Columna principal - Chat */}
           <div className="w-full lg:w-3/4">
-            <div className="bg-bg-secondary rounded h-96 sm:h-[28rem] md:h-[32rem] lg:h-200 flex flex-col">
-              {/* Contenido que crece desde arriba */}
-              <div className="flex-1 overflow-auto p-2 sm:p-3 md:p-4">
-                <p className="text-text-primary text-sm sm:text-base">
-                  Contenido que se posiciona desde arriba
-                </p>
+            <div className="bg-bg-secondary h-96 sm:h-[28rem] md:h-[32rem] lg:h-[38rem] flex flex-col">
+              {/* Contenedor de mensajes */}
+              <div className="flex-1 overflow-y-auto p-2 sm:p-3 md:p-4">
+                {selectedConversationId ? (
+                  <>
+                    <MessagesContainer messages={messages} />
+                    {isTyping && (
+                      <div className="text-text-primary text-sm italic p-2">
+                        Bot está escribiendo...
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="flex items-center justify-center h-full flex-col gap-3">
+                    <p className="text-4xl font-primary text-text-tertiary">
+                      {t("chat_initial_greeting")}
+                    </p>
+                    <p className="text font-primary text-text-tertiary">
+                      Selecciona una conversación para comenzar
+                    </p>
+                  </div>
+                )}
               </div>
 
-              {/* Input pegado abajo */}
-              <div className="p-2 sm:p-3 md:p-4">
-                <SecondaryInput
-                  messages={messages}
-                  setMessages={setMessages}
-                  className="w-full"
-                />
-              </div>
+              <SecondaryInput
+                messages={messages}
+                setMessages={setMessages}
+                isTyping={isTyping}
+                className="w-full"
+              />
             </div>
           </div>
 
-          {/* Columna derecha - Sidebar */}
-          <div className="w-full lg:w-1/4">
-            <div className="bg-bg-secondary rounded h-64 sm:h-80 lg:h-200 flex items-center justify-center">
-              <p className="text-text-primary text-sm sm:text-base">Hello</p>
+          {/* Right Sidebar */}
+          <div className="lg:w-1/4">
+            <div className="bg-bg-secondary rounded h-64 sm:h-80 lg:h-[38rem]">
+              <StuffContainer />
             </div>
           </div>
         </div>
