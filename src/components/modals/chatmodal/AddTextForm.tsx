@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import PrimaryTextarea from "../../inputs/PrimaryTextArea";
-import PrimaryButton from "../../buttons/PrimaryButton";
-import SecondaryButton from "../../buttons/SecondaryButton";
+import TextArea from "@/components/shadcn-studio/textarea/TextArea";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { IconX } from "@tabler/icons-react";
 
 interface AddTextFormProps {
@@ -45,7 +44,7 @@ export default function AddTextForm({ closeModal, goBack }: AddTextFormProps) {
         </button>
       </div>
 
-      <PrimaryTextarea
+      <TextArea
         value={text}
         onChange={(e: any) => setText(e.target.value)}
         placeholder={t("enter_text_placeholder") || "Enter your text here..."}
@@ -54,7 +53,7 @@ export default function AddTextForm({ closeModal, goBack }: AddTextFormProps) {
       />
 
       <div className="flex gap-3 justify-end">
-        <PrimaryButton
+        <ButtonRippleEffect
           text={
             isProcessing
               ? t("processing") || "Processing..."

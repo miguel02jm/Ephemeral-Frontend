@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import MessagesContainer from "../components/chatMessages/MessagesContainer";
-import SecondaryInput from "../components/inputs/SecondaryInput";
+import SecondaryInput from "../components/SecondaryInput";
 import { useTranslation } from "react-i18next";
 
 import type { Message } from "../types/Message";

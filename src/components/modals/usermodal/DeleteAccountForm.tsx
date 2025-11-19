@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { DialogTitle, DialogDescription } from "@headlessui/react";
+import { DialogTitle, DialogDescription, Button } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 
-import PrimaryButton from "../../buttons/PrimaryButton";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { useUserStore } from "../../../stores/userStore";
 import ErrorMessage from "../../ErrorMessage";
 
@@ -39,7 +39,7 @@ export default function DeleteAccountForm({
 
       {error && <ErrorMessage message={error} />}
 
-      <PrimaryButton
+      <ButtonRippleEffect
         text={t("delete_account")}
         className="px-4 py-2 bg-primary font-primary font-bold text-text-secondary rounded mb-4 w-full block"
         onClick={onSubmit}

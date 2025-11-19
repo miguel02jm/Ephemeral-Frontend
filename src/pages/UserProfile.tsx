@@ -2,12 +2,16 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
 import Divider from "../components/Divider";
-import PrimaryButton from "../components/buttons/PrimaryButton";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { useUserStore } from "../stores/userStore";
 import ProfilePicture from "../components/ProfilePicture";
 import { IconMoodSad } from "@tabler/icons-react";
 import UserModal from "../components/modals/usermodal/UserModal";
 import HeaderPicture from "../components/HeaderPicture";
+import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
+import { IconPencil } from "@tabler/icons-react";
+import { IconLogout2 } from "@tabler/icons-react";
+import { useAuthStore } from "../stores/authStore";
 
 interface userProfileProps {
   name?: string;
@@ -30,6 +34,7 @@ const EpherProfile = ({ name, imageUrl }: userProfileProps) => (
 export default function UserProfile() {
   const user = useUserStore((state) => state.user);
   const [isOpen, setIsOpen] = useState(false);
+  const logout = useAuthStore((state) => state.logout);
 
   const [modalView, setModalView] = useState<View>("edit_profile");
 
@@ -41,6 +46,13 @@ export default function UserProfile() {
   const openDeleteAccount = () => {
     setModalView("delete_account");
     setIsOpen(true);
+  };
+
+  const handleLogout = async () => {
+    const result = await logout();
+    if (!result.success) {
+      console.error("Logout error:", result.error);
+    }
   };
 
   const { t } = useTranslation();
@@ -56,16 +68,18 @@ export default function UserProfile() {
           <div className="relative">
             <HeaderPicture imgClassName="w-full h-42 md:h-42 object-cover"></HeaderPicture>
             <div className="absolute top-4 sm:-bottom-16 sm:top-auto right-2 md:right-2 flex flex-col sm:flex-row gap-3">
-              <PrimaryButton
+              <IconButtonSoft
+                icon={IconPencil}
+                srText="Edit Profile"
+                colorClasses="bg-primary/50 text-text-primary hover:bg-primary/80"
                 onClick={openEditProfile}
-                text={t("edit_profile")}
-                className="bg-primary text-text-primary font-bold py-2 px-4 rounded cursor-pointer"
-              ></PrimaryButton>
-              <PrimaryButton
-                onClick={openDeleteAccount}
-                text={t("delete_account")}
-                className="bg-error text-text-primary font-bold py-2 px-4 rounded cursor-pointer"
-              ></PrimaryButton>
+              />
+              <IconButtonSoft
+                icon={IconLogout2}
+                srText="Logout"
+                colorClasses="bg-red-600/10 text-text-primary hover:bg-red-600/80"
+                onClick={handleLogout}
+              />
             </div>
             <ProfilePicture
               containerClassName="absolute -bottom-12 sm:-bottom-16 left-6 sm:left-10"

@@ -1,22 +1,22 @@
-// src/components/modals/AuthModal.tsx
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { motion } from "motion/react";
 import { useState, useEffect } from "react";
 import EditProfileForm from "./EditProfileForm";
 import DeleteAccountForm from "./DeleteAccountForm";
+import ViewProfileForm from "./ViewProfileForm";
 
-type View = "edit_profile" | "delete_account";
+type View = "view_profile" | "edit_profile" | "delete_account";
 
 export default function UserModal({
   isOpen,
   setIsOpen,
-  initialView = "edit_profile",
+  initialView = "view_profile",
 }: {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  initialView: View;
+  initialView?: View;
 }) {
-  const [view, setView] = useState<View>("edit_profile");
+  const [view, setView] = useState<View>("view_profile");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -39,11 +39,14 @@ export default function UserModal({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="max-w-3xl w-full bg-bg-primary p-6 md:p-8 rounded shadow max-h-[90vh] overflow-y-auto"
+            className="max-w-5xl w-full bg-bg-primary p-6 md:p-8 rounded shadow max-h-[90vh] overflow-y-auto"
           >
             <DialogPanel>
+              {view === "view_profile" && (
+                <ViewProfileForm closeModal={closeModal} setView={setView} />
+              )}
               {view === "edit_profile" && (
-                <EditProfileForm closeModal={closeModal} />
+                <EditProfileForm closeModal={closeModal} setView={setView} />
               )}
               {view === "delete_account" && (
                 <DeleteAccountForm closeModal={closeModal} />

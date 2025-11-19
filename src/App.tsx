@@ -1,15 +1,16 @@
 import { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
-import Header from "./components/Header";
 import { AuthInitializer } from "./components/AuthInitializer";
-import { Sidebar, SidebarBody, SidebarLink } from "./components/Sidebar";
+import { Sidebar, SidebarBody } from "./components/Sidebar/Sidebar";
+import { SidebarLink } from "./components/Sidebar/SidebarLink";
 import {
   IconBrandFeedly,
   IconGhost3,
   IconSettings,
   IconBrandHipchat,
   IconInfoSquareRounded,
+  IconCrown,
 } from "@tabler/icons-react";
 import "./App.css";
 import UserProfile from "./pages/UserProfile";
@@ -28,6 +29,11 @@ export default function App() {
     { label: "feed", href: "/", icon: <IconBrandFeedly /> },
     { label: "chat", href: "/Chat", icon: <IconBrandHipchat /> },
     { label: "my_ephers", href: "/myEphers", icon: <IconGhost3 /> },
+    {
+      label: "subscription",
+      href: "/Subscription",
+      icon: <IconCrown />,
+    },
     { label: "aboutus", href: "/About", icon: <IconInfoSquareRounded /> },
     { label: "settings", href: "/Settings", icon: <IconSettings /> },
   ];
@@ -60,12 +66,12 @@ export default function App() {
 
   return (
     <Router>
-      <div className="flex min-h-screen w-full overflow-x-hidden">
-        <AuthInitializer />
+      <AuthInitializer />
 
+      <div className="flex min-h-screen w-full overflow-x-hidden">
         <Sidebar>
           <SidebarBody>
-            <div>
+            <div className="flex flex-col gap-1 w-full">
               {sidebarLinks.map((link) => (
                 <SidebarLink key={link.href} link={link} />
               ))}
@@ -74,13 +80,12 @@ export default function App() {
         </Sidebar>
 
         <div className="flex-1 flex flex-col w-full min-w-0">
-          <Header />
-          <main className="pt-16 md:pt-15 bg-bg-primary flex-1 w-full">
+          <main className="pt-16 md:pt-0 bg-bg-primary flex-1 w-full">
             <Routes>
               <Route path="/" element={<Feed />} />
               <Route path="/myEphers" element={<MyEphers />} />
               <Route path="/myProfile" element={<UserProfile />} />
-              <Route path="/Suscription" element={<Suscription />} />
+              <Route path="/Subscription" element={<Suscription />} />
               <Route path="/Chat" element={<Chat />} />
               <Route path="/About" element={<About />} />
               <Route path="/Settings" element={<Settings />} />

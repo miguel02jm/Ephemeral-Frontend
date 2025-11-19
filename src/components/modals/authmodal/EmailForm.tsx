@@ -4,14 +4,15 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import PrimaryButton from "../../buttons/PrimaryButton";
-import PrimaryInput from "../../inputs/PrimaryInput";
+import ButtonRippleEffect from "../../shadcn-studio/button/ButtonRippleEffect";
+import InputStartIcon from "../../shadcn-studio/input/InputStartIcon";
 import { useAuthStore } from "../../../stores/authStore";
 import ErrorMessage from "../../ErrorMessage";
 import {
   resetPasswordEmailSchema,
   type resetPasswordEmailFormValues,
 } from "../../../schemas/authSchema";
+import { Mail } from "lucide-react";
 
 type Mode = "resetPassword" | "verificationAccount";
 
@@ -62,8 +63,9 @@ export default function EmailForm({ switchView, setMode }: Props) {
       </DialogDescription>
 
       <form onSubmit={handleSubmit(onSubmit)}>
-        <PrimaryInput
+        <InputStartIcon
           placeholder={t("email")}
+          icon={<Mail className="size-4" />}
           {...register("email")}
           className="mb-4"
         />
@@ -72,14 +74,16 @@ export default function EmailForm({ switchView, setMode }: Props) {
         )}
         {error && <ErrorMessage message={error} />}
 
-        <PrimaryButton
+        <ButtonRippleEffect
           type="submit"
           text={t("send_code")}
           disabled={isSubmitting}
-          className={`px-4 py-2 bg-primary text-text-secondary font-bold mb-2 block w-full ${
+          variant="default"
+          size="default"
+          className={`w-full mb-2 ${
             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
           }`}
-        ></PrimaryButton>
+        />
       </form>
 
       <div className="flex gap-2 text-text-tertiary">

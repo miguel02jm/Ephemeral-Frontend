@@ -5,21 +5,27 @@ import type { SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
 
-import PrimaryButton from "../../buttons/PrimaryButton";
-import PrimaryInput from "../../inputs/PrimaryInput";
-import PasswordInput from "../../inputs/PasswordInput";
-import PrimaryTextarea from "../../inputs/PrimaryTextArea";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import TextArea from "@/components/shadcn-studio/textarea/TextArea";
 import type { EditProfileFormValues } from "../../../schemas/userSchema";
 import { editProfileSchema } from "../../../schemas/userSchema";
 import ErrorMessage from "../../ErrorMessage";
 import { useUserStore } from "../../../stores/userStore";
 import ProfilePicture from "../../ProfilePicture";
+import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
+import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 
 interface EditProfileProps {
   closeModal: () => void;
+  setView: React.Dispatch<React.SetStateAction<View>>;
 }
 
-export default function EditProfileForm({ closeModal }: EditProfileProps) {
+type View = "view_profile" | "edit_profile" | "delete_account";
+
+export default function EditProfileForm({
+  closeModal,
+  setView,
+}: EditProfileProps) {
   const { t } = useTranslation();
 
   const user = useUserStore((state) => state.user);
@@ -144,6 +150,10 @@ export default function EditProfileForm({ closeModal }: EditProfileProps) {
     }
   };
 
+  const openDeleteAccount = () => {
+    setView("delete_account");
+  };
+
   return (
     <div className="flex flex-col px-4 sm:px-6 md:px-8">
       <DialogTitle className="text-3xl sm:text-4xl font-secondary font-bold text-text-primary uppercase mb-4">
@@ -210,12 +220,12 @@ export default function EditProfileForm({ closeModal }: EditProfileProps) {
       >
         <div className="flex flex-col md:flex-row gap-6">
           <div className="flex flex-col gap-3 flex-1 w-full">
-            <PrimaryInput
+            <InputStartIcon
               type="email"
               placeholder={user?.email || "email@example.com"}
               {...register("email")}
             />
-            <PrimaryInput
+            <InputStartIcon
               type="text"
               placeholder={user?.username || "username"}
               {...register("username")}
@@ -225,13 +235,13 @@ export default function EditProfileForm({ closeModal }: EditProfileProps) {
               control={control}
               defaultValue=""
               render={({ field }) => (
-                <PasswordInput placeholder={t("password")} {...field} />
+                <InputPassword placeholder={t("password")} {...field} />
               )}
             />
           </div>
 
           <div className="flex-1 w-full">
-            <PrimaryTextarea
+            <TextArea
               placeholder={t("description")}
               {...register("description")}
               className="w-full h-full min-h-[160px] md:min-h-[185px]"
@@ -246,14 +256,21 @@ export default function EditProfileForm({ closeModal }: EditProfileProps) {
         )}
         {error && <ErrorMessage message={error} />}
 
-        <div className="flex justify-center">
-          <PrimaryButton
+        <div className="flex items-center justify-center">
+          <ButtonRippleEffect
             text={t("edit_profile")}
             type="submit"
-            className="bg-primary text-text-primary font-bold py-3 px-4 rounded uppercase w-full sm:w-2/3 md:w-1/2"
+            className="bg-primary text-text-primary font-bold py-3 px-4 rounded w-full sm:w-2/3 md:w-1/2"
           />
         </div>
       </form>
+      <div className="flex items-center justify-center mt-4">
+        <ButtonRippleEffect
+          onClick={openDeleteAccount}
+          text={t("delete_account")}
+          className="bg-error text-text-primary font-bold py-2 px-4 rounded cursor-pointer w-full sm:w-2/3 md:w-1/2"
+        />
+      </div>
     </div>
   );
 }

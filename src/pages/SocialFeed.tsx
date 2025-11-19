@@ -6,7 +6,7 @@ import {
   IconUsersGroup,
   IconAdjustments,
 } from "@tabler/icons-react";
-import SecondaryButton from "../components/buttons/SecondaryButton";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import PostCard from "../components/cards/PostCard";
 import CommentsCard from "../components/cards/CommentsCard";
 import { usePostStore } from "../stores/postStore";
@@ -33,13 +33,16 @@ export default function SocialFeed() {
         <div className="lg:col-span-2 space-y-6">
           {/* Navigation (sin cambios) */}
           <div className="flex items-center gap-4 mb-8">
-            <SecondaryButton icon={<IconFlame />} text={t("popular")} />
-            <SecondaryButton icon={<IconBrandSafari />} text={t("discover")} />
-            <SecondaryButton icon={<IconUsersGroup />} text={t("friends")} />
-            <SecondaryButton
+            <ButtonRippleEffect icon={<IconFlame />} text={t("popular")} />
+            <ButtonRippleEffect
+              icon={<IconBrandSafari />}
+              text={t("discover")}
+            />
+            <ButtonRippleEffect icon={<IconUsersGroup />} text={t("friends")} />
+            <ButtonRippleEffect
               icon={<IconAdjustments></IconAdjustments>}
               className="ml-auto"
-            ></SecondaryButton>
+            />
           </div>
 
           {/* Posts */}

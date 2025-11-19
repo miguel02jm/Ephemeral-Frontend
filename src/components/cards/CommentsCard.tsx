@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import PrimaryButton from "../buttons/PrimaryButton";
+import ButtonRippleEffect from "../shadcn-studio/button/ButtonRippleEffect";
 import type { Post } from "../../types/Post";
 
 interface CommentsCardProps {
@@ -61,7 +61,7 @@ export default function CommentsCard({ post }: CommentsCardProps) {
         ))}
       </div>
 
-      <PrimaryButton
+      <ButtonRippleEffect
         text={t("generate_podcast")}
         className="bg-primary text-xl text-text-secondary font-bold p-3 rounded w-full"
       />

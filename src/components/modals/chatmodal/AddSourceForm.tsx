@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import SecondaryButton from "../../buttons/SecondaryButton";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import {
   IconMessageCircle,
   IconBrandYoutube,
@@ -59,7 +59,7 @@ export default function AddSourceForm({
 
       <div className="flex flex-col gap-4">
         {options.map((option) => (
-          <SecondaryButton
+          <ButtonRippleEffect
             key={option.type}
             text={option.label}
             icon={option.icon}

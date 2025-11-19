@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import PrimaryButton from "../../buttons/PrimaryButton";
-import SecondaryButton from "../../buttons/SecondaryButton";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { IconUpload, IconX } from "@tabler/icons-react";
 
 interface AddImageFormProps {
@@ -96,7 +95,7 @@ export default function AddImageForm({
       )}
 
       <div className="flex gap-3 justify-end">
-        <PrimaryButton
+        <ButtonRippleEffect
           text={
             isProcessing
               ? t("processing") || "Processing..."

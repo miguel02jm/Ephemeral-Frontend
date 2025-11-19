@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { DialogTitle, DialogDescription } from "@headlessui/react";
+import { DialogTitle, DialogDescription, Button } from "@headlessui/react";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
 
-import PrimaryButton from "../../buttons/PrimaryButton";
-import PasswordInput from "../../inputs/PasswordInput";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import PasswordInput from "@/components/shadcn-studio/input/InputPassword";
 import { useAuthStore } from "../../../stores/authStore";
 import type { ResetPasswordFormValues } from "../../../schemas/authSchema";
 import { resetPasswordSchema } from "../../../schemas/authSchema";
@@ -72,10 +72,10 @@ export default function ResetPasswordForm({
           <ErrorMessage message={errors.password.message}></ErrorMessage>
         )}
         {error && <ErrorMessage message={error} />}
-        <PrimaryButton
+        <ButtonRippleEffect
           text={t("confirm_new_password")}
           className="px-4 py-2 bg-primary text-text-secondary rounded mb-4 w-full block"
-        ></PrimaryButton>
+        ></ButtonRippleEffect>
       </form>
 
       <div className="flex gap-2 text-text-tertiary">

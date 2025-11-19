@@ -5,15 +5,16 @@ import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 
 import { useAuthStore } from "../../../stores/authStore";
-import PrimaryButton from "../../buttons/PrimaryButton";
+import ButtonRippleEffect from "../../shadcn-studio/button/ButtonRippleEffect";
 import GoogleIcon from "../../../assets/icons/google.svg?react";
-import PrimaryInput from "../../inputs/PrimaryInput";
-import PasswordInput from "../../inputs/PasswordInput";
+import InputStartIcon from "../../shadcn-studio/input/InputStartIcon";
+import InputPassword from "../../shadcn-studio/input/InputPassword";
 import type { RegisterFormValues } from "../../../schemas/authSchema";
 import { registerSchema } from "../../../schemas/authSchema";
 import ErrorMessage from "../../ErrorMessage";
 import { redirectToGoogleLogin } from "../../../routes/AuthRoutes";
 import Divider from "../../Divider";
+import { Mail, UserIcon } from "lucide-react";
 
 interface RegisterFormProps {
   switchView: (view: "login" | "register" | "otp" | "email") => void;
@@ -69,13 +70,15 @@ export default function RegisterForm({
       </DialogDescription>
 
       <form onSubmit={handleSubmit(onSubmit)}>
-        <PrimaryInput
+        <InputStartIcon
           placeholder={t("email")}
+          icon={<Mail className="size-4" />}
           {...register("email")}
           className="mb-2"
         />
-        <PrimaryInput
+        <InputStartIcon
           placeholder={t("username")}
+          icon={<UserIcon className="size-4" />}
           {...register("username")}
           className="mb-2"
         />
@@ -85,7 +88,7 @@ export default function RegisterForm({
           control={control}
           defaultValue=""
           render={({ field }) => (
-            <PasswordInput
+            <InputPassword
               placeholder={t("password")}
               className="mb-4"
               {...field}
@@ -99,23 +102,27 @@ export default function RegisterForm({
         )}
         {error && <ErrorMessage message={error} />}
 
-        <PrimaryButton
+        <ButtonRippleEffect
           type="submit"
           text={t("signup")}
           disabled={isSubmitting}
-          className={`px-4 py-2 bg-primary text-text-secondary font-bold mb-2 block w-full ${
+          variant="default"
+          size="default"
+          className={`w-full mb-2 ${
             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
           }`}
-        ></PrimaryButton>
+        />
 
         <Divider text={t("or")}></Divider>
 
-        <PrimaryButton
+        <ButtonRippleEffect
           type="button"
           onClick={handleGoogleLogin}
           icon={<GoogleIcon className="w-8 h-8" />}
-          className="px-4 py-2 bg-black mb-4 block w-full"
-        ></PrimaryButton>
+          variant="outline"
+          size="default"
+          className="w-full mb-4 bg-black hover:bg-black/90"
+        />
       </form>
 
       <div className="flex gap-1">

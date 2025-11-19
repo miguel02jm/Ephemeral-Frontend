@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import PrimaryInput from "../../inputs/PrimaryInput";
-import PrimaryButton from "../../buttons/PrimaryButton";
-import SecondaryButton from "../../buttons/SecondaryButton";
+
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { IconX } from "@tabler/icons-react";
+import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 
 interface AddYoutubeFormProps {
   closeModal: () => void;
@@ -48,7 +48,7 @@ export default function AddYoutubeForm({
         </button>
       </div>
 
-      <PrimaryInput
+      <InputStartIcon
         type="url"
         value={url}
         onChange={(e: any) => setUrl(e.target.value)}
@@ -57,7 +57,7 @@ export default function AddYoutubeForm({
       />
 
       <div className="flex gap-3 justify-end">
-        <PrimaryButton
+        <ButtonRippleEffect
           text={
             isProcessing
               ? t("processing") || "Processing..."

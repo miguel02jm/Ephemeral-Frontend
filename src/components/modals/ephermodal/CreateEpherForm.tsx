@@ -2,17 +2,17 @@ import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
-import { DialogTitle } from "@headlessui/react";
+import { Button, DialogTitle } from "@headlessui/react";
 import { Mic } from "lucide-react";
 import { IconPhotoScan } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
-import PrimaryTextarea from "../../inputs/PrimaryTextArea";
-import PrimaryButton from "../../buttons/PrimaryButton";
-import PrimaryInput from "../../inputs/PrimaryInput";
+import TextArea from "@/components/shadcn-studio/textarea/TextArea";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { useSpeakerStore } from "../../../stores/speakerStore";
 import ErrorMessage from "../../ErrorMessage";
 import { createSpeakerSchema } from "../../../schemas/speakerSchema";
 import type { CreateSpeakerFormValues } from "../../../schemas/speakerSchema";
+import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 
 interface CreateEpherProps {
   closeModal: () => void;
@@ -145,7 +145,7 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
           />
           <ErrorMessage message={errors.profilePicture?.message} />
 
-          <PrimaryButton
+          <ButtonRippleEffect
             text={t("generate_avatar")}
             type="button"
             disabled
@@ -156,7 +156,7 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
         {/* Right Panel */}
         <div className="lg:col-span-2 flex flex-col gap-4">
           <div>
-            <PrimaryInput
+            <InputStartIcon
               placeholder={t("name")}
               {...register("name")}
               aria-invalid={errors.name ? "true" : "false"}
@@ -165,7 +165,7 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
           </div>
 
           <div>
-            <PrimaryTextarea
+            <TextArea
               placeholder={t("personality_description")}
               {...register("personality")}
               className="w-full min-h-[140px] md:min-h-[160px] resize-none"
@@ -187,7 +187,7 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
 
       {error && <ErrorMessage message={error} />}
 
-      <PrimaryButton
+      <ButtonRippleEffect
         text={isSubmitting ? t("creating...") : t("confirm_epher")}
         type="submit"
         disabled={isSubmitting}

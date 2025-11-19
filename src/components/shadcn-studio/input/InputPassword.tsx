@@ -1,0 +1,79 @@
+"use client";
+
+import { forwardRef, useState, useRef } from "react";
+import type { InputHTMLAttributes } from "react";
+
+import { EyeIcon, EyeOffIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button2";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label2";
+import { cn } from "@/lib/utils";
+
+interface InputPasswordProps extends InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+  showLabel?: boolean;
+}
+
+const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
+  ({ label, showLabel = false, className, ...rest }, ref) => {
+    const [isVisible, setIsVisible] = useState(false);
+    const internalRef = useRef<HTMLInputElement>(null);
+
+    const togglePassword = () => {
+      const input = internalRef.current;
+      if (!input) return;
+
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+
+      setIsVisible((prev) => !prev);
+
+      requestAnimationFrame(() => {
+        if (input && start !== null && end !== null) {
+          input.focus();
+          input.setSelectionRange(start, end);
+        }
+      });
+    };
+
+    return (
+      <div className="w-full space-y-2">
+        {showLabel && label && (
+          <Label className="text-sm font-medium text-text-primary">
+            {label}
+          </Label>
+        )}
+        <div className="relative">
+          <Input
+            ref={(node) => {
+              internalRef.current = node;
+              if (typeof ref === "function") ref(node);
+              else if (ref) ref.current = node;
+            }}
+            type={isVisible ? "text" : "password"}
+            className={cn("pr-9", className)}
+            {...rest}
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={togglePassword}
+            className="text-muted-foreground focus-visible:ring-ring/50 absolute inset-y-0 right-0 rounded-l-none hover:bg-transparent"
+            tabIndex={-1}
+          >
+            {isVisible ? <EyeOffIcon /> : <EyeIcon />}
+            <span className="sr-only">
+              {isVisible ? "Hide password" : "Show password"}
+            </span>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+);
+
+InputPassword.displayName = "InputPassword";
+
+export default InputPassword;

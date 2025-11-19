@@ -8,7 +8,7 @@ import {
   IconSend,
   IconX,
 } from "@tabler/icons-react";
-import type { Message } from "../../types/Message"; // <-- Importamos Message
+import type { Message } from "../types/Message"; // <-- Importamos Message
 
 interface SecondaryInputProps {
   messages: Message[]; // <-- Usamos el tipo Message

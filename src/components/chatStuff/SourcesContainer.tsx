@@ -2,9 +2,10 @@ import { useState, useEffect } from "react";
 import ConversationCard from "../cards/ConversationCard";
 import { useTranslation } from "react-i18next";
 import { useChatStore } from "../../stores/chatStore";
-import PrimaryButton from "../buttons/PrimaryButton";
+import ButtonRippleEffect from "../shadcn-studio/button/ButtonRippleEffect";
 import type { Source } from "../../types/Source";
 import { IconPlus } from "@tabler/icons-react";
+import { Button } from "@headlessui/react";
 
 interface SourcesContainerProps {
   openModal: () => void;
@@ -61,7 +62,7 @@ export default function SourcesContainer({ openModal }: SourcesContainerProps) {
     <div className="flex-1 overflow-y-auto">
       {/* Add Source Button */}
       <div className="p-4 border-b border-gray-800">
-        <PrimaryButton
+        <ButtonRippleEffect
           onClick={openModal}
           className="w-full px-4 py-2 bg-primary text-text-primary rounded hover:bg-primary/80 flex items-center justify-center gap-2"
           icon={

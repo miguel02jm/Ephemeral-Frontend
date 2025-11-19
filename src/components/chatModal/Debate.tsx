@@ -2,9 +2,12 @@ import profileRachel from "../assets/images/profile-rachel.jpg";
 import profileStewart from "../assets/images/profile-stewart.jpg";
 
 import { IconArrowBackUp, IconPlayerPause } from "@tabler/icons-react";
-import PrimaryButton from "../buttons/PrimaryButton";
+import ButtonRippleEffect from "../shadcn-studio/button/ButtonRippleEffect";
+import { useTranslation } from "react-i18next";
 
 export default function Debate() {
+  const { t } = useTranslation();
+
   const ephers = [
     {
       name: "Rachel",
@@ -46,7 +49,7 @@ export default function Debate() {
             <IconArrowBackUp className="w-5 h-5 sm:w-6 sm:h-6" />
             <IconPlayerPause className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <PrimaryButton
+          <ButtonRippleEffect
             className="bg-primary text-text-secondary font-bold px-3 py-1 rounded text-sm sm:text-base"
             text={t("publish_podcast")}
           />
