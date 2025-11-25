@@ -17,5 +17,5 @@ export interface Message {
 }
 
 export interface MessageRequest {
-  text: string;
+  content: string;
 }

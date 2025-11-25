@@ -8,19 +8,16 @@ import {
   IconSend,
   IconX,
 } from "@tabler/icons-react";
-import type { Message } from "../types/Message"; // <-- Importamos Message
 
 interface SecondaryInputProps {
-  messages: Message[]; // <-- Usamos el tipo Message
-  setMessages: (messages: Message[]) => void; // <-- Usamos el tipo Message
-  isTyping: boolean; // <-- Añadimos prop
+  onSendMessage: (text: string) => void; // Callback simplificado
+  isTyping: boolean;
   className?: string;
 }
 
 export default function SecondaryInput({
-  messages,
-  setMessages,
-  isTyping, // <-- Recibimos prop
+  onSendMessage,
+  isTyping,
   className = "",
 }: SecondaryInputProps) {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -64,29 +61,16 @@ export default function SecondaryInput({
   };
 
   const handleSubmit = () => {
-    // Solo permitimos enviar si hay texto Y si no estamos esperando al bot
     if (inputValue.trim() && !isTyping) {
-      // Creamos un objeto que coincide con la interfaz Message
-      const newMessage: Message = {
-        message_id: Date.now(), // Usamos Date.now() como ID único
-        text: inputValue,
-        sender: "user", // Lo marcamos como "user"
-        timestamp: new Date(),
-      };
-
-      // Solo añadimos el mensaje si la opción seleccionada es "text"
-      // (asumiendo que esta es la opción para el chat)
+      // Solo manejamos mensajes de texto por ahora
       if (selectedOption === "text") {
-        setMessages([...messages, newMessage]);
+        onSendMessage(inputValue.trim());
+        setInputValue("");
+        setSelectedOption(null);
       } else {
         // Opcional: maneja otros tipos de input (Youtube, etc.)
-        console.log(
-          `Input de tipo "${selectedOption}" no es un mensaje de chat y será ignorado.`
-        );
+        console.log(`Input de tipo "${selectedOption}" aún no implementado.`);
       }
-
-      setInputValue("");
-      setSelectedOption(null);
     }
   };
 
@@ -94,7 +78,7 @@ export default function SecondaryInput({
 
   return (
     <div className={`relative ${className}`}>
-      {/* extended Input */}
+      {/* Extended Input */}
       <AnimatePresence>
         {selectedOption && (
           <motion.div
@@ -120,22 +104,25 @@ export default function SecondaryInput({
                         }
                       }}
                       placeholder={selectedOptionData.placeholder}
-                      className="flex-1 text-text-primary outline-none placeholder-text-tertiary"
+                      className="flex-1 bg-transparent text-text-primary outline-none placeholder-text-tertiary"
                       autoFocus
-                      disabled={isTyping} // <-- Deshabilitar si está escribiendo
+                      disabled={isTyping}
                     />
                     <motion.button
                       whileHover={{ scale: 1.25 }}
-                      onClick={() => setSelectedOption(null)}
+                      onClick={() => {
+                        setSelectedOption(null);
+                        setInputValue("");
+                      }}
                       className="text-text-primary p-1"
                       aria-label="Close"
-                      disabled={isTyping} // <-- Deshabilitar
+                      disabled={isTyping}
                     >
-                      <IconX className="text-text-primary"></IconX>
+                      <IconX className="text-text-primary" />
                     </motion.button>
                     <button
                       onClick={handleSubmit}
-                      disabled={!inputValue.trim() || isTyping} // <-- Deshabilitar
+                      disabled={!inputValue.trim() || isTyping}
                       className="bg-primary hover:bg-primary/80 disabled:bg-primary/30 disabled:cursor-not-allowed text-text-primary p-2 rounded transition-colors"
                       aria-label="Send"
                     >
@@ -161,7 +148,7 @@ export default function SecondaryInput({
               onClick={() => handleOptionClick(option.id)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              disabled={isTyping} // <-- Deshabilitar botones de opción
+              disabled={isTyping}
               className={`
                 flex-1 flex flex-col items-center justify-center gap-1.5 p-1 rounded
                 transition-all duration-200 border border-text-primary bg-bg-primary
@@ -193,7 +180,7 @@ export default function SecondaryInput({
           );
         })}
 
-        {/* Send button when there isn´t an option selected */}
+        {/* Send button when there isn't an option selected */}
         <motion.button
           whileHover={!selectedOption ? { scale: 1.05 } : {}}
           whileTap={!selectedOption ? { scale: 0.95 } : {}}
@@ -201,12 +188,12 @@ export default function SecondaryInput({
             flex items-center justify-center p-3 rounded
             transition-all duration-200
             ${
-              selectedOption || isTyping // <-- Deshabilitar si hay opción o está escribiendo
+              selectedOption || isTyping
                 ? "bg-bg-tertiary/30 text-text-secondary/30 cursor-not-allowed"
                 : "bg-primary text-text-primary"
             }
           `}
-          disabled={!!selectedOption || isTyping} // <-- Deshabilitar
+          disabled={!!selectedOption || isTyping}
           aria-label="Submit"
         >
           <IconSend className="w-6 h-6" />

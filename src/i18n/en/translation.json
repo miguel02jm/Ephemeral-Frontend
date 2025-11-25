@@ -83,11 +83,22 @@
    "delete_conversation": "Delete conversation",
    "conversations_initial_description": "Start a new conversation with your Ephers",
    "sources_initial_description": "Select a source of information to enrich your Ephers' knowledge",
+   
    "add_source": "Add Source",
+   "add_conversation": "Create Conversation",
    "add_text": "Add Text",
    "enter_text_placeholder": "Write or paste your text content here...",
    "add_youtube": "Add YouTube Video",
    "add_document": "Add Document",
    "add_image": "Add Image",
-   "click_to_upload": "Click to upload"
+   "click_to_upload": "Click to upload",
+   "epher_selected": "Epher selected",
+   "general_mode": "General Mode",
+   "conversations": "Conversations",
+    "sources": "Sources",
+    "no_sources_yet": "No sources yet",
+    "assign_to": "Assign to",
+    "select_at_least_one": "Select at least one Epher or general mode",
+    "processing": "Processing...",
+    "add": "Add"
 }

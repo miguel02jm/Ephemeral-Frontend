@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { IconMessage } from "@tabler/icons-react";
 import MessagesContainer from "../components/chatMessages/MessagesContainer";
 import SecondaryInput from "../components/SecondaryInput";
 import { useTranslation } from "react-i18next";
@@ -6,6 +7,8 @@ import { useTranslation } from "react-i18next";
 import type { Message } from "../types/Message";
 import { useChatStore } from "../stores/chatStore";
 import StuffContainer from "../components/chatStuff/StuffContainer";
+import { useUserStore } from "../stores/userStore";
+import DropdownMenuDemo from "../components/shadcn-studio/dropdown-menu/DropdownMenuSpeakerSwitcher";
 
 export type ModalView =
   | { type: "addSource" }
@@ -15,118 +18,125 @@ export type ModalView =
   | { type: "addImage" };
 
 export default function Chat() {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [isTyping, setIsTyping] = useState(false);
-  const messageIdCounter = useRef(0);
   const { t } = useTranslation();
+  const skipLoadRef = useRef(false);
 
+  const messages = useChatStore((state) => state.messages);
+  const conversations = useChatStore((state) => state.conversations);
+  const loadMessages = useChatStore((state) => state.loadMessages);
+  const addMessage = useChatStore((state) => state.addMessage);
+  const setMessages = useChatStore((state) => state.setMessages);
   const sendMessage = useChatStore((state) => state.sendMessage);
-  const getMessages = useChatStore((state) => state.getMessages);
   const selectedConversationId = useChatStore(
     (state) => state.selectedConversationId
   );
+  const createConversation = useChatStore((state) => state.createConversation);
+  const user = useUserStore((state) => state.user);
 
-  // Cargar mensajes cuando se selecciona una conversación
   useEffect(() => {
-    const loadMessages = async () => {
-      if (selectedConversationId) {
-        const { success, data, error } = await getMessages(
-          selectedConversationId
-        );
-        if (success && data) {
-          setMessages(data);
-        } else {
-          console.error("Error loading messages:", error);
-          setMessages([]);
-        }
-      } else {
+    if (skipLoadRef.current) {
+      skipLoadRef.current = false;
+      return;
+    }
+
+    if (selectedConversationId) {
+      loadMessages(selectedConversationId);
+    } else {
+      setMessages([]);
+    }
+  }, [selectedConversationId]);
+
+  const handleSendMessage = async (userText: string) => {
+    let conversationId = selectedConversationId;
+
+    if (!conversationId) {
+      skipLoadRef.current = true;
+      const { success, data } = await createConversation("Nueva conversación");
+      if (success && data) {
+        conversationId = data.id;
         setMessages([]);
+      } else {
+        skipLoadRef.current = false;
+        return;
       }
+    }
+
+    const userMessage: Message = {
+      message_id: Date.now(),
+      text: userText,
+      sender: "user",
+      timestamp: new Date(),
+      userId: user?.user_id ?? 0,
+      conversationId: conversationId,
     };
-    loadMessages();
-  }, [selectedConversationId, getMessages]);
 
-  const triggerBotResponse = async (userText: string) => {
-    setIsTyping(true);
+    addMessage(userMessage);
 
-    const { success, data, error } = await sendMessage({ text: userText });
-
-    setIsTyping(false);
+    const { success, data } = await sendMessage(conversationId, {
+      content: userText,
+    });
 
     if (success && data) {
       const botMessage: Message = {
-        message_id: messageIdCounter.current++,
+        message_id: data.message_id || Date.now() + 1,
         text: data.content,
         sender: "bot",
-        timestamp: new Date(),
+        timestamp: new Date(data.created_at || new Date()),
+        userId: data.user_id,
+        conversationId: data.conversation_id,
       };
-      setMessages((prevMessages) => [...prevMessages, botMessage]);
+      addMessage(botMessage);
     } else {
-      console.error("Failed to get bot response:", error);
       const errorMessage: Message = {
-        message_id: messageIdCounter.current++,
+        message_id: Date.now() + 1,
         text: "Lo siento, no pude obtener una respuesta. Inténtalo de nuevo.",
         sender: "bot",
         timestamp: new Date(),
+        userId: user?.user_id || 0,
+        conversationId: conversationId,
       };
-      setMessages((prevMessages) => [...prevMessages, errorMessage]);
+      addMessage(errorMessage);
     }
   };
 
-  useEffect(() => {
-    const lastMessage = messages[messages.length - 1];
-
-    if (lastMessage && lastMessage.sender === "user" && !isTyping) {
-      triggerBotResponse(lastMessage.text);
-    }
-  }, [messages, isTyping]);
-
   return (
-    <div className="min-h-screen bg-bg-primary p-3 sm:p-4 md:p-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row gap-4 w-full">
-          {/* Columna principal - Chat */}
-          <div className="w-full lg:w-3/4">
-            <div className="bg-bg-secondary h-96 sm:h-[28rem] md:h-[32rem] lg:h-[38rem] flex flex-col">
-              {/* Contenedor de mensajes */}
-              <div className="flex-1 overflow-y-auto p-2 sm:p-3 md:p-4">
-                {selectedConversationId ? (
-                  <>
-                    <MessagesContainer messages={messages} />
-                    {isTyping && (
-                      <div className="text-text-primary text-sm italic p-2">
-                        Bot está escribiendo...
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <div className="flex items-center justify-center h-full flex-col gap-3">
-                    <p className="text-4xl font-primary text-text-tertiary">
-                      {t("chat_initial_greeting")}
-                    </p>
-                    <p className="text font-primary text-text-tertiary">
-                      Selecciona una conversación para comenzar
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <SecondaryInput
-                messages={messages}
-                setMessages={setMessages}
-                isTyping={isTyping}
-                className="w-full"
-              />
+    <div className="flex flex-row bg-bg-primary p-3 gap-4 h-screen">
+      <div className="lg:w-3/4 bg-bg-secondary flex flex-col rounded h-full">
+        {/* Header */}
+        {selectedConversationId && (
+          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-text-tertiary/20 flex-shrink-0">
+            <div className="flex items-center gap-3 flex-1 min-w-0">
+              <IconMessage className="w-5 h-5 text-primary flex-shrink-0" />
+              <h2 className="text-lg font-primary text-text-primary truncate">
+                {conversations.find((c) => c.id === selectedConversationId)
+                  ?.title || "Conversación"}
+              </h2>
             </div>
+            <DropdownMenuDemo />
           </div>
+        )}
 
-          {/* Right Sidebar */}
-          <div className="lg:w-1/4">
-            <div className="bg-bg-secondary rounded h-64 sm:h-80 lg:h-[38rem]">
-              <StuffContainer />
+        {/* Messages Container */}
+        <div className="flex-1 overflow-y-auto border-b border-text-tertiary min-h-0">
+          {selectedConversationId || messages.length > 0 ? (
+            <MessagesContainer messages={messages} />
+          ) : (
+            <div className="flex items-center justify-center h-full px-4">
+              <p className="text-4xl font-primary text-text-tertiary text-center">
+                {t("chat_initial_greeting")}
+              </p>
             </div>
-          </div>
+          )}
         </div>
+
+        {/* Input */}
+        <div className="flex-shrink-0">
+          <SecondaryInput onSendMessage={handleSendMessage} isTyping={false} />
+        </div>
+      </div>
+
+      <div className="lg:w-1/4 h-full">
+        <StuffContainer />
       </div>
     </div>
   );

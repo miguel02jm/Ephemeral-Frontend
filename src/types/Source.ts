@@ -5,6 +5,7 @@ export interface SourceResponse {
   user_id: number;
   speaker_ids: number[];
   created_at: string;
+  belongs_to_all_users_speakers: boolean;
 }
 
 export interface Source {
@@ -14,4 +15,5 @@ export interface Source {
   userId: number;
   speakerIds: number[];
   createdAt: string;
+  belongsToAllUsersSpeakers: boolean;
 }

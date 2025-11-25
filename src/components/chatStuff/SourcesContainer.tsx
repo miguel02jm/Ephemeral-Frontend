@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import ConversationCard from "../cards/ConversationCard";
 import { useTranslation } from "react-i18next";
 import { useChatStore } from "../../stores/chatStore";
+import { useSpeakerStore } from "../../stores/speakerStore";
 import ButtonRippleEffect from "../shadcn-studio/button/ButtonRippleEffect";
-import type { Source } from "../../types/Source";
+import SourcesCollapsible from "../shadcn-studio/collapsible/SourcesCollapsible";
 import { IconPlus } from "@tabler/icons-react";
-import { Button } from "@headlessui/react";
+import type { Source } from "../../types/Source";
 
 interface SourcesContainerProps {
   openModal: () => void;
@@ -13,15 +13,16 @@ interface SourcesContainerProps {
 
 export default function SourcesContainer({ openModal }: SourcesContainerProps) {
   const { t } = useTranslation();
-  const [sources, setSources] = useState<Source[]>([]);
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [editTitle, setEditTitle] = useState("");
 
   const getSources = useChatStore((state) => state.getSources);
+  const deleteSource = useChatStore((state) => state.deleteSource);
+  const speakers = useSpeakerStore((state) => state.speakers);
+  const getSpeakers = useSpeakerStore((state) => state.getSpeakers);
+  const [sources, setSources] = useState<Source[]>([]);
 
   useEffect(() => {
-    const fetchSources = async () => {
+    const fetchData = async () => {
+      await getSpeakers();
       const { success, data, error } = await getSources();
       if (success && data) {
         setSources(data);
@@ -29,75 +30,58 @@ export default function SourcesContainer({ openModal }: SourcesContainerProps) {
         console.error("Error fetching sources:", error);
       }
     };
-    fetchSources();
-  }, [getSources]);
+    fetchData();
+  }, [getSources, getSpeakers]);
 
-  const handleEdit = (id: number, currentTitle: string) => {
-    setEditingId(id);
-    setEditTitle(currentTitle);
-    setActiveMenu(null);
-  };
+  const handleDelete = async (id: number) => {
+    try {
+      const { success, error } = await deleteSource(id);
 
-  const handleSaveEdit = (id: number) => {
-    setSources(
-      sources.map((item) =>
-        item.id === id ? { ...item, name: editTitle } : item
-      )
-    );
-    setEditingId(null);
-    setEditTitle("");
-  };
-
-  const handleCancelEdit = () => {
-    setEditingId(null);
-    setEditTitle("");
-  };
-
-  const handleDelete = (id: number) => {
-    setSources(sources.filter((src) => src.id !== id));
-    setActiveMenu(null);
+      if (success) {
+        setSources((prev) => prev.filter((source) => source.id !== id));
+      } else {
+        console.error("Error deleting source:", error);
+        // TODO: Mostrar toast o mensaje de error al usuario
+      }
+    } catch (err) {
+      console.error("Error deleting source:", err);
+    }
   };
 
   return (
-    <div className="flex-1 overflow-y-auto">
+    <div className="flex flex-col bg-bg-secondary rounded h-full">
       {/* Add Source Button */}
-      <div className="p-4 border-b border-gray-800">
+      <div className="p-4 border-b border-text-tertiary/20 flex-shrink-0">
         <ButtonRippleEffect
           onClick={openModal}
-          className="w-full px-4 py-2 bg-primary text-text-primary rounded hover:bg-primary/80 flex items-center justify-center gap-2"
+          className="w-full px-4 py-2 bg-primary text-text-primary rounded flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
           icon={
             <>
               <IconPlus className="w-5 h-5" />
-              <span>{t("add_source") || "Add Source"}</span>
+              <span className="font-medium">
+                {t("add_source") || "Add Source"}
+              </span>
             </>
           }
         />
       </div>
 
-      {sources.length > 0 ? (
-        <div className="p-4 space-y-3">
-          {sources.map((item) => (
-            <ConversationCard
-              key={item.id}
-              id={item.id}
-              title={item.name}
-              isEditing={editingId === item.id}
-              editTitle={editTitle}
-              activeMenu={activeMenu}
-              onEdit={handleEdit}
-              onSaveEdit={handleSaveEdit}
-              onCancelEdit={handleCancelEdit}
-              onDelete={handleDelete}
-              setEditTitle={setEditTitle}
-              setActiveMenu={setActiveMenu}
-            />
-          ))}
+      {/* Sources List */}
+      {sources.length > 0 && speakers.length > 0 ? (
+        <div className="flex-1 overflow-y-auto min-h-0">
+          <SourcesCollapsible
+            speakers={speakers}
+            sources={sources}
+            onDeleteSource={handleDelete}
+          />
         </div>
       ) : (
-        <div className="flex items-center justify-center h-full flex-col gap-3 px-4">
-          <p className="text font-primary text-text-tertiary text-center">
-            {t("sources_initial_description") ||
-              "No sources yet. Add your first source!"}
+        <div className="flex-1 flex items-center justify-center flex-col gap-3 px-4">
+          <p className="font-primary text-text-tertiary text-center text-sm">
+            {sources.length === 0
+              ? t("sources_initial_description") ||
+                "No sources yet. Add your first source!"
+              : "Create an Epher first to organize your sources"}
           </p>
         </div>
       )}

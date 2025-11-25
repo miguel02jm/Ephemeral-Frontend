@@ -1,100 +1,135 @@
-import { useTranslation } from "react-i18next";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { MoreVertical, Edit2, Trash2 } from "lucide-react";
-import { MenuItem, HoveredLink } from "../DropdownMenu";
+import { useState } from "react";
+import { IconEdit, IconTrash, IconCheck, IconX } from "@tabler/icons-react";
+import type { Conversation } from "../../types/Conversation";
+import { useChatStore } from "../../stores/chatStore";
 
 interface ConversationCardProps {
-  id: number;
-  title: string;
-  isEditing: boolean;
-  editTitle: string;
-  activeMenu: string | null;
-  onEdit: (id: number, title: string) => void;
-  onSaveEdit: (id: number) => void;
-  onCancelEdit: () => void;
-  onDelete: (id: number) => void;
-  setEditTitle: (value: string) => void;
-  setActiveMenu: (key: string | null) => void;
+  conversation: Conversation;
+  isSelected: boolean;
+  onSelect: () => void;
 }
 
 export default function ConversationCard({
-  id,
-  title,
-  isEditing,
-  editTitle,
-  activeMenu,
-  onEdit,
-  onSaveEdit,
-  onCancelEdit,
-  onDelete,
-  setEditTitle,
-  setActiveMenu,
+  conversation,
+  isSelected,
+  onSelect,
 }: ConversationCardProps) {
-  const { t } = useTranslation();
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedTitle, setEditedTitle] = useState(conversation.title);
+
+  const editConversation = useChatStore((state) => state.editConversation);
+  const deleteConversation = useChatStore((state) => state.deleteConversation);
+
+  const handleEdit = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsEditing(true);
+  };
+
+  const handleSave = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+
+    if (editedTitle.trim() === "") {
+      setEditedTitle(conversation.title);
+      setIsEditing(false);
+      return;
+    }
+
+    const { success, error } = await editConversation(
+      conversation.id,
+      editedTitle
+    );
+
+    if (success) {
+      setIsEditing(false);
+    } else {
+      console.error("Error editing conversation:", error);
+      setEditedTitle(conversation.title);
+    }
+  };
+
+  const handleCancel = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setEditedTitle(conversation.title);
+    setIsEditing(false);
+  };
+
+  const handleDelete = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+
+    const { success, error } = await deleteConversation(conversation.id);
+
+    if (!success) {
+      console.error("Error deleting conversation:", error);
+    }
+  };
 
   return (
-    <div className="bg-bg-secondary rounded p-4 flex items-center justify-between border border-primary/25 cursor-pointer">
-      {isEditing ? (
-        <div className="flex-1 flex items-center gap-2">
+    <div
+      onClick={onSelect}
+      className={`p-3 rounded cursor-pointer transition-all duration-200 ${
+        isSelected
+          ? "bg-primary/20 border-2 border-primary"
+          : "bg-bg-primary hover:bg-bg-primary/80 border-2 border-transparent"
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        {isEditing ? (
           <input
             type="text"
-            value={editTitle}
-            onChange={(e) => setEditTitle(e.target.value)}
-            className="flex-1 bg-bg-primary text-text-primary px-3 py-1.5 rounded border font-primary text-sm"
+            value={editedTitle}
+            onChange={(e) => setEditedTitle(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSave(e as any);
+              if (e.key === "Escape") handleCancel(e as any);
+            }}
+            className="flex-1 bg-bg-secondary border border-text-tertiary/30 rounded px-2 py-1 text-text-primary text-sm focus:outline-none focus:border-primary"
             autoFocus
           />
-          <button
-            onClick={() => onSaveEdit(id)}
-            className="rounded hover:bg-green-600/20 text-green-500 transition-colors"
-            aria-label="Save changes"
-          >
-            <IconCheck size={20} stroke={2} />
-          </button>
-          <button
-            onClick={onCancelEdit}
-            className="rounded hover:bg-red-600/20 text-red-500 transition-colors"
-            aria-label="Cancel editing"
-          >
-            <IconX size={20} stroke={2} />
-          </button>
-        </div>
-      ) : (
-        <>
-          <span className="text-text-primary font-primary cursor-pointer flex-1 truncate">
-            {title}
-          </span>
-          <MenuItem
-            setActive={setActiveMenu}
-            active={activeMenu}
-            itemKey={`menu-${id}`}
-            trigger={
+        ) : (
+          <h3 className="flex-1 text-text-primary font-medium text-sm truncate">
+            {conversation.title}
+          </h3>
+        )}
+
+        <div className="flex gap-1">
+          {isEditing ? (
+            <>
               <button
-                className="p-1 hover:bg-gray-700 rounded transition-colors"
-                aria-label="More options"
+                onClick={handleSave}
+                className="p-1 hover:bg-primary/20 rounded transition-colors"
               >
-                <MoreVertical className="w-5 h-5 text-text-tertiary" />
+                <IconCheck className="w-4 h-4 text-green-500" />
               </button>
-            }
-          >
-            <HoveredLink
-              onClick={() => onEdit(id, title)}
-              className="flex items-center gap-2"
-            >
-              <Edit2 className="w-4 h-4" />
-              <span className="font-primary text-sm">{t("edit_title")}</span>
-            </HoveredLink>
-            <HoveredLink
-              onClick={() => onDelete(id)}
-              className="flex items-center gap-2 text-red-400 hover:text-red-500"
-            >
-              <Trash2 className="w-4 h-4" />
-              <span className="font-primary text-sm">
-                {t("delete_conversation")}
-              </span>
-            </HoveredLink>
-          </MenuItem>
-        </>
-      )}
+              <button
+                onClick={handleCancel}
+                className="p-1 hover:bg-primary/20 rounded transition-colors"
+              >
+                <IconX className="w-4 h-4 text-red-500" />
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                onClick={handleEdit}
+                className="p-1 hover:bg-primary/20 rounded transition-colors"
+              >
+                <IconEdit className="w-4 h-4 text-text-secondary" />
+              </button>
+              <button
+                onClick={handleDelete}
+                className="p-1 hover:bg-primary/20 rounded transition-colors"
+              >
+                <IconTrash className="w-4 h-4 text-text-secondary" />
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      <p className="text-text-tertiary text-xs mt-1">
+        {new Date(conversation.createdAt).toLocaleDateString()}
+      </p>
     </div>
   );
 }
