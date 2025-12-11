@@ -6,7 +6,7 @@ import type { InputHTMLAttributes } from "react";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button2";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/ui/input2";
 import { Label } from "@/components/ui/label2";
 import { cn } from "@/lib/utils";
 
