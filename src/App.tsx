@@ -2,16 +2,14 @@ import { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 import { AuthInitializer } from "./components/AuthInitializer";
-import { Sidebar, SidebarBody } from "./components/Sidebar/Sidebar";
-import { SidebarLink } from "./components/Sidebar/SidebarLink";
+import { AppSidebar } from "./components/AppSidebar";
 import {
-  IconBrandFeedly,
-  IconGhost3,
-  IconSettings,
-  IconBrandHipchat,
-  IconInfoSquareRounded,
-  IconCrown,
-} from "@tabler/icons-react";
+  SidebarProvider,
+  SidebarInset,
+  SidebarTrigger,
+} from "@/components/animate-ui/components/radix/sidebar";
+import { Separator } from "@/components/ui/separator";
+
 import "./App.css";
 import UserProfile from "./pages/UserProfile";
 import Settings from "./pages/Settings";
@@ -23,22 +21,11 @@ import About from "./pages/About";
 import AuthCallback from "./pages/AuthCallback";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 import { useSettingsStore } from "./stores/settingsStore";
+import { useSidebarStore } from "./stores/uiStore";
 
 export default function App() {
-  const sidebarLinks = [
-    { label: "feed", href: "/", icon: <IconBrandFeedly /> },
-    { label: "chat", href: "/Chat", icon: <IconBrandHipchat /> },
-    { label: "my_ephers", href: "/myEphers", icon: <IconGhost3 /> },
-    {
-      label: "subscription",
-      href: "/Subscription",
-      icon: <IconCrown />,
-    },
-    { label: "aboutus", href: "/About", icon: <IconInfoSquareRounded /> },
-    { label: "settings", href: "/Settings", icon: <IconSettings /> },
-  ];
-
   const theme = useSettingsStore((state) => state.theme);
+  const { open, setOpen, animate } = useSidebarStore();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -67,22 +54,16 @@ export default function App() {
   return (
     <Router>
       <AuthInitializer />
-
-      <div className="flex min-h-screen w-full overflow-x-hidden">
-        <Sidebar>
-          <SidebarBody>
-            <div className="flex flex-col gap-1 w-full">
-              {sidebarLinks.map((link) => (
-                <SidebarLink key={link.href} link={link} />
-              ))}
-            </div>
-          </SidebarBody>
-        </Sidebar>
-
-        <div className="flex-1 flex flex-col w-full min-w-0">
-          <main className="pt-16 md:pt-0 bg-bg-primary flex-1 w-full">
+      <SidebarProvider open={open} onOpenChange={setOpen}>
+        <AppSidebar />
+        <SidebarInset>
+          <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+            <SidebarTrigger className="-ml-1" />
+            <Separator orientation="vertical" className="mr-2 h-4" />
+          </header>
+          <main className="flex-1 overflow-auto p-4 md:p-6">
             <Routes>
-              <Route path="/" element={<Feed />} />
+              <Route path="/SocialFeed" element={<Feed />} />
               <Route path="/myEphers" element={<MyEphers />} />
               <Route path="/myProfile" element={<UserProfile />} />
               <Route path="/Subscription" element={<Suscription />} />
@@ -92,8 +73,8 @@ export default function App() {
               <Route path="/auth/callback" element={<AuthCallback />} />
             </Routes>
           </main>
-        </div>
-      </div>
+        </SidebarInset>
+      </SidebarProvider>
     </Router>
   );
 }

@@ -4,7 +4,7 @@ import { motion, type HTMLMotionProps, type Transition } from "motion/react";
 import type { VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button2";
+import { buttonVariants } from "@/components/ui/button";
 
 interface Ripple {
   id: number;

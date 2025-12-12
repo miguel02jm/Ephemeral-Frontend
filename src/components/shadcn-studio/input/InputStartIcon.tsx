@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 import type { ReactNode } from "react";
 
-import { Input } from "@/components/ui/input2";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface InputStartIconProps

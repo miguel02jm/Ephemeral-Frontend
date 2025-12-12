@@ -6,12 +6,12 @@ import {
 } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button5";
+import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible2";
+} from "@/components/ui/collapsible";
 import type { Source } from "../../../types/Source";
 import type { Speaker } from "../../../types/Speaker";
 import { useTranslation } from "react-i18next";

@@ -5,9 +5,9 @@ import type { InputHTMLAttributes } from "react";
 
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button2";
-import { Input } from "@/components/ui/input2";
-import { Label } from "@/components/ui/label2";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 interface InputPasswordProps extends InputHTMLAttributes<HTMLInputElement> {
