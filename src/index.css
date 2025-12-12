@@ -1,13 +1,13 @@
 @import "tailwindcss";
-@import "@fontsource/micro-5";
 @import "@fontsource-variable/onest";
+@import "@fontsource-variable/doto";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --font-primary: "Onest Variable", sans-serif;
-  --font-secondary: "Micro 5", sans-serif;
+  --font-heading: "Doto Variable", serif;
+  --font-body: "Onest Variable", sans-serif;
 
   /* Main colors */
   --primary: #fecd5c;
@@ -59,8 +59,8 @@
 
 /* Dark mode */
 .dark {
-  --font-primary: "Onest Variable", sans-serif;
-  --font-secondary: "Micro 5", sans-serif;
+  --font-heading: "Doto Variable", serif;
+  --font-body: "Onest Variable", sans-serif;
 
   /* Main colors */
   --primary: #fecd5c;
@@ -128,8 +128,8 @@ select:-webkit-autofill:focus {
 
 @theme {
   /* Fonts */
-  --font-primary: var(--font-primary);
-  --font-secondary: var(--font-secondary);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 
   /* Main colors */
   --color-primary: var(--primary);
@@ -204,31 +204,31 @@ select:-webkit-autofill:focus {
   --color-sidebar-ring: var(--sidebar-ring);
   --animate-heartbeat: heartbeat 2s infinite ease-in-out;
   @keyframes heartbeat {
-  0% {
-    box-shadow: 0 0 0 0 var(--heartbeat-color, var(--destructive));
-    transform: scale(1);
+    0% {
+      box-shadow: 0 0 0 0 var(--heartbeat-color, var(--destructive));
+      transform: scale(1);
     }
-  50% {
-    box-shadow: 0 0 0 7px transparent;
-    transform: scale(1.05);
+    50% {
+      box-shadow: 0 0 0 7px transparent;
+      transform: scale(1.05);
     }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-    transform: scale(1);
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+      transform: scale(1);
     }
   }
   @keyframes heartbeat {
-  0% {
-    box-shadow: 0 0 0 0 var(--heartbeat-color, var(--destructive));
-    transform: scale(1);
+    0% {
+      box-shadow: 0 0 0 0 var(--heartbeat-color, var(--destructive));
+      transform: scale(1);
     }
-  50% {
-    box-shadow: 0 0 0 7px transparent;
-    transform: scale(1.05);
+    50% {
+      box-shadow: 0 0 0 7px transparent;
+      transform: scale(1.05);
     }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-    transform: scale(1);
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+      transform: scale(1);
     }
   }
 }

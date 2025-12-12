@@ -39,6 +39,8 @@ import {
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
+import { Logo } from "@/components/Logo";
+
 import {
   BadgeCheck,
   Blend,
@@ -120,16 +122,20 @@ export function AppSidebar() {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
+            <SidebarMenuButton
+              size="lg"
+              asChild
+              className="overflow-visible group-data-[collapsible=icon]:overflow-hidden"
+            >
               <Link to="/">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg">
-                  <img src="/logo.svg" alt="Ephemeral Logo" />
+                <div className="relative flex aspect-square size-8 items-center justify-center rounded-lg">
+                  <Logo className="absolute size-24 max-w-none text-white" />
                 </div>
-                <div className="flex flex-col flex-1 text-left gap-0">
-                  <span className="text-2xl truncate font-heading uppercase leading-none">
+                <div className="flex flex-col flex-1 text-left gap-1 ml-2 z-10">
+                  <span className="text-xl truncate font-heading font-bold leading-none">
                     Ephemeral
                   </span>
-                  <span className="truncate text-xs leading-none">
+                  <span className="truncate text-xs font-primary leading-none">
                     dev version
                   </span>
                 </div>
@@ -147,7 +153,9 @@ export function AppSidebar() {
               <SidebarMenuButton asChild tooltip={DATA.socialFeed.name}>
                 <Link to={DATA.socialFeed.url}>
                   <DATA.socialFeed.icon />
-                  <span>{DATA.socialFeed.name}</span>
+                  <span className="font-heading font-bold">
+                    {DATA.socialFeed.name}
+                  </span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -163,7 +171,9 @@ export function AppSidebar() {
                   <CollapsibleTrigger asChild>
                     <SidebarMenuButton tooltip={item.title}>
                       {item.icon && <item.icon />}
-                      <span>{item.title}</span>
+                      <span className="font-heading font-bold">
+                        {item.title}
+                      </span>
                       <ChevronRight className="ml-auto transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
@@ -174,7 +184,9 @@ export function AppSidebar() {
                           <SidebarMenuSubButton asChild>
                             <Link to={subItem.url}>
                               {subItem.icon && <subItem.icon />}
-                              <span>{subItem.title}</span>
+                              <span className="font-heading font-bold">
+                                {subItem.title}
+                              </span>
                             </Link>
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
@@ -202,7 +214,7 @@ export function AppSidebar() {
                     <AvatarFallback className="rounded-lg">CN</AvatarFallback>
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-semibold">
+                    <span className="truncate font-semibold font-body">
                       {DATA.user.name}
                     </span>
                   </div>
@@ -225,10 +237,10 @@ export function AppSidebar() {
                       <AvatarFallback className="rounded-lg">CN</AvatarFallback>
                     </Avatar>
                     <div className="grid flex-1 text-left text-sm leading-tight">
-                      <span className="truncate font-semibold">
+                      <span className="truncate font-semibold font-body">
                         {DATA.user.name}
                       </span>
-                      <span className="truncate text-xs">
+                      <span className="truncate text-xs font-body">
                         {DATA.user.email}
                       </span>
                     </div>
@@ -239,7 +251,7 @@ export function AppSidebar() {
                   <DropdownMenuItem>
                     <Link
                       to="/myProfile"
-                      className="flex items-center gap-2 w-full"
+                      className="flex items-center gap-2 w-full font-heading font-bold"
                     >
                       <BadgeCheck />
                       Account
@@ -248,7 +260,7 @@ export function AppSidebar() {
                   <DropdownMenuItem>
                     <Link
                       to="/Subscription"
-                      className="flex items-center gap-2 w-full"
+                      className="flex items-center gap-2 w-full font-heading font-bold"
                     >
                       <Crown />
                       Subscription
@@ -258,7 +270,9 @@ export function AppSidebar() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <LogOut />
-                  Log out
+                  <p className="flex items-center gap-2 w-full font-heading font-bold">
+                    Log out
+                  </p>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
