@@ -4,6 +4,10 @@ import { Link } from "react-router-dom";
 import { useSidebarStore } from "@/stores/uiStore";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { LucideIcon } from "lucide-react";
+import { useAuthStore } from "@/stores/authStore";
+import { useUserStore } from "@/stores/userStore";
+import { useState } from "react";
+import AuthModal from "@/components/modals/authmodal/AuthModal";
 
 import {
   Sidebar,
@@ -48,7 +52,6 @@ import {
   ChevronRight,
   ChevronsUpDown,
   Crown,
-  GalleryVerticalEnd,
   LogOut,
   SquareTerminal,
   MessageSquare,
@@ -56,6 +59,7 @@ import {
   Mic,
   Users,
   Store,
+  LogIn,
 } from "lucide-react";
 
 // Tipos
@@ -74,12 +78,6 @@ type NavMainItem = {
 };
 
 const DATA = {
-  user: {
-    name: "Skyleen",
-    email: "skyleen@example.com",
-    avatar:
-      "https://pbs.twimg.com/profile_images/1909615404789506048/MTqvRsjo_400x400.jpg",
-  },
   navMain: [
     {
       title: "Playground",
@@ -116,170 +114,199 @@ const DATA = {
 export function AppSidebar() {
   const { animate } = useSidebarStore();
   const isMobile = useIsMobile();
+  const { isAuthenticated, logout } = useAuthStore();
+  const { user } = useUserStore();
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+
+  const handleLogout = async () => {
+    await logout();
+  };
 
   return (
-    <Sidebar collapsible={animate ? "icon" : "none"}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              size="lg"
-              asChild
-              className="overflow-visible group-data-[collapsible=icon]:overflow-hidden"
-            >
-              <Link to="/">
-                <div className="relative flex aspect-square size-8 items-center justify-center rounded-lg">
-                  <Logo className="absolute size-24 max-w-none text-white" />
-                </div>
-                <div className="flex flex-col flex-1 text-left gap-1 ml-2 z-10">
-                  <span className="text-xl truncate font-heading font-bold leading-none">
-                    Ephemeral
-                  </span>
-                  <span className="truncate text-xs font-primary leading-none">
-                    dev version
-                  </span>
-                </div>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Platform</SidebarGroupLabel>
+    <>
+      <Sidebar collapsible={animate ? "icon" : "none"}>
+        <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip={DATA.socialFeed.name}>
-                <Link to={DATA.socialFeed.url}>
-                  <DATA.socialFeed.icon />
-                  <span className="font-heading font-bold">
-                    {DATA.socialFeed.name}
-                  </span>
+              <SidebarMenuButton
+                size="lg"
+                asChild
+                className="overflow-visible group-data-[collapsible=icon]:overflow-hidden"
+              >
+                <Link to="/">
+                  <div className="relative flex aspect-square size-8 items-center justify-center rounded-lg">
+                    <Logo className="absolute size-24 max-w-none text-white" />
+                  </div>
+                  <div className="flex flex-col flex-1 text-left gap-1 ml-2 z-10">
+                    <span className="text-xl truncate font-heading font-bold leading-none">
+                      Ephemeral
+                    </span>
+                    <span className="truncate text-xs font-primary leading-none">
+                      dev version
+                    </span>
+                  </div>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-
-            {DATA.navMain.map((item) => (
-              <Collapsible
-                key={item.title}
-                asChild
-                defaultOpen={item.isActive}
-                className="group/collapsible"
-              >
-                <SidebarMenuItem>
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton tooltip={item.title}>
-                      {item.icon && <item.icon />}
-                      <span className="font-heading font-bold">
-                        {item.title}
-                      </span>
-                      <ChevronRight className="ml-auto transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
-                    </SidebarMenuButton>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <SidebarMenuSub>
-                      {item.items?.map((subItem) => (
-                        <SidebarMenuSubItem key={subItem.title}>
-                          <SidebarMenuSubButton asChild>
-                            <Link to={subItem.url}>
-                              {subItem.icon && <subItem.icon />}
-                              <span className="font-heading font-bold">
-                                {subItem.title}
-                              </span>
-                            </Link>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
-                    </SidebarMenuSub>
-                  </CollapsibleContent>
-                </SidebarMenuItem>
-              </Collapsible>
-            ))}
           </SidebarMenu>
-        </SidebarGroup>
-      </SidebarContent>
+        </SidebarHeader>
 
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Platform</SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip={DATA.socialFeed.name}>
+                  <Link to={DATA.socialFeed.url}>
+                    <DATA.socialFeed.icon />
+                    <span className="font-heading font-bold">
+                      {DATA.socialFeed.name}
+                    </span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              {DATA.navMain.map((item) => (
+                <Collapsible
+                  key={item.title}
+                  asChild
+                  defaultOpen={item.isActive}
+                  className="group/collapsible"
+                >
+                  <SidebarMenuItem>
+                    <CollapsibleTrigger asChild>
+                      <SidebarMenuButton tooltip={item.title}>
+                        {item.icon && <item.icon />}
+                        <span className="font-heading font-bold">
+                          {item.title}
+                        </span>
+                        <ChevronRight className="ml-auto transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
+                      </SidebarMenuButton>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <SidebarMenuSub>
+                        {item.items?.map((subItem) => (
+                          <SidebarMenuSubItem key={subItem.title}>
+                            <SidebarMenuSubButton asChild>
+                              <Link to={subItem.url}>
+                                {subItem.icon && <subItem.icon />}
+                                <span className="font-heading font-bold">
+                                  {subItem.title}
+                                </span>
+                              </Link>
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        ))}
+                      </SidebarMenuSub>
+                    </CollapsibleContent>
+                  </SidebarMenuItem>
+                </Collapsible>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              {isAuthenticated && user ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <SidebarMenuButton
+                      size="lg"
+                      className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                    >
+                      <Avatar className="h-8 w-8 rounded-lg">
+                        <AvatarImage
+                          src={user.profile_image || undefined}
+                          alt={user.username}
+                        />
+                        <AvatarFallback className="rounded-lg">
+                          {user.username.substring(0, 2).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="grid flex-1 text-left text-sm leading-tight">
+                        <span className="truncate font-semibold font-body">
+                          {user.username}
+                        </span>
+                      </div>
+                      <ChevronsUpDown className="ml-auto size-4" />
+                    </SidebarMenuButton>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                    side={isMobile ? "bottom" : "right"}
+                    align="end"
+                    sideOffset={4}
+                  >
+                    <DropdownMenuLabel className="p-0 font-normal">
+                      <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                        <Avatar className="h-8 w-8 rounded-lg">
+                          <AvatarImage
+                            src={user.profile_image || undefined}
+                            alt={user.username}
+                          />
+                          <AvatarFallback className="rounded-lg">
+                            {user.username.substring(0, 2).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="grid flex-1 text-left text-sm leading-tight">
+                          <span className="truncate font-semibold font-body">
+                            {user.username}
+                          </span>
+                          <span className="truncate text-xs font-body">
+                            {user.email}
+                          </span>
+                        </div>
+                      </div>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem>
+                        <Link
+                          to="/myProfile"
+                          className="flex items-center gap-2 w-full font-heading font-bold"
+                        >
+                          <BadgeCheck />
+                          Account
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <Link
+                          to="/Subscription"
+                          className="flex items-center gap-2 w-full font-heading font-bold"
+                        >
+                          <Crown />
+                          Subscription
+                        </Link>
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={handleLogout}>
+                      <LogOut />
+                      <span className="font-heading font-bold">Log out</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
                 <SidebarMenuButton
                   size="lg"
-                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                  onClick={() => setIsAuthModalOpen(true)}
+                  tooltip="Sign In"
                 >
-                  <Avatar className="h-8 w-8 rounded-lg">
-                    <AvatarImage src={DATA.user.avatar} alt={DATA.user.name} />
-                    <AvatarFallback className="rounded-lg">CN</AvatarFallback>
-                  </Avatar>
-                  <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-semibold font-body">
-                      {DATA.user.name}
-                    </span>
-                  </div>
-                  <ChevronsUpDown className="ml-auto size-4" />
+                  <LogIn />
+                  <span className="font-heading font-bold group-data-[collapsible=icon]:hidden">
+                    Sign In
+                  </span>
                 </SidebarMenuButton>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
-                side={isMobile ? "bottom" : "right"}
-                align="end"
-                sideOffset={4}
-              >
-                <DropdownMenuLabel className="p-0 font-normal">
-                  <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                    <Avatar className="h-8 w-8 rounded-lg">
-                      <AvatarImage
-                        src={DATA.user.avatar}
-                        alt={DATA.user.name}
-                      />
-                      <AvatarFallback className="rounded-lg">CN</AvatarFallback>
-                    </Avatar>
-                    <div className="grid flex-1 text-left text-sm leading-tight">
-                      <span className="truncate font-semibold font-body">
-                        {DATA.user.name}
-                      </span>
-                      <span className="truncate text-xs font-body">
-                        {DATA.user.email}
-                      </span>
-                    </div>
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuItem>
-                    <Link
-                      to="/myProfile"
-                      className="flex items-center gap-2 w-full font-heading font-bold"
-                    >
-                      <BadgeCheck />
-                      Account
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Link
-                      to="/Subscription"
-                      className="flex items-center gap-2 w-full font-heading font-bold"
-                    >
-                      <Crown />
-                      Subscription
-                    </Link>
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <LogOut />
-                  <p className="flex items-center gap-2 w-full font-heading font-bold">
-                    Log out
-                  </p>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
-      <SidebarRail />
-    </Sidebar>
+              )}
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+
+      <AuthModal isOpen={isAuthModalOpen} setIsOpen={setIsAuthModalOpen} />
+    </>
   );
 }

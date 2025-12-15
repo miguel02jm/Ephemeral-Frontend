@@ -3,21 +3,21 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm, Controller } from "react-hook-form";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
-
-import { useAuthStore } from "../../../stores/authStore";
-import ButtonRippleEffect from "../../shadcn-studio/button/ButtonRippleEffect";
-import GoogleIcon from "../../../assets/icons/google.svg?react";
-import InputStartIcon from "../../shadcn-studio/input/InputStartIcon";
-import InputPassword from "../../shadcn-studio/input/InputPassword";
-import type { RegisterFormValues } from "../../../schemas/authSchema";
-import { registerSchema } from "../../../schemas/authSchema";
-import ErrorMessage from "../../ErrorMessage";
-import { redirectToGoogleLogin } from "../../../routes/AuthRoutes";
-import Divider from "../../Divider";
 import { Mail, UserIcon } from "lucide-react";
 
+import { useAuthStore } from "@/stores/authStore";
+import { redirectToGoogleLogin } from "@/routes/AuthRoutes";
+import type { RegisterFormValues } from "@/schemas/authSchema";
+import { registerSchema } from "@/schemas/authSchema";
+import ErrorMessage from "@/components/ErrorMessage";
+import Divider from "@/components/Divider";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
+import InputPassword from "@/components/shadcn-studio/input/InputPassword";
+import GoogleIcon from "@/assets/icons/google.svg?react";
+
 interface RegisterFormProps {
-  switchView: (view: "login" | "register" | "otp" | "email") => void;
+  switchView: (view: "login" | "otp") => void;
   closeModal: () => void;
 }
 
@@ -42,16 +42,15 @@ export default function RegisterForm({
   const setEmail = useAuthStore((state) => state.setEmail);
 
   const onSubmit = async (data: RegisterFormValues) => {
-    try {
-      const result = await registerUser(data);
-      if (result.success) {
-        setEmail(data.email);
-        switchView("otp");
-      } else {
-        setError(result.error || "Register failed");
-      }
-    } catch (err: any) {
-      setError(err.message || "Register failed");
+    setError(null);
+
+    const result = await registerUser(data);
+
+    if (result.success) {
+      setEmail(data.email);
+      switchView("otp");
+    } else {
+      setError(result.error || "Register failed");
     }
   };
 
@@ -60,27 +59,29 @@ export default function RegisterForm({
     redirectToGoogleLogin();
   };
 
+  const hasValidationErrors =
+    errors.email || errors.username || errors.password;
+
   return (
     <div className="flex flex-col">
-      <DialogTitle className="text-3xl text-text-primary font-bold font-secondary uppercase mb-2">
+      <DialogTitle className="text-4xl text-text-primary font-bold font-heading uppercase mb-2">
         {t("signup")}
       </DialogTitle>
-      <DialogDescription className="text-gray-500 mb-4">
+      <DialogDescription className="text-text-tertiary mb-4">
         {t("signup_description")}
       </DialogDescription>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <InputStartIcon
           placeholder={t("email")}
           icon={<Mail className="size-4" />}
           {...register("email")}
-          className="mb-2"
         />
+
         <InputStartIcon
           placeholder={t("username")}
           icon={<UserIcon className="size-4" />}
           {...register("username")}
-          className="mb-2"
         />
 
         <Controller
@@ -88,18 +89,14 @@ export default function RegisterForm({
           control={control}
           defaultValue=""
           render={({ field }) => (
-            <InputPassword
-              placeholder={t("password")}
-              className="mb-4"
-              {...field}
-            />
+            <InputPassword placeholder={t("password")} {...field} />
           )}
         />
-        {(errors.email?.message ||
-          errors.username?.message ||
-          errors.password?.message) && (
-          <ErrorMessage message="Required fields are missing or they have an incorrect format"></ErrorMessage>
+
+        {hasValidationErrors && (
+          <ErrorMessage message="Required fields are missing or they have an incorrect format" />
         )}
+
         {error && <ErrorMessage message={error} />}
 
         <ButtonRippleEffect
@@ -108,12 +105,12 @@ export default function RegisterForm({
           disabled={isSubmitting}
           variant="default"
           size="default"
-          className={`w-full mb-2 ${
+          className={`w-full ${
             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
           }`}
         />
 
-        <Divider text={t("or")}></Divider>
+        <Divider text={t("or")} />
 
         <ButtonRippleEffect
           type="button"
@@ -121,22 +118,19 @@ export default function RegisterForm({
           icon={<GoogleIcon className="w-8 h-8" />}
           variant="outline"
           size="default"
-          className="w-full mb-4 bg-black hover:bg-black/90"
+          className="w-full bg-black hover:bg-black/90"
         />
       </form>
 
-      <div className="flex gap-1">
+      <div className="flex gap-1 text-sm mt-4">
         <p className="text-text-tertiary">{t("login_description")}</p>
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            switchView("login");
-          }}
+        <button
+          type="button"
+          onClick={() => switchView("login")}
           className="hover:underline cursor-pointer text-text-tertiary"
         >
           {t("login")}
-        </a>
+        </button>
       </div>
     </div>
   );
