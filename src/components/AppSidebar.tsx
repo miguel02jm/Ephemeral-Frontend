@@ -268,16 +268,7 @@ export function AppSidebar() {
                           className="flex items-center gap-2 w-full font-heading font-bold"
                         >
                           <BadgeCheck />
-                          Account
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <Link
-                          to="/Subscription"
-                          className="flex items-center gap-2 w-full font-heading font-bold"
-                        >
-                          <Crown />
-                          Subscription
+                          My Account
                         </Link>
                       </DropdownMenuItem>
                     </DropdownMenuGroup>

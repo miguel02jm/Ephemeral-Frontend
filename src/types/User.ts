@@ -16,7 +16,6 @@ export interface EditProfileData {
   password: string | null;
   description: string;
   profile_image_key: string | null;
-  header_image_key: string | null;
 }
 
 export interface ResetPasswordRequest {

@@ -12,10 +12,8 @@ import { Separator } from "@/components/ui/separator";
 
 import "./App.css";
 import UserProfile from "./pages/UserProfile";
-import Settings from "./pages/Settings";
 import MyEphers from "./pages/Ephers";
 import Feed from "./pages/SocialFeed";
-import Suscription from "./pages/Suscription";
 import Chat from "./pages/Chat";
 import About from "./pages/About";
 import AuthCallback from "./pages/AuthCallback";
@@ -57,19 +55,19 @@ export default function App() {
       <SidebarProvider open={open} onOpenChange={setOpen}>
         <AppSidebar />
         <SidebarInset>
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-            <SidebarTrigger className="-ml-1" />
-            <Separator orientation="vertical" className="mr-2 h-4" />
+          {/* Header con colores semánticos */}
+          <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border bg-bg-primary px-4 transition-colors duration-200">
+            <SidebarTrigger className="-ml-1 text-text-primary hover:bg-secondary/50" />
+            <Separator orientation="vertical" className="mr-2 h-4 bg-border" />
           </header>
-          <main className="flex-1 overflow-auto p-4 md:p-6">
+          {/* Main content con fondo semántico */}
+          <main className="flex-1 overflow-auto bg-bg-primary transition-colors duration-200">
             <Routes>
               <Route path="/SocialFeed" element={<Feed />} />
               <Route path="/myEphers" element={<MyEphers />} />
               <Route path="/myProfile" element={<UserProfile />} />
-              <Route path="/Subscription" element={<Suscription />} />
               <Route path="/Chat" element={<Chat />} />
               <Route path="/About" element={<About />} />
-              <Route path="/Settings" element={<Settings />} />
               <Route path="/auth/callback" element={<AuthCallback />} />
             </Routes>
           </main>

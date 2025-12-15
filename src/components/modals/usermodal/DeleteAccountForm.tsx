@@ -30,7 +30,7 @@ export default function DeleteAccountForm({
 
   return (
     <div className="flex flex-col">
-      <DialogTitle className="text-3xl font-bold text-text-primary font-secondary uppercase mb-2">
+      <DialogTitle className="text-3xl font-bold text-text-primary font-heading uppercase mb-2">
         {t("delete_account")}
       </DialogTitle>
       <DialogDescription className="text-text-tertiary mb-4 font-primary">
