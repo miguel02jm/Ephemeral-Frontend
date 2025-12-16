@@ -56,7 +56,7 @@ export default function App() {
         <AppSidebar />
         <SidebarInset>
           {/* Header con colores semánticos */}
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border bg-bg-primary px-4 transition-colors duration-200">
+          <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border bg-background px-4 transition-colors duration-200">
             <SidebarTrigger className="-ml-1 text-text-primary hover:bg-secondary/50" />
             <Separator orientation="vertical" className="mr-2 h-4 bg-border" />
           </header>

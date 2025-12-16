@@ -135,7 +135,7 @@ export function AppSidebar() {
               >
                 <Link to="/">
                   <div className="relative flex aspect-square size-8 items-center justify-center rounded-lg">
-                    <Logo className="absolute size-24 max-w-none text-white" />
+                    <Logo className="absolute size-24 max-w-none sidebar-foreground" />
                   </div>
                   <div className="flex flex-col flex-1 text-left gap-1 ml-2 z-10">
                     <span className="text-xl truncate font-heading font-bold leading-none">

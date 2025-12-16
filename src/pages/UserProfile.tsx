@@ -120,7 +120,7 @@ export default function UserProfile() {
 
   return (
     <>
-      <div className="min-h-screen bg-bg-primary p-4 md:p-8 flex flex-col items-center font-body">
+      <div className="min-h-screen bg-background p-4 md:p-8 flex flex-col items-center font-body">
         <div className="w-full max-w-5xl space-y-6">
           {/* Sección de Perfil */}
           <div className="bg-card text-card-foreground rounded-xl shadow-lg p-6 md:p-10 border border-border">
@@ -163,14 +163,14 @@ export default function UserProfile() {
                   <InputStartIcon
                     type="text"
                     placeholder={user?.username || "Username"}
-                    className="w-full bg-bg-primary text-text-primary border-border focus:border-primary"
+                    className="w-full bg-input text-foreground border-border focus:border-primary"
                     {...register("username")}
                   />
 
                   <InputStartIcon
                     type="email"
                     placeholder={user?.email || "Email"}
-                    className="w-full bg-bg-primary text-text-primary border-border focus:border-primary"
+                    className="w-full bg-input text-foreground border-border focus:border-primary"
                     {...register("email")}
                   />
 
@@ -181,7 +181,7 @@ export default function UserProfile() {
                     render={({ field }) => (
                       <InputPassword
                         placeholder={t("password")}
-                        className="w-full bg-bg-primary text-text-primary border-border focus:border-primary"
+                        className="w-full bg-input text-foreground border-border focus:border-primary"
                         {...field}
                       />
                     )}
@@ -200,7 +200,7 @@ export default function UserProfile() {
               <div className="w-full mb-8">
                 <TextArea
                   placeholder={t("description")}
-                  className="w-full min-h-[120px] resize-none bg-bg-primary text-text-primary border-border focus:border-primary"
+                  className="w-full min-h-[120px] resize-none bg-input text-foreground border-border focus:border-primary"
                   {...register("description")}
                 />
               </div>
@@ -227,12 +227,12 @@ export default function UserProfile() {
             {/* Theme Settings */}
             <div className="bg-card rounded-xl shadow-lg px-6 py-3 border border-border">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-heading font-semibold text-text-primary">
+                <h3 className="text-lg font-heading font-semibold text-foreground">
                   {t("appearance")}
                 </h3>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center justify-between w-36 px-4 py-2 rounded border border-border bg-card text-text-primary hover:bg-bg-primary transition-colors">
+                    <button className="flex items-center justify-between w-36 px-4 py-2 rounded border border-border bg-card text-foreground hover:bg-input transition-colors">
                       <span className="capitalize select-none">{theme}</span>
                       <IconChevronDown size={18} />
                     </button>
@@ -258,12 +258,12 @@ export default function UserProfile() {
             {/* Language Settings */}
             <div className="bg-card rounded-xl shadow-lg px-6 py-3 border border-border">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-heading font-semibold text-text-primary">
+                <h3 className="text-lg font-heading font-semibold text-foreground">
                   {t("language")}
                 </h3>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center justify-between w-36 px-4 py-2 rounded border border-border bg-card text-text-primary hover:bg-bg-primary transition-colors">
+                    <button className="flex items-center justify-between w-36 px-4 py-2 rounded border border-border bg-card text-foreground hover:bg-input transition-colors">
                       <span className="capitalize select-none">{language}</span>
                       <IconChevronDown size={18} />
                     </button>
