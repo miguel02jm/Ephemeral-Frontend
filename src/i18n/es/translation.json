@@ -1,4 +1,14 @@
 {
+  "sidebar": {
+    "platform": "Plataforma",
+    "social_feed": "Feed Social",
+    "playground": "Taller",
+    "ephers": "Ephers",
+    "my_ephers": "Mis Ephers",
+    "marketplace": "Tienda",
+    "my_account": "Mi Cuenta",
+    "logout": "Cerrar Sesión"
+  },
   "settings": "Ajustes",
   "appearance": "Apariencia",
   "theme": "Tema",

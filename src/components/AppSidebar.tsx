@@ -8,6 +8,7 @@ import { useAuthStore } from "@/stores/authStore";
 import { useUserStore } from "@/stores/userStore";
 import { useState } from "react";
 import AuthModal from "@/components/modals/authmodal/AuthModal";
+import { useTranslation } from "react-i18next";
 
 import {
   Sidebar,
@@ -80,7 +81,7 @@ type NavMainItem = {
 const DATA = {
   navMain: [
     {
-      title: "Playground",
+      title: "sidebar.playground",
       url: "/playground",
       icon: SquareTerminal,
       isActive: true,
@@ -95,17 +96,17 @@ const DATA = {
       ],
     },
     {
-      title: "Ephers",
+      title: "sidebar.ephers",
       url: "/models",
       icon: Bot,
       items: [
-        { title: "My Speakers", url: "/myEphers", icon: Users },
-        { title: "Marketplace", url: "/marketplace", icon: Store },
+        { title: "sidebar.my_ephers", url: "/myEphers", icon: Users },
+        { title: "sidebar.marketplace", url: "/marketplace", icon: Store },
       ],
     },
   ] as NavMainItem[],
   socialFeed: {
-    name: "Social Feed",
+    name: "sidebar.social_feed",
     url: "/SocialFeed",
     icon: Blend,
   },
@@ -117,6 +118,7 @@ export function AppSidebar() {
   const { isAuthenticated, logout } = useAuthStore();
   const { user } = useUserStore();
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const { t } = useTranslation();
 
   const handleLogout = async () => {
     await logout();
@@ -153,14 +155,14 @@ export function AppSidebar() {
 
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Platform</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("sidebar.platform")}</SidebarGroupLabel>
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip={DATA.socialFeed.name}>
                   <Link to={DATA.socialFeed.url}>
                     <DATA.socialFeed.icon />
                     <span className="font-heading font-bold">
-                      {DATA.socialFeed.name}
+                      {t(DATA.socialFeed.name)}
                     </span>
                   </Link>
                 </SidebarMenuButton>
@@ -178,7 +180,7 @@ export function AppSidebar() {
                       <SidebarMenuButton tooltip={item.title}>
                         {item.icon && <item.icon />}
                         <span className="font-heading font-bold">
-                          {item.title}
+                          {t(item.title)}
                         </span>
                         <ChevronRight className="ml-auto transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
                       </SidebarMenuButton>
@@ -191,7 +193,7 @@ export function AppSidebar() {
                               <Link to={subItem.url}>
                                 {subItem.icon && <subItem.icon />}
                                 <span className="font-heading font-bold">
-                                  {subItem.title}
+                                  {t(subItem.title)}
                                 </span>
                               </Link>
                             </SidebarMenuSubButton>
@@ -268,14 +270,16 @@ export function AppSidebar() {
                           className="flex items-center gap-2 w-full font-heading font-bold"
                         >
                           <BadgeCheck />
-                          My Account
+                          {t("sidebar.my_account")}
                         </Link>
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={handleLogout}>
                       <LogOut />
-                      <span className="font-heading font-bold">Log out</span>
+                      <span className="font-heading font-bold">
+                        {t("sidebar.logout")}
+                      </span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
