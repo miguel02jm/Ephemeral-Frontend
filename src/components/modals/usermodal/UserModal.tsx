@@ -1,21 +1,20 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { motion } from "motion/react";
 import { useState, useEffect } from "react";
-import EditProfileForm from "./EditProfileForm";
 import DeleteAccountForm from "./DeleteAccountForm";
 
-type View = "edit_profile" | "delete_account";
+type View = "delete_account";
 
 export default function UserModal({
   isOpen,
   setIsOpen,
-  initialView = "edit_profile",
+  initialView = "delete_account",
 }: {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
   initialView?: View;
 }) {
-  const [view, setView] = useState<View>("edit_profile");
+  const [view, setView] = useState<View>("delete_account");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -41,9 +40,6 @@ export default function UserModal({
             className="max-w-md w-full bg-bg-primary p-6 md:p-8 rounded shadow max-h-[90vh] overflow-y-auto"
           >
             <DialogPanel>
-              {view === "edit_profile" && (
-                <EditProfileForm closeModal={closeModal} setView={setView} />
-              )}
               {view === "delete_account" && (
                 <DeleteAccountForm closeModal={closeModal} />
               )}
