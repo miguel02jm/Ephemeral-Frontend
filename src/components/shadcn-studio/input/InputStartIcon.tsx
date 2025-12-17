@@ -14,7 +14,7 @@ interface InputStartIconProps
 const InputStartIcon = forwardRef<HTMLInputElement, InputStartIconProps>(
   ({ icon, label, showLabel = false, className, ...rest }, ref) => {
     return (
-      <div className="w-full space-y-2">
+      <div className="w-full">
         {showLabel && label && (
           <label className="text-sm font-medium text-text-primary">
             {label}
@@ -22,7 +22,7 @@ const InputStartIcon = forwardRef<HTMLInputElement, InputStartIconProps>(
         )}
         <div className="relative">
           {icon && (
-            <div className="text-muted-foreground pointer-events-none absolute inset-y-0 left-0 flex items-center justify-center pl-3 peer-disabled:opacity-50">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground peer-focus:text-text-primary">
               {icon}
             </div>
           )}

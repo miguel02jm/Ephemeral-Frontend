@@ -65,10 +65,12 @@
   "profile_picture": "Profile Picture",
   "header_picture": "Header Picture",
 
+  "ephers": {
    "my_ephers": "My Ephers",
    "years_old": "years old",
    "personality": "Personality",
-   "create_epher": "Create new Epher",
+   "create_epher": "Create Epher",
+   "manage_ephers": "Manage Ephers",
    "aspect": "Aspect",
    "aspect_description": "Make an aspect description to create the avatar",
    "generate_avatar": "Generate Avatar",
@@ -77,6 +79,10 @@
    "confirm_epher": "Confirm new Epher",
    "edit_epher": "Edit Epher",
    "delete_epher": "Delete Epher",
+   "describe_epher_appearance": "Describe the appearance of your Epher",
+   "audio_description": "Begin to record your voice or upload an audio file to give voice to your Epher",
+   "memory": "Epher Memory"
+  },
 
    "publish_podcast": "Publish Podcast",
 

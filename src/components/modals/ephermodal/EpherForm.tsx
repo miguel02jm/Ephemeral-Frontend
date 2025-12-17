@@ -1,29 +1,43 @@
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-
-import { Button, DialogTitle } from "@headlessui/react";
-import { Mic } from "lucide-react";
-import { IconPhotoScan } from "@tabler/icons-react";
+import { DialogTitle } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
+
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { useSpeakerStore } from "../../../stores/speakerStore";
 import ErrorMessage from "../../ErrorMessage";
-import { createSpeakerSchema } from "../../../schemas/speakerSchema";
+import {
+  createSpeakerSchema,
+  editSpeakerSchema,
+} from "../../../schemas/speakerSchema";
 import type { CreateSpeakerFormValues } from "../../../schemas/speakerSchema";
+import type { Speaker } from "../../../types/Speaker";
+import { IconPhotoScan } from "@tabler/icons-react";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
+import AudioRecorderInline from "../../AudioRecorder";
 
-interface CreateEpherProps {
+interface EpherFormProps {
   closeModal: () => void;
+  speaker?: Speaker;
 }
 
-export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
+export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
   const { t } = useTranslation();
+  const isEditing = !!speaker;
 
   const [error, setError] = useState<string | null>(null);
-  const [profilePreview, setProfilePreview] = useState<string | null>(null);
+  const [profilePreview, setProfilePreview] = useState<string | null>(
+    speaker?.profile_image || null
+  );
+  const [audioFile, setAudioFile] = useState<{
+    blob: Blob;
+    name: string;
+  } | null>(null);
+
   const createSpeaker = useSpeakerStore((state) => state.createSpeaker);
+  const editSpeaker = useSpeakerStore((state) => state.editSpeaker);
   const getPresignedUploadUrl = useSpeakerStore(
     (state) => state.getPresignedUploadUrl
   );
@@ -34,11 +48,13 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<CreateSpeakerFormValues>({
-    resolver: yupResolver(createSpeakerSchema) as any,
+    resolver: yupResolver(
+      isEditing ? editSpeakerSchema : createSpeakerSchema
+    ) as any,
     mode: "onSubmit",
     defaultValues: {
-      name: "",
-      personality: "",
+      name: speaker?.name || "",
+      personality: speaker?.personality || "",
       profilePicture: null,
     },
   });
@@ -52,19 +68,25 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
       reader.onloadend = () => setProfilePreview(reader.result as string);
       reader.readAsDataURL(file);
     } else {
-      setProfilePreview(null);
+      setProfilePreview(speaker?.profile_image || null);
     }
+  };
+
+  const handleAudioSave = (blob: Blob, fileName: string) => {
+    setAudioFile({ blob, name: fileName });
+    console.log("Audio guardado:", fileName);
   };
 
   const onSubmit: SubmitHandler<CreateSpeakerFormValues> = async (data) => {
     setError(null);
-    let fileKey: string | null = null;
+    let fileKey: string | null = speaker?.profile_image_key || null;
+
     try {
       if (data.profilePicture) {
         const file = data.profilePicture;
 
         if (!file.type) {
-          setError("We don´t recognize the file´s type.");
+          setError("We don't recognize the file's type.");
           return;
         }
 
@@ -72,17 +94,21 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
 
         const s3Response = await fetch(presignResponse.upload_url, {
           method: "PUT",
-          headers: {
-            "Content-Type": file.type,
-          },
+          headers: { "Content-Type": file.type },
           body: file,
         });
 
         if (!s3Response.ok) {
-          throw new Error("Error uploading your image. Please Try again.");
+          throw new Error("Error uploading your image. Please try again.");
         }
 
         fileKey = presignResponse.file_key;
+      }
+
+      if (audioFile) {
+        console.log("Subiendo audio:", audioFile.name);
+        // const audioPresignResponse = await getPresignedUploadUrl(audioFile.blob.type);
+        // ... subir a S3 similar a la imagen
       }
 
       const speakerPayload = {
@@ -91,10 +117,15 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
         profile_image_key: fileKey,
       };
 
-      const response = await createSpeaker(speakerPayload);
+      const response = isEditing
+        ? await editSpeaker(speaker.speaker_id, speakerPayload)
+        : await createSpeaker(speakerPayload);
 
       if (!response.success) {
-        throw new Error(response.error || "Error creating the speaker");
+        throw new Error(
+          response.error ||
+            `Error ${isEditing ? "updating" : "creating"} the speaker`
+        );
       }
       closeModal();
     } catch (err: any) {
@@ -104,21 +135,15 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
 
   return (
     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
-      <DialogTitle className="text-3xl sm:text-4xl font-secondary font-bold text-text-primary uppercase mb-6">
-        {t("create_epher")}
+      <DialogTitle className="text-3xl sm:text-4xl font-heading font-bold text-text-primary uppercase mb-4">
+        {t(isEditing ? "ephers.edit_epher" : "ephers.create_epher")}
       </DialogTitle>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        {/* Left Panel */}
-        <div className="border border-primary rounded-lg p-5 flex flex-col">
-          <h2 className="font-semibold mb-3 text-text-primary font-primary text-lg">
-            {t("aspect")}
-          </h2>
-
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="border rounded p-2 flex flex-col gap-2 h-full">
           <label
-            htmlFor="profile-upload"
-            className="cursor-pointer border border-dashed border-text-tertiary rounded-lg 
-             bg-bg-secondary/30 overflow-hidden h-[280px]"
+            htmlFor={`profile-upload-${isEditing ? "edit" : "create"}`}
+            className="cursor-pointer rounded bg-input overflow-hidden h-[220px] flex-shrink-0"
           >
             {profilePreview ? (
               <img
@@ -128,71 +153,70 @@ export default function CreateEpherForm({ closeModal }: CreateEpherProps) {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <IconPhotoScan
-                  stroke={1}
-                  className="h-24 w-24 text-text-tertiary opacity-70"
-                />
+                <IconPhotoScan stroke={1} className="h-16 w-16" />
               </div>
             )}
           </label>
-
           <input
-            id="profile-upload"
+            id={`profile-upload-${isEditing ? "edit" : "create"}`}
             type="file"
             accept="image/*"
             onChange={handleProfileImageUpload}
             className="hidden"
           />
-          <ErrorMessage message={errors.profilePicture?.message} />
+
+          <TextArea
+            placeholder={t("ephers.describe_epher_appearance")}
+            className="w-full flex-1 resize-none bg-input my-1"
+          />
 
           <ButtonRippleEffect
-            text={t("generate_avatar")}
+            text={t("ephers.generate_avatar")}
             type="button"
             disabled
-            className="bg-primary text-text-primary font-bold py-3 rounded w-full mt-5"
+            className="bg-primary py-2 rounded w-full"
           />
         </div>
 
-        {/* Right Panel */}
-        <div className="lg:col-span-2 flex flex-col gap-4">
+        <div className="lg:col-span-2 flex flex-col gap-3">
           <div>
             <InputStartIcon
-              placeholder={t("name")}
+              placeholder={t("ephers.name")}
               {...register("name")}
               aria-invalid={errors.name ? "true" : "false"}
+              className="bg-input"
             />
             <ErrorMessage message={errors.name?.message} />
           </div>
 
           <div>
             <TextArea
-              placeholder={t("personality_description")}
+              placeholder={t("ephers.personality_description")}
               {...register("personality")}
-              className="w-full min-h-[140px] md:min-h-[160px] resize-none"
+              className="w-full min-h-[100px] resize-none bg-input"
               aria-invalid={errors.personality ? "true" : "false"}
             />
             <ErrorMessage message={errors.personality?.message} />
           </div>
 
-          <div className="flex justify-end">
-            <button
-              type="button"
-              className="h-14 w-14 rounded-full border-2 border-primary hover:bg-primary/10 flex items-center justify-center transition"
-            >
-              <Mic className="h-7 w-7 text-primary" />
-            </button>
+          <AudioRecorderInline onAudioSave={handleAudioSave} />
+
+          {error && <ErrorMessage message={error} />}
+
+          <div className="flex justify-end mt-auto">
+            <ButtonRippleEffect
+              text={
+                isSubmitting
+                  ? t(isEditing ? "saving..." : "creating...")
+                  : t(isEditing ? "save_changes" : "ephers.confirm_epher")
+              }
+              type="submit"
+              disabled={isSubmitting}
+              className="bg-primary text-primary-foreground rounded font-primary font-semibold py-3 px-8"
+            />
           </div>
         </div>
       </div>
-
-      {error && <ErrorMessage message={error} />}
-
-      <ButtonRippleEffect
-        text={isSubmitting ? t("creating...") : t("confirm_epher")}
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full max-w-md mx-auto bg-primary rounded text-text-primary font-primary font-semibold py-4"
-      />
     </form>
   );
 }
