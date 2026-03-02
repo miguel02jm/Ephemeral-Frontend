@@ -1,5 +1,3 @@
-// src/components/AppSidebar.tsx
-
 import { Link } from "react-router-dom";
 import { useSidebarStore } from "@/stores/uiStore";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -48,19 +46,22 @@ import { Logo } from "@/components/Logo";
 
 import {
   BadgeCheck,
-  Blend,
-  Bot,
+  BookOpen,
   ChevronRight,
   ChevronsUpDown,
-  Crown,
+  FlaskConical,
+  BookMarked,
+  Footprints,
   LogOut,
-  SquareTerminal,
-  MessageSquare,
-  FileText,
-  Mic,
-  Users,
-  Store,
+  Swords,
+  ChevronsUpDown as _ChevronsUpDown,
   LogIn,
+  ChevronsUpDown as __Cu,
+} from "lucide-react";
+import {
+  BadgeCheck as _BadgeCheck,
+  Blend as _Blend,
+  ChevronsUpDown as ___Cu,
 } from "lucide-react";
 
 // Tipos
@@ -81,35 +82,34 @@ type NavMainItem = {
 const DATA = {
   navMain: [
     {
-      title: "sidebar.playground",
-      url: "/playground",
-      icon: SquareTerminal,
-      isActive: true,
-      items: [
-        {
-          title: "Conversations",
-          url: "/playground/history",
-          icon: MessageSquare,
-        },
-        { title: "Sources", url: "/playground/starred", icon: FileText },
-        { title: "Pódcasts", url: "/playground/settings", icon: Mic },
-      ],
+      title: "sidebar.debates",
+      url: "/debates",
+      icon: Swords,
     },
     {
-      title: "sidebar.ephers",
-      url: "/models",
-      icon: Bot,
+      title: "sidebar.ephers_lab",
+      url: "/ephers-lab",
+      icon: FlaskConical,
+    },
+    {
+      title: "sidebar.documentation",
+      url: "#",
+      icon: BookOpen,
+      isActive: false,
       items: [
-        { title: "sidebar.my_ephers", url: "/myEphers", icon: Users },
-        { title: "sidebar.marketplace", url: "/marketplace", icon: Store },
+        {
+          title: "sidebar.introduction",
+          url: "/docs/introduction",
+          icon: BookMarked,
+        },
+        {
+          title: "sidebar.first_steps",
+          url: "/docs/first-steps",
+          icon: Footprints,
+        },
       ],
     },
   ] as NavMainItem[],
-  socialFeed: {
-    name: "sidebar.social_feed",
-    url: "/SocialFeed",
-    icon: Blend,
-  },
 };
 
 export function AppSidebar() {
@@ -157,53 +157,57 @@ export function AppSidebar() {
           <SidebarGroup>
             <SidebarGroupLabel>{t("sidebar.platform")}</SidebarGroupLabel>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip={DATA.socialFeed.name}>
-                  <Link to={DATA.socialFeed.url}>
-                    <DATA.socialFeed.icon />
-                    <span className="font-heading font-bold">
-                      {t(DATA.socialFeed.name)}
-                    </span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-
-              {DATA.navMain.map((item) => (
-                <Collapsible
-                  key={item.title}
-                  asChild
-                  defaultOpen={item.isActive}
-                  className="group/collapsible"
-                >
-                  <SidebarMenuItem>
-                    <CollapsibleTrigger asChild>
-                      <SidebarMenuButton tooltip={item.title}>
-                        {item.icon && <item.icon />}
-                        <span className="font-heading font-bold">
+              {DATA.navMain.map((item) =>
+                item.items ? (
+                  <Collapsible
+                    key={item.title}
+                    asChild
+                    defaultOpen={item.isActive}
+                    className="group/collapsible"
+                  >
+                    <SidebarMenuItem>
+                      <CollapsibleTrigger asChild>
+                        <SidebarMenuButton tooltip={item.title}>
+                          {item.icon && <item.icon className="size-5" />}
+                          <span className="font-heading font-bold text-xl uppercase">
+                            {t(item.title)}
+                          </span>
+                          <ChevronRight className="ml-auto size-4 transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
+                        </SidebarMenuButton>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent>
+                        <SidebarMenuSub>
+                          {item.items.map((subItem) => (
+                            <SidebarMenuSubItem key={subItem.title}>
+                              <SidebarMenuSubButton asChild>
+                                <Link to={subItem.url}>
+                                  {subItem.icon && (
+                                    <subItem.icon className="size-4" />
+                                  )}
+                                  <span className="font-heading font-bold text-base uppercase">
+                                    {t(subItem.title)}
+                                  </span>
+                                </Link>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          ))}
+                        </SidebarMenuSub>
+                      </CollapsibleContent>
+                    </SidebarMenuItem>
+                  </Collapsible>
+                ) : (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild tooltip={item.title}>
+                      <Link to={item.url}>
+                        {item.icon && <item.icon className="size-5" />}
+                        <span className="font-heading font-bold text-xl uppercase">
                           {t(item.title)}
                         </span>
-                        <ChevronRight className="ml-auto transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
-                      </SidebarMenuButton>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <SidebarMenuSub>
-                        {item.items?.map((subItem) => (
-                          <SidebarMenuSubItem key={subItem.title}>
-                            <SidebarMenuSubButton asChild>
-                              <Link to={subItem.url}>
-                                {subItem.icon && <subItem.icon />}
-                                <span className="font-heading font-bold">
-                                  {t(subItem.title)}
-                                </span>
-                              </Link>
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        ))}
-                      </SidebarMenuSub>
-                    </CollapsibleContent>
+                      </Link>
+                    </SidebarMenuButton>
                   </SidebarMenuItem>
-                </Collapsible>
-              ))}
+                ),
+              )}
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
@@ -220,7 +224,7 @@ export function AppSidebar() {
                     >
                       <Avatar className="h-8 w-8 rounded-lg">
                         <AvatarImage
-                          src={user.profile_image || undefined}
+                          src={user.profile_picture_url || undefined}
                           alt={user.username}
                         />
                         <AvatarFallback className="rounded-lg">
@@ -245,7 +249,7 @@ export function AppSidebar() {
                       <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                         <Avatar className="h-8 w-8 rounded-lg">
                           <AvatarImage
-                            src={user.profile_image || undefined}
+                            src={user.profile_picture_url || undefined}
                             alt={user.username}
                           />
                           <AvatarFallback className="rounded-lg">
@@ -267,17 +271,17 @@ export function AppSidebar() {
                       <DropdownMenuItem>
                         <Link
                           to="/myProfile"
-                          className="flex items-center gap-2 w-full font-heading font-bold"
+                          className="flex items-center gap-2 w-full font-heading font-bold text-lg uppercase"
                         >
-                          <BadgeCheck />
+                          <BadgeCheck className="size-5" />
                           {t("sidebar.my_account")}
                         </Link>
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={handleLogout}>
-                      <LogOut />
-                      <span className="font-heading font-bold">
+                      <LogOut className="size-5" />
+                      <span className="font-heading font-bold text-lg uppercase">
                         {t("sidebar.logout")}
                       </span>
                     </DropdownMenuItem>
@@ -289,8 +293,8 @@ export function AppSidebar() {
                   onClick={() => setIsAuthModalOpen(true)}
                   tooltip="Sign In"
                 >
-                  <LogIn />
-                  <span className="font-heading font-bold group-data-[collapsible=icon]:hidden">
+                  <LogIn className="size-5" />
+                  <span className="font-heading font-bold group-data-[collapsible=icon]:hidden text-lg uppercase">
                     Sign In
                   </span>
                 </SidebarMenuButton>

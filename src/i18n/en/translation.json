@@ -2,10 +2,11 @@
   "sidebar": {
     "platform": "Platform",
     "social_feed": "Social Feed",
-    "playground": "Playground",
-    "ephers": "Ephers",
-    "my_ephers": "My Ephers",
-    "marketplace": "Marketplace",
+    "debates": "Debates",
+    "ephers_lab": "Ephers Lab",
+    "documentation": "Documentation",
+    "introduction": "Introduction",
+    "first_steps": "First Steps",
     "my_account": "My Account",
     "logout": "Log Out"
   },

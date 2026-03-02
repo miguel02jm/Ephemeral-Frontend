@@ -13,17 +13,20 @@ import { Separator } from "@/components/ui/separator";
 import "./App.css";
 import UserSettings from "./features/auth/pages/UserSettings";
 import MyEphers from "./pages/Ephers";
-import Feed from "./pages/SocialFeed";
 import Chat from "./pages/Chat";
 import About from "./pages/About";
 import AuthCallback from "./features/auth/pages/AuthCallback";
+import Debates from "./features/debates/pages/Debates";
+import EphersLab from "./features/speakers/pages/EphersLab";
+import Introduction from "./pages/docs/Introduction";
+import FirstSteps from "./pages/docs/FirstSteps";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 import { useSettingsStore } from "./stores/settingsStore";
 import { useSidebarStore } from "./stores/uiStore";
 
 export default function App() {
   const theme = useSettingsStore((state) => state.theme);
-  const { open, setOpen, animate } = useSidebarStore();
+  const { open, setOpen } = useSidebarStore();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -55,15 +58,16 @@ export default function App() {
       <SidebarProvider open={open} onOpenChange={setOpen}>
         <AppSidebar />
         <SidebarInset>
-          {/* Header con colores semánticos */}
           <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border bg-background px-4 transition-colors duration-200">
             <SidebarTrigger className="-ml-1 text-text-primary hover:bg-secondary/50" />
             <Separator orientation="vertical" className="mr-2 h-4 bg-border" />
           </header>
-          {/* Main content con fondo semántico */}
           <main className="flex-1 overflow-auto bg-bg-primary transition-colors duration-200">
             <Routes>
-              <Route path="/SocialFeed" element={<Feed />} />
+              <Route path="/debates" element={<Debates />} />
+              <Route path="/ephers-lab" element={<EphersLab />} />
+              <Route path="/docs/introduction" element={<Introduction />} />
+              <Route path="/docs/first-steps" element={<FirstSteps />} />
               <Route path="/myEphers" element={<MyEphers />} />
               <Route path="/myProfile" element={<UserSettings />} />
               <Route path="/Chat" element={<Chat />} />
