@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button6";
+import { Button } from "@/components/ui/button";
 
 export default function ButtonHeartbeatEffect() {
   return (

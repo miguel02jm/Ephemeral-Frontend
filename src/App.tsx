@@ -11,12 +11,12 @@ import {
 import { Separator } from "@/components/ui/separator";
 
 import "./App.css";
-import UserProfile from "./pages/UserProfile";
+import UserSettings from "./features/auth/pages/UserSettings";
 import MyEphers from "./pages/Ephers";
 import Feed from "./pages/SocialFeed";
 import Chat from "./pages/Chat";
 import About from "./pages/About";
-import AuthCallback from "./pages/AuthCallback";
+import AuthCallback from "./features/auth/pages/AuthCallback";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 import { useSettingsStore } from "./stores/settingsStore";
 import { useSidebarStore } from "./stores/uiStore";
@@ -65,7 +65,7 @@ export default function App() {
             <Routes>
               <Route path="/SocialFeed" element={<Feed />} />
               <Route path="/myEphers" element={<MyEphers />} />
-              <Route path="/myProfile" element={<UserProfile />} />
+              <Route path="/myProfile" element={<UserSettings />} />
               <Route path="/Chat" element={<Chat />} />
               <Route path="/About" element={<About />} />
               <Route path="/auth/callback" element={<AuthCallback />} />

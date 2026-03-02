@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 import { useSidebarStore } from "@/stores/uiStore";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { LucideIcon } from "lucide-react";
-import { useAuthStore } from "@/stores/authStore";
-import { useUserStore } from "@/stores/userStore";
+import { useAuthStore } from "@/features/auth/store/authStore";
+import { useUserStore } from "../features/auth/store/userStore";
 import { useState } from "react";
-import AuthModal from "@/components/modals/authmodal/AuthModal";
+import AuthModal from "@/features/auth/components/authmodal/AuthModal";
 import { useTranslation } from "react-i18next";
 
 import {

@@ -1,6 +1,6 @@
 // src/components/AuthInitializer.tsx
 import { useEffect, useRef, useState } from "react";
-import { useAuthStore } from "../stores/authStore";
+import { useAuthStore } from "../features/auth/store/authStore";
 
 export function AuthInitializer() {
   const refresh = useAuthStore((state) => state.refresh);
@@ -27,7 +27,7 @@ export function AuthInitializer() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen w-full bg-bg-primary">
-        <p className="text-text-tertiary">Cargando sesión...</p>
+        <p className="text-text-tertiary">Loading...</p>
       </div>
     );
   }

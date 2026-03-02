@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import type { Message } from "../types/Message";
 import { useChatStore } from "../stores/chatStore";
 import StuffContainer from "../components/chatStuff/StuffContainer";
-import { useUserStore } from "../stores/userStore";
+import { useUserStore } from "../features/auth/store/userStore";
 import DropdownMenuDemo from "../components/shadcn-studio/dropdown-menu/DropdownMenuSpeakerSwitcher";
 
 export type ModalView =
@@ -28,7 +28,7 @@ export default function Chat() {
   const setMessages = useChatStore((state) => state.setMessages);
   const sendMessage = useChatStore((state) => state.sendMessage);
   const selectedConversationId = useChatStore(
-    (state) => state.selectedConversationId
+    (state) => state.selectedConversationId,
   );
   const createConversation = useChatStore((state) => state.createConversation);
   const user = useUserStore((state) => state.user);

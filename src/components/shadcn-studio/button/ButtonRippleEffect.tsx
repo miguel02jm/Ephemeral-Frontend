@@ -1,11 +1,12 @@
 import { RippleButton } from "@/components/ui/ripple-button";
 import type { ReactNode } from "react";
 import type { VariantProps } from "class-variance-authority";
-import { buttonVariants } from "@/components/ui/button2";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface Props
-  extends Omit<React.ComponentProps<typeof RippleButton>, "children">,
+  extends
+    Omit<React.ComponentProps<typeof RippleButton>, "children">,
     VariantProps<typeof buttonVariants> {
   text?: string;
   icon?: ReactNode;

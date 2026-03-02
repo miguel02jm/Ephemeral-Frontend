@@ -1,5 +1,5 @@
 import type { CreateSpeakerData, EditSpeakerData } from "../types/Speaker";
-import { fetchWithAuth } from "./fetchWithAuth";
+import { fetchWithAuth } from "../features/auth/services/fetchWithAuth";
 
 export const API_URL = import.meta.env.VITE_API_URL;
 
@@ -49,7 +49,7 @@ export async function createSpeaker(speakerData: CreateSpeakerData) {
 
 export async function editSpeaker(
   speakerId: number,
-  speakerData: EditSpeakerData
+  speakerData: EditSpeakerData,
 ) {
   const res = await fetchWithAuth(
     `${API_URL}/speaker/edit-speaker/${speakerId}`,
@@ -57,7 +57,7 @@ export async function editSpeaker(
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(speakerData),
-    }
+    },
   );
 
   if (!res.ok) {
@@ -73,7 +73,7 @@ export async function deleteSpeaker(speakerId: number) {
     `${API_URL}/speaker/delete-speaker/${speakerId}`,
     {
       method: "DELETE",
-    }
+    },
   );
 
   if (!res.ok) {
