@@ -1,4 +1,4 @@
-import { useUserStore } from "../stores/userStore";
+import { useUserStore } from "../features/auth/store/userStore";
 import clsx from "clsx";
 
 interface ProfilePictureProps {
@@ -16,9 +16,9 @@ export default function ProfilePicture({
 
   return (
     <div className={containerClassName}>
-      {user?.profile_image ? (
+      {user?.profile_picture_url ? (
         <img
-          src={user?.profile_image}
+          src={user.profile_picture_url}
           alt="Cover"
           className={clsx("rounded-full", imgClassName)}
         />

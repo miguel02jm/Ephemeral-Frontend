@@ -1,5 +1,5 @@
 import type { MessageRequest } from "../types/Message";
-import { fetchWithAuth } from "./fetchWithAuth";
+import { fetchWithAuth } from "../features/auth/services/fetchWithAuth";
 
 export const API_URL = import.meta.env.VITE_API_URL;
 
@@ -39,7 +39,7 @@ export async function editConversation(conversationId: number, topic: string) {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ topic }),
-    }
+    },
   );
   if (!res.ok) {
     const errorData = await res.json().catch(() => null);
@@ -55,7 +55,7 @@ export async function deleteConversation(conversationId: number) {
     {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
-    }
+    },
   );
   if (!res.ok) {
     const errorData = await res.json().catch(() => null);
@@ -135,7 +135,7 @@ export async function getMessages(conversationId: number) {
     {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-    }
+    },
   );
 
   if (!res.ok) {
@@ -149,7 +149,7 @@ export async function getMessages(conversationId: number) {
 
 export async function sendMessage(
   conversationId: number,
-  messageData: MessageRequest
+  messageData: MessageRequest,
 ) {
   console.log("Sending message:", { conversationId, messageData });
   const res = await fetchWithAuth(
@@ -158,13 +158,13 @@ export async function sendMessage(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(messageData),
-    }
+    },
   );
 
   if (!res.ok) {
     const errorData = await res.json().catch(() => null);
     throw new Error(
-      errorData?.message || "Failed to send message to the assistant"
+      errorData?.message || "Failed to send message to the assistant",
     );
   }
   return await res.json();

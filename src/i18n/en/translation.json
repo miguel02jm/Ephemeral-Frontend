@@ -2,70 +2,82 @@
   "sidebar": {
     "platform": "Platform",
     "social_feed": "Social Feed",
-    "playground": "Playground",
-    "ephers": "Ephers",
-    "my_ephers": "My Ephers",
-    "marketplace": "Marketplace",
+    "debates": "Debates",
+    "ephers_lab": "Ephers Lab",
+    "documentation": "Documentation",
+    "introduction": "Introduction",
+    "first_steps": "First Steps",
     "my_account": "My Account",
     "logout": "Log Out"
   },
-  "settings": "Settings",
-  "appearance": "Appearance",
-  "theme": "Theme",
-  "system": "System",
-  "light": "Light",
-  "dark": "Dark",
-  "language": "Language",
-  "english": "English",
-  "spanish": "Spanish",
+
+  "auth": {
+    "signup": "Sign Up",
+    "signup_description": "Create your new account",
+    "email": "Email",
+    "username": "Username",
+    "password": "Password",
+    "or": "or",
+    "continue_with_google": "Continue with Google",
+    "login_question": "Already have an account?",
+
+
+    "signin": "Sign In",
+    "login_description": "Enter your credentials",
+    "logout": "Log out",
+    "reset_credential_question": "Did you forgot your credentials?",
+    "click_here": "Click here",
+
+    "signup_question": "Don´t have an account?",
+
+    "recovery_email": "Recovery Email",
+    "recovery_email_description": "Enter your email address to send you a code",
+    "send_code": "Send Code",
+
+    "verification_code": "Verification Code",
+    "verification_code_description": "We’ve sent a verification code to your email.",
+    "verify_code": "Verify Code",
+
+    "reset_password": "Reset Password",
+    "reset_password_description": "Create a new password for your account",
+    "confirm_new_password": "Confirm new password"
+  },
+
+  "user": {
+    "settings": "Settings",
+    
+    "my_account": "My Account",
+    "preferences": "Preferences",
+
+    "email": "Email",
+    "username": "Username",
+    "password": "Password"
+    ,
+    "username_placeholder": "E.g., user123",
+    "email_placeholder": "examples@gmail.com",
+    "profile_avatar_alt": "Profile avatar",
+    "change_profile_picture": "Change photo",
+    "remove_profile_picture": "Remove photo",
+    "cancel_image_change": "Cancel change",
+    "saving": "Saving...",
+    "description_label": "Description",
+    "description_placeholder": "Tell us a little bit about yourself...",
+    "save_changes": "Save Changes",
+    "delete_account": "Delete account",
+
+    "delete_account_description": "Are you sure you want delete your account? This action is irreversible and all your data will be lost.",
+
+    "appearance": "Appearance",
+    "language": "Language",
+
+    "english": "English"
+  },
+
 
   "feed": "Feed",
   "communities": "Communities",
   "aboutus": "About us",
 
-  "login": "Log In",
-  "signup": "Sign Up",
-  "login_description": "Enter your credentials",
-  "signup_description": "Create your new account",
-  "logout": "Log out",
-  "subscription": "Subscription",
-
-  "username": "Username",
-  "email": "Email",
-  "password": "Password",
-
-  "reset_credential_question": "Did you forgot your credentials?",
-  "click_here": "Click here",
-
-  "signup_question": "Don´t have an account?",
-  "login_question": "Do you have an account?",
-  "or": "or",
-
-  "recovery_email": "Recovery Email",
-  "recovery_email_description": "Enter your email address to send you a code",
-  "send_code": "Send Code",
-
-  "verification_code": "Verification Code",
-  "verification_code_description": "We’ve sent a verification code to your email.",
-  "verify_code": "Verify Code",
-
-  "reset_password": "Reset Password",
-  "reset_password_description": "Create a new password for your account",
-  "confirm_new_password": "Confirm new password",
-
-  "my_profile": "My profile",
-  "description": "Description",
-  "delete_account": "Delete account",
-  "delete_account_description": "Are you sure you want delete your account?",
-  "save_changes": "Save Changes",
-  "following": "Following",
-  "followers": "Followers",
-  "joined": "Joined",
-  "confirm_changes": "Confirm changes",
-  "profile_picture": "Profile Picture",
-  "header_picture": "Header Picture",
-
-  "ephers": {
    "my_ephers": "My Ephers",
    "years_old": "years old",
    "personality": "Personality",

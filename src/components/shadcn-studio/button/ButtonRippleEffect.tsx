@@ -5,7 +5,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface Props
-  extends Omit<React.ComponentProps<typeof RippleButton>, "children">,
+  extends
+    Omit<React.ComponentProps<typeof RippleButton>, "children">,
     VariantProps<typeof buttonVariants> {
   text?: string;
   icon?: ReactNode;
