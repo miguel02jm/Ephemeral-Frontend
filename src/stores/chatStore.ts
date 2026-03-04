@@ -54,7 +54,7 @@ interface ChatState {
   }>;
   sendMessage: (
     conversationId: number,
-    messageData: MessageRequest
+    messageData: MessageRequest,
   ) => Promise<{
     success: boolean;
     data?: MessageResponse;
@@ -67,7 +67,7 @@ interface ChatState {
   }>;
   editConversation: (
     conversationId: number,
-    topic: string
+    topic: string,
   ) => Promise<{
     success: boolean;
     data?: Conversation;
@@ -166,9 +166,8 @@ export const useChatStore = create<ChatState>()(
         speaker_ids: number[];
       }) => {
         try {
-          const responseData: SourceResponse = await chatApi.createSource(
-            sourceData
-          );
+          const responseData: SourceResponse =
+            await chatApi.createSource(sourceData);
 
           const newSource: Source = {
             id: responseData.source_id,
@@ -204,9 +203,8 @@ export const useChatStore = create<ChatState>()(
 
       getMessages: async (conversationId: number) => {
         try {
-          const responseData: MessageResponse[] = await chatApi.getMessages(
-            conversationId
-          );
+          const responseData: MessageResponse[] =
+            await chatApi.getMessages(conversationId);
 
           const messages: Message[] = responseData.map((msg) => ({
             message_id: msg.message_id,
@@ -228,12 +226,12 @@ export const useChatStore = create<ChatState>()(
 
       sendMessage: async (
         conversationId: number,
-        messageData: MessageRequest
+        messageData: MessageRequest,
       ) => {
         try {
           const responseData = await chatApi.sendMessage(
             conversationId,
-            messageData
+            messageData,
           );
           return { success: true, data: responseData };
         } catch (err: any) {
@@ -276,7 +274,7 @@ export const useChatStore = create<ChatState>()(
 
           set((state) => ({
             conversations: state.conversations.map((conv) =>
-              conv.id === conversationId ? { ...conv, title: topic } : conv
+              conv.id === conversationId ? { ...conv, title: topic } : conv,
             ),
           }));
 
@@ -294,7 +292,7 @@ export const useChatStore = create<ChatState>()(
           await chatApi.deleteConversation(conversationId);
           set((state) => ({
             conversations: state.conversations.filter(
-              (conv) => conv.id !== conversationId
+              (conv) => conv.id !== conversationId,
             ),
             selectedConversationId:
               state.selectedConversationId === conversationId
@@ -316,6 +314,6 @@ export const useChatStore = create<ChatState>()(
         selectedConversationId: state.selectedConversationId,
         selectedSpeakerId: state.selectedSpeakerId,
       }),
-    }
-  )
+    },
+  ),
 );

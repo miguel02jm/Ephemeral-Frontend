@@ -13,7 +13,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import type { Source } from "../../../types/Source";
-import type { Speaker } from "../../../types/Speaker";
+import type { Speaker } from "../../../features/speakers/types/Speaker";
 import { useTranslation } from "react-i18next";
 
 interface SourcesCollapsibleProps {
@@ -33,7 +33,7 @@ export default function SourcesCollapsible({
     return sources.filter(
       (source) =>
         !source.belongsToAllUsersSpeakers &&
-        source.speakerIds.includes(speakerId)
+        source.speakerIds.includes(speakerId),
     );
   };
 

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { DialogTitle } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 import { Upload, FileText, Trash2 } from "lucide-react";
-import ButtonRippleEffect from "../../shadcn-studio/button/ButtonRippleEffect";
-import type { Speaker } from "../../../types/Speaker";
+import ButtonRippleEffect from "../../../../components/shadcn-studio/button/ButtonRippleEffect";
+import type { Speaker } from "../../types/Speaker";
 
 interface EpherKnowledgeFormProps {
   closeModal: () => void;

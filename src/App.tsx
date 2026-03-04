@@ -12,7 +12,6 @@ import { Separator } from "@/components/ui/separator";
 
 import "./App.css";
 import UserSettings from "./features/auth/pages/UserSettings";
-import MyEphers from "./pages/Ephers";
 import Chat from "./pages/Chat";
 import About from "./pages/About";
 import AuthCallback from "./features/auth/pages/AuthCallback";
@@ -62,13 +61,12 @@ export default function App() {
             <SidebarTrigger className="-ml-1 text-text-primary hover:bg-secondary/50" />
             <Separator orientation="vertical" className="mr-2 h-4 bg-border" />
           </header>
-          <main className="flex-1 overflow-auto bg-bg-primary transition-colors duration-200">
+          <main className="flex-1 h-full overflow-auto bg-bg-primary transition-colors duration-200">
             <Routes>
               <Route path="/debates" element={<Debates />} />
               <Route path="/ephers-lab" element={<EphersLab />} />
               <Route path="/docs/introduction" element={<Introduction />} />
               <Route path="/docs/first-steps" element={<FirstSteps />} />
-              <Route path="/myEphers" element={<MyEphers />} />
               <Route path="/myProfile" element={<UserSettings />} />
               <Route path="/Chat" element={<Chat />} />
               <Route path="/About" element={<About />} />

@@ -1,9 +1,166 @@
+import { useState, useEffect } from "react";
+import {
+  AudioPlayer,
+  AudioPlayerElement,
+  AudioPlayerControlBar,
+  AudioPlayerPlayButton,
+  AudioPlayerSeekBackwardButton,
+  AudioPlayerSeekForwardButton,
+  AudioPlayerTimeDisplay,
+  AudioPlayerTimeRange,
+  AudioPlayerDurationDisplay,
+  AudioPlayerMuteButton,
+} from "@/components/ai-elements/audio-player";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import { Plus, Pencil, Trash2 } from "lucide-react";
+import { useSpeakerStore } from "../store/speakerStore";
+import EpherModal from "../components/ephermodal/EpherModal";
+import EpherDeleteModal from "../components/ephermodal/DeleteEpherModal";
+import type { ModalView } from "../types/ModalView";
+import SpeakerCarousel from "../components/SpeakerCarousel";
+
 export default function EphersLab() {
+  const { speakers, getSpeakers } = useSpeakerStore();
+  const [selectedSpeakerId, setSelectedSpeakerId] = useState<string | null>(
+    null,
+  );
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalView, setModalView] = useState<ModalView | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<(typeof speakers)[0] | null>(
+    null,
+  );
+
+  const openCreate = () => {
+    setModalView({ type: "create" });
+    setIsModalOpen(true);
+  };
+
+  const openEdit = () => {
+    if (!selectedChar) return;
+    setModalView({ type: "edit", speaker: selectedChar });
+    setIsModalOpen(true);
+  };
+
+  const openDelete = () => {
+    if (!selectedChar) return;
+    setDeleteTarget(selectedChar);
+  };
+
+  const closeModal = () => setIsModalOpen(false);
+  const closeDelete = () => setDeleteTarget(null);
+
+  useEffect(() => {
+    getSpeakers();
+  }, []);
+
+  useEffect(() => {
+    if (speakers.length > 0 && selectedSpeakerId === null) {
+      setSelectedSpeakerId(speakers[0].speaker_id);
+    }
+  }, [speakers]);
+
+  const selectedChar =
+    speakers.find((s) => s.speaker_id === selectedSpeakerId) ?? speakers[0];
+
+  if (!selectedChar) {
+    return (
+      <div className="w-full h-full bg-[#0a0f18] text-white flex items-center justify-center">
+        <p className="text-muted-foreground text-sm">No speakers found.</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex h-full items-center justify-center">
-      <p className="font-heading font-bold text-2xl text-text-primary uppercase">
-        Ephers Lab — Coming Soon
-      </p>
+    <div className="relative w-full h-full bg-[#0a0f18] text-white overflow-hidden font-sans select-none flex flex-col justify-between">
+      <div className="absolute inset-0 z-0">
+        <img
+          src={selectedChar.avatar_url ?? undefined}
+          alt={selectedChar.name}
+          className="w-full h-full object-cover object-center opacity-40 transition-opacity duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f18] via-transparent to-[#0a0f18] opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0f18] opacity-100" />
+      </div>
+
+      <div className="relative z-10 p-8 pt-12 flex-1 flex flex-col">
+        <div className="flex justify-end items-start w-full max-w-[1600px] mx-auto">
+          <div className="w-[400px] flex flex-col">
+            <h1 className="text-9xl leading-none font-heading uppercase text-foreground">
+              {selectedChar.name}
+            </h1>
+
+            <p className="text-base text-muted-foreground leading-relaxed mb-6 pr-4">
+              {selectedChar.personality}
+            </p>
+
+            <div className="mb-6">
+              <AudioPlayer>
+                <AudioPlayerElement src={selectedChar.voice_url ?? ""} />
+                <AudioPlayerControlBar>
+                  <AudioPlayerSeekBackwardButton />
+                  <AudioPlayerPlayButton />
+                  <AudioPlayerSeekForwardButton />
+                  <AudioPlayerTimeDisplay />
+                  <AudioPlayerTimeRange />
+                  <AudioPlayerDurationDisplay />
+                  <AudioPlayerMuteButton />
+                </AudioPlayerControlBar>
+              </AudioPlayer>
+            </div>
+
+            <div className="border border-slate-700/60 bg-slate-900/40 backdrop-blur-md p-6 rounded-sm relative min-h-[80px] flex items-center justify-center">
+              <p className="text-xs text-slate-600 uppercase tracking-widest font-bold">
+                — Coming soon —
+              </p>
+              <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/30" />
+              <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-white/30" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative z-20 flex justify-center gap-3 px-8 pb-3">
+        <ButtonRippleEffect
+          icon={<Plus className="w-4 h-4" />}
+          text="New Epher"
+          variant="default"
+          size="sm"
+          onClick={openCreate}
+        />
+        <ButtonRippleEffect
+          icon={<Pencil className="w-4 h-4" />}
+          text="Edit"
+          variant="outline"
+          size="sm"
+          onClick={openEdit}
+        />
+        <ButtonRippleEffect
+          icon={<Trash2 className="w-4 h-4" />}
+          text="Delete"
+          variant="destructive"
+          size="sm"
+          onClick={openDelete}
+        />
+      </div>
+
+      <SpeakerCarousel
+        speakers={speakers}
+        selectedSpeakerId={selectedSpeakerId}
+        onSelect={setSelectedSpeakerId}
+      />
+
+      <EpherModal
+        isOpen={isModalOpen}
+        view={modalView}
+        closeModal={closeModal}
+      />
+
+      <EpherDeleteModal
+        isOpen={deleteTarget !== null}
+        speaker={deleteTarget}
+        onClose={closeDelete}
+      />
     </div>
   );
 }

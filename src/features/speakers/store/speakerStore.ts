@@ -1,27 +1,30 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-import type { Speaker } from "../types/Speaker";
-import * as speakerApi from "../routes/speakerRoutes";
+import * as speakerApi from "../services/speakerRoutes";
 import type {
+  Speaker,
   CreateSpeakerData,
   EditSpeakerData,
   PresignedUrlResponse,
+  PresignedUrlRequest,
 } from "../types/Speaker";
 
 interface SpeakerState {
   speakers: Speaker[];
-  getPresignedUploadUrl: (contentType: string) => Promise<PresignedUrlResponse>;
+  getPresignedUploadUrl: (
+    request: PresignedUrlRequest,
+  ) => Promise<PresignedUrlResponse>;
   getSpeakers: () => Promise<void>;
   createSpeaker: (
-    speakerData: CreateSpeakerData
+    speakerData: CreateSpeakerData,
   ) => Promise<{ success: boolean; error?: string }>;
   editSpeaker: (
-    speakerId: number,
-    speakerData: EditSpeakerData
+    speakerId: string,
+    speakerData: EditSpeakerData,
   ) => Promise<{ success: boolean; error?: string }>;
   deleteSpeaker: (
-    speakerId: number
+    speakerId: string,
   ) => Promise<{ success: boolean; error?: string }>;
   clearSpeakers: () => void;
 }
@@ -33,13 +36,13 @@ export const useSpeakerStore = create<SpeakerState>()(
 
       clearSpeakers: () => set({ speakers: [] }),
 
-      getPresignedUploadUrl: async (contentType: string) => {
+      getPresignedUploadUrl: async (request: PresignedUrlRequest) => {
         try {
-          const response = await speakerApi.getPresignedUploadUrl(contentType);
+          const response = await speakerApi.getPresignedUploadUrl(request);
           return response;
         } catch (err: any) {
           throw new Error(
-            err.message || "Failed to get presigned URL from store"
+            err.message || "Failed to get presigned URL from store",
           );
         }
       },
@@ -47,10 +50,8 @@ export const useSpeakerStore = create<SpeakerState>()(
       getSpeakers: async () => {
         try {
           const fetchedSpeakers = await speakerApi.getSpeakers();
-          console.log("Speakers recibidos desde la API:", fetchedSpeakers);
           set({ speakers: fetchedSpeakers });
         } catch (err) {
-          console.error("Failed to fetch speakers:", err);
           set({ speakers: [] });
         }
       },
@@ -70,7 +71,7 @@ export const useSpeakerStore = create<SpeakerState>()(
         }
       },
 
-      editSpeaker: async (speakerId: number, speakerData: EditSpeakerData) => {
+      editSpeaker: async (speakerId: string, speakerData: EditSpeakerData) => {
         try {
           await speakerApi.editSpeaker(speakerId, speakerData);
 
@@ -85,7 +86,7 @@ export const useSpeakerStore = create<SpeakerState>()(
         }
       },
 
-      deleteSpeaker: async (speakerId: number) => {
+      deleteSpeaker: async (speakerId: string) => {
         try {
           await speakerApi.deleteSpeaker(speakerId);
 
@@ -106,6 +107,6 @@ export const useSpeakerStore = create<SpeakerState>()(
       partialize: (state) => ({
         speakers: state.speakers,
       }),
-    }
-  )
+    },
+  ),
 );

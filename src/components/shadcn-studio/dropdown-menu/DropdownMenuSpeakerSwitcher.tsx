@@ -11,9 +11,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useSpeakerStore } from "../../../stores/speakerStore";
+import { useSpeakerStore } from "../../../features/speakers/store/speakerStore";
 import { useChatStore } from "../../../stores/chatStore";
-import type { Speaker } from "../../../types/Speaker";
+import type { Speaker } from "../../../features/speakers/types/Speaker";
 
 export default function DropdownMenuSpeakerSwitcher() {
   const { t } = useTranslation();
@@ -21,7 +21,7 @@ export default function DropdownMenuSpeakerSwitcher() {
   const getSpeakers = useSpeakerStore((state) => state.getSpeakers);
   const selectedSpeakerId = useChatStore((state) => state.selectedSpeakerId);
   const setSelectedSpeakerId = useChatStore(
-    (state) => state.setSelectedSpeakerId
+    (state) => state.setSelectedSpeakerId,
   );
   const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
 
@@ -33,7 +33,7 @@ export default function DropdownMenuSpeakerSwitcher() {
     if (speakers.length > 0) {
       if (selectedSpeakerId) {
         const speaker = speakers.find(
-          (s) => s.speaker_id === selectedSpeakerId
+          (s) => s.speaker_id === selectedSpeakerId,
         );
         if (speaker) {
           setSelectedSpeaker(speaker);

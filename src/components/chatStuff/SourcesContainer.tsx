@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useChatStore } from "../../stores/chatStore";
-import { useSpeakerStore } from "../../stores/speakerStore";
+import { useSpeakerStore } from "../../features/speakers/store/speakerStore";
 import ButtonRippleEffect from "../shadcn-studio/button/ButtonRippleEffect";
 import SourcesCollapsible from "../shadcn-studio/collapsible/SourcesCollapsible";
 import { IconPlus } from "@tabler/icons-react";

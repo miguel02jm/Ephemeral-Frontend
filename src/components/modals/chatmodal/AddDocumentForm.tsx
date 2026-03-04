@@ -7,7 +7,7 @@ import { IconUpload, IconX, IconSparkles, IconFile } from "@tabler/icons-react";
 import CheckboxBadge from "@/components/shadcn-studio/checkbox/CheckboxBadge";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import ErrorMessage from "@/components/ErrorMessage";
-import { useSpeakerStore } from "@/stores/speakerStore";
+import { useSpeakerStore } from "@/features/speakers/store/speakerStore";
 import { useChatStore } from "@/stores/chatStore";
 import { createSourceSchema } from "@/schemas/SourceSchema";
 import type { CreateSourceFormValues } from "@/schemas/SourceSchema";
@@ -25,7 +25,7 @@ export default function AddDocumentForm({
   const [error, setError] = useState<string | null>(null);
   const [filePreview, setFilePreview] = useState<string | null>(null);
   const [selectedSpeakers, setSelectedSpeakers] = useState<(number | string)[]>(
-    []
+    [],
   );
   const [isGeneral, setIsGeneral] = useState(false);
 
@@ -33,7 +33,7 @@ export default function AddDocumentForm({
   const getSpeakers = useSpeakerStore((state) => state.getSpeakers);
   const createSource = useChatStore((state) => state.createSource);
   const getPresignedUploadUrl = useChatStore(
-    (state) => state.getPresignedUploadUrl
+    (state) => state.getPresignedUploadUrl,
   );
 
   useEffect(() => {

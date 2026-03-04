@@ -1,22 +1,27 @@
 import { useState } from "react";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { useForm, useController, type SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { DialogTitle } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
-import { useSpeakerStore } from "../../../stores/speakerStore";
+import { useSpeakerStore } from "../../../features/speakers/store/speakerStore";
 import ErrorMessage from "../../ErrorMessage";
 import {
   createSpeakerSchema,
   editSpeakerSchema,
-} from "../../../schemas/speakerSchema";
-import type { CreateSpeakerFormValues } from "../../../schemas/speakerSchema";
-import type { Speaker } from "../../../types/Speaker";
+} from "../../../features/speakers/schemas/speakerSchema";
+import type { CreateSpeakerFormValues } from "../../../features/speakers/schemas/speakerSchema";
+import type {
+  Speaker,
+  AvatarContentType,
+  VoiceContentType,
+} from "../../../features/speakers/types/Speaker";
 import { IconPhotoScan } from "@tabler/icons-react";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
-import AudioRecorderInline from "../../AudioRecorder";
+import AudioRecorderInline from "../../../features/speakers/components/AudioRecorder";
+import { Switch } from "@/components/ui/switch";
 
 interface EpherFormProps {
   closeModal: () => void;
@@ -29,7 +34,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
   const [error, setError] = useState<string | null>(null);
   const [profilePreview, setProfilePreview] = useState<string | null>(
-    speaker?.profile_image || null
+    speaker?.avatar_url || null,
   );
   const [audioFile, setAudioFile] = useState<{
     blob: Blob;
@@ -39,36 +44,39 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
   const createSpeaker = useSpeakerStore((state) => state.createSpeaker);
   const editSpeaker = useSpeakerStore((state) => state.editSpeaker);
   const getPresignedUploadUrl = useSpeakerStore(
-    (state) => state.getPresignedUploadUrl
+    (state) => state.getPresignedUploadUrl,
   );
 
   const {
     register,
     handleSubmit,
     setValue,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<CreateSpeakerFormValues>({
     resolver: yupResolver(
-      isEditing ? editSpeakerSchema : createSpeakerSchema
+      isEditing ? editSpeakerSchema : createSpeakerSchema,
     ) as any,
     mode: "onSubmit",
     defaultValues: {
       name: speaker?.name || "",
       personality: speaker?.personality || "",
-      profilePicture: null,
+      avatar: null,
+      voice: null,
+      affinities_active: speaker?.affinities_active ?? false,
     },
   });
 
   const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
-    setValue("profilePicture", file, { shouldValidate: true });
+    setValue("avatar", file, { shouldValidate: true });
 
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => setProfilePreview(reader.result as string);
       reader.readAsDataURL(file);
     } else {
-      setProfilePreview(speaker?.profile_image || null);
+      setProfilePreview(speaker?.avatar_url || null);
     }
   };
 
@@ -77,44 +85,62 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
     console.log("Audio guardado:", fileName);
   };
 
+  const { field: affinitiesField } = useController({
+    name: "affinities_active",
+    control,
+  });
+
+  const uploadFileToR2 = async (
+    file: File,
+    fileType: "avatar" | "voice",
+  ): Promise<string> => {
+    if (!file.type) throw new Error("We don't recognize the file's type.");
+
+    const presignResponse = await getPresignedUploadUrl(
+      fileType === "avatar"
+        ? { file_type: "avatar", content_type: file.type as AvatarContentType }
+        : { file_type: "voice", content_type: file.type as VoiceContentType },
+    );
+
+    const r2Response = await fetch(presignResponse.presigned_url, {
+      method: "PUT",
+      headers: { "Content-Type": file.type },
+      body: file,
+    });
+
+    if (!r2Response.ok) {
+      throw new Error("Error uploading the file to storage. Please try again.");
+    }
+
+    return presignResponse.file_key;
+  };
+
   const onSubmit: SubmitHandler<CreateSpeakerFormValues> = async (data) => {
     setError(null);
-    let fileKey: string | null = speaker?.profile_image_key || null;
 
     try {
-      if (data.profilePicture) {
-        const file = data.profilePicture;
+      let avatarFileKey: string | null = null;
+      let voiceFileKey: string | null = null;
 
-        if (!file.type) {
-          setError("We don't recognize the file's type.");
-          return;
-        }
-
-        const presignResponse = await getPresignedUploadUrl(file.type);
-
-        const s3Response = await fetch(presignResponse.upload_url, {
-          method: "PUT",
-          headers: { "Content-Type": file.type },
-          body: file,
-        });
-
-        if (!s3Response.ok) {
-          throw new Error("Error uploading your image. Please try again.");
-        }
-
-        fileKey = presignResponse.file_key;
+      if (data.avatar) {
+        avatarFileKey = await uploadFileToR2(data.avatar as File, "avatar");
       }
 
       if (audioFile) {
-        console.log("Subiendo audio:", audioFile.name);
-        // const audioPresignResponse = await getPresignedUploadUrl(audioFile.blob.type);
-        // ... subir a S3 similar a la imagen
+        const audioAsFile = new File([audioFile.blob], audioFile.name, {
+          type: audioFile.blob.type || "audio/wav",
+        });
+        voiceFileKey = await uploadFileToR2(audioAsFile, "voice");
+      } else if (data.voice) {
+        voiceFileKey = await uploadFileToR2(data.voice as File, "voice");
       }
 
       const speakerPayload = {
         name: data.name,
         personality: data.personality,
-        profile_image_key: fileKey,
+        avatar_file_key: avatarFileKey,
+        voice_file_key: voiceFileKey,
+        affinities_active: data.affinities_active ?? false,
       };
 
       const response = isEditing
@@ -124,7 +150,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
       if (!response.success) {
         throw new Error(
           response.error ||
-            `Error ${isEditing ? "updating" : "creating"} the speaker`
+            `Error ${isEditing ? "updating" : "creating"} the speaker`,
         );
       }
       closeModal();
@@ -200,6 +226,20 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           </div>
 
           <AudioRecorderInline onAudioSave={handleAudioSave} />
+
+          <div className="flex items-center gap-3">
+            <Switch
+              id="affinities-active"
+              checked={affinitiesField.value}
+              onCheckedChange={affinitiesField.onChange}
+            />
+            <label
+              htmlFor="affinities-active"
+              className="text-sm text-muted-foreground cursor-pointer"
+            >
+              Enable affinities
+            </label>
+          </div>
 
           {error && <ErrorMessage message={error} />}
 

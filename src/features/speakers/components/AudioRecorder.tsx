@@ -1,15 +1,19 @@
 import React, { useState, useRef, useEffect } from "react";
-import {
-  Mic,
-  Square,
-  Play,
-  Pause,
-  Download,
-  Trash2,
-  Upload,
-} from "lucide-react";
-import ButtonRippleEffect from "./shadcn-studio/button/ButtonRippleEffect";
+import { Mic, Square, Play, Pause, Trash2, Upload } from "lucide-react";
+import ButtonRippleEffect from "../../../components/shadcn-studio/button/ButtonRippleEffect";
 import { useTranslation } from "react-i18next";
+import {
+  AudioPlayer,
+  AudioPlayerControlBar,
+  AudioPlayerDurationDisplay,
+  AudioPlayerElement,
+  AudioPlayerMuteButton,
+  AudioPlayerPlayButton,
+  AudioPlayerSeekBackwardButton,
+  AudioPlayerSeekForwardButton,
+  AudioPlayerTimeDisplay,
+  AudioPlayerTimeRange,
+} from "@/components/ai-elements/audio-player";
 
 interface AudioRecorderInlineProps {
   onAudioSave: (audioBlob: Blob, fileName: string) => void;
@@ -22,9 +26,7 @@ export default function AudioRecorderInline({
   const [isPaused, setIsPaused] = useState(false);
   const [audioURL, setAudioURL] = useState<string | null>(null);
   const [recordingTime, setRecordingTime] = useState(0);
-  const [audioLevel, setAudioLevel] = useState(0);
   const [fileName, setFileName] = useState("");
-  const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
@@ -32,7 +34,6 @@ export default function AudioRecorderInline({
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const animationRef = useRef<number | null>(null);
-  const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const { t } = useTranslation();
 
@@ -45,8 +46,9 @@ export default function AudioRecorderInline({
   }, []);
 
   const setupAudioAnalyser = (stream: MediaStream) => {
-    audioContextRef.current = new (window.AudioContext ||
-      (window as any).webkitAudioContext)();
+    audioContextRef.current = new (
+      window.AudioContext || (window as any).webkitAudioContext
+    )();
     analyserRef.current = audioContextRef.current.createAnalyser();
     const source = audioContextRef.current.createMediaStreamSource(stream);
     source.connect(analyserRef.current);
@@ -56,8 +58,6 @@ export default function AudioRecorderInline({
       if (!analyserRef.current) return;
       const dataArray = new Uint8Array(analyserRef.current.frequencyBinCount);
       analyserRef.current.getByteFrequencyData(dataArray);
-      const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
-      setAudioLevel(average / 255);
       animationRef.current = requestAnimationFrame(updateLevel);
     };
     updateLevel();
@@ -77,11 +77,12 @@ export default function AudioRecorderInline({
       };
 
       mediaRecorderRef.current.onstop = () => {
+        const generatedName = `recording-${new Date().getTime()}.webm`;
         const blob = new Blob(audioChunksRef.current, { type: "audio/webm" });
         const url = URL.createObjectURL(blob);
         setAudioURL(url);
-        setAudioBlob(blob);
-        setFileName(`recording-${new Date().getTime()}.webm`);
+        setFileName(generatedName);
+        onAudioSave(blob, generatedName);
         stream.getTracks().forEach((track) => track.stop());
         if (audioContextRef.current) audioContextRef.current.close();
         if (animationRef.current) cancelAnimationFrame(animationRef.current);
@@ -97,7 +98,6 @@ export default function AudioRecorderInline({
         setRecordingTime((prev) => prev + 1);
       }, 1000);
     } catch (err) {
-      console.error("Error al acceder al micrófono:", err);
       alert("No se pudo acceder al micrófono. Verifica los permisos.");
     }
   };
@@ -137,22 +137,15 @@ export default function AudioRecorderInline({
 
     const url = URL.createObjectURL(file);
     setAudioURL(url);
-    setAudioBlob(file);
     setFileName(file.name);
     setRecordingTime(0);
+    onAudioSave(file, file.name);
   };
 
   const deleteRecording = () => {
     setAudioURL(null);
-    setAudioBlob(null);
     setRecordingTime(0);
     setFileName("");
-  };
-
-  const handleSave = () => {
-    if (audioBlob && fileName) {
-      onAudioSave(audioBlob, fileName);
-    }
   };
 
   const formatTime = (seconds: number) => {
@@ -204,7 +197,7 @@ export default function AudioRecorderInline({
       <div className="flex-1 flex items-center justify-center">
         {!isRecording && !audioURL && (
           <p className="text-center text-sm text-muted-foreground px-4">
-            {t("ephers.audio_description")}
+            {t("speaker.voice_placeholder")}
           </p>
         )}
 
@@ -241,16 +234,22 @@ export default function AudioRecorderInline({
         )}
 
         {audioURL && (
-          <div className="space-y-2 w-full">
-            <div className="text-center mb-4">
-              <div className="text-xs font-body">{fileName}</div>
+          <div className="flex flex-col items-center gap-2 w-full">
+            <div className="text-xs font-body truncate max-w-[280px] text-center">
+              {fileName}
             </div>
-            <audio
-              ref={audioPlayerRef}
-              src={audioURL}
-              controls
-              className="w-full"
-            />
+            <AudioPlayer>
+              <AudioPlayerElement src={audioURL} />
+              <AudioPlayerControlBar>
+                <AudioPlayerSeekBackwardButton />
+                <AudioPlayerPlayButton />
+                <AudioPlayerSeekForwardButton />
+                <AudioPlayerTimeDisplay />
+                <AudioPlayerTimeRange />
+                <AudioPlayerDurationDisplay />
+                <AudioPlayerMuteButton />
+              </AudioPlayerControlBar>
+            </AudioPlayer>
           </div>
         )}
       </div>
