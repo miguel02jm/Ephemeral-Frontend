@@ -3,7 +3,6 @@ import { motion } from "motion/react";
 import AddSourceForm from "./AddSourceForm";
 import AddTextForm from "./AddTextForm";
 import AddYoutubeForm from "./AddYoutubeForm";
-import AddDocumentForm from "./AddDocumentForm";
 import AddImageForm from "./AddImageForm";
 import type { ModalView } from "../../../pages/Chat";
 import React from "react";
@@ -55,9 +54,6 @@ export default function ChatModal({
             )}
             {currentView?.type === "addYoutube" && (
               <AddYoutubeForm closeModal={closeModal} goBack={goBack} />
-            )}
-            {currentView?.type === "addDocument" && (
-              <AddDocumentForm closeModal={closeModal} goBack={goBack} />
             )}
             {currentView?.type === "addImage" && (
               <AddImageForm closeModal={closeModal} goBack={goBack} />

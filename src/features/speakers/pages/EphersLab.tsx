@@ -13,14 +13,18 @@ import {
 } from "@/components/ai-elements/audio-player";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { Plus, Pencil, Trash2 } from "lucide-react";
+import EpherSourcesPanel from "../components/EpherSourcesPanel";
 import { useSpeakerStore } from "../store/speakerStore";
+import { useSourceStore } from "../store/SourceStore";
 import EpherModal from "../components/ephermodal/EpherModal";
 import EpherDeleteModal from "../components/ephermodal/DeleteEpherModal";
+import CreateSourceModal from "../components/ephermodal/CreateSourceModal";
 import type { ModalView } from "../types/ModalView";
 import SpeakerCarousel from "../components/SpeakerCarousel";
 
 export default function EphersLab() {
   const { speakers, getSpeakers } = useSpeakerStore();
+  const { sources, getSources } = useSourceStore();
   const [selectedSpeakerId, setSelectedSpeakerId] = useState<string | null>(
     null,
   );
@@ -30,6 +34,9 @@ export default function EphersLab() {
   const [deleteTarget, setDeleteTarget] = useState<(typeof speakers)[0] | null>(
     null,
   );
+  const [addSourceTarget, setAddSourceTarget] = useState<
+    (typeof speakers)[0] | null
+  >(null);
 
   const openCreate = () => {
     setModalView({ type: "create" });
@@ -50,8 +57,14 @@ export default function EphersLab() {
   const closeModal = () => setIsModalOpen(false);
   const closeDelete = () => setDeleteTarget(null);
 
+  const openAddSource = () => {
+    if (!selectedChar) return;
+    setAddSourceTarget(selectedChar);
+  };
+
   useEffect(() => {
     getSpeakers();
+    getSources();
   }, []);
 
   useEffect(() => {
@@ -84,7 +97,7 @@ export default function EphersLab() {
       </div>
 
       <div className="relative z-10 p-8 pt-12 flex-1 flex flex-col">
-        <div className="flex justify-end items-start w-full max-w-[1600px] mx-auto">
+        <div className="flex justify-between items-start w-full max-w-[1600px] mx-auto">
           <div className="w-[400px] flex flex-col">
             <h1 className="text-9xl leading-none font-heading uppercase text-foreground">
               {selectedChar.name}
@@ -108,15 +121,13 @@ export default function EphersLab() {
                 </AudioPlayerControlBar>
               </AudioPlayer>
             </div>
-
-            <div className="border border-slate-700/60 bg-slate-900/40 backdrop-blur-md p-6 rounded-sm relative min-h-[80px] flex items-center justify-center">
-              <p className="text-xs text-slate-600 uppercase tracking-widest font-bold">
-                — Coming soon —
-              </p>
-              <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/30" />
-              <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-white/30" />
-            </div>
           </div>
+
+          <EpherSourcesPanel
+            speakerId={selectedChar.speaker_id}
+            sources={sources}
+            onAddSource={openAddSource}
+          />
         </div>
       </div>
 
@@ -160,6 +171,12 @@ export default function EphersLab() {
         isOpen={deleteTarget !== null}
         speaker={deleteTarget}
         onClose={closeDelete}
+      />
+
+      <CreateSourceModal
+        isOpen={addSourceTarget !== null}
+        speaker={addSourceTarget}
+        onClose={() => setAddSourceTarget(null)}
       />
     </div>
   );

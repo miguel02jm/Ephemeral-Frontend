@@ -9,6 +9,8 @@ import type { ResetPasswordRequest } from "../types/auth";
 import * as authApi from "../services/AuthRoutes";
 import * as userApi from "../services/UserRoutes";
 import { useUserStore } from "./userStore";
+import { useSpeakerStore } from "../../speakers/store/speakerStore";
+import { useSourceStore } from "../../speakers/store/SourceStore";
 
 interface AuthState {
   accessToken: string | null;
@@ -89,6 +91,8 @@ export const useAuthStore = create<AuthState>()(
 
           set({ accessToken: null, isAuthenticated: false });
           useUserStore.getState().clearUser();
+          useSpeakerStore.getState().clearSpeakers();
+          useSourceStore.getState().clearSources();
 
           return { success: true };
         } catch (err: any) {

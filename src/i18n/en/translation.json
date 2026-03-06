@@ -92,11 +92,24 @@
     "voice_placeholder": "Begin to record your voice or upload an audio file",
     "enable_affinities": "Enable affinities",
 
-    "confirm_epher": "Confirm new Epher"
+    "confirm_epher": "Confirm new Epher",
+
+    "source_name": "Document name",
+    "source_name_placeholder": "E.g., Research paper 2025",
+    "is_shared": "Share with all Ephers",
+    "shared": "Shared",
+    "uploading": "Uploading...",
+    "confirm_source": "Add document"
   },
 
+  "source": {
+    "epher_knowledge": "Epher Knowledge",
 
-   "memory": "Epher Memory",
+    "add_source": "Add Source",
+    "edit_title": "Edit title",
+    "delete": "Delete",
+    "no_sources_yet": "No sources yet"
+  },
 
    "publish_podcast": "Publish Podcast",
 
@@ -109,12 +122,11 @@
    "debate": "debate",
    "chat_initial_greeting": "Hello again, ¿How are you?",
    "chat_initial_description": "Send me a news item or topic of interest to start a discussion among your Ephers",
-   "edit_title": "Edit title",
+
    "delete_conversation": "Delete conversation",
    "conversations_initial_description": "Start a new conversation with your Ephers",
    "sources_initial_description": "Select a source of information to enrich your Ephers' knowledge",
    
-   "add_source": "Add Source",
    "add_conversation": "Create Conversation",
    "add_text": "Add Text",
    "enter_text_placeholder": "Write or paste your text content here...",
@@ -125,8 +137,6 @@
    "epher_selected": "Epher selected",
    "general_mode": "General Mode",
    "conversations": "Conversations",
-    "sources": "Sources",
-    "no_sources_yet": "No sources yet",
     "assign_to": "Assign to",
     "select_at_least_one": "Select at least one Epher or general mode",
     "processing": "Processing...",

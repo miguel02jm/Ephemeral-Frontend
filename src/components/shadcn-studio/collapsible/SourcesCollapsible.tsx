@@ -12,7 +12,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import type { Source } from "../../../types/Source";
+import type { Source } from "../../../features/speakers/types/Source";
 import type { Speaker } from "../../../features/speakers/types/Speaker";
 import { useTranslation } from "react-i18next";
 

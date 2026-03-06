@@ -3,12 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
 import EpherForm from "./CreateEpherForm";
-import EpherKnowledgeForm from "./EpherKnowledgeForm";
-import AddSourceForm from "../../../../components/modals/chatmodal/AddSourceForm";
-import AddTextForm from "../../../../components/modals/chatmodal/AddTextForm";
-import AddYoutubeForm from "../../../../components/modals/chatmodal/AddYoutubeForm";
-import AddDocumentForm from "../../../../components/modals/chatmodal/AddDocumentForm";
-import AddImageForm from "../../../../components/modals/chatmodal/AddImageForm";
 import type { ModalView } from "../../types/ModalView";
 
 interface EpherModalProps {
@@ -31,41 +25,9 @@ export default function EpherModal({
   const speaker =
     currentView && "speaker" in currentView ? currentView.speaker : undefined;
 
-  const props = {
-    closeModal,
-    switchView: setCurrentView,
-    speaker,
-  };
-
-  const goBack = () => {
-    if (speaker) setCurrentView({ type: "knowledge", speaker });
-  };
-
-  const handleSetView = (newView: any) => {
-    if (speaker) setCurrentView({ ...newView, speaker });
-  };
-
   const views: Partial<Record<ModalView["type"], React.ReactNode>> = {
-    create: <EpherForm closeModal={props.closeModal} />,
-    edit: <EpherForm closeModal={props.closeModal} speaker={speaker} />,
-    knowledge: speaker ? (
-      <EpherKnowledgeForm
-        closeModal={props.closeModal}
-        speaker={speaker}
-        setView={handleSetView}
-      />
-    ) : null,
-    addSource: (
-      <AddSourceForm closeModal={props.closeModal} setView={handleSetView} />
-    ),
-    addText: <AddTextForm closeModal={props.closeModal} goBack={goBack} />,
-    addYoutube: (
-      <AddYoutubeForm closeModal={props.closeModal} goBack={goBack} />
-    ),
-    addDocument: (
-      <AddDocumentForm closeModal={props.closeModal} goBack={goBack} />
-    ),
-    addImage: <AddImageForm closeModal={props.closeModal} goBack={goBack} />,
+    create: <EpherForm closeModal={closeModal} />,
+    edit: <EpherForm closeModal={closeModal} speaker={speaker} />,
   };
 
   const currentContent = currentView ? views[currentView.type] : null;

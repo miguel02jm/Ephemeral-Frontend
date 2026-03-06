@@ -5,7 +5,7 @@ import { useSpeakerStore } from "../../features/speakers/store/speakerStore";
 import ButtonRippleEffect from "../shadcn-studio/button/ButtonRippleEffect";
 import SourcesCollapsible from "../shadcn-studio/collapsible/SourcesCollapsible";
 import { IconPlus } from "@tabler/icons-react";
-import type { Source } from "../../types/Source";
+import type { Source } from "../../features/speakers/types/Source";
 
 interface SourcesContainerProps {
   openModal: () => void;

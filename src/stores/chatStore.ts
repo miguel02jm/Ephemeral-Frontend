@@ -7,7 +7,7 @@ import type {
   Message,
 } from "../types/Message";
 import type { Conversation, ConversationResponse } from "../types/Conversation";
-import type { Source, SourceResponse } from "../types/Source";
+import type { Source, SourceResponse } from "../features/speakers/types/Source";
 import * as chatApi from "../routes/ChatRoutes";
 
 interface ChatState {

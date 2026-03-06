@@ -8,33 +8,33 @@ import CheckboxBadge from "@/components/shadcn-studio/checkbox/CheckboxBadge";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import ErrorMessage from "@/components/ErrorMessage";
 import { useSpeakerStore } from "@/features/speakers/store/speakerStore";
-import { useChatStore } from "@/stores/chatStore";
-import { createSourceSchema } from "@/schemas/SourceSchema";
-import type { CreateSourceFormValues } from "@/schemas/SourceSchema";
+import { useSourceStore } from "@/features/speakers/store/SourceStore";
+import { createSourceSchema } from "@/features/speakers/schemas/sourceSchema";
+import type { CreateSourceFormValues } from "@/features/speakers/schemas/sourceSchema";
+import type { Speaker } from "@/features/speakers/types/Speaker";
 
 interface AddDocumentFormProps {
   closeModal: () => void;
   goBack: () => void;
+  speaker?: Speaker;
 }
 
 export default function AddDocumentForm({
   closeModal,
   goBack,
+  speaker,
 }: AddDocumentFormProps) {
   const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
   const [filePreview, setFilePreview] = useState<string | null>(null);
-  const [selectedSpeakers, setSelectedSpeakers] = useState<(number | string)[]>(
-    [],
+  const [selectedSpeakerId, setSelectedSpeakerId] = useState<string | null>(
+    speaker?.speaker_id ?? null,
   );
   const [isGeneral, setIsGeneral] = useState(false);
 
   const speakers = useSpeakerStore((state) => state.speakers);
   const getSpeakers = useSpeakerStore((state) => state.getSpeakers);
-  const createSource = useChatStore((state) => state.createSource);
-  const getPresignedUploadUrl = useChatStore(
-    (state) => state.getPresignedUploadUrl,
-  );
+  const { getPresignedUploadUrl, createSource } = useSourceStore();
 
   useEffect(() => {
     getSpeakers();
@@ -49,7 +49,7 @@ export default function AddDocumentForm({
     resolver: yupResolver(createSourceSchema) as any,
     mode: "onSubmit",
     defaultValues: {
-      source_name: "",
+      name: "",
       sourceFile: undefined,
     },
   });
@@ -69,14 +69,17 @@ export default function AddDocumentForm({
   const handleGeneralChange = (selected: (number | string)[]) => {
     const isSelected = selected.includes("general");
     setIsGeneral(isSelected);
-
-    if (isSelected) {
-      setSelectedSpeakers([]);
-    }
+    if (isSelected) setSelectedSpeakerId(null);
   };
 
-  const handleSpeakerChange = (selected: (number | string)[]) => {
-    setSelectedSpeakers(selected);
+  const handleSpeakerChange = (newSelected: (number | string)[]) => {
+    const newItem = newSelected.find((id) => String(id) !== selectedSpeakerId);
+    if (newItem !== undefined) {
+      setSelectedSpeakerId(String(newItem));
+    } else {
+      setSelectedSpeakerId(null);
+    }
+    setIsGeneral(false);
   };
 
   const onSubmit: SubmitHandler<CreateSourceFormValues> = async (data) => {
@@ -87,41 +90,31 @@ export default function AddDocumentForm({
         throw new Error("No file selected");
       }
 
-      // Validar selección de speakers
-      if (!isGeneral && selectedSpeakers.length === 0) {
+      if (!isGeneral && !selectedSpeakerId) {
         throw new Error("Select at least one speaker or general mode");
       }
 
-      // 1. Obtener URL presignada
       const presignResponse = await getPresignedUploadUrl(data.sourceFile.type);
 
-      // 2. Subir archivo a S3
-      const s3Response = await fetch(presignResponse.upload_url, {
+      const uploadResponse = await fetch(presignResponse.presigned_url, {
         method: "PUT",
         headers: { "Content-Type": data.sourceFile.type },
         body: data.sourceFile,
       });
 
-      if (!s3Response.ok) {
-        throw new Error("Error uploading file to S3");
+      if (!uploadResponse.ok) {
+        throw new Error("Error uploading file to storage");
       }
 
-      // 3. Preparar speaker_ids
-      const speakerIds = isGeneral
-        ? []
-        : (selectedSpeakers.filter((id) => typeof id === "number") as number[]);
+      const result = await createSource({
+        name: data.name,
+        file_key: presignResponse.file_key,
+        is_shared: isGeneral,
+        speaker_id: isGeneral ? null : selectedSpeakerId,
+      });
 
-      // 4. Crear source en la base de datos
-      const sourcePayload = {
-        source_name: data.source_name,
-        s3_url: presignResponse.s3_url,
-        speaker_ids: speakerIds,
-      };
-
-      const response = await createSource(sourcePayload);
-
-      if (!response.success) {
-        throw new Error(response.error || "Error creating source");
+      if (!result.success) {
+        throw new Error(result.error || "Error creating source");
       }
 
       closeModal();
@@ -138,9 +131,9 @@ export default function AddDocumentForm({
     },
   ];
 
-  const speakerItems = speakers.map((speaker) => ({
-    id: speaker.speaker_id,
-    label: speaker.name,
+  const speakerItems = speakers.map((s) => ({
+    id: s.speaker_id,
+    label: s.name,
   }));
 
   return (
@@ -166,10 +159,10 @@ export default function AddDocumentForm({
         </label>
         <InputStartIcon
           placeholder={t("enter_source_name") || "Enter source name"}
-          {...register("source_name")}
-          aria-invalid={errors.source_name ? "true" : "false"}
+          {...register("name")}
+          aria-invalid={errors.name ? "true" : "false"}
         />
-        <ErrorMessage message={errors.source_name?.message} />
+        <ErrorMessage message={errors.name?.message} />
       </div>
 
       {/* Speaker Selection */}
@@ -178,22 +171,30 @@ export default function AddDocumentForm({
           {t("assign_to") || "Assign to"}
         </label>
 
-        <div className="flex flex-col gap-2">
-          <CheckboxBadge
-            items={generalItems}
-            selected={isGeneral ? ["general"] : []}
-            onSelectionChange={handleGeneralChange}
-          />
+        {speaker ? (
+          <p className="text-sm text-text-secondary">
+            <span className="font-medium text-text-primary">
+              {speaker.name}
+            </span>
+          </p>
+        ) : (
+          <div className="flex flex-col gap-2">
+            <CheckboxBadge
+              items={generalItems}
+              selected={isGeneral ? ["general"] : []}
+              onSelectionChange={handleGeneralChange}
+            />
 
-          <CheckboxBadge
-            items={speakerItems}
-            selected={selectedSpeakers}
-            onSelectionChange={handleSpeakerChange}
-            disabled={isGeneral}
-          />
-        </div>
+            <CheckboxBadge
+              items={speakerItems}
+              selected={selectedSpeakerId ? [selectedSpeakerId] : []}
+              onSelectionChange={handleSpeakerChange}
+              disabled={isGeneral}
+            />
+          </div>
+        )}
 
-        {!isGeneral && selectedSpeakers.length === 0 && (
+        {!isGeneral && !selectedSpeakerId && !speaker && (
           <p className="text-xs text-text-tertiary">
             {t("select_at_least_one") ||
               "Select at least one speaker or general mode"}
