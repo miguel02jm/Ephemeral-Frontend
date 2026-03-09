@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/core/lib/utils";
 
 import React, {
   createContext,
@@ -60,7 +60,7 @@ export const CardContainer = ({
           onMouseLeave={handleMouseLeave}
           className={cn(
             "flex items-center justify-center relative transition-all duration-200 ease-linear",
-            className
+            className,
           )}
           style={{
             transformStyle: "preserve-3d",
@@ -84,7 +84,7 @@ export const CardBody = ({
     <div
       className={cn(
         "w-full h-full [transform-style:preserve-3d] [&>*]:[transform-style:preserve-3d]",
-        className
+        className,
       )}
     >
       {children}

@@ -2,7 +2,7 @@ import { RippleButton } from "@/components/ui/ripple-button";
 import type { ReactNode } from "react";
 import type { VariantProps } from "class-variance-authority";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "@/core/lib/utils";
 
 interface Props
   extends

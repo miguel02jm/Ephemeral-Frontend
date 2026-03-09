@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "@/core/lib/utils";
 import type { ComponentType } from "react";
 
 interface IconButtonSoftProps extends React.ComponentProps<typeof Button> {

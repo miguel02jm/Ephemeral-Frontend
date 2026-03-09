@@ -1,5 +1,5 @@
 import { motion, type Variants } from "framer-motion";
-import { cn } from "../../lib/utils";
+import { cn } from "../../core/lib/utils";
 import { useState, useEffect } from "react";
 
 interface LettersPullUpProps {
@@ -47,7 +47,7 @@ export function LettersPullUp({ text, className = "" }: LettersPullUpProps) {
           variants={letter}
           className={cn(
             "inline-block font-secondary text-text-primary",
-            className
+            className,
           )}
         >
           {char === " " ? "\u00A0" : char}

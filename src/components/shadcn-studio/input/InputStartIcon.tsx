@@ -2,10 +2,9 @@ import { forwardRef } from "react";
 import type { ReactNode } from "react";
 
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { cn } from "@/core/lib/utils";
 
-interface InputStartIconProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {
+interface InputStartIconProps extends React.InputHTMLAttributes<HTMLInputElement> {
   icon?: ReactNode;
   label?: string;
   showLabel?: boolean;
@@ -34,7 +33,7 @@ const InputStartIcon = forwardRef<HTMLInputElement, InputStartIconProps>(
         </div>
       </div>
     );
-  }
+  },
 );
 
 InputStartIcon.displayName = "InputStartIcon";

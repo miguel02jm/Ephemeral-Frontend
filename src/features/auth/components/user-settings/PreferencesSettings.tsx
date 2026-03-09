@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useSettingsStore } from "@/stores/settingsStore";
+import { useSettingsStore } from "../../../../core/store/settingsStore";
 import { Switch } from "@/components/ui/switch";
 import {
   DropdownMenu,

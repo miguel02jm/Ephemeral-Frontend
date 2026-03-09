@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useSpeakerStore } from "../../../features/speakers/store/speakerStore";
-import { useChatStore } from "../../../stores/chatStore";
+import { useChatStore } from "../../../features/debates/store/debateStore";
 import type { Speaker } from "../../../features/speakers/types/Speaker";
 
 export default function DropdownMenuSpeakerSwitcher() {

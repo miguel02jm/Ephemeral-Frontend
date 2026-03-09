@@ -12,16 +12,15 @@ import { Separator } from "@/components/ui/separator";
 
 import "./App.css";
 import UserSettings from "./features/auth/pages/UserSettings";
-import Chat from "./pages/Chat";
-import About from "./pages/About";
+import About from "./core/pages/About";
 import AuthCallback from "./features/auth/pages/AuthCallback";
 import Debates from "./features/debates/pages/Debates";
 import EphersLab from "./features/speakers/pages/EphersLab";
-import Introduction from "./pages/docs/Introduction";
-import FirstSteps from "./pages/docs/FirstSteps";
+import Introduction from "./core/pages/docs/Introduction";
+import FirstSteps from "./core/pages/docs/FirstSteps";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
-import { useSettingsStore } from "./stores/settingsStore";
-import { useSidebarStore } from "./stores/uiStore";
+import { useSettingsStore } from "./core/store/settingsStore";
+import { useSidebarStore } from "./core/store/uiStore";
 
 export default function App() {
   const theme = useSettingsStore((state) => state.theme);
@@ -68,7 +67,6 @@ export default function App() {
               <Route path="/docs/introduction" element={<Introduction />} />
               <Route path="/docs/first-steps" element={<FirstSteps />} />
               <Route path="/myProfile" element={<UserSettings />} />
-              <Route path="/Chat" element={<Chat />} />
               <Route path="/About" element={<About />} />
               <Route path="/auth/callback" element={<AuthCallback />} />
             </Routes>

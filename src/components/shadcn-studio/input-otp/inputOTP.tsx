@@ -6,7 +6,7 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { cn } from "@/core/lib/utils";
 
 interface InputOTPOutlinedProps {
   value?: string;
@@ -30,7 +30,7 @@ const InputOTPOutlined = forwardRef<HTMLInputElement, InputOTPOutlinedProps>(
       id,
       ...rest
     },
-    ref
+    ref,
   ) => {
     return (
       <div className={cn("space-y-3", className)}>
@@ -50,7 +50,7 @@ const InputOTPOutlined = forwardRef<HTMLInputElement, InputOTPOutlinedProps>(
         </InputOTP>
       </div>
     );
-  }
+  },
 );
 
 InputOTPOutlined.displayName = "InputOTPOutlined";
