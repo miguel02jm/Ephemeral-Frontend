@@ -12,10 +12,12 @@ import type { AuthView, AuthMode } from "../../types/auth";
 interface AuthModalProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  onLoginSuccess?: () => Promise<void>;
+  initialView?: AuthView;
 }
 
-export default function AuthModal({ isOpen, setIsOpen }: AuthModalProps) {
-  const [view, setView] = useState<AuthView>("login");
+export default function AuthModal({ isOpen, setIsOpen, onLoginSuccess, initialView = "login" }: AuthModalProps) {
+  const [view, setView] = useState<AuthView>(initialView);
   const [mode, setMode] = useState<AuthMode>("verificationAccount");
 
   const props = {
@@ -23,6 +25,7 @@ export default function AuthModal({ isOpen, setIsOpen }: AuthModalProps) {
     closeModal: () => setIsOpen(false),
     setMode,
     mode,
+    onLoginSuccess,
   };
 
   const views = {

@@ -18,6 +18,7 @@ export default function OtpVerificationForm({
   closeModal,
   switchView,
   mode,
+  onLoginSuccess,
 }: BaseAuthFormProps) {
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -45,9 +46,14 @@ export default function OtpVerificationForm({
           });
 
     if (result.success) {
-      mode === "verificationAccount"
-        ? closeModal()
-        : switchView("resetPassword");
+      if (mode === "verificationAccount") {
+        if (onLoginSuccess) {
+          await onLoginSuccess();
+        }
+        closeModal();
+      } else {
+        switchView("resetPassword");
+      }
     } else {
       setServerError(result.error || "Error verifying OTP code");
     }
