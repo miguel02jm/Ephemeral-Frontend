@@ -6,6 +6,7 @@ export interface BaseAuthFormProps {
   closeModal: () => void;
   setMode?: (mode: AuthMode) => void;
   mode?: AuthMode;
+  onLoginSuccess?: () => Promise<void>;
 }
 
 export interface CreateAccountRequest {

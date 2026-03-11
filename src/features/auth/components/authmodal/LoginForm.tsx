@@ -22,6 +22,7 @@ export default function LoginForm({
   switchView,
   closeModal,
   setMode,
+  onLoginSuccess,
 }: BaseAuthFormProps) {
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -41,6 +42,9 @@ export default function LoginForm({
     const result = await login(data);
 
     if (result.success) {
+      if (onLoginSuccess) {
+        await onLoginSuccess();
+      }
       closeModal();
     } else {
       setServerError(result.error || "Login failed");
