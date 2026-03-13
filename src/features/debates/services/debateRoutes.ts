@@ -1,69 +1,6 @@
-import type { MessageRequest } from "../../../types/Message";
 import { fetchWithAuth } from "../../auth/services/fetchWithAuth";
 
 export const API_URL = import.meta.env.VITE_API_URL;
-
-export async function getConversations() {
-  const res = await fetchWithAuth(`${API_URL}/chat/get-conversations`, {
-    method: "GET",
-    headers: { "Content-Type": "application/json" },
-  });
-
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => null);
-    throw new Error(errorData?.message || "Failed to get conversations");
-  }
-
-  const data = await res.json();
-  return data;
-}
-
-export async function createConversation(topic: string) {
-  const res = await fetchWithAuth(`${API_URL}/chat/create-conversations`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ topic }),
-  });
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => null);
-    throw new Error(errorData?.message || "Failed to create conversation");
-  }
-  const data = await res.json();
-  return data;
-}
-
-export async function editConversation(conversationId: number, topic: string) {
-  const res = await fetchWithAuth(
-    `${API_URL}/chat/edit-conversation/${conversationId}`,
-    {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ topic }),
-    },
-  );
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => null);
-    throw new Error(errorData?.message || "Failed to edit conversation");
-  }
-  const data = await res.json();
-  return data;
-}
-
-export async function deleteConversation(conversationId: number) {
-  const res = await fetchWithAuth(
-    `${API_URL}/chat/delete-conversation/${conversationId}`,
-    {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-    },
-  );
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => null);
-    throw new Error(errorData?.message || "Failed to delete conversation");
-  }
-  const data = await res.json();
-  return data;
-}
 
 export async function getSources() {
   const res = await fetchWithAuth(`${API_URL}/chat/get-sources`, {
@@ -129,43 +66,32 @@ export async function deleteSource(sourceId: number) {
   return data;
 }
 
-export async function getMessages(conversationId: number) {
-  const res = await fetchWithAuth(
-    `${API_URL}/chat/get-messages/${conversationId}`,
-    {
-      method: "GET",
-      headers: { "Content-Type": "application/json" },
-    },
-  );
+export async function getDebates() {
+  const res = await fetchWithAuth(`${API_URL}/debates/list-debates`, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+  });
 
   if (!res.ok) {
     const errorData = await res.json().catch(() => null);
-    throw new Error(errorData?.message || "Failed to get messages");
+    throw new Error(errorData?.message || "Failed to get debates");
   }
 
   const data = await res.json();
   return data;
 }
 
-export async function sendMessage(
-  conversationId: number,
-  messageData: MessageRequest,
-) {
-  console.log("Sending message:", { conversationId, messageData });
-  const res = await fetchWithAuth(
-    `${API_URL}/chat/send-message/${conversationId}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(messageData),
-    },
-  );
+export async function getDebateById(debateId: string) {
+  const res = await fetchWithAuth(`${API_URL}/debate/${debateId}`, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+  });
 
   if (!res.ok) {
     const errorData = await res.json().catch(() => null);
-    throw new Error(
-      errorData?.message || "Failed to send message to the assistant",
-    );
+    throw new Error(errorData?.message || "Failed to get debate");
   }
-  return await res.json();
+
+  const data = await res.json();
+  return data;
 }
