@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import InputSearch from "@/components/shadcn-studio/input/InputSearch";
 import MultipleSelector, { type Option } from "@/components/ui/multi-select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useDebateStore } from "../store/debateStore";
 import {
   AudioPlayer,
   AudioPlayerElement,
@@ -19,32 +20,10 @@ import {
   AudioPlayerVolumeRange,
 } from "@/components/ai-elements/audio-player";
 
-interface Speaker {
-  speaker_id: string;
-  name: string;
-  personality: string;
-  avatar_url: string;
-  voice_url: string;
-  affinities_active: boolean;
-  created_at: string;
-  updated_at: string;
-  users_id: string;
-}
-
-interface Debate {
-  debate_id: string;
-  user_id: string;
-  title: string;
-  web_content: string;
-  status: "COMPLETED" | "PENDING" | "IN_PROGRESS";
-  audio_url: string;
-  speakers: Speaker[];
-  created_at: string;
-}
-
 export default function Debates() {
-  const [debates, setDebates] = useState<Debate[]>([]);
   const [loading, setLoading] = useState(true);
+  const debates = useDebateStore((s) => s.debates);
+  const getDebates = useDebateStore((s) => s.getDebates);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [selectedSpeakers, setSelectedSpeakers] = useState<Option[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -154,32 +133,17 @@ export default function Debates() {
 
   useEffect(() => {
     let mounted = true;
-    async function load() {
+    (async () => {
       setLoading(true);
       try {
-        const { getDebates } = await import("../services/debateRoutes");
-        const data = await getDebates();
-        if (!mounted) return;
-        setDebates(
-          (data || []).map((d: any) => ({
-            debate_id: d.debate_id,
-            user_id: d.user_id,
-            title: d.title,
-            web_content: d.web_content,
-            status: d.status,
-            audio_url: d.audio_url ?? "",
-            speakers: d.speakers ?? [],
-            created_at: d.created_at,
-          })),
-        );
+        await getDebates();
       } catch (err) {
         console.error("Failed to load debates:", err);
       } finally {
         if (mounted) setLoading(false);
       }
-    }
+    })();
 
-    load();
     return () => {
       mounted = false;
     };
