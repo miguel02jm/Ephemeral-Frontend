@@ -103,3 +103,24 @@ export const useSourceStore = create<SourceState>()(
     },
   ),
 );
+
+(async () => {
+  try {
+    const { useAuthStore } = await import("../../auth/store/authStore");
+
+    useAuthStore.subscribe((state) => {
+      if (state.isAuthenticated) {
+        useSourceStore
+          .getState()
+          .getSources()
+          .catch((err) =>
+            console.error("❌ Failed to refresh sources after auth:", err),
+          );
+      } else {
+        useSourceStore.getState().clearSources();
+      }
+    });
+  } catch (err) {
+    console.error("❌ Failed to register sourceStore auth subscription:", err);
+  }
+})();

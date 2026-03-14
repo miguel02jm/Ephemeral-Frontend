@@ -110,3 +110,24 @@ export const useSpeakerStore = create<SpeakerState>()(
     },
   ),
 );
+
+(async () => {
+  try {
+    const { useAuthStore } = await import("../../auth/store/authStore");
+
+    useAuthStore.subscribe((state) => {
+      if (state.isAuthenticated) {
+        useSpeakerStore
+          .getState()
+          .getSpeakers()
+          .catch((err) =>
+            console.error("❌ Failed to refresh speakers after auth:", err),
+          );
+      } else {
+        useSpeakerStore.getState().clearSpeakers();
+      }
+    });
+  } catch (err) {
+    console.error("❌ Failed to register speakerStore auth subscription:", err);
+  }
+})();
