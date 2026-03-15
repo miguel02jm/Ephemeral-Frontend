@@ -12,6 +12,8 @@ import {
   AudioPlayerMuteButton,
 } from "@/components/ai-elements/audio-player";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import { useTranslation } from "react-i18next";
+import { useAuthStore } from "@/features/auth/store/authStore";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import EpherSourcesPanel from "../components/EpherSourcesPanel";
 import { useSpeakerStore } from "../store/speakerStore";
@@ -25,6 +27,8 @@ import SpeakerCarousel from "../components/SpeakerCarousel";
 export default function EphersLab() {
   const { speakers, getSpeakers } = useSpeakerStore();
   const { sources, getSources } = useSourceStore();
+  const { t } = useTranslation();
+  const { isAuthenticated } = useAuthStore();
   const [selectedSpeakerId, setSelectedSpeakerId] = useState<string | null>(
     null,
   );
@@ -76,10 +80,22 @@ export default function EphersLab() {
   const selectedChar =
     speakers.find((s) => s.speaker_id === selectedSpeakerId) ?? speakers[0];
 
+  if (!isAuthenticated) {
+    return (
+      <div className="w-full h-full bg-background flex items-center justify-center">
+        <p className="font-heading text-muted-foreground text-4xl uppercase">
+          {t("speaker.no_speakers_found")}
+        </p>
+      </div>
+    );
+  }
+
   if (!selectedChar) {
     return (
       <div className="w-full h-full bg-[#0a0f18] text-white flex items-center justify-center">
-        <p className="text-muted-foreground text-sm">No speakers found.</p>
+        <p className="font-heading text-muted-foreground text-4xl uppercase">
+          {t("speaker.no_speakers_found")}
+        </p>
       </div>
     );
   }

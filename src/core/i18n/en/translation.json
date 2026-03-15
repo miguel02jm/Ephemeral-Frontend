@@ -99,7 +99,8 @@
     "is_shared": "Share with all Ephers",
     "shared": "Shared",
     "uploading": "Uploading...",
-    "confirm_source": "Add document"
+    "confirm_source": "Add document",
+    "no_speakers_found": "No Ephers found. You must be authenticated first to see your Ephers or create a new one."
   },
 
   "source": {
@@ -112,35 +113,6 @@
   },
 
   "debates": {
-    
-  },
-
-   "popular": "Popular",
-   "discover": "Discover",
-   "friends": "friends",
-   "comments": "comments",
-   "generate_podcast": "Generate Podcast",
-
-   "debate": "debate",
-   "chat_initial_greeting": "Hello again, ¿How are you?",
-   "chat_initial_description": "Send me a news item or topic of interest to start a discussion among your Ephers",
-
-   "delete_conversation": "Delete conversation",
-   "conversations_initial_description": "Start a new conversation with your Ephers",
-   "sources_initial_description": "Select a source of information to enrich your Ephers' knowledge",
-   
-   "add_conversation": "Create Conversation",
-   "add_text": "Add Text",
-   "enter_text_placeholder": "Write or paste your text content here...",
-   "add_youtube": "Add YouTube Video",
-   "add_document": "Add Document",
-   "add_image": "Add Image",
-   "click_to_upload": "Click to upload",
-   "epher_selected": "Epher selected",
-   "general_mode": "General Mode",
-   "conversations": "Conversations",
-    "assign_to": "Assign to",
-    "select_at_least_one": "Select at least one Epher or general mode",
-    "processing": "Processing...",
-    "add": "Add"
+    "no_debates_found": "No Debates found. You must be authenticated first to see your Debates or create a new one."
+  }
 }

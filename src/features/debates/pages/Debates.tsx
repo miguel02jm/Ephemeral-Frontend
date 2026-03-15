@@ -6,6 +6,8 @@ import InputSearch from "@/components/shadcn-studio/input/InputSearch";
 import MultipleSelector, { type Option } from "@/components/ui/multi-select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDebateStore } from "../store/debateStore";
+import { useTranslation } from "react-i18next";
+import { useAuthStore } from "@/features/auth/store/authStore";
 import {
   AudioPlayer,
   AudioPlayerElement,
@@ -24,6 +26,9 @@ export default function Debates() {
   const [loading, setLoading] = useState(true);
   const debates = useDebateStore((s) => s.debates);
   const getDebates = useDebateStore((s) => s.getDebates);
+  const { t } = useTranslation();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [selectedSpeakers, setSelectedSpeakers] = useState<Option[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -82,7 +87,7 @@ export default function Debates() {
   };
 
   const activeDebate = filteredDebates[activeIndex] ?? filteredDebates[0];
-  const activeCover = activeDebate?.speakers[0]?.avatar_url ?? "";
+  const activeCover = activeDebate?.speakers[0]?.avatar_url ?? undefined;
   const activeSpeakerNames =
     activeDebate?.speakers.map((s) => s.name).join(" & ") ?? "";
 
@@ -148,6 +153,16 @@ export default function Debates() {
       mounted = false;
     };
   }, []);
+
+  if (!isAuthenticated) {
+    return (
+      <div className="w-full h-full bg-background flex items-center justify-center">
+        <p className="font-heading text-muted-foreground text-4xl uppercase">
+          {t("debates.no_debates_found")}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full h-full overflow-hidden font-sans select-none flex flex-col items-center justify-center bg-background">
@@ -217,8 +232,15 @@ export default function Debates() {
                       className="size-16 ring-2 ring-white/20"
                     >
                       <AvatarImage
-                        src={speaker.avatar_url}
+                        src={speaker.avatar_url ?? undefined}
                         alt={speaker.name}
+                        onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                          try {
+                            e.currentTarget.src = undefined as unknown as string;
+                          } catch (err) {
+                            /* ignore */
+                          }
+                        }}
                       />
                       <AvatarFallback>{speaker.name.charAt(0)}</AvatarFallback>
                     </Avatar>
@@ -258,7 +280,7 @@ export default function Debates() {
       <div className="relative z-20 w-[90%] max-w-6xl bg-card border border-border rounded-[2.5rem] shadow-[0_8px_32px_rgba(0,0,0,0.1)] px-8 py-4">
         <div className="flex items-center gap-4 mb-3">
           <img
-            src={activeCover}
+            src={activeCover ?? undefined}
             alt="Thumbnail"
             className="w-10 h-10 rounded-xl object-cover shadow-md"
           />
@@ -294,19 +316,25 @@ export default function Debates() {
           </div>
         </div>
 
-        <AudioPlayer key={activeDebate?.debate_id} className="w-full">
-          <AudioPlayerElement src={activeDebate?.audio_url ?? ""} />
-          <AudioPlayerControlBar>
-            <AudioPlayerPlayButton />
-            <AudioPlayerSeekBackwardButton />
-            <AudioPlayerSeekForwardButton />
-            <AudioPlayerTimeDisplay />
-            <AudioPlayerTimeRange />
-            <AudioPlayerDurationDisplay />
-            <AudioPlayerMuteButton />
-            <AudioPlayerVolumeRange />
-          </AudioPlayerControlBar>
-        </AudioPlayer>
+        {activeDebate?.audio_url ? (
+          <AudioPlayer key={activeDebate.debate_id} className="w-full">
+            <AudioPlayerElement src={activeDebate.audio_url} />
+            <AudioPlayerControlBar>
+              <AudioPlayerPlayButton />
+              <AudioPlayerSeekBackwardButton />
+              <AudioPlayerSeekForwardButton />
+              <AudioPlayerTimeDisplay />
+              <AudioPlayerTimeRange />
+              <AudioPlayerDurationDisplay />
+              <AudioPlayerMuteButton />
+              <AudioPlayerVolumeRange />
+            </AudioPlayerControlBar>
+          </AudioPlayer>
+        ) : (
+          <div className="w-full py-8 text-center text-sm text-muted-foreground">
+            {t("debates.no_audio_available", "No audio available")}
+          </div>
+        )}
       </div>
     </div>
   );
