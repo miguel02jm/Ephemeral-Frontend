@@ -122,15 +122,30 @@ export const useAuthStore = create<AuthState>()(
 
       verifyAccount: async (registerAccountRequest: RegisterAccountRequest) => {
         try {
+          console.log(
+            "[authStore] verifyAccount request:",
+            registerAccountRequest,
+          );
           const token = await authApi.registerAccount(registerAccountRequest);
-          set({ accessToken: token });
+          console.log("[authStore] registerAccount token:", token);
 
-          const profile = await userApi.getProfile();
-          useUserStore.getState().setUser(profile);
-          set({ isAuthenticated: true });
+          set({ accessToken: token, isAuthenticated: true });
+
+          (async () => {
+            try {
+              const profile = await userApi.getProfile();
+              useUserStore.getState().setUser(profile);
+            } catch (profileErr) {
+              console.warn(
+                "[authStore] failed to load profile after verifyAccount:",
+                profileErr,
+              );
+            }
+          })();
 
           return { success: true };
         } catch (err: any) {
+          console.error("[authStore] verifyAccount failed:", err);
           return {
             success: false,
             error: err.message || "OTP verification failed",
