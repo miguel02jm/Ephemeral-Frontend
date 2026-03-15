@@ -100,7 +100,14 @@
     "shared": "Shared",
     "uploading": "Uploading...",
     "confirm_source": "Add document",
-    "no_speakers_found": "No Ephers found. You must be authenticated first to see your Ephers or create a new one."
+    "no_speakers_found": "No Ephers found. You must be authenticated first to see your Ephers or create a new one.",
+    "no_speakers_yet": "You don't have any Ephers yet. Create your first Epher to get started.",
+    "no_speakers_yet_sub": "Create your first Epher to start generating voices and content.",
+    "guest_heading": "Welcome to Ephers Lab",
+    "guest_subtext": "Sign in to create and manage your Ephers.",
+    "no_preview": "No audio preview available for this Epher.",
+    "edit": "Edit",
+    "delete": "Delete"
   },
 
   "source": {

@@ -25,14 +25,15 @@ import type { ModalView } from "../types/ModalView";
 import SpeakerCarousel from "../components/SpeakerCarousel";
 
 export default function EphersLab() {
-  const { speakers, getSpeakers } = useSpeakerStore();
-  const { sources, getSources } = useSourceStore();
   const { t } = useTranslation();
   const { isAuthenticated } = useAuthStore();
+
+  const { speakers, getSpeakers } = useSpeakerStore();
+  const { sources, getSources } = useSourceStore();
+
   const [selectedSpeakerId, setSelectedSpeakerId] = useState<string | null>(
     null,
   );
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalView, setModalView] = useState<ModalView | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<(typeof speakers)[0] | null>(
@@ -42,60 +43,95 @@ export default function EphersLab() {
     (typeof speakers)[0] | null
   >(null);
 
+  useEffect(() => {
+    getSpeakers();
+    getSources();
+  }, [getSpeakers, getSources]);
+
+  useEffect(() => {
+    if (speakers.length === 0) {
+      setSelectedSpeakerId(null);
+      return;
+    }
+    const hasSelected = speakers.some(
+      (s) => s.speaker_id === selectedSpeakerId,
+    );
+    if (!hasSelected) setSelectedSpeakerId(speakers[0].speaker_id);
+  }, [speakers, selectedSpeakerId]);
+
+  const selected =
+    speakers.find((s) => s.speaker_id === selectedSpeakerId) ??
+    (speakers.length > 0 ? speakers[0] : undefined);
+
   const openCreate = () => {
     setModalView({ type: "create" });
     setIsModalOpen(true);
   };
 
   const openEdit = () => {
-    if (!selectedChar) return;
-    setModalView({ type: "edit", speaker: selectedChar });
+    if (!selected) return;
+    setModalView({ type: "edit", speaker: selected });
     setIsModalOpen(true);
   };
 
   const openDelete = () => {
-    if (!selectedChar) return;
-    setDeleteTarget(selectedChar);
+    if (!selected) return;
+    setDeleteTarget(selected);
   };
 
   const closeModal = () => setIsModalOpen(false);
   const closeDelete = () => setDeleteTarget(null);
 
   const openAddSource = () => {
-    if (!selectedChar) return;
-    setAddSourceTarget(selectedChar);
+    if (!selected) return;
+    setAddSourceTarget(selected);
   };
-
-  useEffect(() => {
-    getSpeakers();
-    getSources();
-  }, []);
-
-  useEffect(() => {
-    if (speakers.length > 0 && selectedSpeakerId === null) {
-      setSelectedSpeakerId(speakers[0].speaker_id);
-    }
-  }, [speakers]);
-
-  const selectedChar =
-    speakers.find((s) => s.speaker_id === selectedSpeakerId) ?? speakers[0];
 
   if (!isAuthenticated) {
     return (
       <div className="w-full h-full bg-background flex items-center justify-center">
-        <p className="font-heading text-muted-foreground text-4xl uppercase">
-          {t("speaker.no_speakers_found")}
-        </p>
+        <div className="text-center">
+          <h2 className="font-heading text-4xl text-muted-foreground mb-2">
+            {t("speaker.guest_heading", "Welcome to Ephers Lab")}
+          </h2>
+          <p className="text-base text-muted-foreground max-w-xl mx-auto">
+            {t(
+              "speaker.guest_subtext",
+              "Inicia sesión para crear y gestionar tus Ephers.",
+            )}
+          </p>
+        </div>
       </div>
     );
   }
 
-  if (!selectedChar) {
+  if (isAuthenticated && speakers.length === 0) {
     return (
-      <div className="w-full h-full bg-[#0a0f18] text-white flex items-center justify-center">
-        <p className="font-heading text-muted-foreground text-4xl uppercase">
-          {t("speaker.no_speakers_found")}
-        </p>
+      <div className="w-full h-full bg-background flex items-center justify-center">
+        <div className="flex flex-col items-center gap-6">
+          <h2 className="font-heading text-4xl text-muted-foreground uppercase">
+            {t("speaker.no_speakers_yet")}
+          </h2>
+          <p className="text-muted-foreground max-w-lg text-center">
+            {t(
+              "speaker.no_speakers_yet_sub",
+              "Crea tu primer Epher para empezar a generar voces y contenidos.",
+            )}
+          </p>
+
+          <ButtonRippleEffect
+            icon={<Plus className="w-4 h-4" />}
+            text={t("speaker.create_epher")}
+            variant="default"
+            size="sm"
+            onClick={openCreate}
+          />
+        </div>
+        <EpherModal
+          isOpen={isModalOpen}
+          view={modalView}
+          closeModal={closeModal}
+        />
       </div>
     );
   }
@@ -104,8 +140,8 @@ export default function EphersLab() {
     <div className="relative w-full h-full bg-[#0a0f18] text-white overflow-hidden font-sans select-none flex flex-col justify-between">
       <div className="absolute inset-0 z-0">
         <img
-          src={selectedChar.avatar_url ?? undefined}
-          alt={selectedChar.name}
+          src={selected?.avatar_url ?? undefined}
+          alt={selected?.name ?? ""}
           className="w-full h-full object-cover object-center opacity-40 transition-opacity duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f18] via-transparent to-[#0a0f18] opacity-90" />
@@ -116,31 +152,37 @@ export default function EphersLab() {
         <div className="flex justify-between items-start w-full max-w-[1600px] mx-auto">
           <div className="w-[400px] flex flex-col">
             <h1 className="text-9xl leading-none font-heading uppercase text-foreground">
-              {selectedChar.name}
+              {selected?.name}
             </h1>
 
             <p className="text-base text-muted-foreground leading-relaxed mb-6 pr-4">
-              {selectedChar.personality}
+              {selected?.personality}
             </p>
 
             <div className="mb-6">
-              <AudioPlayer>
-                <AudioPlayerElement src={selectedChar.voice_url ?? ""} />
-                <AudioPlayerControlBar>
-                  <AudioPlayerSeekBackwardButton />
-                  <AudioPlayerPlayButton />
-                  <AudioPlayerSeekForwardButton />
-                  <AudioPlayerTimeDisplay />
-                  <AudioPlayerTimeRange />
-                  <AudioPlayerDurationDisplay />
-                  <AudioPlayerMuteButton />
-                </AudioPlayerControlBar>
-              </AudioPlayer>
+              {selected?.voice_url ? (
+                <AudioPlayer>
+                  <AudioPlayerElement src={selected.voice_url} />
+                  <AudioPlayerControlBar>
+                    <AudioPlayerSeekBackwardButton />
+                    <AudioPlayerPlayButton />
+                    <AudioPlayerSeekForwardButton />
+                    <AudioPlayerTimeDisplay />
+                    <AudioPlayerTimeRange />
+                    <AudioPlayerDurationDisplay />
+                    <AudioPlayerMuteButton />
+                  </AudioPlayerControlBar>
+                </AudioPlayer>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  {t("speaker.no_preview")}
+                </p>
+              )}
             </div>
           </div>
 
           <EpherSourcesPanel
-            speakerId={selectedChar.speaker_id}
+            speakerId={selected!.speaker_id}
             sources={sources}
             onAddSource={openAddSource}
           />
@@ -150,21 +192,21 @@ export default function EphersLab() {
       <div className="relative z-20 flex justify-center gap-3 px-8 pb-3">
         <ButtonRippleEffect
           icon={<Plus className="w-4 h-4" />}
-          text="New Epher"
+          text={t("speaker.create_epher")}
           variant="default"
           size="sm"
           onClick={openCreate}
         />
         <ButtonRippleEffect
           icon={<Pencil className="w-4 h-4" />}
-          text="Edit"
+          text={t("speaker.edit")}
           variant="outline"
           size="sm"
           onClick={openEdit}
         />
         <ButtonRippleEffect
           icon={<Trash2 className="w-4 h-4" />}
-          text="Delete"
+          text={t("speaker.delete")}
           variant="destructive"
           size="sm"
           onClick={openDelete}
