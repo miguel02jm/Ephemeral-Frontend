@@ -14,6 +14,7 @@ export async function createAccount(
   const res = await fetch(`${API_URL}/auth/create-account`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    credentials: "include",
     body: JSON.stringify({
       email: createAccountRequest.email,
       username: createAccountRequest.username,
@@ -95,6 +96,7 @@ export async function request_otp(email: string) {
   const res = await fetch(`${API_URL}/auth/request-otp`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    credentials: "include",
     body: JSON.stringify({ email }),
   });
 
