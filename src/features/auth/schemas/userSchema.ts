@@ -1,21 +1,26 @@
-import * as yup from "yup";
+import { z } from "zod";
 
-export const editProfileSchema = yup.object({
-  email: yup
+export const editProfileSchema = z.object({
+  email: z.string().min(1, "Email is required").email("Invalid Email format"),
+  username: z
     .string()
-    .required("Email is required")
-    .email("Invalid Email format"),
-  username: yup
-    .string()
-    .required("Username is required")
+    .min(1, "Username is required")
     .min(3, "At least 3 characters"),
-  password: yup
+  password: z
     .string()
+    .trim()
     .optional()
-    .nullable()
-    .transform((v) => (v === "" ? null : v))
-    .min(6, "At least 6 characters"),
-  description: yup.string().max(250, "You exceeded the 250 characters"),
+    .transform((value) => (value && value.length > 0 ? value : null))
+    .refine(
+      (value) => value === null || value.length >= 8,
+      "At least 8 characters",
+    ),
+  description: z
+    .string()
+    .max(250, "You exceeded the 250 characters")
+    .optional()
+    .default(""),
 });
 
-export type EditProfileFormValues = yup.InferType<typeof editProfileSchema>;
+export type EditProfileFormInput = z.input<typeof editProfileSchema>;
+export type EditProfileFormValues = z.output<typeof editProfileSchema>;

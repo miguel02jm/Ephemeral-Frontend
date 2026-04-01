@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { Mail, UserIcon } from "lucide-react";
 
 import { useAuthStore } from "@/features/auth/store/authStore";
-import { redirectToGoogleLogin } from "@/features/auth/services/AuthRoutes";
+import { redirectToGoogleLogin } from "@/features/auth/client/authApi";
+import { useCreateAccountMutation } from "@/features/auth/api/index";
 import {
   registerSchema,
   type RegisterFormValues,
@@ -25,25 +26,28 @@ export default function RegisterForm({
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const { createAccount, setEmail } = useAuthStore();
+  const setEmail = useAuthStore((state) => state.setEmail);
+  const createAccountMutation = useCreateAccountMutation();
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
-    resolver: yupResolver(registerSchema),
+    resolver: zodResolver(registerSchema),
   });
 
   const onSubmit = async (data: RegisterFormValues) => {
     setServerError(null);
-    const result = await createAccount(data);
 
-    if (result.success) {
+    try {
+      await createAccountMutation.mutateAsync(data);
       setEmail(data.email);
       switchView("otp");
-    } else {
-      setServerError(result.error || "Register failed");
+    } catch (error) {
+      setServerError(
+        error instanceof Error ? error.message : "Register failed",
+      );
     }
   };
 

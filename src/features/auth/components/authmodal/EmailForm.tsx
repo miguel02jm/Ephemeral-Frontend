@@ -1,17 +1,18 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { Mail } from "lucide-react";
 
 import { useAuthStore } from "../../store/authStore";
+import { useRequestPasswordResetOtpMutation } from "@/features/auth/api/index";
 import ErrorMessage from "@/components/ErrorMessage";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import {
   resetPasswordEmailSchema,
-  type resetPasswordEmailFormValues,
+  type ResetPasswordEmailFormValues,
 } from "../../schemas/authSchema";
 import type { BaseAuthFormProps } from "../../types/auth";
 
@@ -19,26 +20,29 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const { sendOtpCode, setEmail } = useAuthStore();
+  const setEmail = useAuthStore((state) => state.setEmail);
+  const requestOtpMutation = useRequestPasswordResetOtpMutation();
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<resetPasswordEmailFormValues>({
-    resolver: yupResolver(resetPasswordEmailSchema),
+  } = useForm<ResetPasswordEmailFormValues>({
+    resolver: zodResolver(resetPasswordEmailSchema),
   });
 
-  const onSubmit = async (data: resetPasswordEmailFormValues) => {
+  const onSubmit = async (data: ResetPasswordEmailFormValues) => {
     setServerError(null);
-    const result = await sendOtpCode(data.email);
 
-    if (result.success) {
+    try {
+      await requestOtpMutation.mutateAsync(data.email);
       setEmail(data.email);
       setMode?.("resetPassword");
       switchView("otp");
-    } else {
-      setServerError(result.error || "Failed to send reset code");
+    } catch (error) {
+      setServerError(
+        error instanceof Error ? error.message : "Failed to send reset code",
+      );
     }
   };
 

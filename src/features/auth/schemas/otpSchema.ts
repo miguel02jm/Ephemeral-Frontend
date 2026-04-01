@@ -1,11 +1,11 @@
-import * as yup from "yup";
+import { z } from "zod";
 
-export const otpSchema = yup.object({
-  otp_code: yup
+export const otpSchema = z.object({
+  otp_code: z
     .string()
-    .required("OTP is required")
+    .min(1, "OTP is required")
     .length(6, "OTP must be 6 characters")
-    .matches(/^[0-9]+$/, "OTP must contain only digits"),
+    .regex(/^[0-9]+$/, "OTP must contain only digits"),
 });
 
-export type OtpFormValues = yup.InferType<typeof otpSchema>;
+export type OtpFormValues = z.infer<typeof otpSchema>;

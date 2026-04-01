@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { UserIcon } from "lucide-react";
 
-import { useAuthStore } from "@/features/auth/store/authStore";
-import { redirectToGoogleLogin } from "@/features/auth/services/AuthRoutes";
+import { redirectToGoogleLogin } from "@/features/auth/client/authApi";
+import { useLoginMutation } from "@/features/auth/api/index";
 import {
   loginSchema,
   type LoginFormValues,
@@ -27,27 +27,27 @@ export default function LoginForm({
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const login = useAuthStore((state) => state.login);
+  const loginMutation = useLoginMutation();
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
-    resolver: yupResolver(loginSchema),
+    resolver: zodResolver(loginSchema),
   });
 
   const onSubmit = async (data: LoginFormValues) => {
     setServerError(null);
-    const result = await login(data);
 
-    if (result.success) {
+    try {
+      await loginMutation.mutateAsync(data);
       if (onLoginSuccess) {
         await onLoginSuccess();
       }
       closeModal();
-    } else {
-      setServerError(result.error || "Login failed");
+    } catch (error) {
+      setServerError(error instanceof Error ? error.message : "Login failed");
     }
   };
 

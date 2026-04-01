@@ -1,5 +1,5 @@
-import { useUserStore } from "../features/auth/store/userStore";
 import clsx from "clsx";
+import { useCurrentUserQuery } from "@/features/auth/api/index";
 
 interface ProfilePictureProps {
   containerClassName?: string;
@@ -10,7 +10,7 @@ export default function ProfilePicture({
   containerClassName,
   imgClassName,
 }: ProfilePictureProps) {
-  const user = useUserStore((state) => state.user);
+  const { data: user } = useCurrentUserQuery();
   const firstLetterUsername = user?.username.charAt(0) || "?";
   const placeholderUrl = `https://placehold.co/150x150/1a1a1a/ffffff?text=${firstLetterUsername.toUpperCase()}`;
 

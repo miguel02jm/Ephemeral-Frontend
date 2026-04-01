@@ -3,7 +3,7 @@ import { DialogTitle, DialogDescription } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
-import { useUserStore } from "@/features/auth/store/userStore";
+import { useDeleteAccountMutation } from "@/features/auth/api/index";
 import ErrorMessage from "@/components/ErrorMessage";
 
 interface DeleteAccountFormProps {
@@ -16,16 +16,11 @@ export default function DeleteAccountForm({
   const [error, setError] = useState<string | null>(null);
 
   const { t } = useTranslation();
-
-  const deleteAccount = useUserStore((state) => state.deleteAccount);
+  const deleteAccountMutation = useDeleteAccountMutation();
 
   const onSubmit = async () => {
     try {
-      const result = await deleteAccount();
-      if (!result.success) {
-        setError(result.error || "We couldn't delete your account. Try again");
-        return;
-      }
+      await deleteAccountMutation.mutateAsync();
       closeModal();
     } catch (err: any) {
       setError(err.message || "We couldn't delete your account. Try again");

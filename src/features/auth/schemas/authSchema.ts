@@ -1,55 +1,45 @@
-import * as yup from "yup";
+import { z } from "zod";
 
-export const registerSchema = yup
-  .object({
-    email: yup
-      .string()
-      .required("Email is required")
-      .email("Invalid Email format"),
-    username: yup
-      .string()
-      .required("Username is required")
-      .min(3, "At least 3 characters"),
-    password: yup
-      .string()
-      .required("Password is required")
-      .min(6, "At least 6 characters"),
-  })
-  .required();
-
-export type RegisterFormValues = yup.InferType<typeof registerSchema>;
-
-export const loginSchema = yup
-  .object({
-    username: yup
-      .string()
-      .required("Username is required")
-      .min(3, "At least 3 characters"),
-    password: yup
-      .string()
-      .required("Password is required")
-      .min(6, "At least 6 characters"),
-  })
-  .required();
-
-export type LoginFormValues = yup.InferType<typeof loginSchema>;
-
-export const resetPasswordEmailSchema = yup.object({
-  email: yup
+export const registerSchema = z.object({
+  email: z.string().min(1, "Email is required").email("Invalid Email format"),
+  username: z
     .string()
-    .required("Email is required")
-    .email("Invalid Email format"),
+    .min(1, "Username is required")
+    .min(3, "At least 3 characters"),
+  password: z
+    .string()
+    .min(1, "Password is required")
+    .min(8, "At least 8 characters"),
 });
 
-export type resetPasswordEmailFormValues = yup.InferType<
+export type RegisterFormValues = z.infer<typeof registerSchema>;
+
+export const loginSchema = z.object({
+  username: z
+    .string()
+    .min(1, "Username is required")
+    .min(3, "At least 3 characters"),
+  password: z
+    .string()
+    .min(1, "Password is required")
+    .min(8, "At least 8 characters"),
+});
+
+export type LoginFormValues = z.infer<typeof loginSchema>;
+
+export const resetPasswordEmailSchema = z.object({
+  email: z.string().min(1, "Email is required").email("Invalid Email format"),
+});
+
+export type ResetPasswordEmailFormValues = z.infer<
   typeof resetPasswordEmailSchema
 >;
 
-export const resetPasswordSchema = yup.object({
-  password: yup
+export const resetPasswordSchema = z.object({
+  password: z
     .string()
-    .required("Password is required")
-    .min(6, "At least 6 characters"),
+    .min(1, "Password is required")
+    .min(8, "At least 8 characters"),
 });
 
-export type ResetPasswordFormValues = yup.InferType<typeof resetPasswordSchema>;
+export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;

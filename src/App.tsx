@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
-import { AuthInitializer } from "./components/AuthInitializer";
+import { AuthInitializer } from "@/features/auth/components/AuthInitializer";
 import { AppSidebar } from "./components/AppSidebar";
 import {
   SidebarProvider,

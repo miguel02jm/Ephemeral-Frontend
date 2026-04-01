@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 
 import { useAuthStore } from "@/features/auth/store/authStore";
+import { useResetPasswordMutation } from "@/features/auth/api/index";
 import type { ResetPasswordFormValues } from "@/features/auth/schemas/authSchema";
 import { resetPasswordSchema } from "@/features/auth/schemas/authSchema";
 import ErrorMessage from "@/components/ErrorMessage";
@@ -19,26 +20,34 @@ export default function ResetPasswordForm({
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const resetPassword = useAuthStore((state) => state.resetPassword);
   const email = useAuthStore((state) => state.email);
+  const resetOtpCode = useAuthStore((state) => state.resetOtpCode);
+  const setResetOtpCode = useAuthStore((state) => state.setResetOtpCode);
+  const resetPasswordMutation = useResetPasswordMutation();
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ResetPasswordFormValues>({
-    resolver: yupResolver(resetPasswordSchema),
+    resolver: zodResolver(resetPasswordSchema),
   });
 
   const onSubmit = async (data: ResetPasswordFormValues) => {
     setServerError(null);
 
-    const result = await resetPassword({ email, new_password: data.password });
-
-    if (result.success) {
+    try {
+      await resetPasswordMutation.mutateAsync({
+        email,
+        otp_code: resetOtpCode,
+        new_password: data.password,
+      });
+      setResetOtpCode("");
       closeModal();
-    } else {
-      setServerError(result.error || "Failed to reset password");
+    } catch (error) {
+      setServerError(
+        error instanceof Error ? error.message : "Failed to reset password",
+      );
     }
   };
 

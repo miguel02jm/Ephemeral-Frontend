@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 
 import { useAuthStore } from "@/features/auth/store/authStore";
+import { useRegisterAccountMutation } from "@/features/auth/api/index";
 import {
   otpSchema,
   type OtpFormValues,
@@ -23,39 +24,40 @@ export default function OtpVerificationForm({
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const { verifyAccount, verifyResetOtp } = useAuthStore();
+  const registerAccountMutation = useRegisterAccountMutation();
+  const setResetOtpCode = useAuthStore((state) => state.setResetOtpCode);
 
   const {
     handleSubmit,
     control,
     formState: { errors, isSubmitting },
   } = useForm<OtpFormValues>({
-    resolver: yupResolver(otpSchema),
+    resolver: zodResolver(otpSchema),
   });
 
   const onSubmit = async (data: OtpFormValues) => {
     setServerError(null);
-    // Siempre obtener el email directamente del store
     const currentEmail = useAuthStore.getState().email;
-    const result =
-      mode === "verificationAccount"
-        ? await verifyAccount({ email: currentEmail, otp_code: data.otp_code })
-        : await verifyResetOtp({
-            email: currentEmail,
-            otp_code: data.otp_code,
-          });
 
-    if (result.success) {
+    try {
       if (mode === "verificationAccount") {
+        await registerAccountMutation.mutateAsync({
+          email: currentEmail,
+          otp_code: data.otp_code,
+        });
+
         if (onLoginSuccess) {
           await onLoginSuccess();
         }
         closeModal();
       } else {
+        setResetOtpCode(data.otp_code);
         switchView("resetPassword");
       }
-    } else {
-      setServerError(result.error || "Error verifying OTP code");
+    } catch (error) {
+      setServerError(
+        error instanceof Error ? error.message : "Error verifying OTP code",
+      );
     }
   };
 

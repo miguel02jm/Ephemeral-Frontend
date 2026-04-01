@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import type { Resolver } from "react-hook-form";
 import { Camera, Trash2, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
@@ -11,7 +11,13 @@ import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEf
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
 import { useUserStore } from "@/features/auth/store/userStore";
 import {
+  useCurrentUserQuery,
+  useEditProfileMutation,
+  usePresignedUploadUrlMutation,
+} from "@/features/auth/api/index";
+import {
   editProfileSchema,
+  type EditProfileFormInput,
   type EditProfileFormValues,
 } from "@/features/auth/schemas/userSchema";
 import UserModal from "@/features/auth/components/usermodal/UserModal";
@@ -20,7 +26,7 @@ const ProfileSettings: React.FC = () => {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const user = useUserStore((state) => state.user);
+  const { data: user } = useCurrentUserQuery();
   const pendingProfileImagePreviewUrl = useUserStore(
     (state) => state.pendingProfileImagePreviewUrl,
   );
@@ -36,10 +42,8 @@ const ProfileSettings: React.FC = () => {
   const clearPendingProfileImage = useUserStore(
     (state) => state.clearPendingProfileImage,
   );
-  const getPresignedUploadUrl = useUserStore(
-    (state) => state.getPresignedUploadUrl,
-  );
-  const editProfile = useUserStore((state) => state.editProfile);
+  const presignedUploadUrlMutation = usePresignedUploadUrlMutation();
+  const editProfileMutation = useEditProfileMutation();
 
   const firstLetter = user?.username?.charAt(0)?.toUpperCase() ?? "?";
   const placeholderUrl = `https://placehold.co/150x150/1a1a1a/ffffff?text=${firstLetter}`;
@@ -60,10 +64,8 @@ const ProfileSettings: React.FC = () => {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<EditProfileFormValues>({
-    resolver: yupResolver(
-      editProfileSchema,
-    ) as unknown as Resolver<EditProfileFormValues>,
+  } = useForm<EditProfileFormInput, unknown, EditProfileFormValues>({
+    resolver: zodResolver(editProfileSchema),
     defaultValues: {
       username: user?.username ?? "",
       email: user?.email ?? "",
@@ -101,36 +103,25 @@ const ProfileSettings: React.FC = () => {
         useUserStore.getState().pendingProfileImageFile
       ) {
         const file = useUserStore.getState().pendingProfileImageFile!;
-        const { presigned_url, file_key } = await getPresignedUploadUrl(
-          file.type,
-        );
+        const { presigned_url, file_key } =
+          await presignedUploadUrlMutation.mutateAsync(file.type);
 
-        const uploadRes = await fetch(presigned_url, {
-          method: "PUT",
-          body: file,
+        await axios.put(presigned_url, file, {
           headers: { "Content-Type": file.type },
         });
-
-        if (!uploadRes.ok) {
-          throw new Error("Failed to upload profile image");
-        }
 
         profileImageKey = file_key;
       } else if (pendingProfileImageAction === "delete") {
         profileImageKey = null;
       }
 
-      const result = await editProfile({
+      await editProfileMutation.mutateAsync({
         username: data.username,
         email: data.email,
         password: data.password ?? null,
         description: data.description ?? "",
         file_key: profileImageKey,
       });
-
-      if (!result.success) {
-        setSaveError(result.error ?? "Failed to save changes");
-      }
     } catch (err: any) {
       setSaveError(err.message ?? "Failed to save changes");
     } finally {

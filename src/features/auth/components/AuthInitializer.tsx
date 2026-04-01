@@ -1,12 +1,12 @@
-// src/components/AuthInitializer.tsx
 import { useEffect, useRef, useState } from "react";
-import { useAuthStore } from "../features/auth/store/authStore";
-import { useSidebarStore } from "../core/store/uiStore";
-import { postOttToExtension } from "../features/auth/services/extensionAuth";
+import { useSidebarStore } from "@/core/store/uiStore";
+import { useAuthStore } from "../store/authStore";
+import { useRefreshSessionMutation } from "../api/index";
+import { postPairingTokenToExtension } from "../client/extensionBridge";
 
 export function AuthInitializer() {
-  const refresh = useAuthStore((state) => state.refresh);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const refreshSessionMutation = useRefreshSessionMutation();
   const setIsAuthModalOpen = useSidebarStore(
     (state) => state.setIsAuthModalOpen,
   );
@@ -24,7 +24,7 @@ export function AuthInitializer() {
     async function initAuth() {
       initialized.current = true;
       try {
-        await refresh();
+        await refreshSessionMutation.mutateAsync();
       } catch (err) {
         console.error("❌ Error initializing authentication:", err);
       } finally {
@@ -33,7 +33,7 @@ export function AuthInitializer() {
     }
 
     initAuth();
-  }, [refresh]);
+  }, [refreshSessionMutation]);
 
   useEffect(() => {
     if (loading) return;
@@ -43,8 +43,8 @@ export function AuthInitializer() {
 
     if (isAuthenticated) {
       extensionHandled.current = true;
-      postOttToExtension().catch((err) =>
-        console.error("❌ Failed to post OTT:", err),
+      postPairingTokenToExtension().catch((err) =>
+        console.error("❌ Failed to post pairing token:", err),
       );
     } else {
       const mode = params.get("mode");

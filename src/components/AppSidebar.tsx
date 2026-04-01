@@ -3,9 +3,12 @@ import { useSidebarStore } from "../core/store/uiStore";
 import { useIsMobile } from "@/core/hooks/use-mobile";
 import type { LucideIcon } from "lucide-react";
 import { useAuthStore } from "@/features/auth/store/authStore";
-import { useUserStore } from "../features/auth/store/userStore";
 import AuthModal from "@/features/auth/components/authmodal/AuthModal";
-import { postOttToExtension } from "@/features/auth/services/extensionAuth";
+import { postPairingTokenToExtension } from "@/features/auth/client/extensionBridge";
+import {
+  useCurrentUserQuery,
+  useLogoutMutation,
+} from "@/features/auth/api/index";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -121,12 +124,13 @@ export function AppSidebar() {
     authModalInitialView,
   } = useSidebarStore();
   const isMobile = useIsMobile();
-  const { isAuthenticated, logout } = useAuthStore();
-  const { user } = useUserStore();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const { data: user } = useCurrentUserQuery();
+  const logoutMutation = useLogoutMutation();
   const { t } = useTranslation();
 
   const handleLogout = async () => {
-    await logout();
+    await logoutMutation.mutateAsync();
   };
 
   return (
@@ -313,7 +317,7 @@ export function AppSidebar() {
       <AuthModal
         isOpen={isAuthModalOpen}
         setIsOpen={setIsAuthModalOpen}
-        onLoginSuccess={fromExtension ? postOttToExtension : undefined}
+        onLoginSuccess={fromExtension ? postPairingTokenToExtension : undefined}
         initialView={authModalInitialView}
       />
     </>
