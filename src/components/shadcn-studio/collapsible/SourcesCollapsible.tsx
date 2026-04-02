@@ -19,7 +19,7 @@ import { useTranslation } from "react-i18next";
 interface SourcesCollapsibleProps {
   speakers: Speaker[];
   sources: Source[];
-  onDeleteSource: (id: number) => void;
+  onDeleteSource: (id: string) => void;
 }
 
 export default function SourcesCollapsible({
@@ -29,17 +29,15 @@ export default function SourcesCollapsible({
 }: SourcesCollapsibleProps) {
   const { t } = useTranslation();
 
-  const getSourcesForSpeaker = (speakerId: number): Source[] => {
+  const getSourcesForSpeaker = (speakerId: string): Source[] => {
     return sources.filter(
       (source) =>
-        !source.belongsToAllUsersSpeakers &&
-        source.speakerIds.includes(speakerId),
+        !source.is_shared && source.associated_speaker_id === speakerId,
     );
   };
 
-  // Obtener fuentes generales (pertenecen a todos los speakers del usuario)
   const getGeneralSources = (): Source[] => {
-    return sources.filter((source) => source.belongsToAllUsersSpeakers);
+    return sources.filter((source) => source.is_shared);
   };
 
   const getInitials = (name: string) => {
@@ -55,7 +53,6 @@ export default function SourcesCollapsible({
 
   return (
     <ul className="flex w-full flex-col gap-4 p-4 overflow-y-auto flex-1">
-      {/* Sección General */}
       {
         <Collapsible asChild>
           <li className="flex flex-col gap-2">
@@ -79,7 +76,7 @@ export default function SourcesCollapsible({
                 <div className="flex flex-col gap-2 flex-1">
                   {generalSources.map((source) => (
                     <div
-                      key={source.id}
+                      key={source.source_id}
                       className="flex items-center justify-between gap-2 p-2 rounded hover:bg-bg-tertiary group transition-colors"
                     >
                       <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -96,7 +93,7 @@ export default function SourcesCollapsible({
                         className="h-7 w-7 p-0 hover:bg-bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
                         onClick={(e) => {
                           e.stopPropagation();
-                          onDeleteSource(source.id);
+                          onDeleteSource(source.source_id);
                         }}
                       >
                         <TrashIcon className="size-3.5 text-red-500" />
@@ -110,7 +107,6 @@ export default function SourcesCollapsible({
         </Collapsible>
       }
 
-      {/* Secciones de Speakers */}
       {speakers.map((speaker) => {
         const speakerSources = getSourcesForSpeaker(speaker.speaker_id);
 
@@ -121,7 +117,7 @@ export default function SourcesCollapsible({
                 <div className="flex items-center gap-2">
                   <Avatar className="h-8 w-8">
                     <AvatarImage
-                      src={speaker.profile_image || undefined}
+                      src={speaker.avatar_download_url || undefined}
                       alt={speaker.name}
                       className="object-cover"
                     />
@@ -145,7 +141,7 @@ export default function SourcesCollapsible({
                     {speakerSources.length > 0 ? (
                       speakerSources.map((source) => (
                         <div
-                          key={source.id}
+                          key={source.source_id}
                           className="flex items-center justify-between gap-2 p-2 rounded hover:bg-bg-tertiary group transition-colors"
                         >
                           <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -162,7 +158,7 @@ export default function SourcesCollapsible({
                             className="h-7 w-7 p-0 hover:bg-bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
                             onClick={(e) => {
                               e.stopPropagation();
-                              onDeleteSource(source.id);
+                              onDeleteSource(source.source_id);
                             }}
                           >
                             <TrashIcon className="size-3.5 text-red-500" />

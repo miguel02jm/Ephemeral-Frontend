@@ -1,29 +1,44 @@
-export interface Source {
+export interface SourceSummary {
   source_id: string;
   name: string;
-  file_key: string;
   is_shared: boolean;
-  created_at: string;
-  updated_at: string;
-  users_id: string;
-  presigned_download_url: string;
   associated_speaker_id: string | null;
+}
+
+export type Source = SourceSummary;
+
+export interface SourceFileUploadUrlResponse {
+  presigned_url: string;
+  file_key: string;
 }
 
 export interface CreateSourceData {
   name: string;
   file_key: string;
-  is_shared: boolean;
-  speaker_id: string | null;
+  is_shared?: boolean;
+  speaker_id?: string | null;
+}
+
+export interface SourceCreateResponse {
+  status: string;
+  message: string;
+  source_id: string;
 }
 
 export interface UpdateSourceData {
   name?: string;
-  is_shared?: boolean;
-  speaker_id?: string;
 }
 
-export interface PresignedUrlResponseSource {
-  presigned_url: string;
-  file_key: string;
+export interface SourceUpdateResponse {
+  status: string;
+  message: string;
+  source_id: string;
 }
+
+export interface SourceDeleteResponse {
+  status: string;
+  message: string;
+  source_id: string;
+}
+
+export type PresignedUrlResponseSource = SourceFileUploadUrlResponse;

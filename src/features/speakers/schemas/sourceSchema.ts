@@ -1,31 +1,23 @@
-import * as yup from "yup";
+import { z } from "zod";
 
-const ALLOWED_TYPES = [
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "text/plain",
-];
+const ALLOWED_TYPES = ["application/pdf"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
-export const createSourceSchema = yup.object({
-  name: yup
+export const createSourceSchema = z.object({
+  name: z
     .string()
-    .required("Document name is required")
-    .min(1)
+    .min(1, "Document name is required")
     .max(100, "Name must be at most 100 characters"),
-  sourceFile: yup
-    .mixed<File>()
-    .required("A file is required")
-    .test("fileType", "Only PDF, DOC, DOCX or TXT files are allowed", (val) => {
-      if (!val) return false;
-      return ALLOWED_TYPES.includes((val as File).type);
+  sourceFile: z
+    .instanceof(File, { message: "A file is required" })
+    .refine((file) => ALLOWED_TYPES.includes(file.type), {
+      message: "Only PDF files are allowed",
     })
-    .test("fileSize", "File must be smaller than 10 MB", (val) => {
-      if (!val) return false;
-      return (val as File).size <= MAX_FILE_SIZE;
+    .refine((file) => file.size <= MAX_FILE_SIZE, {
+      message: "File must be smaller than 10 MB",
     }),
-  is_shared: yup.boolean().required().default(false),
+  is_shared: z.boolean().default(false),
 });
 
-export type CreateSourceFormValues = yup.InferType<typeof createSourceSchema>;
+export type CreateSourceFormInput = z.input<typeof createSourceSchema>;
+export type CreateSourceFormValues = z.output<typeof createSourceSchema>;

@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { Trash2 } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
 
-import { useSpeakerStore } from "../../store/speakerStore";
+import { useDeleteSpeakerMutation } from "../../api/useSpeakers";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import type { Speaker } from "../../types/Speaker";
@@ -21,7 +21,7 @@ export default function EpherDeleteModal({
   onClose,
 }: EpherDeleteModalProps) {
   const { t } = useTranslation();
-  const deleteSpeaker = useSpeakerStore((state) => state.deleteSpeaker);
+  const deleteSpeakerMutation = useDeleteSpeakerMutation();
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,13 +30,13 @@ export default function EpherDeleteModal({
     setIsDeleting(true);
     setError(null);
 
-    const result = await deleteSpeaker(speaker.speaker_id);
-
-    if (result.success) {
+    try {
+      await deleteSpeakerMutation.mutateAsync(speaker.speaker_id);
       onClose();
-    } else {
-      setError(result.error || "Failed to delete the speaker.");
+    } catch (err: any) {
+      setError(err.message || "Failed to delete the speaker.");
     }
+
     setIsDeleting(false);
   };
 

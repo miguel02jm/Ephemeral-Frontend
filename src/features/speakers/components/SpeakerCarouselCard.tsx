@@ -22,7 +22,7 @@ export default function SpeakerCarouselCard({
     >
       <img
         src={
-          speaker.avatar_url ??
+          speaker.avatar_download_url ??
           "https://placehold.co/160x224/0a0f18/ffffff?text=?"
         }
         alt={speaker.name}

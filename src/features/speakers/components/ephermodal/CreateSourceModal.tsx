@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
@@ -10,9 +10,13 @@ import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import InputFile from "@/components/shadcn-studio/input/inputFile";
 import SwitchSquare from "@/components/shadcn-studio/switch/switch-14";
-import { useSourceStore } from "../../store/SourceStore";
+import {
+  useCreateSourceMutation,
+  useSourceUploadUrlMutation,
+} from "../../api/useSpeakers";
 import {
   createSourceSchema,
+  type CreateSourceFormInput,
   type CreateSourceFormValues,
 } from "../../schemas/sourceSchema";
 import type { Speaker } from "../../types/Speaker";
@@ -31,7 +35,8 @@ export default function CreateSourceModal({
   const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
 
-  const { getPresignedUploadUrl, createSource } = useSourceStore();
+  const createSourceMutation = useCreateSourceMutation();
+  const sourceUploadUrlMutation = useSourceUploadUrlMutation();
 
   const {
     register,
@@ -39,8 +44,8 @@ export default function CreateSourceModal({
     setValue,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<CreateSourceFormValues>({
-    resolver: yupResolver(createSourceSchema) as any,
+  } = useForm<CreateSourceFormInput, unknown, CreateSourceFormValues>({
+    resolver: zodResolver(createSourceSchema),
     mode: "onSubmit",
     defaultValues: {
       name: "",
@@ -49,7 +54,7 @@ export default function CreateSourceModal({
     },
   });
 
-  const isShared = watch("is_shared");
+  const isShared = watch("is_shared") ?? false;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -59,7 +64,7 @@ export default function CreateSourceModal({
   };
 
   const uploadFileToR2 = async (file: File): Promise<string> => {
-    const presignResponse = await getPresignedUploadUrl(file.type);
+    const presignResponse = await sourceUploadUrlMutation.mutateAsync(file.type);
 
     const r2Response = await fetch(presignResponse.presigned_url, {
       method: "PUT",
@@ -81,16 +86,12 @@ export default function CreateSourceModal({
     try {
       const fileKey = await uploadFileToR2(data.sourceFile as File);
 
-      const result = await createSource({
+      await createSourceMutation.mutateAsync({
         name: data.name,
         file_key: fileKey,
         is_shared: data.is_shared,
         speaker_id: speaker.speaker_id,
       });
-
-      if (!result.success) {
-        throw new Error(result.error || "Failed to add the document");
-      }
 
       onClose();
     } catch (err: any) {
@@ -147,7 +148,7 @@ export default function CreateSourceModal({
                   <InputFile
                     id="source-file-upload"
                     label={t("add_document")}
-                    accept=".pdf,.doc,.docx,.txt"
+                    accept=".pdf"
                     onChange={handleFileChange}
                   />
                   {errors.sourceFile && (

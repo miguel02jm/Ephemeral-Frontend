@@ -17,47 +17,50 @@ import { useAuthStore } from "@/features/auth/store/authStore";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import EpherSourcesPanel from "../components/EpherSourcesPanel";
 import { useSpeakerStore } from "../store/speakerStore";
-import { useSourceStore } from "../store/SourceStore";
+import { useSpeakersQuery } from "../api/useSpeakers";
 import EpherModal from "../components/ephermodal/EpherModal";
 import EpherDeleteModal from "../components/ephermodal/DeleteEpherModal";
 import CreateSourceModal from "../components/ephermodal/CreateSourceModal";
 import type { ModalView } from "../types/ModalView";
+import type { Speaker } from "../types/Speaker";
 import SpeakerCarousel from "../components/SpeakerCarousel";
 
 export default function EphersLab() {
   const { t } = useTranslation();
   const { isAuthenticated } = useAuthStore();
 
-  const { speakers, getSpeakers } = useSpeakerStore();
-  const { sources, getSources } = useSourceStore();
-
-  const [selectedSpeakerId, setSelectedSpeakerId] = useState<string | null>(
-    null,
+  const { data: speakers = [], isLoading: isSpeakersLoading } =
+    useSpeakersQuery();
+  const selectedSpeakerId = useSpeakerStore((state) => state.selectedSpeakerId);
+  const setSelectedSpeakerId = useSpeakerStore(
+    (state) => state.setSelectedSpeakerId,
   );
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalView, setModalView] = useState<ModalView | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<(typeof speakers)[0] | null>(
-    null,
-  );
-  const [addSourceTarget, setAddSourceTarget] = useState<
-    (typeof speakers)[0] | null
-  >(null);
+  const [deleteTarget, setDeleteTarget] = useState<Speaker | null>(null);
+  const [addSourceTarget, setAddSourceTarget] = useState<Speaker | null>(null);
 
   useEffect(() => {
-    getSpeakers();
-    getSources();
-  }, [getSpeakers, getSources]);
-
-  useEffect(() => {
-    if (speakers.length === 0) {
+    if (!isAuthenticated) {
       setSelectedSpeakerId(null);
       return;
     }
+
+    if (speakers.length === 0) {
+      if (selectedSpeakerId !== null) {
+        setSelectedSpeakerId(null);
+      }
+      return;
+    }
+
     const hasSelected = speakers.some(
       (s) => s.speaker_id === selectedSpeakerId,
     );
-    if (!hasSelected) setSelectedSpeakerId(speakers[0].speaker_id);
-  }, [speakers, selectedSpeakerId]);
+    if (!hasSelected) {
+      setSelectedSpeakerId(speakers[0].speaker_id);
+    }
+  }, [isAuthenticated, speakers, selectedSpeakerId, setSelectedSpeakerId]);
 
   const selected =
     speakers.find((s) => s.speaker_id === selectedSpeakerId) ??
@@ -92,15 +95,20 @@ export default function EphersLab() {
       <div className="w-full h-full bg-background flex items-center justify-center">
         <div className="text-center">
           <h2 className="font-heading text-4xl text-muted-foreground mb-2">
-            {t("speaker.guest_heading", "Welcome to Ephers Lab")}
+            {t("speaker.guest_heading")}
           </h2>
           <p className="text-base text-muted-foreground max-w-xl mx-auto">
-            {t(
-              "speaker.guest_subtext",
-              "Inicia sesión para crear y gestionar tus Ephers.",
-            )}
+            {t("speaker.guest_subtext")}
           </p>
         </div>
+      </div>
+    );
+  }
+
+  if (isAuthenticated && isSpeakersLoading) {
+    return (
+      <div className="w-full h-full bg-background flex items-center justify-center">
+        <p className="text-muted-foreground">{t("common.loading")}</p>
       </div>
     );
   }
@@ -140,7 +148,7 @@ export default function EphersLab() {
     <div className="relative w-full h-full bg-[#0a0f18] text-white overflow-hidden font-sans select-none flex flex-col justify-between">
       <div className="absolute inset-0 z-0">
         <img
-          src={selected?.avatar_url ?? undefined}
+          src={selected?.avatar_download_url ?? undefined}
           alt={selected?.name ?? ""}
           className="w-full h-full object-cover object-center opacity-40 transition-opacity duration-500"
         />
@@ -160,9 +168,9 @@ export default function EphersLab() {
             </p>
 
             <div className="mb-6">
-              {selected?.voice_url ? (
+              {selected?.voice_download_url ? (
                 <AudioPlayer>
-                  <AudioPlayerElement src={selected.voice_url} />
+                  <AudioPlayerElement src={selected.voice_download_url} />
                   <AudioPlayerControlBar>
                     <AudioPlayerSeekBackwardButton />
                     <AudioPlayerPlayButton />
@@ -183,7 +191,6 @@ export default function EphersLab() {
 
           <EpherSourcesPanel
             speakerId={selected!.speaker_id}
-            sources={sources}
             onAddSource={openAddSource}
           />
         </div>

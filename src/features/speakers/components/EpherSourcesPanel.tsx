@@ -17,7 +17,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useSourceStore } from "../store/SourceStore";
+import {
+  useDeleteSourceMutation,
+  useSpeakerSourcesQuery,
+  useUpdateSourceMutation,
+} from "../api/useSpeakers";
 import type { Source } from "../types/Source";
 
 // ── SourceItem ────────────────────────────────────────────────────────────────
@@ -101,28 +105,32 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
 
 interface EpherSourcesPanelProps {
   speakerId: string;
-  sources: Source[];
   onAddSource: () => void;
 }
 
 export default function EpherSourcesPanel({
   speakerId,
-  sources,
   onAddSource,
 }: EpherSourcesPanelProps) {
   const { t } = useTranslation();
-  const { deleteSource, updateSource } = useSourceStore();
+  const { data: sources = [] } = useSpeakerSourcesQuery(speakerId);
+  const deleteSourceMutation = useDeleteSourceMutation();
+  const updateSourceMutation = useUpdateSourceMutation();
 
   const filteredSources = sources.filter(
     (s) => s.associated_speaker_id === speakerId || s.is_shared,
   );
 
   const handleDelete = async (sourceId: string) => {
-    await deleteSource(sourceId);
+    await deleteSourceMutation.mutateAsync({ sourceId, speakerId });
   };
 
   const handleRename = async (sourceId: string, newName: string) => {
-    await updateSource(sourceId, { name: newName });
+    await updateSourceMutation.mutateAsync({
+      sourceId,
+      speakerId,
+      data: { name: newName },
+    });
   };
 
   return (

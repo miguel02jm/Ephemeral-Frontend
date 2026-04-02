@@ -1,27 +1,26 @@
 import { useState } from "react";
-import { useForm, useController, type SubmitHandler } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { DialogTitle } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
-import { useSpeakerStore } from "../../store/speakerStore";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import {
   createSpeakerSchema,
   editSpeakerSchema,
 } from "../../schemas/speakerSchema";
+import {
+  useCreateSpeakerMutation,
+  useEditSpeakerMutation,
+  useSpeakerUploadUrlMutation,
+} from "../../api/useSpeakers";
 import type { CreateSpeakerFormValues } from "../../schemas/speakerSchema";
-import type {
-  Speaker,
-  AvatarContentType,
-  VoiceContentType,
-} from "../../types/Speaker";
+import type { EditSpeakerData, Speaker } from "../../types/Speaker";
 import { IconPhotoScan } from "@tabler/icons-react";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import AudioRecorderInline from "../AudioRecorder";
-import { Switch } from "@/components/ui/switch";
 
 interface EpherFormProps {
   closeModal: () => void;
@@ -34,36 +33,30 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
   const [error, setError] = useState<string | null>(null);
   const [profilePreview, setProfilePreview] = useState<string | null>(
-    speaker?.avatar_url || null,
+    speaker?.avatar_download_url || null,
   );
   const [audioFile, setAudioFile] = useState<{
     blob: Blob;
     name: string;
   } | null>(null);
 
-  const createSpeaker = useSpeakerStore((state) => state.createSpeaker);
-  const editSpeaker = useSpeakerStore((state) => state.editSpeaker);
-  const getPresignedUploadUrl = useSpeakerStore(
-    (state) => state.getPresignedUploadUrl,
-  );
+  const createSpeakerMutation = useCreateSpeakerMutation();
+  const editSpeakerMutation = useEditSpeakerMutation();
+  const speakerUploadUrlMutation = useSpeakerUploadUrlMutation();
 
   const {
     register,
     handleSubmit,
     setValue,
-    control,
     formState: { errors, isSubmitting },
   } = useForm<CreateSpeakerFormValues>({
-    resolver: yupResolver(
-      isEditing ? editSpeakerSchema : createSpeakerSchema,
-    ) as any,
+    resolver: zodResolver(isEditing ? editSpeakerSchema : createSpeakerSchema),
     mode: "onSubmit",
     defaultValues: {
       name: speaker?.name || "",
       personality: speaker?.personality || "",
       avatar: null,
       voice: null,
-      affinities_active: speaker?.affinities_active ?? false,
     },
   });
 
@@ -76,7 +69,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
       reader.onloadend = () => setProfilePreview(reader.result as string);
       reader.readAsDataURL(file);
     } else {
-      setProfilePreview(speaker?.avatar_url || null);
+      setProfilePreview(speaker?.avatar_download_url || null);
     }
   };
 
@@ -84,21 +77,16 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
     setAudioFile({ blob, name: fileName });
   };
 
-  const { field: affinitiesField } = useController({
-    name: "affinities_active",
-    control,
-  });
-
   const uploadFileToR2 = async (
     file: File,
     fileType: "avatar" | "voice",
   ): Promise<string> => {
     if (!file.type) throw new Error("We don't recognize the file's type.");
 
-    const presignResponse = await getPresignedUploadUrl(
+    const presignResponse = await speakerUploadUrlMutation.mutateAsync(
       fileType === "avatar"
-        ? { file_type: "avatar", content_type: file.type as AvatarContentType }
-        : { file_type: "voice", content_type: file.type as VoiceContentType },
+        ? { file_type: "avatar", content_type: file.type }
+        : { file_type: "voice", content_type: file.type },
     );
 
     const r2Response = await fetch(presignResponse.presigned_url, {
@@ -123,6 +111,10 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
     }
 
     try {
+      if (isEditing && !speaker) {
+        throw new Error("Speaker not found");
+      }
+
       let avatarFileKey: string | null = null;
       let voiceFileKey: string | null = null;
 
@@ -139,33 +131,29 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
         voiceFileKey = await uploadFileToR2(data.voice as File, "voice");
       }
 
-      let response: { success: boolean; error?: string };
       if (isEditing) {
-        const editPayload = {
+        const editPayload: EditSpeakerData = {
           name: data.name,
           personality: data.personality,
           ...(avatarFileKey !== null && { avatar_file_key: avatarFileKey }),
           ...(voiceFileKey !== null && { voice_file_key: voiceFileKey }),
-          affinities_active: data.affinities_active ?? false,
         };
-        response = await editSpeaker(speaker.speaker_id, editPayload);
+
+        await editSpeakerMutation.mutateAsync({
+          speakerId: speaker.speaker_id,
+          payload: editPayload,
+        });
       } else {
         const createPayload = {
           name: data.name,
           personality: data.personality,
           avatar_file_key: avatarFileKey,
           voice_file_key: voiceFileKey!,
-          affinities_active: data.affinities_active ?? false,
         };
-        response = await createSpeaker(createPayload);
+
+        await createSpeakerMutation.mutateAsync(createPayload);
       }
 
-      if (!response.success) {
-        throw new Error(
-          response.error ||
-            `Error ${isEditing ? "updating" : "creating"} the speaker`,
-        );
-      }
       closeModal();
     } catch (err: any) {
       setError(err.message || "An unexpected error happened.");
@@ -250,27 +238,6 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
               {t("speaker.voice")}
             </label>
             <AudioRecorderInline onAudioSave={handleAudioSave} />
-          </div>
-
-          <div className="space-y-2">
-            <label className="block text-sm font-bold text-card-foreground">
-              {t("speaker.enable_affinities")}
-            </label>
-            <div className="relative inline-grid h-8 grid-cols-[1fr_1fr] items-center text-sm font-medium">
-              <Switch
-                id="affinities-active"
-                checked={affinitiesField.value}
-                onCheckedChange={affinitiesField.onChange}
-                className="peer data-[state=unchecked]:bg-input/50 absolute inset-0 rounded-md data-[size=default]:h-[inherit] data-[size=default]:w-auto [&_span]:z-10 [&_span]:rounded-sm [&_span]:transition-transform [&_span]:duration-300 [&_span]:ease-[cubic-bezier(0.16,1,0.3,1)] [&_span]:group-data-[size=default]/switch:h-full [&_span]:group-data-[size=default]/switch:w-1/2 [&_span]:data-[state=checked]:translate-x-8.75 [&_span]:data-[state=checked]:rtl:-translate-x-8.75"
-                aria-label={t("speaker.enable_affinities")}
-              />
-              <span className="pointer-events-none relative ml-0.5 flex items-center justify-center px-2 text-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] peer-data-[state=checked]:invisible peer-data-[state=unchecked]:translate-x-full peer-data-[state=unchecked]:rtl:-translate-x-full">
-                <span className="text-[10px] font-medium uppercase">No</span>
-              </span>
-              <span className="peer-data-[state=checked]:text-background pointer-events-none relative mr-0.5 flex items-center justify-center px-2 text-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] peer-data-[state=checked]:-translate-x-full peer-data-[state=unchecked]:invisible peer-data-[state=checked]:rtl:translate-x-full">
-                <span className="text-[10px] font-medium uppercase">Yes</span>
-              </span>
-            </div>
           </div>
 
           {error && <ErrorMessage message={error} />}

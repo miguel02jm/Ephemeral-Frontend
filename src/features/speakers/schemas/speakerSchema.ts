@@ -1,21 +1,20 @@
-import * as yup from "yup";
+import { z } from "zod";
 
-export const createSpeakerSchema = yup.object({
-  name: yup
+export const createSpeakerSchema = z.object({
+  name: z
     .string()
-    .required("Name is required")
+    .min(1, "Name is required")
     .min(3, "At least 3 characters")
     .max(30, "Maximum 30 characters"),
-  personality: yup
+  personality: z
     .string()
-    .required("Personality is required")
+    .min(1, "Personality is required")
     .max(250, "You exceeded the 250 characters"),
-  avatar: yup.mixed<File>().nullable().optional(),
-  voice: yup.mixed<File>().nullable().optional(),
-  affinities_active: yup.boolean().required().default(false),
+  avatar: z.instanceof(File).nullable().optional(),
+  voice: z.instanceof(File).nullable().optional(),
 });
 
-export type CreateSpeakerFormValues = yup.InferType<typeof createSpeakerSchema>;
+export type CreateSpeakerFormValues = z.infer<typeof createSpeakerSchema>;
 
 export const editSpeakerSchema = createSpeakerSchema;
 
