@@ -30,7 +30,7 @@ const InputOTPOutlined = forwardRef<HTMLInputElement, InputOTPOutlinedProps>(
       id,
       ...rest
     },
-    ref,
+    _ref,
   ) => {
     return (
       <div className={cn("space-y-3", className)}>

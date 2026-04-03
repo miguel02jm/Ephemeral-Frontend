@@ -36,13 +36,9 @@ const clearSessionState = async () => {
   authState.setResetOtpCode("");
   useUserStore.getState().clearUser();
 
-  const [{ useSpeakerStore }, { useSourceStore }] = await Promise.all([
-    import("@/features/speakers/store/speakerStore"),
-    import("@/features/speakers/store/SourceStore"),
-  ]);
+  const { useSpeakerStore } = await import("@/features/speakers/store/speakerStore");
 
   useSpeakerStore.getState().clearSpeakers();
-  useSourceStore.getState().clearSources();
 };
 
 const getRefreshedAccessToken = async (): Promise<string> => {
