@@ -6,6 +6,7 @@ import InputSearch from "@/components/shadcn-studio/input/InputSearch";
 import MultipleSelector, { type Option } from "@/components/ui/multi-select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDebateStore } from "../store/debateStore";
+import { useDebatesQuery } from "../api/useDebates";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import {
@@ -23,13 +24,12 @@ import {
 } from "@/components/ai-elements/audio-player";
 
 export default function Debates() {
-  const [loading, setLoading] = useState(true);
-  const debates = useDebateStore((s) => s.debates);
-  const getDebates = useDebateStore((s) => s.getDebates);
+  const { data: debates = [], isLoading } = useDebatesQuery();
+  const activeDebateId = useDebateStore((s) => s.activeDebateId);
+  const setActiveDebateId = useDebateStore((s) => s.setActiveDebateId);
   const { t } = useTranslation();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
 
-  const [activeIndex, setActiveIndex] = useState<number>(0);
   const [selectedSpeakers, setSelectedSpeakers] = useState<Option[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [dateFilter, setDateFilter] = useState<"all" | "week" | "month">("all");
@@ -73,26 +73,49 @@ export default function Debates() {
 
   const handleSpeakerChange = (opts: Option[]) => {
     setSelectedSpeakers(opts);
-    setActiveIndex(0);
+    setActiveDebateId(null);
   };
 
   const handleSearch = (q: string) => {
     setSearchQuery(q);
-    setActiveIndex(0);
+    setActiveDebateId(null);
   };
 
   const handleDateFilter = (val: string) => {
     setDateFilter(val as "all" | "week" | "month");
-    setActiveIndex(0);
+    setActiveDebateId(null);
   };
 
-  const activeDebate = filteredDebates[activeIndex] ?? filteredDebates[0];
-  const activeCover = activeDebate?.speakers[0]?.avatar_url ?? undefined;
+  useEffect(() => {
+    if (filteredDebates.length === 0) {
+      if (activeDebateId !== null) {
+        setActiveDebateId(null);
+      }
+      return;
+    }
+
+    const hasActive = filteredDebates.some(
+      (debate) => debate.debate_id === activeDebateId,
+    );
+
+    if (!hasActive) {
+      setActiveDebateId(filteredDebates[0].debate_id);
+    }
+  }, [filteredDebates, activeDebateId, setActiveDebateId]);
+
+  const activeIndex = activeDebateId
+    ? filteredDebates.findIndex((d) => d.debate_id === activeDebateId)
+    : 0;
+  const resolvedActiveIndex = activeIndex >= 0 ? activeIndex : 0;
+
+  const activeDebate =
+    filteredDebates[resolvedActiveIndex] ?? filteredDebates[0];
+  const activeCover = activeDebate?.speakers[0]?.avatar_download_url ?? undefined;
   const activeSpeakerNames =
     activeDebate?.speakers.map((s) => s.name).join(" & ") ?? "";
 
   const getCardStyles = (index: number) => {
-    const offset = index - activeIndex;
+    const offset = index - resolvedActiveIndex;
     const absOffset = Math.abs(offset);
 
     if (absOffset === 0) {
@@ -128,31 +151,28 @@ export default function Debates() {
   };
 
   const handleNext = () => {
-    if (activeIndex < filteredDebates.length - 1)
-      setActiveIndex((prev) => prev + 1);
+    if (filteredDebates.length === 0) return;
+    if (resolvedActiveIndex < filteredDebates.length - 1) {
+      setActiveDebateId(filteredDebates[resolvedActiveIndex + 1].debate_id);
+    }
   };
 
   const handlePrev = () => {
-    if (activeIndex > 0) setActiveIndex((prev) => prev - 1);
+    if (filteredDebates.length === 0) return;
+    if (resolvedActiveIndex > 0) {
+      setActiveDebateId(filteredDebates[resolvedActiveIndex - 1].debate_id);
+    }
   };
 
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      setLoading(true);
-      try {
-        await getDebates();
-      } catch (err) {
-        console.error("Failed to load debates:", err);
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    })();
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  if (isAuthenticated && isLoading) {
+    return (
+      <div className="w-full h-full bg-background flex items-center justify-center">
+        <p className="font-heading text-muted-foreground text-4xl uppercase">
+          {t("common.loading", "Loading...")}
+        </p>
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return (
@@ -211,7 +231,7 @@ export default function Debates() {
         {filteredDebates.map((debate, index) => {
           const _isActive = index === activeIndex;
           const styles = getCardStyles(index);
-          const _cover = debate.speakers[0]?.avatar_url ?? "";
+          const _cover = debate.speakers[0]?.avatar_download_url ?? "";
           const _speakerNames = debate.speakers.map((s) => s.name).join(" & ");
           void _isActive;
           void _cover;
@@ -220,7 +240,7 @@ export default function Debates() {
           return (
             <div
               key={debate.debate_id}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => setActiveDebateId(debate.debate_id)}
               className="absolute w-96 h-[28rem] rounded-3xl overflow-hidden cursor-pointer transition-all duration-500 ease-out shadow-2xl border border-white/10 bg-black/40 backdrop-blur-md flex flex-col items-center justify-between p-8"
               style={styles}
             >
@@ -232,7 +252,7 @@ export default function Debates() {
                       className="size-16 ring-2 ring-white/20"
                     >
                       <AvatarImage
-                        src={speaker.avatar_url ?? undefined}
+                        src={speaker.avatar_download_url ?? undefined}
                         alt={speaker.name}
                         onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
                           try {
@@ -295,14 +315,17 @@ export default function Debates() {
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrev}
-              disabled={activeIndex === 0}
+              disabled={filteredDebates.length === 0 || resolvedActiveIndex === 0}
               className="p-2 hover:bg-accent rounded-full transition-colors disabled:opacity-40"
             >
               <SkipBack className="w-4 h-4" />
             </button>
             <button
               onClick={handleNext}
-              disabled={activeIndex === filteredDebates.length - 1}
+              disabled={
+                filteredDebates.length === 0 ||
+                resolvedActiveIndex >= filteredDebates.length - 1
+              }
               className="p-2 hover:bg-accent rounded-full transition-colors disabled:opacity-40"
             >
               <SkipForward className="w-4 h-4" />

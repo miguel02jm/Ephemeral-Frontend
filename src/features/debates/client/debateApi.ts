@@ -1,0 +1,53 @@
+import { apiClient } from "@/lib/axios";
+import { toApiErrorMessage } from "@/lib/apiError";
+import {
+  debateSchema,
+  debatesListSchema,
+  deleteDebateResponseSchema,
+  interventionsListSchema,
+} from "../schemas/DebateSchema";
+import type {
+  Debate,
+  DebateIntervention,
+  DeleteDebateResponse,
+} from "../types/Debate";
+
+export async function listDebates(): Promise<Debate[]> {
+  try {
+    const response = await apiClient.get("/debates/list-debates");
+    return debatesListSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to list debates"));
+  }
+}
+
+export async function getDebateById(debateId: string): Promise<Debate> {
+  try {
+    const response = await apiClient.get(`/debates/${debateId}`);
+    return debateSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to get debate"));
+  }
+}
+
+export async function listDebateInterventions(
+  debateId: string,
+): Promise<DebateIntervention[]> {
+  try {
+    const response = await apiClient.get(`/debates/${debateId}/list-interventions`);
+    return interventionsListSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to list interventions"));
+  }
+}
+
+export async function deleteDebate(
+  debateId: string,
+): Promise<DeleteDebateResponse> {
+  try {
+    const response = await apiClient.delete(`/debates/delete-debate/${debateId}`);
+    return deleteDebateResponseSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to delete debate"));
+  }
+}
