@@ -39,6 +39,12 @@ export default function OtpVerificationForm({
     setServerError(null);
     const currentEmail = useAuthStore.getState().email;
 
+    if (!currentEmail) {
+      setServerError("Session expired. Please register again to verify your account.");
+      switchView("register");
+      return;
+    }
+
     try {
       if (mode === "verificationAccount") {
         await registerAccountMutation.mutateAsync({

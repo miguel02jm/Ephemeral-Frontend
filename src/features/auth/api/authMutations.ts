@@ -56,9 +56,6 @@ export function useRegisterAccountMutation() {
     onSuccess: ({ profile }) => {
       queryClient.setQueryData(authQueryKeys.profile, profile);
     },
-    onError: () => {
-      clearClientSessionState(queryClient);
-    },
   });
 }
 
