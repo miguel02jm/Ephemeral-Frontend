@@ -4,6 +4,7 @@ import type {
   LoginRequest,
   RegisterAccountRequest,
   ResetPasswordRequest,
+  VerifyPasswordResetOtpRequest,
 } from "../types/auth";
 import { apiClient } from "@/lib/axios";
 import { toApiErrorMessage } from "@/lib/apiError";
@@ -93,6 +94,21 @@ export async function request_otp(email: string) {
     return passwordResetResponseSchema.parse(response.data);
   } catch (error) {
     throw new Error(toApiErrorMessage(error, "OTP code request failed"));
+  }
+}
+
+export async function verifyPasswordResetOtp(
+  verifyRequest: VerifyPasswordResetOtpRequest,
+) {
+  try {
+    const response = await apiClient.post("/auth/verify-password-reset-otp", {
+      email: verifyRequest.email,
+      otp_code: verifyRequest.otp_code,
+    });
+
+    return passwordResetResponseSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "OTP verification failed"));
   }
 }
 

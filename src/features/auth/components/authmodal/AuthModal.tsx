@@ -1,6 +1,6 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
@@ -19,6 +19,13 @@ interface AuthModalProps {
 export default function AuthModal({ isOpen, setIsOpen, onLoginSuccess, initialView = "login" }: AuthModalProps) {
   const [view, setView] = useState<AuthView>(initialView);
   const [mode, setMode] = useState<AuthMode>("verificationAccount");
+
+  useEffect(() => {
+    if (isOpen) {
+      setView(initialView);
+      setMode("verificationAccount");
+    }
+  }, [isOpen, initialView]);
 
   const props = {
     switchView: setView,

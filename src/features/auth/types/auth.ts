@@ -20,6 +20,11 @@ export interface RegisterAccountRequest {
   otp_code: string;
 }
 
+export interface VerifyPasswordResetOtpRequest {
+  email: string;
+  otp_code: string;
+}
+
 export interface LoginRequest {
   username: string;
   password: string;

@@ -122,6 +122,7 @@ export function AppSidebar() {
     setIsAuthModalOpen,
     fromExtension,
     authModalInitialView,
+    setAuthModalInitialView,
   } = useSidebarStore();
   const isMobile = useIsMobile();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -303,7 +304,10 @@ export function AppSidebar() {
               ) : (
                 <SidebarMenuButton
                   size="lg"
-                  onClick={() => setIsAuthModalOpen(true)}
+                  onClick={() => {
+                    setAuthModalInitialView("login");
+                    setIsAuthModalOpen(true);
+                  }}
                   tooltip="Sign In"
                 >
                   <LogIn className="size-5" />

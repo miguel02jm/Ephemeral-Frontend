@@ -4,6 +4,7 @@ import type {
   LoginRequest,
   RegisterAccountRequest,
   ResetPasswordRequest,
+  VerifyPasswordResetOtpRequest,
 } from "../types/auth";
 import * as authApi from "../client/authApi";
 import * as userApi from "../client/userApi";
@@ -123,6 +124,13 @@ export function useLogoutMutation() {
 export function useRequestPasswordResetOtpMutation() {
   return useMutation({
     mutationFn: (email: string) => authApi.request_otp(email),
+  });
+}
+
+export function useVerifyPasswordResetOtpMutation() {
+  return useMutation({
+    mutationFn: (payload: VerifyPasswordResetOtpRequest) =>
+      authApi.verifyPasswordResetOtp(payload),
   });
 }
 

@@ -32,8 +32,6 @@ let refreshPromise: Promise<string> | null = null;
 const clearSessionState = async () => {
   const authState = useAuthStore.getState();
   authState.clearAuth();
-  authState.setEmail("");
-  authState.setResetOtpCode("");
   useUserStore.getState().clearUser();
 
   const { useSpeakerStore } = await import("@/features/speakers/store/speakerStore");
@@ -79,8 +77,16 @@ apiClient.interceptors.response.use(
 
     const isUnauthorized = error.response.status === 401;
     const isRefreshCall = originalRequest.url?.includes("/auth/refresh-tokens");
+    const isAuthEndpoint = originalRequest.url?.startsWith("/auth/");
+    const hasAccessToken = Boolean(useAuthStore.getState().accessToken);
 
-    if (!isUnauthorized || isRefreshCall || originalRequest._retry) {
+    if (
+      !isUnauthorized ||
+      isRefreshCall ||
+      isAuthEndpoint ||
+      !hasAccessToken ||
+      originalRequest._retry
+    ) {
       throw error;
     }
 

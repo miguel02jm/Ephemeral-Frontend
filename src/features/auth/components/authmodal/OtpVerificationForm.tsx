@@ -5,7 +5,10 @@ import { useTranslation } from "react-i18next";
 import { DialogTitle, DialogDescription } from "@headlessui/react";
 
 import { useAuthStore } from "@/features/auth/store/authStore";
-import { useRegisterAccountMutation } from "@/features/auth/api/index";
+import {
+  useRegisterAccountMutation,
+  useVerifyPasswordResetOtpMutation,
+} from "@/features/auth/api/index";
 import {
   otpSchema,
   type OtpFormValues,
@@ -18,6 +21,7 @@ import type { BaseAuthFormProps } from "@/features/auth/types/auth";
 export default function OtpVerificationForm({
   closeModal,
   switchView,
+  setMode,
   mode,
   onLoginSuccess,
 }: BaseAuthFormProps) {
@@ -25,6 +29,7 @@ export default function OtpVerificationForm({
   const [serverError, setServerError] = useState<string | null>(null);
 
   const registerAccountMutation = useRegisterAccountMutation();
+  const verifyPasswordResetOtpMutation = useVerifyPasswordResetOtpMutation();
   const setResetOtpCode = useAuthStore((state) => state.setResetOtpCode);
 
   const {
@@ -40,8 +45,17 @@ export default function OtpVerificationForm({
     const currentEmail = useAuthStore.getState().email;
 
     if (!currentEmail) {
-      setServerError("Session expired. Please register again to verify your account.");
-      switchView("register");
+      setServerError(
+        mode === "resetPassword"
+          ? "Session expired. Please enter your email again to reset your password."
+          : "Session expired. Please register again to verify your account.",
+      );
+      if (mode === "resetPassword") {
+        setMode?.("resetPassword");
+        switchView("email");
+      } else {
+        switchView("register");
+      }
       return;
     }
 
@@ -57,6 +71,10 @@ export default function OtpVerificationForm({
         }
         closeModal();
       } else {
+        await verifyPasswordResetOtpMutation.mutateAsync({
+          email: currentEmail,
+          otp_code: data.otp_code,
+        });
         setResetOtpCode(data.otp_code);
         switchView("resetPassword");
       }
