@@ -36,11 +36,11 @@ export default function AuthCallback() {
           await exchangeGoogleCodeMutation.mutateAsync(code);
         }
 
-        navigate("/");
+        navigate("/debates");
       } catch (err: any) {
         console.error("Auth callback failed:", err);
         clearClientSessionState(queryClient);
-        navigate("/");
+        navigate("/debates");
       }
     };
 

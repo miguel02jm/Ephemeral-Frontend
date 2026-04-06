@@ -129,6 +129,10 @@ export function AppSidebar() {
   const logoutMutation = useLogoutMutation();
   const { t } = useTranslation();
 
+  const firstLetter = user?.username?.charAt(0)?.toUpperCase() ?? "?";
+  const placeholderUrl = `https://placehold.co/150x150/1a1a1a/ffffff?text=${encodeURIComponent(firstLetter)}`;
+  const profileImageSrc = user?.profile_picture_url ?? placeholderUrl;
+
   const handleLogout = async () => {
     await logoutMutation.mutateAsync();
   };
@@ -233,7 +237,7 @@ export function AppSidebar() {
                     >
                       <Avatar className="h-8 w-8 rounded-lg">
                         <AvatarImage
-                          src={user.profile_picture_url || undefined}
+                          src={profileImageSrc}
                           alt={user.username}
                         />
                         <AvatarFallback className="rounded-lg">
@@ -258,7 +262,7 @@ export function AppSidebar() {
                       <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                         <Avatar className="h-8 w-8 rounded-lg">
                           <AvatarImage
-                            src={user.profile_picture_url || undefined}
+                            src={profileImageSrc}
                             alt={user.username}
                           />
                           <AvatarFallback className="rounded-lg">
