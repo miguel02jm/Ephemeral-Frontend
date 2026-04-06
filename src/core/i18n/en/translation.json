@@ -1,7 +1,6 @@
 {
   "sidebar": {
     "platform": "Platform",
-    "social_feed": "Social Feed",
     "debates": "Debates",
     "ephers_lab": "Ephers Lab",
     "documentation": "Documentation",
@@ -17,14 +16,12 @@
     "email": "Email",
     "username": "Username",
     "password": "Password",
-    "or": "or",
     "continue_with_google": "Continue with Google",
     "login_question": "Already have an account?",
 
 
     "signin": "Sign In",
     "login_description": "Enter your credentials",
-    "logout": "Log out",
     "reset_credential_question": "Did you forgot your credentials?",
     "click_here": "Click here",
 
@@ -90,24 +87,20 @@
     "personality_placeholder": "Describe the personality of your new Epher",
     "voice": "Voice",
     "voice_placeholder": "Begin to record your voice or upload an audio file",
-    "enable_affinities": "Enable affinities",
 
     "confirm_epher": "Confirm new Epher",
 
     "source_name": "Document name",
     "source_name_placeholder": "E.g., Research paper 2025",
     "is_shared": "Share with all Ephers",
-    "shared": "Shared",
     "uploading": "Uploading...",
     "confirm_source": "Add document",
-    "no_speakers_found": "No Ephers found. You must be authenticated first to see your Ephers or create a new one.",
     "no_speakers_yet": "You don't have any Ephers yet. Create your first Epher to get started.",
     "no_speakers_yet_sub": "Create your first Epher to start generating voices and content.",
     "guest_heading": "Welcome to Ephers Lab",
     "guest_subtext": "Sign in to create and manage your Ephers.",
     "no_preview": "No audio preview available for this Epher.",
-    "edit": "Edit",
-    "delete": "Delete"
+    "edit": "Edit"
   },
 
   "source": {
@@ -120,6 +113,10 @@
   },
 
   "debates": {
-    "no_debates_found": "No Debates found. You must be authenticated first to see your Debates or create a new one."
+    "guest_heading": "Welcome to your Debates Feed",
+    "guest_subtext": "Sign in to visualize and manage your debates created.",
+    "no_debates_yet": "You don't have any debates yet. Generate your first debate to get started.",
+    "no_debates_yet_sub": "Create your first debate about an interesting content using the web extension.",
+    "no_audio_available": "No audio available"
   }
 }

@@ -177,9 +177,29 @@ export default function Debates() {
   if (!isAuthenticated) {
     return (
       <div className="w-full h-full bg-background flex items-center justify-center">
-        <p className="font-heading text-muted-foreground text-4xl uppercase">
-          {t("debates.no_debates_found")}
-        </p>
+        <div className="text-center">
+          <h2 className="font-heading text-4xl text-muted-foreground mb-2">
+            {t("debates.guest_heading")}
+          </h2>
+          <p className="text-base text-muted-foreground max-w-xl mx-auto">
+            {t("debates.guest_subtext")}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isAuthenticated && !isLoading && debates.length === 0) {
+    return (
+      <div className="w-full h-full bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="font-heading text-4xl text-muted-foreground mb-2">
+            {t("debates.no_debates_yet")}
+          </h2>
+          <p className="text-base text-muted-foreground max-w-xl mx-auto">
+            {t("debates.no_debates_yet_sub")}
+          </p>
+        </div>
       </div>
     );
   }
@@ -355,7 +375,7 @@ export default function Debates() {
           </AudioPlayer>
         ) : (
           <div className="w-full py-8 text-center text-sm text-muted-foreground">
-            {t("debates.no_audio_available", "No audio available")}
+            {t("debates.no_audio_available")}
           </div>
         )}
       </div>
