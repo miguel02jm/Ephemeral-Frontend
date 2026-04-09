@@ -41,4 +41,6 @@ export interface SourceDeleteResponse {
   source_id: string;
 }
 
+export type SourceDeleteScope = "speaker" | "global";
+
 export type PresignedUrlResponseSource = SourceFileUploadUrlResponse;

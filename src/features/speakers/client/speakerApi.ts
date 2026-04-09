@@ -79,6 +79,7 @@ export async function createSpeaker(speakerData: CreateSpeakerData) {
       personality: speakerData.personality,
       avatar_file_key: speakerData.avatar_file_key,
       voice_file_key: speakerData.voice_file_key,
+      include_shared_sources: speakerData.include_shared_sources,
     };
 
     const response = await apiClient.post("/speakers/create-speaker", payload);
@@ -100,6 +101,9 @@ export async function editSpeaker(speakerId: string, speakerData: EditSpeakerDat
       }),
       ...(speakerData.voice_file_key !== undefined && {
         voice_file_key: speakerData.voice_file_key,
+      }),
+      ...(speakerData.include_shared_sources !== undefined && {
+        include_shared_sources: speakerData.include_shared_sources,
       }),
     };
 

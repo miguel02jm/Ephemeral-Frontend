@@ -12,10 +12,13 @@ export const createSpeakerSchema = z.object({
     .max(250, "You exceeded the 250 characters"),
   avatar: z.instanceof(File).nullable().optional(),
   voice: z.instanceof(File).nullable().optional(),
+  include_shared_sources: z.boolean().default(true),
 });
 
-export type CreateSpeakerFormValues = z.infer<typeof createSpeakerSchema>;
+export type CreateSpeakerFormInput = z.input<typeof createSpeakerSchema>;
+export type CreateSpeakerFormValues = z.output<typeof createSpeakerSchema>;
 
 export const editSpeakerSchema = createSpeakerSchema;
 
+export type EditSpeakerFormInput = CreateSpeakerFormInput;
 export type EditSpeakerFormValues = CreateSpeakerFormValues;

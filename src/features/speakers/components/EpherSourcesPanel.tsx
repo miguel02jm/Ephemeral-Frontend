@@ -7,10 +7,14 @@ import {
   Trash2,
   Plus,
 } from "lucide-react";
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { RippleButton } from "@/components/ui/ripple-button";
 import { Separator } from "@/components/ui/separator";
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
+import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import ErrorMessage from "@/components/ErrorMessage";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,7 +32,7 @@ import type { Source } from "../types/Source";
 
 interface SourceItemProps {
   source: Source;
-  onDelete: (sourceId: string) => void;
+  onDelete: (source: Source) => void;
   onRename: (sourceId: string, newName: string) => void;
 }
 
@@ -90,7 +94,7 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
           </DropdownMenuItem>
           <DropdownMenuItem
             className="gap-2 cursor-pointer text-destructive focus:text-destructive"
-            onSelect={() => onDelete(source.source_id)}
+            onSelect={() => onDelete(source)}
           >
             <Trash2 size={13} />
             {t("source.delete")}
@@ -116,13 +120,59 @@ export default function EpherSourcesPanel({
   const { data: sources = [] } = useSpeakerSourcesQuery(speakerId);
   const deleteSourceMutation = useDeleteSourceMutation();
   const updateSourceMutation = useUpdateSourceMutation();
+  const [sourceToDelete, setSourceToDelete] = useState<Source | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [deleteScopePending, setDeleteScopePending] = useState<
+    "speaker" | "global" | null
+  >(null);
 
   const filteredSources = sources.filter(
     (s) => s.associated_speaker_id === speakerId || s.is_shared,
   );
 
-  const handleDelete = async (sourceId: string) => {
-    await deleteSourceMutation.mutateAsync({ sourceId, speakerId });
+  const executeDelete = async (
+    sourceId: string,
+    deleteScope?: "speaker" | "global",
+  ) => {
+    await deleteSourceMutation.mutateAsync({
+      sourceId,
+      speakerId,
+      deleteScope,
+    });
+  };
+
+  const handleDeleteRequest = async (source: Source) => {
+    setDeleteError(null);
+
+    if (source.is_shared) {
+      setSourceToDelete(source);
+      return;
+    }
+
+    try {
+      setDeleteScopePending("global");
+      await executeDelete(source.source_id, "global");
+    } catch (error: any) {
+      setDeleteError(error.message || t("source.delete_error"));
+    } finally {
+      setDeleteScopePending(null);
+    }
+  };
+
+  const handleSharedDelete = async (scope: "speaker" | "global") => {
+    if (!sourceToDelete) return;
+
+    setDeleteError(null);
+    setDeleteScopePending(scope);
+
+    try {
+      await executeDelete(sourceToDelete.source_id, scope);
+      setSourceToDelete(null);
+    } catch (error: any) {
+      setDeleteError(error.message || t("source.delete_error"));
+    } finally {
+      setDeleteScopePending(null);
+    }
   };
 
   const handleRename = async (sourceId: string, newName: string) => {
@@ -167,13 +217,89 @@ export default function EpherSourcesPanel({
               <SourceItem
                 key={source.source_id}
                 source={source}
-                onDelete={handleDelete}
+                onDelete={handleDeleteRequest}
                 onRename={handleRename}
               />
             ))
           )}
         </div>
+
+        {deleteError && !sourceToDelete && (
+          <div className="px-4 pb-3">
+            <ErrorMessage message={deleteError} />
+          </div>
+        )}
       </div>
+
+      <Dialog
+        open={Boolean(sourceToDelete)}
+        onClose={() => {
+          if (deleteScopePending) return;
+          setDeleteError(null);
+          setSourceToDelete(null);
+        }}
+        className="relative z-50"
+      >
+        <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="w-full max-w-md bg-card rounded shadow"
+          >
+            <DialogPanel className="p-6 flex flex-col gap-4">
+              <DialogTitle className="text-3xl font-heading font-bold uppercase text-foreground">
+                {t("source.delete_shared_title")}
+              </DialogTitle>
+
+              <p className="text-sm text-muted-foreground">
+                {t("source.delete_shared_description", {
+                  name: sourceToDelete?.name,
+                })}
+              </p>
+
+              {deleteError && <ErrorMessage message={deleteError} />}
+
+              <div className="flex justify-end gap-2 mt-2">
+                <ButtonRippleEffect
+                  text={t("source.cancel")}
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    if (deleteScopePending) return;
+                    setDeleteError(null);
+                    setSourceToDelete(null);
+                  }}
+                  disabled={Boolean(deleteScopePending)}
+                />
+                <ButtonRippleEffect
+                  text={
+                    deleteScopePending === "speaker"
+                      ? t("source.deleting")
+                      : t("source.delete_only_this_epher")
+                  }
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleSharedDelete("speaker")}
+                  disabled={Boolean(deleteScopePending)}
+                />
+                <ButtonRippleEffect
+                  text={
+                    deleteScopePending === "global"
+                      ? t("source.deleting")
+                      : t("source.delete_for_all_ephers")
+                  }
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => handleSharedDelete("global")}
+                  disabled={Boolean(deleteScopePending)}
+                />
+              </div>
+            </DialogPanel>
+          </motion.div>
+        </div>
+      </Dialog>
     </div>
   );
 }

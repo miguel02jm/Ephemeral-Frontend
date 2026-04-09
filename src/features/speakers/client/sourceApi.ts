@@ -5,6 +5,7 @@ import type {
   CreateSourceData,
   PresignedUrlResponseSource,
   Source,
+  SourceDeleteScope,
   UpdateSourceData,
 } from "../types/Source";
 
@@ -95,11 +96,16 @@ export async function updateSource(
   }
 }
 
-export async function deleteSource(sourceId: string, speakerId: string) {
+export async function deleteSource(
+  sourceId: string,
+  speakerId: string,
+  deleteScope: SourceDeleteScope = "global",
+) {
   try {
     const response = await apiClient.delete(`/sources/delete-source/${sourceId}`, {
       params: {
         speaker_id: speakerId,
+        delete_scope: deleteScope,
       },
     });
 

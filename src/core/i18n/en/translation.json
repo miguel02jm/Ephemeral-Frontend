@@ -87,6 +87,7 @@
     "personality_placeholder": "Describe the personality of your new Epher",
     "voice": "Voice",
     "voice_placeholder": "Begin to record your voice or upload an audio file",
+    "include_shared_sources": "Add shared sources to this Epher",
 
     "confirm_epher": "Confirm new Epher",
 
@@ -109,6 +110,13 @@
     "add_source": "Add Source",
     "edit_title": "Edit title",
     "delete": "Delete",
+    "cancel": "Cancel",
+    "deleting": "Deleting...",
+    "delete_error": "Failed to delete source",
+    "delete_shared_title": "Delete Shared Source",
+    "delete_shared_description": "Choose whether to remove \"{{name}}\" only from this Epher or from all Ephers.",
+    "delete_only_this_epher": "Only this Epher",
+    "delete_for_all_ephers": "All Ephers",
     "no_sources_yet": "No sources yet"
   },
 

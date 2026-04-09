@@ -16,6 +16,7 @@ export interface CreateSpeakerData {
   personality: string;
   avatar_file_key: string | null;
   voice_file_key: string;
+  include_shared_sources: boolean;
 }
 
 export interface EditSpeakerData {
@@ -23,6 +24,7 @@ export interface EditSpeakerData {
   personality?: string;
   avatar_file_key?: string | null;
   voice_file_key?: string;
+  include_shared_sources?: boolean;
 }
 
 export interface SpeakerDeletedResponse {

@@ -16,11 +16,15 @@ import {
   useEditSpeakerMutation,
   useSpeakerUploadUrlMutation,
 } from "../../api/useSpeakers";
-import type { CreateSpeakerFormValues } from "../../schemas/speakerSchema";
+import type {
+  CreateSpeakerFormInput,
+  CreateSpeakerFormValues,
+} from "../../schemas/speakerSchema";
 import type { EditSpeakerData, Speaker } from "../../types/Speaker";
 import { IconPhotoScan } from "@tabler/icons-react";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import AudioRecorderInline from "../AudioRecorder";
+import SwitchSquare from "@/components/shadcn-studio/switch/switch-14";
 
 interface EpherFormProps {
   closeModal: () => void;
@@ -48,8 +52,9 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors, isSubmitting },
-  } = useForm<CreateSpeakerFormValues>({
+  } = useForm<CreateSpeakerFormInput, unknown, CreateSpeakerFormValues>({
     resolver: zodResolver(isEditing ? editSpeakerSchema : createSpeakerSchema),
     mode: "onSubmit",
     defaultValues: {
@@ -57,8 +62,11 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
       personality: speaker?.personality || "",
       avatar: null,
       voice: null,
+      include_shared_sources: isEditing ? false : true,
     },
   });
+
+  const includeSharedSources = watch("include_shared_sources") ?? false;
 
   const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -135,6 +143,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
         const editPayload: EditSpeakerData = {
           name: data.name,
           personality: data.personality,
+          include_shared_sources: data.include_shared_sources,
           ...(avatarFileKey !== null && { avatar_file_key: avatarFileKey }),
           ...(voiceFileKey !== null && { voice_file_key: voiceFileKey }),
         };
@@ -149,6 +158,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           personality: data.personality,
           avatar_file_key: avatarFileKey,
           voice_file_key: voiceFileKey!,
+          include_shared_sources: data.include_shared_sources,
         };
 
         await createSpeakerMutation.mutateAsync(createPayload);
@@ -238,6 +248,21 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
               {t("speaker.voice")}
             </label>
             <AudioRecorderInline onAudioSave={handleAudioSave} />
+          </div>
+
+          <div className="flex items-center gap-3">
+            <SwitchSquare
+              checked={includeSharedSources}
+              onCheckedChange={(value) =>
+                setValue("include_shared_sources", value, {
+                  shouldValidate: false,
+                })
+              }
+              aria-label={t("speaker.include_shared_sources")}
+            />
+            <label className="text-sm font-medium text-card-foreground cursor-pointer select-none">
+              {t("speaker.include_shared_sources")}
+            </label>
           </div>
 
           {error && <ErrorMessage message={error} />}

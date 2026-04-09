@@ -1,5 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { CreateSourceData, UpdateSourceData } from "../types/Source";
+import type {
+  CreateSourceData,
+  SourceDeleteScope,
+  UpdateSourceData,
+} from "../types/Source";
 import * as sourceApi from "../client/sourceApi";
 import { speakersQueryKeys } from "./queryKeys";
 
@@ -51,14 +55,14 @@ export function useDeleteSourceMutation() {
     mutationFn: ({
       sourceId,
       speakerId,
+      deleteScope,
     }: {
       sourceId: string;
       speakerId: string;
-    }) => sourceApi.deleteSource(sourceId, speakerId),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: speakersQueryKeys.sources(variables.speakerId),
-      });
+      deleteScope?: SourceDeleteScope;
+    }) => sourceApi.deleteSource(sourceId, speakerId, deleteScope),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: speakersQueryKeys.all });
     },
   });
 }
