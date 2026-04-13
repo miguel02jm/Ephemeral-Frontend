@@ -57,6 +57,7 @@ import {
   Footprints,
   LogOut,
   Swords,
+  Globe,
   ChevronsUpDown as _ChevronsUpDown,
   LogIn,
   ChevronsUpDown as __Cu,
@@ -93,6 +94,11 @@ const DATA = {
       title: "sidebar.ephers_lab",
       url: "/ephers-lab",
       icon: FlaskConical,
+    },
+    {
+      title: "sidebar.developer_sites",
+      url: "/developer/my-sites",
+      icon: Globe,
     },
     {
       title: "sidebar.documentation",

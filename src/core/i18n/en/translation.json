@@ -3,11 +3,16 @@
     "platform": "Platform",
     "debates": "Debates",
     "ephers_lab": "Ephers Lab",
+    "developer_sites": "Developer / My Sites",
     "documentation": "Documentation",
     "introduction": "Introduction",
     "first_steps": "First Steps",
     "my_account": "My Account",
     "logout": "Log Out"
+  },
+
+  "common": {
+    "loading": "Loading..."
   },
 
   "auth": {
@@ -126,5 +131,37 @@
     "no_debates_yet": "You don't have any debates yet. Generate your first debate to get started.",
     "no_debates_yet_sub": "Create your first debate about an interesting content using the web extension.",
     "no_audio_available": "No audio available"
+  },
+
+  "sites": {
+    "title": "Developer / My Sites",
+    "subtitle": "Register a domain, verify ownership with a metadata tag, and assign one official Epher to represent your website.",
+    "guest_heading": "Developer Area",
+    "guest_subtext": "Sign in to manage domain verifications and official Epher associations.",
+    "register_title": "Register Domain",
+    "domain_label": "Website domain or URL",
+    "speaker_label": "Official Epher",
+    "register_button": "Save Domain",
+    "register_validation": "Please provide a domain and select an Epher.",
+    "register_success": "Domain {{domain}} saved successfully.",
+    "register_error": "Failed to save domain.",
+    "instructions_title": "Instructions for Developers",
+    "instructions_step_1": "Copy the meta tag snippet shown for your domain.",
+    "instructions_step_2": "Paste it inside the <head> section of your website homepage.",
+    "instructions_step_3": "Publish your changes and click Verify Site to complete ownership validation.",
+    "my_sites_title": "My Registered Sites",
+    "empty": "You have no registered sites yet.",
+    "status_verified": "Verified",
+    "status_pending": "Pending verification",
+    "meta_label": "Verification snippet",
+    "copy_meta": "Copy Meta Tag",
+    "copy_success": "Verification snippet copied to clipboard.",
+    "copy_error": "Could not copy snippet to clipboard.",
+    "update_speaker": "Update Epher",
+    "update_success": "Official Epher updated for {{domain}}.",
+    "update_error": "Failed to update official Epher.",
+    "verify_button": "Verify Site",
+    "verify_success": "Domain {{domain}} verified successfully.",
+    "verify_error": "Verification failed. Ensure the meta tag is published in your website head."
   }
 }

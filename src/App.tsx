@@ -16,6 +16,7 @@ import About from "./core/pages/About";
 import AuthCallback from "./features/auth/pages/AuthCallback";
 import Debates from "./features/debates/pages/Debates";
 import EphersLab from "./features/speakers/pages/EphersLab";
+import MySites from "./features/sites/pages/MySites";
 import Introduction from "./core/pages/docs/Introduction";
 import FirstSteps from "./core/pages/docs/FirstSteps";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
@@ -64,6 +65,7 @@ export default function App() {
             <Routes>
               <Route path="/debates" element={<Debates />} />
               <Route path="/ephers-lab" element={<EphersLab />} />
+              <Route path="/developer/my-sites" element={<MySites />} />
               <Route path="/docs/introduction" element={<Introduction />} />
               <Route path="/docs/first-steps" element={<FirstSteps />} />
               <Route path="/myProfile" element={<UserSettings />} />
