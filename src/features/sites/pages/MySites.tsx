@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, CircleAlert, Copy, Globe, ShieldCheck } from "lucide-react";
+import {
+  CheckCircle2,
+  CircleAlert,
+  Copy,
+  Globe,
+  ShieldCheck,
+} from "lucide-react";
 
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { useSpeakersQuery } from "@/features/speakers/api";
@@ -17,7 +23,8 @@ export default function MySites() {
   const { t } = useTranslation();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  const { data: speakers = [], isLoading: speakersLoading } = useSpeakersQuery();
+  const { data: speakers = [], isLoading: speakersLoading } =
+    useSpeakersQuery();
   const sitesQuery = useMySitesQuery();
   const registerSiteMutation = useRegisterSiteMutation();
   const verifySiteMutation = useVerifySiteMutation();
@@ -39,7 +46,8 @@ export default function MySites() {
     setSiteSpeakerSelections((previous) => {
       const nextSelections: Record<string, string> = {};
       for (const site of sitesQuery.data ?? []) {
-        nextSelections[site.site_id] = previous[site.site_id] ?? site.speaker_id;
+        nextSelections[site.site_id] =
+          previous[site.site_id] ?? site.speaker_id;
       }
       return nextSelections;
     });
@@ -48,7 +56,10 @@ export default function MySites() {
   const isBusy = registerSiteMutation.isPending || verifySiteMutation.isPending;
 
   const sortedSites = useMemo(
-    () => [...(sitesQuery.data ?? [])].sort((a, b) => a.domain.localeCompare(b.domain)),
+    () =>
+      [...(sitesQuery.data ?? [])].sort((a, b) =>
+        a.domain.localeCompare(b.domain),
+      ),
     [sitesQuery.data],
   );
 
@@ -154,7 +165,9 @@ export default function MySites() {
         </header>
 
         <section className="rounded-xl border border-border bg-card p-4 md:p-6 flex flex-col gap-4">
-          <h2 className="text-2xl font-heading uppercase">{t("sites.register_title")}</h2>
+          <h2 className="text-2xl font-heading uppercase">
+            {t("sites.register_title")}
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="md:col-span-2 space-y-1">
@@ -202,7 +215,9 @@ export default function MySites() {
         </section>
 
         <section className="rounded-xl border border-border bg-card p-4 md:p-6 flex flex-col gap-4">
-          <h2 className="text-2xl font-heading uppercase">{t("sites.instructions_title")}</h2>
+          <h2 className="text-2xl font-heading uppercase">
+            {t("sites.instructions_title")}
+          </h2>
           <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-2">
             <li>{t("sites.instructions_step_1")}</li>
             <li>{t("sites.instructions_step_2")}</li>
@@ -211,25 +226,32 @@ export default function MySites() {
         </section>
 
         <section className="rounded-xl border border-border bg-card p-4 md:p-6 flex flex-col gap-4">
-          <h2 className="text-2xl font-heading uppercase">{t("sites.my_sites_title")}</h2>
+          <h2 className="text-2xl font-heading uppercase">
+            {t("sites.my_sites_title")}
+          </h2>
 
           {sitesQuery.isLoading ? (
-            <p className="text-sm text-muted-foreground">{t("common.loading")}</p>
+            <p className="text-sm text-muted-foreground">
+              {t("common.loading")}
+            </p>
           ) : sortedSites.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("sites.empty")}</p>
           ) : (
             <div className="flex flex-col gap-4">
               {sortedSites.map((site) => {
-                const selectedSpeaker = siteSpeakerSelections[site.site_id] ?? site.speaker_id;
+                const selectedSpeaker =
+                  siteSpeakerSelections[site.site_id] ?? site.speaker_id;
 
                 return (
-                    <article
+                  <article
                     key={site.site_id}
                     className="rounded-lg border border-border/70 p-4 flex flex-col gap-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-body font-semibold">{site.domain}</h3>
+                        <h3 className="font-body font-semibold">
+                          {site.domain}
+                        </h3>
                         {site.is_verified ? (
                           <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/50 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-600">
                             <CheckCircle2 className="size-3" />
@@ -266,7 +288,10 @@ export default function MySites() {
                           disabled={isBusy || speakers.length === 0}
                         >
                           {speakers.map((speaker) => (
-                            <option key={speaker.speaker_id} value={speaker.speaker_id}>
+                            <option
+                              key={speaker.speaker_id}
+                              value={speaker.speaker_id}
+                            >
                               {speaker.name}
                             </option>
                           ))}
@@ -288,7 +313,9 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => handleUpdateSiteSpeaker(site.domain, site.site_id)}
+                        onClick={() =>
+                          handleUpdateSiteSpeaker(site.domain, site.site_id)
+                        }
                         disabled={isBusy}
                       >
                         {t("sites.update_speaker")}
