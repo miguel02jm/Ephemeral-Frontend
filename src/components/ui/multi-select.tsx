@@ -1,78 +1,83 @@
-'use client'
+"use client";
 
-import * as React from 'react'
+import * as React from "react";
 
-import { useEffect } from 'react'
+import { useEffect } from "react";
 
-import { Command as CommandPrimitive, useCommandState } from 'cmdk'
-import { XIcon } from 'lucide-react'
+import { Command as CommandPrimitive, useCommandState } from "cmdk";
+import { XIcon } from "lucide-react";
 
-import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
-import { cn } from '@/lib/utils'
+import {
+  Command,
+  CommandGroup,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import { cn } from "@/lib/utils";
 
 export interface Option {
-  value: string
-  label: string
-  disable?: boolean
+  value: string;
+  label: string;
+  disable?: boolean;
 
   /** fixed option that can't be removed. */
-  fixed?: boolean
+  fixed?: boolean;
 
   /** Group the options by providing key. */
-  [key: string]: string | boolean | undefined
+  [key: string]: string | boolean | undefined;
 }
 interface GroupOption {
-  [key: string]: Option[]
+  [key: string]: Option[];
 }
 
 interface MultipleSelectorProps {
-  value?: Option[]
-  defaultOptions?: Option[]
+  value?: Option[];
+  defaultOptions?: Option[];
 
   /** manually controlled options */
-  options?: Option[]
-  placeholder?: string
+  options?: Option[];
+  placeholder?: string;
 
   /** Loading component. */
-  loadingIndicator?: React.ReactNode
+  loadingIndicator?: React.ReactNode;
 
   /** Empty component. */
-  emptyIndicator?: React.ReactNode
+  emptyIndicator?: React.ReactNode;
 
   /** Debounce time for async search. Only work with `onSearch`. */
-  delay?: number
+  delay?: number;
 
   /**
    * Only work with `onSearch` prop. Trigger search when `onFocus`.
    * For example, when user click on the input, it will trigger the search to get initial options.
    **/
-  triggerSearchOnFocus?: boolean
+  triggerSearchOnFocus?: boolean;
 
   /** async search */
-  onSearch?: (value: string) => Promise<Option[]>
+  onSearch?: (value: string) => Promise<Option[]>;
 
   /**
    * sync search. This search will not showing loadingIndicator.
    * The rest props are the same as async search.
    * i.e.: creatable, groupBy, delay.
    **/
-  onSearchSync?: (value: string) => Option[]
-  onChange?: (options: Option[]) => void
+  onSearchSync?: (value: string) => Option[];
+  onChange?: (options: Option[]) => void;
 
   /** Limit the maximum number of selected options. */
-  maxSelected?: number
+  maxSelected?: number;
 
   /** When the number of selected options exceeds the limit, the onMaxSelected will be called. */
-  onMaxSelected?: (maxLimit: number) => void
+  onMaxSelected?: (maxLimit: number) => void;
 
   /** Hide the placeholder when there are options selected. */
-  hidePlaceholderWhenSelected?: boolean
-  disabled?: boolean
+  hidePlaceholderWhenSelected?: boolean;
+  disabled?: boolean;
 
   /** Group the options base on provided key. */
-  groupBy?: string
-  className?: string
-  badgeClassName?: string
+  groupBy?: string;
+  className?: string;
+  badgeClassName?: string;
 
   /**
    * First item selected is a default behavior by cmdk. That is why the default is true.
@@ -80,97 +85,117 @@ interface MultipleSelectorProps {
    *
    * @reference: https://github.com/pacocoursey/cmdk/issues/171
    */
-  selectFirstItem?: boolean
+  selectFirstItem?: boolean;
 
   /** Allow user to create option when there is no option matched. */
-  creatable?: boolean
+  creatable?: boolean;
 
   /** Props of `Command` */
-  commandProps?: React.ComponentPropsWithoutRef<typeof Command>
+  commandProps?: React.ComponentPropsWithoutRef<typeof Command>;
 
   /** Props of `CommandInput` */
-  inputProps?: Omit<React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>, 'value' | 'placeholder' | 'disabled'>
+  inputProps?: Omit<
+    React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>,
+    "value" | "placeholder" | "disabled"
+  >;
 
   /** hide the clear all button. */
-  hideClearAllButton?: boolean
+  hideClearAllButton?: boolean;
 }
 
 export interface MultipleSelectorRef {
-  selectedValue: Option[]
-  input: HTMLInputElement
-  focus: () => void
-  reset: () => void
+  selectedValue: Option[];
+  input: HTMLInputElement;
+  focus: () => void;
+  reset: () => void;
 }
 
 export function useDebounce<T>(value: T, delay?: number): T {
-  const [debouncedValue, setDebouncedValue] = React.useState<T>(value)
+  const [debouncedValue, setDebouncedValue] = React.useState<T>(value);
 
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedValue(value), delay || 500)
+    const timer = setTimeout(() => setDebouncedValue(value), delay || 500);
 
     return () => {
-      clearTimeout(timer)
-    }
-  }, [value, delay])
+      clearTimeout(timer);
+    };
+  }, [value, delay]);
 
-  return debouncedValue
+  return debouncedValue;
 }
 
 function transToGroupOption(options: Option[], groupBy?: string) {
   if (options.length === 0) {
-    return {}
+    return {};
   }
 
   if (!groupBy) {
     return {
-      '': options
-    }
+      "": options,
+    };
   }
 
-  const groupOption: GroupOption = {}
+  const groupOption: GroupOption = {};
 
-  options.forEach(option => {
-    const key = (option[groupBy] as string) || ''
+  options.forEach((option) => {
+    const key = (option[groupBy] as string) || "";
 
     if (!groupOption[key]) {
-      groupOption[key] = []
+      groupOption[key] = [];
     }
 
-    groupOption[key].push(option)
-  })
+    groupOption[key].push(option);
+  });
 
-  return groupOption
+  return groupOption;
 }
 
 function removePickedOption(groupOption: GroupOption, picked: Option[]) {
-  const cloneOption = JSON.parse(JSON.stringify(groupOption)) as GroupOption
+  const cloneOption = JSON.parse(JSON.stringify(groupOption)) as GroupOption;
 
   for (const [key, value] of Object.entries(cloneOption)) {
-    cloneOption[key] = value.filter(val => !picked.find(p => p.value === val.value))
+    cloneOption[key] = value.filter(
+      (val) => !picked.find((p) => p.value === val.value),
+    );
   }
 
-  return cloneOption
+  return cloneOption;
 }
 
 function isOptionsExist(groupOption: GroupOption, targetOption: Option[]) {
   for (const [, value] of Object.entries(groupOption)) {
-    if (value.some(option => targetOption.find(p => p.value === option.value))) {
-      return true
+    if (
+      value.some((option) => targetOption.find((p) => p.value === option.value))
+    ) {
+      return true;
     }
   }
 
-  return false
+  return false;
 }
 
-const CommandEmpty = ({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Empty>) => {
-  const render = useCommandState(state => state.filtered.count === 0)
+const CommandEmpty = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Empty>) => {
+  const render = useCommandState((state) => state.filtered.count === 0);
 
-  if (!render) return null
+  if (!render) return null;
 
-  return <div className={cn('px-2 py-4 text-center text-sm', className)} cmdk-empty='' role='presentation' {...props} />
-}
+  return (
+    <div
+      className={cn(
+        "px-2 py-4 text-center text-xs uppercase tracking-widest text-[#E8E8C6]/60",
+        className,
+      )}
+      cmdk-empty=""
+      role="presentation"
+      {...props}
+    />
+  );
+};
 
-CommandEmpty.displayName = 'CommandEmpty'
+CommandEmpty.displayName = "CommandEmpty";
 
 const MultipleSelector = ({
   value,
@@ -195,20 +220,22 @@ const MultipleSelector = ({
   triggerSearchOnFocus = false,
   commandProps,
   inputProps,
-  hideClearAllButton = false
+  hideClearAllButton = false,
 }: MultipleSelectorProps) => {
-  const inputRef = React.useRef<HTMLInputElement>(null)
-  const [open, setOpen] = React.useState(false)
-  const [onScrollbar, setOnScrollbar] = React.useState(false)
-  const [isLoading, setIsLoading] = React.useState(false)
-  const dropdownRef = React.useRef<HTMLDivElement>(null)
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const [open, setOpen] = React.useState(false);
+  const [onScrollbar, setOnScrollbar] = React.useState(false);
+  const [isLoading, setIsLoading] = React.useState(false);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
 
-  const [selected, setSelected] = React.useState<Option[]>(value || [])
+  const [selected, setSelected] = React.useState<Option[]>(value || []);
 
-  const [options, setOptions] = React.useState<GroupOption>(transToGroupOption(arrayDefaultOptions, groupBy))
+  const [options, setOptions] = React.useState<GroupOption>(
+    transToGroupOption(arrayDefaultOptions, groupBy),
+  );
 
-  const [inputValue, setInputValue] = React.useState('')
-  const debouncedSearchTerm = useDebounce(inputValue, delay || 500)
+  const [inputValue, setInputValue] = React.useState("");
+  const debouncedSearchTerm = useDebounce(inputValue, delay || 500);
 
   const handleClickOutside = (event: MouseEvent | TouchEvent) => {
     if (
@@ -217,272 +244,287 @@ const MultipleSelector = ({
       inputRef.current &&
       !inputRef.current.contains(event.target as Node)
     ) {
-      setOpen(false)
-      inputRef.current.blur()
+      setOpen(false);
+      inputRef.current.blur();
     }
-  }
+  };
 
   const handleUnselect = React.useCallback(
     (option: Option) => {
-      const newOptions = selected.filter(s => s.value !== option.value)
+      const newOptions = selected.filter((s) => s.value !== option.value);
 
-      setSelected(newOptions)
-      onChange?.(newOptions)
+      setSelected(newOptions);
+      onChange?.(newOptions);
     },
-    [onChange, selected]
-  )
+    [onChange, selected],
+  );
 
   const handleKeyDown = React.useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
-      const input = inputRef.current
+      const input = inputRef.current;
 
       if (input) {
-        if (e.key === 'Delete' || e.key === 'Backspace') {
-          if (input.value === '' && selected.length > 0) {
-            const lastSelectOption = selected[selected.length - 1]
+        if (e.key === "Delete" || e.key === "Backspace") {
+          if (input.value === "" && selected.length > 0) {
+            const lastSelectOption = selected[selected.length - 1];
 
             // If last item is fixed, we should not remove it.
             if (!lastSelectOption.fixed) {
-              handleUnselect(selected[selected.length - 1])
+              handleUnselect(selected[selected.length - 1]);
             }
           }
         }
 
         // This is not a default behavior of the <input /> field
-        if (e.key === 'Escape') {
-          input.blur()
+        if (e.key === "Escape") {
+          input.blur();
         }
       }
     },
-    [handleUnselect, selected]
-  )
+    [handleUnselect, selected],
+  );
 
   useEffect(() => {
     if (open) {
-      document.addEventListener('mousedown', handleClickOutside)
-      document.addEventListener('touchend', handleClickOutside)
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("touchend", handleClickOutside);
     } else {
-      document.removeEventListener('mousedown', handleClickOutside)
-      document.removeEventListener('touchend', handleClickOutside)
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchend", handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-      document.removeEventListener('touchend', handleClickOutside)
-    }
-  }, [open])
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchend", handleClickOutside);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (value) {
-      setSelected(value)
+      setSelected(value);
     }
-  }, [value])
+  }, [value]);
 
   useEffect(() => {
     /** If `onSearch` is provided, do not trigger options updated. */
     if (!arrayOptions || onSearch) {
-      return
+      return;
     }
 
-    const newOption = transToGroupOption(arrayOptions || [], groupBy)
+    const newOption = transToGroupOption(arrayOptions || [], groupBy);
 
     if (JSON.stringify(newOption) !== JSON.stringify(options)) {
-      setOptions(newOption)
+      setOptions(newOption);
     }
-  }, [arrayDefaultOptions, arrayOptions, groupBy, onSearch, options])
+  }, [arrayDefaultOptions, arrayOptions, groupBy, onSearch, options]);
 
   useEffect(() => {
     /** sync search */
 
     const doSearchSync = () => {
-      const res = onSearchSync?.(debouncedSearchTerm)
+      const res = onSearchSync?.(debouncedSearchTerm);
 
-      setOptions(transToGroupOption(res || [], groupBy))
-    }
+      setOptions(transToGroupOption(res || [], groupBy));
+    };
 
     const exec = async () => {
-      if (!onSearchSync || !open) return
+      if (!onSearchSync || !open) return;
 
       if (triggerSearchOnFocus) {
-        doSearchSync()
+        doSearchSync();
       }
 
       if (debouncedSearchTerm) {
-        doSearchSync()
+        doSearchSync();
       }
-    }
+    };
 
-    void exec()
+    void exec();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearchTerm, groupBy, open, triggerSearchOnFocus])
+  }, [debouncedSearchTerm, groupBy, open, triggerSearchOnFocus]);
 
   useEffect(() => {
     /** async search */
 
     const doSearch = async () => {
-      setIsLoading(true)
-      const res = await onSearch?.(debouncedSearchTerm)
+      setIsLoading(true);
+      const res = await onSearch?.(debouncedSearchTerm);
 
-      setOptions(transToGroupOption(res || [], groupBy))
-      setIsLoading(false)
-    }
+      setOptions(transToGroupOption(res || [], groupBy));
+      setIsLoading(false);
+    };
 
     const exec = async () => {
-      if (!onSearch || !open) return
+      if (!onSearch || !open) return;
 
       if (triggerSearchOnFocus) {
-        await doSearch()
+        await doSearch();
       }
 
       if (debouncedSearchTerm) {
-        await doSearch()
+        await doSearch();
       }
-    }
+    };
 
-    void exec()
+    void exec();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearchTerm, groupBy, open, triggerSearchOnFocus])
+  }, [debouncedSearchTerm, groupBy, open, triggerSearchOnFocus]);
 
   const CreatableItem = () => {
-    if (!creatable) return undefined
+    if (!creatable) return undefined;
 
     if (
       isOptionsExist(options, [{ value: inputValue, label: inputValue }]) ||
-      selected.find(s => s.value === inputValue)
+      selected.find((s) => s.value === inputValue)
     ) {
-      return undefined
+      return undefined;
     }
 
     const Item = (
       <CommandItem
         value={inputValue}
-        className='cursor-pointer'
-        onMouseDown={e => {
-          e.preventDefault()
-          e.stopPropagation()
+        className="cursor-pointer px-4 py-2 uppercase tracking-widest text-[#E8E8C6]/80 text-xs hover:bg-[#E8E8C6]/10 aria-selected:bg-[#E8E8C6]/10 aria-selected:text-[#E8E8C6] transition-colors"
+        onMouseDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
         }}
         onSelect={(value: string) => {
           if (selected.length >= maxSelected) {
-            onMaxSelected?.(selected.length)
+            onMaxSelected?.(selected.length);
 
-            return
+            return;
           }
 
-          setInputValue('')
-          const newOptions = [...selected, { value, label: value }]
+          setInputValue("");
+          const newOptions = [...selected, { value, label: value }];
 
-          setSelected(newOptions)
-          onChange?.(newOptions)
+          setSelected(newOptions);
+          onChange?.(newOptions);
         }}
       >
         {`Create "${inputValue}"`}
       </CommandItem>
-    )
+    );
 
     // For normal creatable
     if (!onSearch && inputValue.length > 0) {
-      return Item
+      return Item;
     }
 
     // For async search creatable. avoid showing creatable item before loading at first.
     if (onSearch && debouncedSearchTerm.length > 0 && !isLoading) {
-      return Item
+      return Item;
     }
 
-    return undefined
-  }
+    return undefined;
+  };
 
   const EmptyItem = React.useCallback(() => {
-    if (!emptyIndicator) return undefined
+    if (!emptyIndicator) return undefined;
 
     // For async search that showing emptyIndicator
     if (onSearch && !creatable && Object.keys(options).length === 0) {
       return (
-        <CommandItem value='-' disabled>
+        <CommandItem
+          value="-"
+          disabled
+          className="px-4 py-2 text-center uppercase tracking-widest text-xs text-[#E8E8C6]/60"
+        >
           {emptyIndicator}
         </CommandItem>
-      )
+      );
     }
 
-    return <CommandEmpty>{emptyIndicator}</CommandEmpty>
-  }, [creatable, emptyIndicator, onSearch, options])
+    return <CommandEmpty>{emptyIndicator}</CommandEmpty>;
+  }, [creatable, emptyIndicator, onSearch, options]);
 
-  const selectables = React.useMemo<GroupOption>(() => removePickedOption(options, selected), [options, selected])
+  const selectables = React.useMemo<GroupOption>(
+    () => removePickedOption(options, selected),
+    [options, selected],
+  );
 
   /** Avoid Creatable Selector freezing or lagging when paste a long string. */
   const commandFilter = React.useCallback(() => {
     if (commandProps?.filter) {
-      return commandProps.filter
+      return commandProps.filter;
     }
 
     if (creatable) {
       return (value: string, search: string) => {
-        return value.toLowerCase().includes(search.toLowerCase()) ? 1 : -1
-      }
+        return value.toLowerCase().includes(search.toLowerCase()) ? 1 : -1;
+      };
     }
 
     // Using default filter in `cmdk`. We don't have to provide it.
-    return undefined
-  }, [creatable, commandProps?.filter])
+    return undefined;
+  }, [creatable, commandProps?.filter]);
 
   return (
     <Command
       ref={dropdownRef}
       {...commandProps}
-      onKeyDown={e => {
-        handleKeyDown(e)
-        commandProps?.onKeyDown?.(e)
+      onKeyDown={(e) => {
+        handleKeyDown(e);
+        commandProps?.onKeyDown?.(e);
       }}
-      className={cn('h-auto overflow-visible bg-transparent', commandProps?.className)}
-      shouldFilter={commandProps?.shouldFilter !== undefined ? commandProps.shouldFilter : !onSearch}
+      className={cn(
+        "h-auto overflow-visible bg-transparent",
+        commandProps?.className,
+      )}
+      shouldFilter={
+        commandProps?.shouldFilter !== undefined
+          ? commandProps.shouldFilter
+          : !onSearch
+      }
       filter={commandFilter()}
     >
       <div
         className={cn(
-          'border-input focus-within:border-ring focus-within:ring-ring/50 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive relative min-h-9.5 rounded-md border text-sm transition-[color,box-shadow] outline-none focus-within:ring-[3px] has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50',
+          "relative min-h-[46px] w-full flex flex-wrap items-center bg-[#252525]/50 border border-[#E8E8C6]/20 transition-colors focus-within:border-[#E8E8C6]/50 outline-none has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
           {
-            'p-1': selected.length !== 0,
-            'cursor-text': !disabled && selected.length !== 0
+            "p-1.5": selected.length !== 0,
+            "px-6 py-3": selected.length === 0,
+            "cursor-text": !disabled && selected.length !== 0,
           },
-          !hideClearAllButton && 'pr-9',
-          className
+          !hideClearAllButton && "pr-10",
+          className,
         )}
         onClick={() => {
-          if (disabled) return
-          inputRef?.current?.focus()
+          if (disabled) return;
+          inputRef?.current?.focus();
         }}
       >
-        <div className='flex flex-wrap gap-1'>
-          {selected.map(option => {
+        <div className="flex flex-wrap gap-1">
+          {selected.map((option) => {
             return (
               <div
                 key={option.value}
                 className={cn(
-                  'animate-fadeIn bg-background text-secondary-foreground hover:bg-background relative inline-flex h-7 cursor-default items-center rounded-md border pr-7 pl-2 text-xs font-medium transition-all disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pr-2',
-                  badgeClassName
+                  "animate-fadeIn bg-[#E8E8C6]/10 border border-[#E8E8C6]/30 text-[#E8E8C6] hover:bg-[#E8E8C6]/20 uppercase tracking-widest relative inline-flex h-8 cursor-default items-center rounded-none pr-8 pl-3 text-[10px] sm:text-[11px] font-bold transition-all disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pr-3",
+                  badgeClassName,
                 )}
                 data-fixed={option.fixed}
                 data-disabled={disabled || undefined}
               >
                 {option.label}
                 <button
-                  className='text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 absolute -inset-y-px -right-px flex size-7 items-center justify-center rounded-r-md border border-transparent p-0 outline-hidden transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
-                  onKeyDown={e => {
-                    if (e.key === 'Enter') {
-                      handleUnselect(option)
+                  className="text-[#E8E8C6]/50 hover:text-[#E8E8C6] hover:bg-[#E8E8C6]/20 focus-visible:bg-[#E8E8C6]/20 absolute -inset-y-px -right-px flex w-8 items-center justify-center rounded-none border-l border-[#E8E8C6]/30 p-0 outline-hidden transition-colors outline-none focus-visible:ring-0"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      handleUnselect(option);
                     }
                   }}
-                  onMouseDown={e => {
-                    e.preventDefault()
-                    e.stopPropagation()
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
                   }}
                   onClick={() => handleUnselect(option)}
-                  aria-label='Remove'
+                  aria-label="Remove"
                 >
-                  <XIcon size={14} aria-hidden='true' />
+                  <XIcon size={14} aria-hidden="true" />
                 </button>
               </div>
-            )
+            );
           })}
           {/* Avoid having the "Search" Icon */}
           <CommandPrimitive.Input
@@ -490,77 +532,81 @@ const MultipleSelector = ({
             ref={inputRef}
             value={inputValue}
             disabled={disabled}
-            onValueChange={value => {
-              setInputValue(value)
-              inputProps?.onValueChange?.(value)
+            onValueChange={(value) => {
+              setInputValue(value);
+              inputProps?.onValueChange?.(value);
             }}
-            onBlur={event => {
+            onBlur={(event) => {
               if (!onScrollbar) {
-                setOpen(false)
+                setOpen(false);
               }
 
-              inputProps?.onBlur?.(event)
+              inputProps?.onBlur?.(event);
             }}
-            onFocus={event => {
-              setOpen(true)
+            onFocus={(event) => {
+              setOpen(true);
 
               if (triggerSearchOnFocus) {
-                onSearch?.(debouncedSearchTerm)
+                onSearch?.(debouncedSearchTerm);
               }
 
-              inputProps?.onFocus?.(event)
+              inputProps?.onFocus?.(event);
             }}
-            placeholder={hidePlaceholderWhenSelected && selected.length !== 0 ? '' : placeholder}
+            placeholder={
+              hidePlaceholderWhenSelected && selected.length !== 0
+                ? ""
+                : placeholder
+            }
             className={cn(
-              'placeholder:text-muted-foreground/70 flex-1 bg-transparent outline-hidden disabled:cursor-not-allowed',
+              "text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 uppercase tracking-widest text-xs md:text-sm flex-1 bg-transparent min-w-0 border-none outline-none shadow-none disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
               {
-                'w-full': hidePlaceholderWhenSelected,
-                'px-3 py-2': selected.length === 0,
-                'ml-1': selected.length !== 0
+                "w-full": hidePlaceholderWhenSelected,
+                "px-1": selected.length === 0,
+                "ml-3 mt-0.5": selected.length !== 0,
               },
-              inputProps?.className
+              inputProps?.className,
             )}
           />
           <button
-            type='button'
+            type="button"
             onClick={() => {
-              setSelected(selected.filter(s => s.fixed))
-              onChange?.(selected.filter(s => s.fixed))
+              setSelected(selected.filter((s) => s.fixed));
+              onChange?.(selected.filter((s) => s.fixed));
             }}
             className={cn(
-              'text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 absolute top-0 right-0 flex size-9 items-center justify-center rounded-md border border-transparent transition-[color,box-shadow] outline-none focus-visible:ring-[3px]',
+              "text-[#E8E8C6]/50 hover:text-[#E8E8C6] absolute right-2 top-1/2 -translate-y-1/2 flex size-6 items-center justify-center rounded-none transition-colors outline-none",
               (hideClearAllButton ||
                 disabled ||
                 selected.length < 1 ||
-                selected.filter(s => s.fixed).length === selected.length) &&
-                'hidden'
+                selected.filter((s) => s.fixed).length === selected.length) &&
+                "hidden",
             )}
-            aria-label='Clear all'
+            aria-label="Clear all"
           >
-            <XIcon size={16} aria-hidden='true' />
+            <XIcon size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
-      <div className='relative'>
+      <div className="relative">
         <div
           className={cn(
-            'border-input absolute top-2 z-10 w-full overflow-hidden rounded-md border',
-            'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-            !open && 'hidden'
+            "absolute top-2 z-10 w-full overflow-hidden rounded-none border border-[#E8E8C6]/20 bg-[#252525] shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-md",
+            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+            !open && "hidden",
           )}
-          data-state={open ? 'open' : 'closed'}
+          data-state={open ? "open" : "closed"}
         >
           {open && (
             <CommandList
-              className='bg-popover text-popover-foreground shadow-lg outline-hidden'
+              className="text-[#E8E8C6] shadow-lg outline-none"
               onMouseLeave={() => {
-                setOnScrollbar(false)
+                setOnScrollbar(false);
               }}
               onMouseEnter={() => {
-                setOnScrollbar(true)
+                setOnScrollbar(true);
               }}
               onMouseUp={() => {
-                inputRef?.current?.focus()
+                inputRef?.current?.focus();
               }}
             >
               {isLoading ? (
@@ -569,41 +615,48 @@ const MultipleSelector = ({
                 <>
                   {EmptyItem()}
                   {CreatableItem()}
-                  {!selectFirstItem && <CommandItem value='-' className='hidden' />}
+                  {!selectFirstItem && (
+                    <CommandItem value="-" className="hidden" />
+                  )}
                   {Object.entries(selectables).map(([key, dropdowns]) => (
-                    <CommandGroup key={key} heading={key} className='h-full overflow-auto'>
+                    <CommandGroup
+                      key={key}
+                      heading={key}
+                      className="h-full overflow-auto text-[#E8E8C6]/50 uppercase tracking-widest text-[10px] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-bold"
+                    >
                       <>
-                        {dropdowns.map(option => {
+                        {dropdowns.map((option) => {
                           return (
                             <CommandItem
                               key={option.value}
                               value={option.value}
                               disabled={option.disable}
-                              onMouseDown={e => {
-                                e.preventDefault()
-                                e.stopPropagation()
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
                               }}
                               onSelect={() => {
                                 if (selected.length >= maxSelected) {
-                                  onMaxSelected?.(selected.length)
+                                  onMaxSelected?.(selected.length);
 
-                                  return
+                                  return;
                                 }
 
-                                setInputValue('')
-                                const newOptions = [...selected, option]
+                                setInputValue("");
+                                const newOptions = [...selected, option];
 
-                                setSelected(newOptions)
-                                onChange?.(newOptions)
+                                setSelected(newOptions);
+                                onChange?.(newOptions);
                               }}
                               className={cn(
-                                'cursor-pointer',
-                                option.disable && 'pointer-events-none cursor-not-allowed opacity-50'
+                                "cursor-pointer px-4 py-2 uppercase tracking-widest text-[#E8E8C6]/80 text-xs hover:bg-[#E8E8C6]/10 aria-selected:bg-[#E8E8C6]/10 aria-selected:text-[#E8E8C6] transition-colors",
+                                option.disable &&
+                                  "pointer-events-none cursor-not-allowed opacity-50",
                               )}
                             >
                               {option.label}
                             </CommandItem>
-                          )
+                          );
                         })}
                       </>
                     </CommandGroup>
@@ -615,8 +668,8 @@ const MultipleSelector = ({
         </div>
       </div>
     </Command>
-  )
-}
+  );
+};
 
-MultipleSelector.displayName = 'MultipleSelector'
-export default MultipleSelector
+MultipleSelector.displayName = "MultipleSelector";
+export default MultipleSelector;

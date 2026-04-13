@@ -3,8 +3,6 @@
 import type { Experimental_SpeechResult as SpeechResult } from "ai";
 import type { ComponentProps, CSSProperties } from "react";
 
-import { Button } from "@/components/ui/button";
-import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
 import { cn } from "@/core/lib/utils";
 import {
   MediaControlBar,
@@ -35,25 +33,25 @@ export const AudioPlayer = ({
     style={
       {
         "--media-background-color": "transparent",
-        "--media-button-icon-height": "1rem",
-        "--media-button-icon-width": "1rem",
+        "--media-button-icon-height": "1.25rem",
+        "--media-button-icon-width": "1.25rem",
         "--media-control-background": "transparent",
-        "--media-control-hover-background": "var(--color-accent)",
+        "--media-control-hover-background": "transparent",
         "--media-control-padding": "0",
         "--media-font": "var(--font-sans)",
         "--media-font-size": "10px",
-        "--media-icon-color": "currentColor",
+        "--media-icon-color": "#E8E8C6",
         "--media-preview-time-background": "var(--color-background)",
-        "--media-preview-time-border-radius": "var(--radius-md)",
+        "--media-preview-time-border-radius": "0",
         "--media-preview-time-text-shadow": "none",
-        "--media-primary-color": "var(--color-primary)",
-        "--media-range-bar-color": "var(--color-primary)",
-        "--media-range-track-background": "var(--color-secondary)",
-        "--media-secondary-color": "var(--color-secondary)",
-        "--media-text-color": "var(--color-foreground)",
+        "--media-primary-color": "#E8E8C6",
+        "--media-range-bar-color": "#E8E8C6",
+        "--media-range-track-background": "rgba(255, 255, 255, 0.15)",
+        "--media-secondary-color": "transparent",
+        "--media-text-color": "#E8E8C6",
         "--media-tooltip-arrow-display": "none",
         "--media-tooltip-background": "var(--color-background)",
-        "--media-tooltip-border-radius": "var(--radius-md)",
+        "--media-tooltip-border-radius": "0",
         ...style,
       } as CSSProperties
     }
@@ -74,7 +72,6 @@ export type AudioPlayerElementProps = Omit<ComponentProps<"audio">, "src"> &
   );
 
 export const AudioPlayerElement = ({ ...props }: AudioPlayerElementProps) => (
-  // oxlint-disable-next-line eslint-plugin-jsx-a11y(media-has-caption) -- audio player captions are provided by consumer
   <audio
     data-slot="audio-player-element"
     slot="media"
@@ -91,10 +88,11 @@ export type AudioPlayerControlBarProps = ComponentProps<typeof MediaControlBar>;
 
 export const AudioPlayerControlBar = ({
   children,
+  className,
   ...props
 }: AudioPlayerControlBarProps) => (
-  <MediaControlBar data-slot="audio-player-control-bar" {...props}>
-    <ButtonGroup orientation="horizontal">{children}</ButtonGroup>
+  <MediaControlBar className={cn("flex flex-row items-center gap-2", className)} data-slot="audio-player-control-bar" {...props}>
+    {children}
   </MediaControlBar>
 );
 
@@ -104,13 +102,14 @@ export const AudioPlayerPlayButton = ({
   className,
   ...props
 }: AudioPlayerPlayButtonProps) => (
-  <Button asChild size="icon-sm" variant="outline">
-    <MediaPlayButton
-      className={cn("bg-transparent", className)}
-      data-slot="audio-player-play-button"
-      {...props}
-    />
-  </Button>
+  <MediaPlayButton
+    className={cn(
+      "w-12 h-12 flex items-center justify-center rounded-none border border-[#E8E8C6] bg-[#E8E8C6]/10 text-[#E8E8C6] hover:bg-[#E8E8C6] hover:text-[#252525] transition-all cursor-pointer",
+      className
+    )}
+    data-slot="audio-player-play-button"
+    {...props}
+  />
 );
 
 export type AudioPlayerSeekBackwardButtonProps = ComponentProps<
@@ -119,15 +118,15 @@ export type AudioPlayerSeekBackwardButtonProps = ComponentProps<
 
 export const AudioPlayerSeekBackwardButton = ({
   seekOffset = 10,
+  className,
   ...props
 }: AudioPlayerSeekBackwardButtonProps) => (
-  <Button asChild size="icon-sm" variant="outline">
-    <MediaSeekBackwardButton
-      data-slot="audio-player-seek-backward-button"
-      seekOffset={seekOffset}
-      {...props}
-    />
-  </Button>
+  <MediaSeekBackwardButton
+    className={cn("bg-transparent text-[#E8E8C6] hover:opacity-70 transition-opacity cursor-pointer", className)}
+    data-slot="audio-player-seek-backward-button"
+    seekOffset={seekOffset}
+    {...props}
+  />
 );
 
 export type AudioPlayerSeekForwardButtonProps = ComponentProps<
@@ -136,15 +135,15 @@ export type AudioPlayerSeekForwardButtonProps = ComponentProps<
 
 export const AudioPlayerSeekForwardButton = ({
   seekOffset = 10,
+  className,
   ...props
 }: AudioPlayerSeekForwardButtonProps) => (
-  <Button asChild size="icon-sm" variant="outline">
-    <MediaSeekForwardButton
-      data-slot="audio-player-seek-forward-button"
-      seekOffset={seekOffset}
-      {...props}
-    />
-  </Button>
+  <MediaSeekForwardButton
+    className={cn("bg-transparent text-[#E8E8C6] hover:opacity-70 transition-opacity cursor-pointer", className)}
+    data-slot="audio-player-seek-forward-button"
+    seekOffset={seekOffset}
+    {...props}
+  />
 );
 
 export type AudioPlayerTimeDisplayProps = ComponentProps<
@@ -155,13 +154,11 @@ export const AudioPlayerTimeDisplay = ({
   className,
   ...props
 }: AudioPlayerTimeDisplayProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
-    <MediaTimeDisplay
-      className={cn("tabular-nums", className)}
-      data-slot="audio-player-time-display"
-      {...props}
-    />
-  </ButtonGroupText>
+  <MediaTimeDisplay
+    className={cn("tabular-nums text-[10px] font-bold text-[#E8E8C6] w-10 text-right font-mono bg-transparent", className)}
+    data-slot="audio-player-time-display"
+    {...props}
+  />
 );
 
 export type AudioPlayerTimeRangeProps = ComponentProps<typeof MediaTimeRange>;
@@ -170,13 +167,11 @@ export const AudioPlayerTimeRange = ({
   className,
   ...props
 }: AudioPlayerTimeRangeProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
-    <MediaTimeRange
-      className={cn("", className)}
-      data-slot="audio-player-time-range"
-      {...props}
-    />
-  </ButtonGroupText>
+  <MediaTimeRange
+    className={cn("w-full bg-transparent cursor-pointer rounded-none", className)}
+    data-slot="audio-player-time-range"
+    {...props}
+  />
 );
 
 export type AudioPlayerDurationDisplayProps = ComponentProps<
@@ -187,13 +182,11 @@ export const AudioPlayerDurationDisplay = ({
   className,
   ...props
 }: AudioPlayerDurationDisplayProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
-    <MediaDurationDisplay
-      className={cn("tabular-nums", className)}
-      data-slot="audio-player-duration-display"
-      {...props}
-    />
-  </ButtonGroupText>
+  <MediaDurationDisplay
+    className={cn("tabular-nums text-[10px] font-bold text-muted-foreground w-10 font-mono bg-transparent", className)}
+    data-slot="audio-player-duration-display"
+    {...props}
+  />
 );
 
 export type AudioPlayerMuteButtonProps = ComponentProps<typeof MediaMuteButton>;
@@ -202,13 +195,11 @@ export const AudioPlayerMuteButton = ({
   className,
   ...props
 }: AudioPlayerMuteButtonProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
-    <MediaMuteButton
-      className={cn("", className)}
-      data-slot="audio-player-mute-button"
-      {...props}
-    />
-  </ButtonGroupText>
+  <MediaMuteButton
+    className={cn("bg-transparent text-muted-foreground hover:text-[#E8E8C6] transition-colors p-0 cursor-pointer", className)}
+    data-slot="audio-player-mute-button"
+    {...props}
+  />
 );
 
 export type AudioPlayerVolumeRangeProps = ComponentProps<
@@ -219,11 +210,9 @@ export const AudioPlayerVolumeRange = ({
   className,
   ...props
 }: AudioPlayerVolumeRangeProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
-    <MediaVolumeRange
-      className={cn("", className)}
-      data-slot="audio-player-volume-range"
-      {...props}
-    />
-  </ButtonGroupText>
+  <MediaVolumeRange
+    className={cn("w-full bg-transparent cursor-pointer rounded-none", className)}
+    data-slot="audio-player-volume-range"
+    {...props}
+  />
 );
