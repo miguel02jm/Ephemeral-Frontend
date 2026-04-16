@@ -16,7 +16,12 @@ interface AuthModalProps {
   initialView?: AuthView;
 }
 
-export default function AuthModal({ isOpen, setIsOpen, onLoginSuccess, initialView = "login" }: AuthModalProps) {
+export default function AuthModal({
+  isOpen,
+  setIsOpen,
+  onLoginSuccess,
+  initialView = "login",
+}: AuthModalProps) {
   const [view, setView] = useState<AuthView>(initialView);
   const [mode, setMode] = useState<AuthMode>("verificationAccount");
 
