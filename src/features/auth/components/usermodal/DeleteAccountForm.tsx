@@ -28,11 +28,11 @@ export default function DeleteAccountForm({
   };
 
   return (
-    <div className="flex flex-col">
-      <DialogTitle className="text-3xl font-bold text-foreground font-heading uppercase mb-2">
+    <div className="flex flex-col text-[#E8E8C6]">
+      <DialogTitle className="mb-2 font-heading text-4xl font-black leading-none tracking-widest uppercase">
         {t("user.delete_account")}
       </DialogTitle>
-      <DialogDescription className="text-text-tertiary mb-4 text-muted-foreground">
+      <DialogDescription className="mb-4 font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/55">
         {t("user.delete_account_description")}
       </DialogDescription>
 
@@ -40,7 +40,7 @@ export default function DeleteAccountForm({
 
       <ButtonRippleEffect
         text={t("user.delete_account")}
-        className="px-4 py-2 bg-primary text-primary-foreground font-bold rounded mb-4 w-full block"
+        className="mt-2 block h-12 w-full rounded-none border border-destructive/60 bg-destructive/15 px-4 text-sm font-heading font-black tracking-[0.14em] uppercase text-destructive hover:bg-destructive/25"
         onClick={onSubmit}
       />
     </div>

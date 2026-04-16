@@ -24,14 +24,16 @@ export default function PreferencesSettings() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-card rounded-2xl p-6 flex items-center justify-between">
-        <h3 className="text-lg font-semibold">{t("user.appearance")}</h3>
+      <div className="flex items-center justify-between rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+        <h3 className="font-heading text-lg font-black tracking-[0.16em] uppercase">
+          {t("user.appearance")}
+        </h3>
 
         <div className="relative inline-grid h-8 grid-cols-[1fr_1fr] items-center text-sm font-medium">
           <Switch
             checked={isDark}
             onCheckedChange={handleThemeToggle}
-            className="peer data-[state=unchecked]:bg-input/50 absolute inset-0 rounded-md data-[size=default]:h-[inherit] data-[size=default]:w-auto [&_span]:z-10 [&_span]:rounded-sm [&_span]:transition-transform [&_span]:duration-300 [&_span]:ease-[cubic-bezier(0.16,1,0.3,1)] [&_span]:group-data-[size=default]/switch:h-full [&_span]:group-data-[size=default]/switch:w-1/2 [&_span]:data-[state=checked]:translate-x-8.75 [&_span]:data-[state=checked]:rtl:-translate-x-8.75"
+            className="peer absolute inset-0 rounded-none border border-[#E8E8C6]/30 data-[state=unchecked]:bg-[#E8E8C6]/15 data-[size=default]:h-[inherit] data-[size=default]:w-auto data-[state=checked]:bg-[#E8E8C6] [&_span]:z-10 [&_span]:rounded-none [&_span]:bg-[#252525] [&_span]:transition-transform [&_span]:duration-300 [&_span]:ease-[cubic-bezier(0.16,1,0.3,1)] [&_span]:group-data-[size=default]/switch:h-full [&_span]:group-data-[size=default]/switch:w-1/2 [&_span]:data-[state=checked]:translate-x-8.75 [&_span]:data-[state=checked]:rtl:-translate-x-8.75"
             aria-label="Toggle light/dark mode"
           />
           <span className="pointer-events-none relative ml-0.5 flex items-center justify-center px-2 text-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] peer-data-[state=checked]:invisible peer-data-[state=unchecked]:translate-x-full peer-data-[state=unchecked]:rtl:-translate-x-full">
@@ -43,24 +45,31 @@ export default function PreferencesSettings() {
         </div>
       </div>
 
-      <div className="bg-card rounded-2xl p-6 flex items-center justify-between">
-        <h3 className="text-lg font-semibold">{t("user.language")}</h3>
+      <div className="flex items-center justify-between rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+        <h3 className="font-heading text-lg font-black tracking-[0.16em] uppercase">
+          {t("user.language")}
+        </h3>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              className="gap-2 min-w-32 justify-between"
+              className="min-w-36 justify-between gap-2 rounded-none border-[#E8E8C6]/35 bg-[#252525]/70 text-[#E8E8C6] hover:bg-[#E8E8C6]/10"
             >
-              {languageLabel}
-              <ChevronDown className="size-4 text-muted-foreground" />
+              <span className="font-heading text-sm font-black tracking-[0.12em] uppercase">
+                {languageLabel}
+              </span>
+              <ChevronDown className="size-4 text-[#E8E8C6]/65" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="min-w-32">
+          <DropdownMenuContent
+            align="end"
+            className="min-w-36 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 text-[#E8E8C6]"
+          >
             <DropdownMenuItem
               onClick={() => setLanguage("en")}
               data-active={language === "en"}
-              className="data-[active=true]:font-semibold"
+              className="rounded-none font-heading text-sm font-black tracking-[0.12em] uppercase focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6] data-[active=true]:bg-[#E8E8C6]/10"
             >
               {t("user.english")}
             </DropdownMenuItem>

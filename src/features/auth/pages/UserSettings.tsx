@@ -15,17 +15,11 @@ export default function UserProfile() {
   return (
     <div className="flex h-full min-h-0 bg-background text-foreground overflow-hidden">
       <main className="flex-1 flex flex-col min-w-0">
-        <header className="h-20 flex items-center px-8 border-b">
-          <h1 className="text-6xl font-bold uppercase font-heading">
-            {t("user.settings")}
-          </h1>
-        </header>
-
         <div className="flex-1 overflow-y-auto custom-scrollbar">
           <div className="flex px-8 py-8 gap-8 max-w-full mx-auto justify-center items-start">
             <div className="flex-1 flex justify-center gap-10 items-start">
               <nav className="w-72 shrink-0">
-                <div className="p-4 space-y-1 bg-card rounded-2xl">
+                <div className="space-y-2 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
                   <NavItem
                     icon={User}
                     label={t("user.my_account")}

@@ -25,8 +25,11 @@ export default function UserModal({
   };
 
   return (
-    <Dialog open={isOpen} onClose={closeModal} className="relative z-50">
-      <div className="fixed inset-0 bg-black/50" aria-hidden="true" />
+    <Dialog open={isOpen} onClose={closeModal} className="relative z-70">
+      <div
+        className="fixed inset-0 bg-[#0a0a0a]/80 backdrop-blur-[2px]"
+        aria-hidden="true"
+      />
 
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <DialogPanel
@@ -34,7 +37,7 @@ export default function UserModal({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="w-full max-w-md bg-background p-6 md:p-8 rounded-xl shadow-xl overflow-hidden"
+          className="w-full max-w-md overflow-hidden rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 p-6 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md md:p-8"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -42,7 +45,7 @@ export default function UserModal({
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 10 }}
-              transition={{ duration: 0.15 }}
+              transition={{ duration: 0.18 }}
             >
               {views[view]}
             </motion.div>

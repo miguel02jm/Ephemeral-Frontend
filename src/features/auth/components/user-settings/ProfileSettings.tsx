@@ -9,6 +9,7 @@ import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
+import ErrorMessage from "@/components/ErrorMessage";
 import { useUserStore } from "@/features/auth/store/userStore";
 import {
   useCurrentUserQuery,
@@ -129,14 +130,20 @@ const ProfileSettings: React.FC = () => {
     }
   };
 
+  const inputClassName =
+    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+
+  const textareaClassName =
+    "min-h-[120px] resize-y rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+
   return (
-    <div className="min-h-[640px] bg-background font-sans rounded-2xl">
-      <div className="flex flex-col items-center bg-card gap-4 mb-12 p-6 rounded-lg shadow-sm">
+    <div className="min-h-160 bg-transparent font-sans text-[#E8E8C6]">
+      <div className="mb-10 flex flex-col items-center gap-4 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
         <div className="relative inline-block">
           <img
             src={displayImage ?? placeholderUrl}
             alt={t("user.profile_avatar_alt")}
-            className="w-32 h-32 rounded-full object-cover"
+            className="h-32 w-32 rounded-full border-2 border-[#E8E8C6]/35 object-cover"
           />
         </div>
 
@@ -152,7 +159,7 @@ const ProfileSettings: React.FC = () => {
           <IconButtonSoft
             icon={Camera}
             srText={t("user.change_profile_picture")}
-            colorClasses="bg-primary text-primary-foreground"
+            colorClasses="bg-[#E8E8C6] text-[#252525] hover:bg-[#E8E8C6]/90"
             onClick={() => fileInputRef.current?.click()}
           />
 
@@ -162,7 +169,7 @@ const ProfileSettings: React.FC = () => {
               <IconButtonSoft
                 icon={Trash2}
                 srText={t("user.remove_profile_picture")}
-                colorClasses="bg-destructive/10 text-destructive hover:bg-destructive/20"
+                colorClasses="bg-destructive/15 text-destructive hover:bg-destructive/25"
                 onClick={setDeleteProfileImage}
               />
             )}
@@ -171,7 +178,7 @@ const ProfileSettings: React.FC = () => {
             <IconButtonSoft
               icon={X}
               srText={t("user.cancel_image_change")}
-              colorClasses="bg-muted text-muted-foreground hover:bg-muted/70 focus-visible:ring-ring/20"
+              colorClasses="bg-[#E8E8C6]/10 text-[#E8E8C6] hover:bg-[#E8E8C6]/20"
               onClick={clearPendingProfileImage}
             />
           )}
@@ -179,81 +186,81 @@ const ProfileSettings: React.FC = () => {
       </div>
 
       <form className="space-y-8" onSubmit={handleSubmit(handleSave)}>
-        <div className="bg-card p-6 rounded-lg shadow-sm space-y-8">
+        <div className="space-y-8 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-card-foreground">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
                 {t("user.username")} <span className="text-destructive">*</span>
               </label>
               <InputStartIcon
                 placeholder={t("user.username_placeholder")}
+                className={inputClassName}
                 {...register("username")}
               />
               {errors.username && (
-                <p className="text-xs text-destructive">
-                  {errors.username.message}
-                </p>
+                <ErrorMessage message={errors.username.message} />
               )}
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-card-foreground">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
                 {t("user.email")} <span className="text-destructive">*</span>
               </label>
               <InputStartIcon
                 type="email"
                 placeholder={t("user.email_placeholder")}
+                className={inputClassName}
                 {...register("email")}
               />
-              {errors.email && (
-                <p className="text-xs text-destructive">
-                  {errors.email.message}
-                </p>
-              )}
+              {errors.email && <ErrorMessage message={errors.email.message} />}
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-card-foreground">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
                 {t("user.password")}
               </label>
-              <InputPassword placeholder="••••••••" {...register("password")} />
+              <InputPassword
+                placeholder="••••••••"
+                className={inputClassName}
+                {...register("password")}
+              />
               {errors.password && (
-                <p className="text-xs text-destructive">
-                  {errors.password.message}
-                </p>
+                <ErrorMessage message={errors.password.message} />
               )}
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-card-foreground">
+            <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
               {t("user.description_label")}
             </label>
             <TextArea
               rows={4}
               placeholder={t("user.description_placeholder")}
-              className="resize-y min-h-[120px]"
+              className={textareaClassName}
               {...register("description")}
             />
             {errors.description && (
-              <p className="text-xs text-destructive">
-                {errors.description.message}
-              </p>
+              <ErrorMessage message={errors.description.message} />
             )}
           </div>
         </div>
 
-        {saveError && <p className="text-sm text-destructive">{saveError}</p>}
+        {saveError && <ErrorMessage message={saveError} />}
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:justify-start gap-4">
-          <ButtonRippleEffect type="submit" disabled={isSaving}>
+          <ButtonRippleEffect
+            type="submit"
+            disabled={isSaving}
+            className="h-12 rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-[#252525] hover:bg-[#E8E8C6]/90"
+          >
             {isSaving ? t("user.saving") : t("user.save_changes")}
           </ButtonRippleEffect>
 
           <ButtonRippleEffect
             type="button"
-            variant="destructive"
             onClick={() => setIsDeleteModalOpen(true)}
+            className="h-12 rounded-none border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive hover:bg-destructive/25"
           >
             {t("user.delete_account")}
           </ButtonRippleEffect>
