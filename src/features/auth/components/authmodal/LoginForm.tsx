@@ -29,6 +29,15 @@ export default function LoginForm({
 
   const loginMutation = useLoginMutation();
 
+  const inputClassName =
+    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+
+  const primaryButtonClassName =
+    "h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] text-sm text-[#252525] font-heading font-black uppercase tracking-[0.14em] hover:bg-[#E8E8C6]/90 hover:text-[#252525]";
+
+  const secondaryButtonClassName =
+    "h-12 w-full rounded-none border border-[#E8E8C6]/45 bg-transparent text-sm text-[#E8E8C6] font-heading font-black uppercase tracking-[0.12em] hover:bg-[#E8E8C6]/10";
+
   const {
     register,
     handleSubmit,
@@ -52,12 +61,12 @@ export default function LoginForm({
   };
 
   return (
-    <div className="space-y-6 text-foreground">
+    <div className="space-y-6 text-[#E8E8C6]">
       <div>
-        <DialogTitle className="text-6xl font-bold uppercase font-heading">
+        <DialogTitle className="font-heading text-5xl font-black leading-none tracking-widest uppercase md:text-6xl">
           {t("auth.signin")}
         </DialogTitle>
-        <DialogDescription className="text-muted-foreground mt-1">
+        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/55">
           {t("auth.login_description")}
         </DialogDescription>
       </div>
@@ -67,6 +76,7 @@ export default function LoginForm({
           <InputStartIcon
             placeholder={t("auth.username")}
             icon={<UserIcon className="size-4" />}
+            className={inputClassName}
             {...register("username")}
           />
           {errors.username && (
@@ -77,6 +87,7 @@ export default function LoginForm({
         <div>
           <InputPassword
             placeholder={t("auth.password")}
+            className={inputClassName}
             {...register("password")}
           />
           {errors.password && (
@@ -87,7 +98,7 @@ export default function LoginForm({
         {serverError && <ErrorMessage message={serverError} />}
 
         <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground">
+          <span className="text-[#E8E8C6]/55">
             {t("auth.reset_credential_question")}
           </span>
           <button
@@ -96,7 +107,7 @@ export default function LoginForm({
               setMode?.("resetPassword");
               switchView("email");
             }}
-            className="text-primary hover:underline font-medium cursor-pointer"
+            className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-[#E8E8C6] hover:text-[#E8E8C6]/75"
           >
             {t("auth.click_here")}
           </button>
@@ -106,7 +117,7 @@ export default function LoginForm({
           type="submit"
           text={t("auth.signin")}
           disabled={isSubmitting}
-          className="w-full"
+          className={primaryButtonClassName}
         />
 
         <ButtonRippleEffect
@@ -118,18 +129,18 @@ export default function LoginForm({
           icon={<GoogleIcon className="size-5" />}
           variant="outline"
           text={t("auth.continue_with_google")}
-          className="w-full"
+          className={secondaryButtonClassName}
         />
       </form>
 
       <div className="text-center text-sm">
-        <span className="text-muted-foreground">
+        <span className="font-mono text-xs uppercase tracking-widest text-[#E8E8C6]/55">
           {t("auth.signup_question")}{" "}
         </span>
         <button
           type="button"
           onClick={() => switchView("register")}
-          className="text-primary font-medium hover:underline cursor-pointer"
+          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-[#E8E8C6] hover:text-[#E8E8C6]/75"
         >
           {t("auth.signup")}
         </button>

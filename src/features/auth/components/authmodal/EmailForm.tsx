@@ -23,6 +23,12 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
   const setEmail = useAuthStore((state) => state.setEmail);
   const requestOtpMutation = useRequestPasswordResetOtpMutation();
 
+  const inputClassName =
+    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+
+  const primaryButtonClassName =
+    "h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] text-sm text-[#252525] font-heading font-black uppercase tracking-[0.14em] hover:bg-[#E8E8C6]/90 hover:text-[#252525]";
+
   const {
     register,
     handleSubmit,
@@ -47,12 +53,12 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
   };
 
   return (
-    <div className="space-y-6 text-foreground">
+    <div className="space-y-6 text-[#E8E8C6]">
       <div>
-        <DialogTitle className="text-6xl font-bold uppercase font-heading">
+        <DialogTitle className="font-heading text-5xl font-black leading-none tracking-widest uppercase md:text-6xl">
           {t("auth.recovery_email")}
         </DialogTitle>
-        <DialogDescription className="text-muted-foreground mt-1">
+        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/55">
           {t("auth.recovery_email_description")}
         </DialogDescription>
       </div>
@@ -62,6 +68,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
           <InputStartIcon
             placeholder={t("auth.email")}
             icon={<Mail className="size-4" />}
+            className={inputClassName}
             {...register("email")}
           />
           {errors.email && <ErrorMessage message={errors.email.message} />}
@@ -73,18 +80,18 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
           type="submit"
           text={t("auth.send_code")}
           disabled={isSubmitting}
-          className="w-full"
+          className={primaryButtonClassName}
         />
       </form>
 
       <div className="text-center text-sm">
-        <span className="text-muted-foreground">
+        <span className="font-mono text-xs uppercase tracking-widest text-[#E8E8C6]/55">
           {t("auth.signup_question")}{" "}
         </span>
         <button
           type="button"
           onClick={() => switchView("register")}
-          className="text-primary font-medium hover:underline"
+          className="font-heading text-sm font-black uppercase tracking-widest text-[#E8E8C6] hover:text-[#E8E8C6]/75"
         >
           {t("auth.signup")}
         </button>
