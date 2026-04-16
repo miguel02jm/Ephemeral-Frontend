@@ -16,7 +16,6 @@ import {
   SidebarHeader,
   SidebarContent,
   SidebarFooter,
-  SidebarRail,
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
@@ -58,14 +57,7 @@ import {
   LogOut,
   Swords,
   Globe,
-  ChevronsUpDown as _ChevronsUpDown,
   LogIn,
-  ChevronsUpDown as __Cu,
-} from "lucide-react";
-import {
-  BadgeCheck as _BadgeCheck,
-  Blend as _Blend,
-  ChevronsUpDown as ___Cu,
 } from "lucide-react";
 
 // Tipos
@@ -144,26 +136,35 @@ export function AppSidebar() {
     await logoutMutation.mutateAsync();
   };
 
+  const sidebarThemeClassName =
+    "border-r border-[#E8E8C6]/20 bg-[#252525]/95 text-[#E8E8C6] backdrop-blur-md [--sidebar:#252525] [--sidebar-foreground:#E8E8C6] [--sidebar-accent:#e8e8c61a] [--sidebar-accent-foreground:#E8E8C6] [--sidebar-border:#e8e8c633] [--sidebar-ring:#E8E8C6]";
+
+  const navButtonClassName =
+    "h-11 rounded-none border border-transparent text-[#E8E8C6]/85 hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] data-[active=true]:border-[#E8E8C6]/30 data-[active=true]:bg-[#E8E8C6]/10";
+
   return (
     <>
-      <Sidebar collapsible={animate ? "icon" : "none"}>
-        <SidebarHeader>
+      <Sidebar
+        collapsible={animate ? "icon" : "none"}
+        className={sidebarThemeClassName}
+      >
+        <SidebarHeader className="border-b border-[#E8E8C6]/15 px-3 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 size="lg"
                 asChild
-                className="overflow-visible group-data-[collapsible=icon]:overflow-hidden"
+                className="h-14 overflow-visible rounded-none border border-transparent text-[#E8E8C6] hover:bg-[#E8E8C6]/10 group-data-[collapsible=icon]:overflow-hidden"
               >
                 <Link to="/">
                   <div className="relative flex aspect-square size-8 items-center justify-center rounded-lg">
-                    <Logo className="absolute size-24 max-w-none sidebar-foreground" />
+                    <Logo className="absolute size-24 max-w-none text-[#E8E8C6]" />
                   </div>
                   <div className="flex flex-col flex-1 text-left gap-1 ml-2 z-10">
-                    <span className="text-xl truncate font-heading font-bold leading-none">
+                    <span className="truncate font-heading text-2xl font-black leading-none tracking-widest uppercase">
                       Ephemeral
                     </span>
-                    <span className="truncate text-xs font-primary leading-none">
+                    <span className="truncate text-[10px] font-mono leading-none tracking-[0.2em] uppercase text-[#E8E8C6]/60">
                       dev version
                     </span>
                   </div>
@@ -173,9 +174,11 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarHeader>
 
-        <SidebarContent>
+        <SidebarContent className="px-2 py-3">
           <SidebarGroup>
-            <SidebarGroupLabel>{t("sidebar.platform")}</SidebarGroupLabel>
+            <SidebarGroupLabel className="px-2 font-mono text-[10px] tracking-[0.24em] uppercase text-[#E8E8C6]/55">
+              {t("sidebar.platform")}
+            </SidebarGroupLabel>
             <SidebarMenu>
               {DATA.navMain.map((item) =>
                 item.items ? (
@@ -187,24 +190,30 @@ export function AppSidebar() {
                   >
                     <SidebarMenuItem>
                       <CollapsibleTrigger asChild>
-                        <SidebarMenuButton tooltip={item.title}>
+                        <SidebarMenuButton
+                          tooltip={item.title}
+                          className={navButtonClassName}
+                        >
                           {item.icon && <item.icon className="size-5" />}
-                          <span className="font-heading font-bold text-xl uppercase">
+                          <span className="font-heading font-black text-lg tracking-widest uppercase">
                             {t(item.title)}
                           </span>
                           <ChevronRight className="ml-auto size-4 transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
                         </SidebarMenuButton>
                       </CollapsibleTrigger>
                       <CollapsibleContent>
-                        <SidebarMenuSub>
+                        <SidebarMenuSub className="mx-2 border-[#E8E8C6]/20 py-1">
                           {item.items.map((subItem) => (
                             <SidebarMenuSubItem key={subItem.title}>
-                              <SidebarMenuSubButton asChild>
+                              <SidebarMenuSubButton
+                                asChild
+                                className="rounded-none text-[#E8E8C6]/75 hover:bg-[#E8E8C6]/8 hover:text-[#E8E8C6]"
+                              >
                                 <Link to={subItem.url}>
                                   {subItem.icon && (
                                     <subItem.icon className="size-4" />
                                   )}
-                                  <span className="font-heading font-bold text-base uppercase">
+                                  <span className="font-heading text-sm font-black tracking-[0.18em] uppercase">
                                     {t(subItem.title)}
                                   </span>
                                 </Link>
@@ -217,10 +226,14 @@ export function AppSidebar() {
                   </Collapsible>
                 ) : (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild tooltip={item.title}>
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={item.title}
+                      className={navButtonClassName}
+                    >
                       <Link to={item.url}>
                         {item.icon && <item.icon className="size-5" />}
-                        <span className="font-heading font-bold text-xl uppercase">
+                        <span className="font-heading font-black text-lg tracking-widest uppercase">
                           {t(item.title)}
                         </span>
                       </Link>
@@ -232,7 +245,7 @@ export function AppSidebar() {
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter>
+        <SidebarFooter className="border-t border-[#E8E8C6]/15 px-3 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
               {isAuthenticated && user ? (
@@ -240,7 +253,7 @@ export function AppSidebar() {
                   <DropdownMenuTrigger asChild>
                     <SidebarMenuButton
                       size="lg"
-                      className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                      className="h-12 rounded-none border border-[#E8E8C6]/20 bg-[#E8E8C6]/5 text-[#E8E8C6] hover:bg-[#E8E8C6]/10 data-[state=open]:bg-[#E8E8C6]/12 data-[state=open]:text-[#E8E8C6]"
                     >
                       <Avatar className="h-8 w-8 rounded-lg">
                         <AvatarImage
@@ -260,7 +273,7 @@ export function AppSidebar() {
                     </SidebarMenuButton>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
-                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 text-[#E8E8C6] backdrop-blur-md"
                     side={isMobile ? "bottom" : "right"}
                     align="end"
                     sideOffset={4}
@@ -288,10 +301,10 @@ export function AppSidebar() {
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
-                      <DropdownMenuItem>
+                      <DropdownMenuItem className="rounded-none focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6]">
                         <Link
                           to="/myProfile"
-                          className="flex items-center gap-2 w-full font-heading font-bold text-lg uppercase"
+                          className="flex w-full items-center gap-2 font-heading text-base font-black tracking-[0.16em] uppercase"
                         >
                           <BadgeCheck className="size-5" />
                           {t("sidebar.my_account")}
@@ -299,9 +312,12 @@ export function AppSidebar() {
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={handleLogout}>
+                    <DropdownMenuItem
+                      onClick={handleLogout}
+                      className="rounded-none focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6]"
+                    >
                       <LogOut className="size-5" />
-                      <span className="font-heading font-bold text-lg uppercase">
+                      <span className="font-heading text-base font-black tracking-[0.16em] uppercase">
                         {t("sidebar.logout")}
                       </span>
                     </DropdownMenuItem>
@@ -310,6 +326,7 @@ export function AppSidebar() {
               ) : (
                 <SidebarMenuButton
                   size="lg"
+                  className="h-12 rounded-none border border-[#E8E8C6]/20 bg-[#E8E8C6]/5 text-[#E8E8C6] hover:bg-[#E8E8C6]/10"
                   onClick={() => {
                     setAuthModalInitialView("login");
                     setIsAuthModalOpen(true);
@@ -317,7 +334,7 @@ export function AppSidebar() {
                   tooltip="Sign In"
                 >
                   <LogIn className="size-5" />
-                  <span className="font-heading font-bold group-data-[collapsible=icon]:hidden text-lg uppercase">
+                  <span className="font-heading text-base font-black tracking-[0.16em] uppercase group-data-[collapsible=icon]:hidden">
                     Sign In
                   </span>
                 </SidebarMenuButton>
@@ -325,7 +342,6 @@ export function AppSidebar() {
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
-        <SidebarRail />
       </Sidebar>
 
       <AuthModal

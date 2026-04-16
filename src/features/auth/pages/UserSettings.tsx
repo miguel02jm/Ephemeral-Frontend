@@ -13,7 +13,7 @@ export default function UserProfile() {
   );
 
   return (
-    <div className="flex h-screen bg-background text-foreground overflow-hidden">
+    <div className="flex h-full min-h-0 bg-background text-foreground overflow-hidden">
       <main className="flex-1 flex flex-col min-w-0">
         <header className="h-20 flex items-center px-8 border-b">
           <h1 className="text-6xl font-bold uppercase font-heading">
@@ -24,7 +24,7 @@ export default function UserProfile() {
         <div className="flex-1 overflow-y-auto custom-scrollbar">
           <div className="flex px-8 py-8 gap-8 max-w-full mx-auto justify-center items-start">
             <div className="flex-1 flex justify-center gap-10 items-start">
-              <nav className="w-72 flex-shrink-0">
+              <nav className="w-72 shrink-0">
                 <div className="p-4 space-y-1 bg-card rounded-2xl">
                   <NavItem
                     icon={User}
@@ -43,7 +43,7 @@ export default function UserProfile() {
 
               <Separator
                 orientation="vertical"
-                className="!h-auto self-stretch"
+                className="h-auto! self-stretch"
               />
 
               <div className="max-w-3xl w-full">

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { Menu } from "lucide-react";
 
 import { AuthInitializer } from "@/features/auth/components/AuthInitializer";
 import { AppSidebar } from "./components/AppSidebar";
@@ -8,7 +9,6 @@ import {
   SidebarInset,
   SidebarTrigger,
 } from "@/components/animate-ui/components/radix/sidebar";
-import { Separator } from "@/components/ui/separator";
 
 import "./App.css";
 import UserSettings from "./features/auth/pages/UserSettings";
@@ -56,23 +56,39 @@ export default function App() {
       <AuthInitializer />
       <SidebarProvider open={open} onOpenChange={setOpen}>
         <AppSidebar />
-        <SidebarInset>
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border bg-background px-4 transition-colors duration-200">
-            <SidebarTrigger className="-ml-1 text-text-primary hover:bg-secondary/50" />
-            <Separator orientation="vertical" className="mr-2 h-4 bg-border" />
-          </header>
-          <main className="flex-1 h-full overflow-auto bg-bg-primary transition-colors duration-200">
-            <Routes>
-              <Route path="/debates" element={<Debates />} />
-              <Route path="/ephers-lab" element={<EphersLab />} />
-              <Route path="/developer/my-sites" element={<MySites />} />
-              <Route path="/docs/introduction" element={<Introduction />} />
-              <Route path="/docs/first-steps" element={<FirstSteps />} />
-              <Route path="/myProfile" element={<UserSettings />} />
-              <Route path="/About" element={<About />} />
-              <Route path="/auth/callback" element={<AuthCallback />} />
-            </Routes>
-          </main>
+
+        <div className="pointer-events-none fixed inset-y-0 left-0 z-60 hidden md:block">
+          <SidebarTrigger
+            className="pointer-events-auto absolute top-1/2 -translate-x-1/2 -translate-y-1/2 size-10 rounded-full border border-border bg-background! ring-4 ring-background shadow-lg text-text-primary transition-[left] duration-400 ease-[cubic-bezier(0.75,0,0.25,1)] hover:bg-background! active:bg-background! focus-visible:bg-background!"
+            style={{
+              left: open ? "var(--sidebar-width)" : "var(--sidebar-width-icon)",
+            }}
+          >
+            <Menu className="size-4" />
+          </SidebarTrigger>
+        </div>
+
+        <SidebarInset className="min-h-0 overflow-y-hidden">
+          <div className="flex min-h-0 flex-1 flex-col">
+            <div className="md:hidden flex h-14 shrink-0 items-center border-b border-border/30 bg-background/80 px-3 backdrop-blur-sm">
+              <SidebarTrigger className="size-10 rounded-full border border-border bg-background! ring-4 ring-background shadow-lg text-text-primary hover:bg-background! active:bg-background! focus-visible:bg-background!">
+                <Menu className="size-4" />
+              </SidebarTrigger>
+            </div>
+
+            <main className="flex-1 min-h-0 overflow-hidden bg-bg-primary transition-colors duration-200">
+              <Routes>
+                <Route path="/debates" element={<Debates />} />
+                <Route path="/ephers-lab" element={<EphersLab />} />
+                <Route path="/developer/my-sites" element={<MySites />} />
+                <Route path="/docs/introduction" element={<Introduction />} />
+                <Route path="/docs/first-steps" element={<FirstSteps />} />
+                <Route path="/myProfile" element={<UserSettings />} />
+                <Route path="/About" element={<About />} />
+                <Route path="/auth/callback" element={<AuthCallback />} />
+              </Routes>
+            </main>
+          </div>
         </SidebarInset>
       </SidebarProvider>
     </Router>

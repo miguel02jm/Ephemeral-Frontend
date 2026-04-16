@@ -62,7 +62,7 @@ export function AuthInitializer() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen w-full bg-bg-primary">
+      <div className="fixed inset-0 z-120 flex items-center justify-center bg-bg-primary">
         <p className="text-text-tertiary">Loading...</p>
       </div>
     );

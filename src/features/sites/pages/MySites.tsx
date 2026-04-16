@@ -150,7 +150,7 @@ export default function MySites() {
   }
 
   return (
-    <div className="w-full h-full bg-background text-foreground p-6 md:p-8">
+    <div className="w-full h-full min-h-0 overflow-y-auto bg-background text-foreground p-6 md:p-8">
       <div className="max-w-5xl mx-auto flex flex-col gap-6">
         <header className="flex items-start justify-between gap-4">
           <div>

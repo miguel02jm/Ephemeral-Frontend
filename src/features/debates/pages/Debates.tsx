@@ -23,14 +23,14 @@ import {
 } from "@/components/ai-elements/audio-player";
 
 const EMOTION_COLORS: Record<string, string> = {
-  HAPPY: "#FDE047",
-  ANGRY: "#F87171",
-  SAD: "#60A5FA",
-  AFRAID: "#C084FC",
-  DISGUSTED: "#4ADE80",
-  MELANCHOLIC: "#94A3B8",
-  SURPRISED: "#FB923C",
-  CALM: "#2DD4BF",
+  HAPPY: "#FDE047", // yellow-300
+  ANGRY: "#F87171", // red-400
+  SAD: "#60A5FA", // blue-400
+  AFRAID: "#C084FC", // purple-400
+  DISGUSTED: "#4ADE80", // green-400
+  MELANCHOLIC: "#94A3B8", // gray-400
+  SURPRISED: "#FB923C", // orange-400
+  CALM: "#2DD4BF", // teal-400
 };
 
 export default function Debates() {
@@ -303,7 +303,9 @@ export default function Debates() {
                                 try {
                                   e.currentTarget.src =
                                     undefined as unknown as string;
-                                } catch (err) {}
+                                } catch (err) {
+                                  /* ignore */
+                                }
                               }}
                             />
                             <AvatarFallback>
@@ -345,19 +347,23 @@ export default function Debates() {
             </div>
 
             <div className="md:hidden h-full w-full overflow-x-auto overflow-y-hidden">
-              <div className="h-full flex items-stretch gap-3 px-2 snap-x snap-mandatory">
+              <div className="h-full flex items-stretch gap-2 px-0.5 snap-x snap-mandatory">
                 {filteredDebates.map((debate) => (
                   <div
                     key={debate.debate_id}
                     onClick={() => setActiveDebateId(debate.debate_id)}
-                    className={`snap-center shrink-0 w-[78vw] h-full rounded-none cursor-pointer transition-all duration-300 border bg-[#252525]/90 backdrop-blur-md p-4 flex flex-col justify-between ${activeDebate?.debate_id === debate.debate_id ? "border-[#E8E8C6]/70" : "border-[#E8E8C6]/20"}`}
+                    className={`snap-center shrink-0 h-full rounded-none cursor-pointer transition-all duration-300 border bg-[#252525]/90 backdrop-blur-md p-6 flex flex-col justify-between ${activeDebate?.debate_id === debate.debate_id ? "border-[#E8E8C6]/70" : "border-[#E8E8C6]/20"}`}
+                    style={{
+                      width: "min(99vw, 44rem)",
+                      minWidth: "min(99vw, 44rem)",
+                    }}
                   >
                     <div className="flex flex-col gap-4">
                       <div className="flex -space-x-2">
                         {debate.speakers.slice(0, 4).map((speaker) => (
                           <Avatar
                             key={speaker.speaker_id}
-                            className="size-10 ring-2 ring-white/20"
+                            className="size-14 ring-2 ring-white/20"
                           >
                             <AvatarImage
                               src={speaker.avatar_download_url ?? undefined}
@@ -369,7 +375,7 @@ export default function Debates() {
                           </Avatar>
                         ))}
                       </div>
-                      <h3 className="text-[#E8E8C6] text-sm font-black tracking-widest uppercase leading-snug line-clamp-3">
+                      <h3 className="text-[#E8E8C6] text-base md:text-sm font-black tracking-widest uppercase leading-snug line-clamp-3">
                         {debate.title}
                       </h3>
                     </div>
