@@ -72,7 +72,7 @@ export default function MySites() {
   );
 
   const panelClassName =
-    "rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 md:p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md";
+    "rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 sm:p-5 md:p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md";
   const inputClassName =
     "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
   const selectClassName =
@@ -173,28 +173,28 @@ export default function MySites() {
   }
 
   return (
-    <div className="w-full h-full min-h-0 overflow-y-auto bg-background p-6 text-foreground md:p-8">
-      <div className="max-w-5xl mx-auto flex flex-col gap-6">
-        <header className="flex items-start justify-between gap-4">
+    <div className="w-full h-full min-h-0 overflow-y-auto bg-background p-4 text-foreground md:p-8">
+      <div className="max-w-5xl mx-auto flex flex-col gap-4 md:gap-6">
+        <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div>
-            <h1 className="font-heading text-4xl font-black tracking-widest uppercase md:text-5xl">
+            <h1 className="font-heading text-3xl font-black tracking-widest uppercase sm:text-4xl md:text-5xl">
               {t("sites.title")}
             </h1>
-            <p className="mt-2 max-w-3xl font-mono text-xs tracking-[0.12em] uppercase text-muted-foreground">
+            <p className="mt-2 max-w-3xl font-mono text-[10px] tracking-[0.12em] uppercase text-muted-foreground sm:text-xs">
               {t("sites.subtitle")}
             </p>
           </div>
-          <Globe className="size-10 shrink-0 text-[#E8E8C6]/70" />
+          <Globe className="size-8 shrink-0 self-end text-[#E8E8C6]/70 sm:size-10 sm:self-auto" />
         </header>
 
         <section
           className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
         >
-          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
+          <h2 className="font-heading text-xl font-black tracking-widest uppercase sm:text-2xl">
             {t("sites.register_title")}
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
             <div className="md:col-span-2 space-y-1">
               <Label htmlFor="domain-input" className={labelClassName}>
                 {t("sites.domain_label")}
@@ -252,7 +252,7 @@ export default function MySites() {
           </div>
 
           <Button
-            className="h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 font-heading text-sm font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525] md:w-fit"
+            className="h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 font-heading text-sm font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525] sm:w-fit"
             onClick={handleRegisterSite}
             disabled={isBusy || speakers.length === 0}
           >
@@ -272,10 +272,10 @@ export default function MySites() {
         <section
           className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
         >
-          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
+          <h2 className="font-heading text-xl font-black tracking-widest uppercase sm:text-2xl">
             {t("sites.instructions_title")}
           </h2>
-          <ol className="list-decimal space-y-2 pl-5 font-mono text-xs tracking-[0.08em] uppercase text-[#E8E8C6]/75">
+          <ol className="list-decimal space-y-2 pl-5 font-mono text-[11px] tracking-[0.08em] uppercase text-[#E8E8C6]/75 sm:text-xs">
             <li>{t("sites.instructions_step_1")}</li>
             <li>{t("sites.instructions_step_2")}</li>
             <li>{t("sites.instructions_step_3")}</li>
@@ -285,7 +285,7 @@ export default function MySites() {
         <section
           className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
         >
-          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
+          <h2 className="font-heading text-xl font-black tracking-widest uppercase sm:text-2xl">
             {t("sites.my_sites_title")}
           </h2>
 
@@ -310,7 +310,7 @@ export default function MySites() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-heading text-base font-black tracking-[0.14em] uppercase">
+                        <h3 className="break-all font-heading text-sm font-black tracking-[0.14em] uppercase sm:break-normal sm:text-base">
                           {site.domain}
                         </h3>
                         {site.is_verified ? (
@@ -327,7 +327,7 @@ export default function MySites() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:items-end">
                       <div className="md:col-span-2 space-y-1">
                         <Label className={labelClassName}>
                           {t("sites.meta_label")}
@@ -384,11 +384,11 @@ export default function MySites() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6]"
+                        className="h-10 w-full justify-center rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
                         onClick={() => copyMetaTag(site.meta_tag)}
                         disabled={isBusy}
                       >
@@ -399,7 +399,7 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6]"
+                        className="h-10 w-full justify-center rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
                         onClick={() =>
                           handleUpdateSiteSpeaker(site.domain, site.site_id)
                         }
@@ -410,7 +410,7 @@ export default function MySites() {
 
                       <Button
                         size="sm"
-                        className="h-10 rounded-none border border-[#E8E8C6] bg-[#E8E8C6] font-heading text-xs font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525]"
+                        className="h-10 w-full justify-center rounded-none border border-[#E8E8C6] bg-[#E8E8C6] font-heading text-xs font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525] sm:w-auto"
                         onClick={() => handleVerifySite(site.domain)}
                         disabled={isBusy}
                       >

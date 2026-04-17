@@ -137,8 +137,8 @@ const ProfileSettings: React.FC = () => {
     "min-h-[120px] resize-y rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
 
   return (
-    <div className="min-h-160 bg-transparent font-sans text-[#E8E8C6]">
-      <div className="mb-10 flex flex-col items-center gap-4 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+    <div className="min-h-0 bg-transparent font-sans text-[#E8E8C6]">
+      <div className="mb-8 flex flex-col items-center gap-4 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:mb-10 sm:p-6">
         <div className="relative inline-block">
           <img
             src={displayImage ?? placeholderUrl}
@@ -185,9 +185,12 @@ const ProfileSettings: React.FC = () => {
         </div>
       </div>
 
-      <form className="space-y-8" onSubmit={handleSubmit(handleSave)}>
-        <div className="space-y-8 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+      <form
+        className="space-y-6 sm:space-y-8"
+        onSubmit={handleSubmit(handleSave)}
+      >
+        <div className="space-y-6 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:space-y-8 sm:p-6">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 md:gap-x-8 md:gap-y-8">
             <div className="space-y-2">
               <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
                 {t("user.username")} <span className="text-destructive">*</span>
@@ -248,11 +251,11 @@ const ProfileSettings: React.FC = () => {
 
         {saveError && <ErrorMessage message={saveError} />}
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:justify-start gap-4">
+        <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:items-start sm:justify-start sm:gap-4 sm:pt-6">
           <ButtonRippleEffect
             type="submit"
             disabled={isSaving}
-            className="h-12 rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-[#252525] hover:bg-[#E8E8C6]/90"
+            className="h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-[#252525] hover:bg-[#E8E8C6]/90 sm:w-auto"
           >
             {isSaving ? t("user.saving") : t("user.save_changes")}
           </ButtonRippleEffect>
@@ -260,7 +263,7 @@ const ProfileSettings: React.FC = () => {
           <ButtonRippleEffect
             type="button"
             onClick={() => setIsDeleteModalOpen(true)}
-            className="h-12 rounded-none border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive hover:bg-destructive/25"
+            className="h-12 w-full rounded-none border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive hover:bg-destructive/25 sm:w-auto"
           >
             {t("user.delete_account")}
           </ButtonRippleEffect>

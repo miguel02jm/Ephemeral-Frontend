@@ -24,12 +24,12 @@ export default function PreferencesSettings() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
-        <h3 className="font-heading text-lg font-black tracking-[0.16em] uppercase">
+      <div className="flex flex-col gap-4 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <h3 className="font-heading text-base font-black tracking-[0.16em] uppercase sm:text-lg">
           {t("user.appearance")}
         </h3>
 
-        <div className="relative inline-grid h-8 grid-cols-[1fr_1fr] items-center text-sm font-medium">
+        <div className="relative inline-grid h-8 self-start text-sm font-medium sm:self-auto">
           <Switch
             checked={isDark}
             onCheckedChange={handleThemeToggle}
@@ -45,8 +45,8 @@ export default function PreferencesSettings() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
-        <h3 className="font-heading text-lg font-black tracking-[0.16em] uppercase">
+      <div className="flex flex-col gap-4 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <h3 className="font-heading text-base font-black tracking-[0.16em] uppercase sm:text-lg">
           {t("user.language")}
         </h3>
 
@@ -54,7 +54,7 @@ export default function PreferencesSettings() {
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              className="min-w-36 justify-between gap-2 rounded-none border-[#E8E8C6]/35 bg-[#252525]/70 text-[#E8E8C6] hover:bg-[#E8E8C6]/10"
+              className="w-full min-w-36 justify-between gap-2 rounded-none border-[#E8E8C6]/35 bg-[#252525]/70 text-[#E8E8C6] hover:bg-[#E8E8C6]/10 sm:w-auto"
             >
               <span className="font-heading text-sm font-black tracking-[0.12em] uppercase">
                 {languageLabel}
