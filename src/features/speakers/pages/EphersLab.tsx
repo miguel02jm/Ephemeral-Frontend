@@ -102,11 +102,11 @@ export default function EphersLab() {
   if (!isAuthenticated) {
     return (
       <div className="w-full h-full bg-background flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="font-heading text-4xl text-muted-foreground mb-2">
+        <div className="mx-4 w-full max-w-2xl rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-8 text-center text-retro-ink shadow-retro-panel">
+          <h2 className="mb-2 font-heading text-4xl font-black uppercase tracking-widest text-retro-ink">
             {t("speaker.guest_heading")}
           </h2>
-          <p className="text-base text-muted-foreground max-w-xl mx-auto">
+          <p className="mx-auto max-w-xl font-mono text-xs uppercase tracking-[0.12em] text-retro-ink/65">
             {t("speaker.guest_subtext")}
           </p>
         </div>
@@ -117,7 +117,9 @@ export default function EphersLab() {
   if (isAuthenticated && isSpeakersLoading) {
     return (
       <div className="w-full h-full bg-background flex items-center justify-center">
-        <p className="text-muted-foreground">{t("common.loading")}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-retro-ink/65">
+          {t("common.loading")}
+        </p>
       </div>
     );
   }
@@ -125,11 +127,11 @@ export default function EphersLab() {
   if (isAuthenticated && speakers.length === 0) {
     return (
       <div className="w-full h-full bg-background flex items-center justify-center">
-        <div className="flex flex-col items-center gap-6">
-          <h2 className="font-heading text-4xl text-muted-foreground uppercase">
+        <div className="mx-4 flex w-full max-w-2xl flex-col items-center gap-6 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-8 text-retro-ink shadow-retro-panel">
+          <h2 className="font-heading text-4xl font-black uppercase tracking-widest text-retro-ink">
             {t("speaker.no_speakers_yet")}
           </h2>
-          <p className="text-muted-foreground max-w-lg text-center">
+          <p className="max-w-lg text-center font-mono text-xs uppercase tracking-[0.12em] text-retro-ink/65">
             {t(
               "speaker.no_speakers_yet_sub",
               "Crea tu primer Epher para empezar a generar voces y contenidos.",
@@ -141,7 +143,7 @@ export default function EphersLab() {
             text={t("speaker.create_epher")}
             variant="outline"
             size="sm"
-            className="h-10 rounded-none border border-[#E8E8C6]/60 bg-[#252525]/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:bg-[#313131] hover:text-[#E8E8C6]"
+            className="h-10 rounded-none border border-retro-ink/60 bg-retro-canvas/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-retro-ink shadow-retro-button hover:bg-retro-panel-hover hover:text-retro-ink"
             onClick={openCreate}
           />
         </div>
@@ -155,12 +157,12 @@ export default function EphersLab() {
   }
 
   return (
-    <div className="relative flex h-full min-h-0 flex-col justify-between overflow-y-auto bg-background font-sans text-foreground select-none lg:overflow-hidden">
+    <div className="relative flex h-full min-h-0 flex-col justify-between overflow-y-auto bg-background font-sans text-retro-ink select-none lg:overflow-hidden">
       <div className="relative z-10 flex flex-1 flex-col p-4 pt-6 md:p-8 md:pt-12">
         <div className="mx-auto grid w-full max-w-425 grid-cols-1 gap-6 md:gap-8 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-start xl:gap-16 2xl:gap-24">
           <div className="w-full min-w-0 max-w-full md:max-w-120 xl:justify-self-start">
             <h1
-              className="w-full whitespace-nowrap font-heading uppercase leading-none text-foreground"
+              className="w-full whitespace-nowrap font-heading uppercase leading-none text-retro-ink"
               style={{
                 fontSize: `clamp(0.5rem, min(${selectedNameFluidVw}vw, ${selectedNameMaxRem}rem), 8.25rem)`,
               }}
@@ -169,13 +171,13 @@ export default function EphersLab() {
               {selectedName}
             </h1>
 
-            <p className="mb-6 pr-0 text-sm leading-relaxed text-muted-foreground md:pr-4 md:text-base">
+            <p className="mb-6 pr-0 text-sm leading-relaxed text-retro-ink/70 md:pr-4 md:text-base">
               {selected?.personality}
             </p>
 
             <div className="mb-6">
               {selected?.voice_download_url ? (
-                <div className="rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 px-4 py-4 shadow-2xl backdrop-blur-md overflow-visible">
+                <div className="overflow-visible rounded-none border border-retro-ink/20 bg-retro-canvas/95 px-4 py-4 shadow-retro-panel backdrop-blur-md">
                   <AudioPlayer className="w-full flex flex-col gap-4 overflow-visible">
                     <AudioPlayerElement src={selected.voice_download_url} />
 
@@ -204,7 +206,7 @@ export default function EphersLab() {
                   </AudioPlayer>
                 </div>
               ) : (
-                <p className="text-[10px] uppercase tracking-widest text-[#E8E8C6]/60">
+                <p className="text-[10px] uppercase tracking-widest text-retro-ink/60">
                   {t("speaker.no_preview")}
                 </p>
               )}
@@ -237,7 +239,7 @@ export default function EphersLab() {
           text={t("speaker.create_epher")}
           variant="outline"
           size="sm"
-          className="h-10 w-full rounded-none border border-[#E8E8C6]/60 bg-[#252525]/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:bg-[#313131] hover:text-[#E8E8C6] sm:w-auto"
+          className="h-10 w-full rounded-none border border-retro-ink/60 bg-retro-canvas/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-retro-ink shadow-retro-button hover:bg-retro-panel-hover hover:text-retro-ink sm:w-auto"
           onClick={openCreate}
         />
         <ButtonRippleEffect
@@ -245,7 +247,7 @@ export default function EphersLab() {
           text={t("speaker.edit")}
           variant="outline"
           size="sm"
-          className="h-10 w-full rounded-none border border-[#E8E8C6]/35 bg-[#252525]/90 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
+          className="h-10 w-full rounded-none border border-retro-ink/35 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-widest uppercase text-retro-ink hover:bg-retro-ink/10 hover:text-retro-ink sm:w-auto"
           onClick={openEdit}
         />
         <ButtonRippleEffect

@@ -23,14 +23,14 @@ import {
 } from "@/components/ai-elements/audio-player";
 
 const EMOTION_COLORS: Record<string, string> = {
-  HAPPY: "#FDE047", // yellow-300
-  ANGRY: "#F87171", // red-400
-  SAD: "#60A5FA", // blue-400
-  AFRAID: "#C084FC", // purple-400
-  DISGUSTED: "#4ADE80", // green-400
-  MELANCHOLIC: "#94A3B8", // gray-400
-  SURPRISED: "#FB923C", // orange-400
-  CALM: "#2DD4BF", // teal-400
+  HAPPY: "var(--emotion-happy)",
+  ANGRY: "var(--emotion-angry)",
+  SAD: "var(--emotion-sad)",
+  AFRAID: "var(--emotion-afraid)",
+  DISGUSTED: "var(--emotion-disgusted)",
+  MELANCHOLIC: "var(--emotion-melancholic)",
+  SURPRISED: "var(--emotion-surprised)",
+  CALM: "var(--emotion-calm)",
 };
 
 export default function Debates() {
@@ -284,7 +284,7 @@ export default function Debates() {
                   <div
                     key={debate.debate_id}
                     onClick={() => setActiveDebateId(debate.debate_id)}
-                    className="absolute w-96 h-112 rounded-none cursor-pointer transition-all duration-500 ease-out shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-[#E8E8C6]/20 bg-[#252525]/90 backdrop-blur-md flex flex-col items-center justify-between p-8 hover:border-[#E8E8C6]/50 group"
+                    className="absolute w-96 h-112 rounded-none cursor-pointer transition-all duration-500 ease-out shadow-retro-panel border border-retro-ink/20 bg-retro-canvas/90 backdrop-blur-md flex flex-col items-center justify-between p-8 hover:border-retro-ink/50 group"
                     style={styles}
                   >
                     <div className="flex-1 flex flex-col items-center justify-center gap-6 w-full">
@@ -314,23 +314,23 @@ export default function Debates() {
                           </Avatar>
                         ))}
                       </div>
-                      <h3 className="text-[#E8E8C6] text-lg font-black tracking-widest uppercase text-center leading-snug drop-shadow-md">
+                      <h3 className="text-retro-ink text-lg font-black tracking-widest uppercase text-center leading-snug drop-shadow-md">
                         {debate.title}
                       </h3>
                       <button
-                        className="mt-2 px-6 py-2 border border-[#E8E8C6] bg-transparent text-[#E8E8C6] text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-[#E8E8C6] hover:text-[#252525] transition-colors"
+                        className="mt-2 px-6 py-2 border border-retro-ink bg-transparent text-retro-ink text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-retro-ink hover:text-retro-canvas transition-colors"
                         onClick={(e) => e.stopPropagation()}
                       >
                         More details
                       </button>
                     </div>
-                    <div className="w-full flex justify-between items-center border-t border-[#E8E8C6]/10 pt-4 mt-4">
+                    <div className="w-full flex justify-between items-center border-t border-retro-ink/10 pt-4 mt-4">
                       <div className="flex gap-1">
-                        <div className="w-1.5 h-1.5 bg-[#E8E8C6]/40"></div>
-                        <div className="w-1.5 h-1.5 bg-[#E8E8C6]/40"></div>
-                        <div className="w-1.5 h-1.5 bg-[#E8E8C6]/20"></div>
+                        <div className="w-1.5 h-1.5 bg-retro-ink/40"></div>
+                        <div className="w-1.5 h-1.5 bg-retro-ink/40"></div>
+                        <div className="w-1.5 h-1.5 bg-retro-ink/20"></div>
                       </div>
-                      <p className="text-[#E8E8C6]/40 text-[10px] font-mono tracking-widest uppercase">
+                      <p className="text-retro-ink/40 text-[10px] font-mono tracking-widest uppercase">
                         {new Date(debate.created_at).toLocaleDateString(
                           "es-ES",
                           {
@@ -352,7 +352,7 @@ export default function Debates() {
                   <div
                     key={debate.debate_id}
                     onClick={() => setActiveDebateId(debate.debate_id)}
-                    className={`snap-center shrink-0 h-full rounded-none cursor-pointer transition-all duration-300 border bg-[#252525]/90 backdrop-blur-md p-6 flex flex-col justify-between ${activeDebate?.debate_id === debate.debate_id ? "border-[#E8E8C6]/70" : "border-[#E8E8C6]/20"}`}
+                    className={`snap-center shrink-0 h-full rounded-none cursor-pointer transition-all duration-300 border bg-retro-canvas/90 backdrop-blur-md p-6 flex flex-col justify-between ${activeDebate?.debate_id === debate.debate_id ? "border-retro-ink/70" : "border-retro-ink/20"}`}
                     style={{
                       width: "min(99vw, 44rem)",
                       minWidth: "min(99vw, 44rem)",
@@ -375,12 +375,12 @@ export default function Debates() {
                           </Avatar>
                         ))}
                       </div>
-                      <h3 className="text-[#E8E8C6] text-base md:text-sm font-black tracking-widest uppercase leading-snug line-clamp-3">
+                      <h3 className="text-retro-ink text-base md:text-sm font-black tracking-widest uppercase leading-snug line-clamp-3">
                         {debate.title}
                       </h3>
                     </div>
 
-                    <p className="text-[#E8E8C6]/40 text-[10px] font-mono tracking-widest uppercase">
+                    <p className="text-retro-ink/40 text-[10px] font-mono tracking-widest uppercase">
                       {new Date(debate.created_at).toLocaleDateString("es-ES", {
                         day: "2-digit",
                         month: "short",
@@ -395,7 +395,7 @@ export default function Debates() {
         </div>
 
         <div className="w-full max-w-300 mx-auto px-2 md:px-4 pb-2 md:pb-4 shrink-0">
-          <div className="bg-[#252525]/95 backdrop-blur-md border border-[#E8E8C6]/20 px-4 md:px-10 py-3 md:py-7 flex flex-col gap-4 md:gap-6 rounded-none shadow-2xl">
+          <div className="bg-retro-canvas/95 backdrop-blur-md border border-retro-ink/20 px-4 md:px-10 py-3 md:py-7 flex flex-col gap-4 md:gap-6 rounded-none shadow-2xl">
             {activeDebate ? (
               <AudioPlayer
                 key={activeDebate.debate_id}
@@ -423,7 +423,7 @@ export default function Debates() {
                         filteredDebates.length === 0 ||
                         resolvedActiveIndex === 0
                       }
-                      className="text-[#E8E8C6] outline-none hover:opacity-70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="text-retro-ink outline-none hover:opacity-70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                     >
                       <SkipBack className="w-5 h-5 font-light" />
                     </button>
@@ -436,7 +436,7 @@ export default function Debates() {
                         filteredDebates.length === 0 ||
                         resolvedActiveIndex >= filteredDebates.length - 1
                       }
-                      className="text-[#E8E8C6] outline-none hover:opacity-70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="text-retro-ink outline-none hover:opacity-70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                     >
                       <SkipForward className="w-5 h-5 font-light" />
                     </button>
@@ -455,7 +455,7 @@ export default function Debates() {
                           download={`debate_${activeDebate.debate_id}.mp3`}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-muted-foreground hover:text-[#E8E8C6] transition-colors outline-none cursor-pointer flex items-center justify-center p-1"
+                          className="text-muted-foreground hover:text-retro-ink transition-colors outline-none cursor-pointer flex items-center justify-center p-1"
                           title="Download audio"
                         >
                           <Download className="w-4 h-4" />
@@ -475,7 +475,7 @@ export default function Debates() {
                     disabled={
                       filteredDebates.length === 0 || resolvedActiveIndex === 0
                     }
-                    className="text-[#E8E8C6] outline-none hover:opacity-70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="text-retro-ink outline-none hover:opacity-70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     <SkipBack className="w-5 h-5 font-light" />
                   </button>
@@ -488,7 +488,7 @@ export default function Debates() {
                       filteredDebates.length === 0 ||
                       resolvedActiveIndex >= filteredDebates.length - 1
                     }
-                    className="text-[#E8E8C6] outline-none hover:opacity-70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="text-retro-ink outline-none hover:opacity-70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     <SkipForward className="w-5 h-5 font-light" />
                   </button>
@@ -500,7 +500,7 @@ export default function Debates() {
                         download={`debate_${activeDebate.debate_id}.mp3`}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-muted-foreground hover:text-[#E8E8C6] transition-colors outline-none cursor-pointer flex items-center justify-center p-1"
+                        className="text-muted-foreground hover:text-retro-ink transition-colors outline-none cursor-pointer flex items-center justify-center p-1"
                         title="Download audio"
                       >
                         <Download className="w-4 h-4" />
@@ -516,24 +516,24 @@ export default function Debates() {
       </section>
 
       <div className="w-full md:w-[32%] h-[42%] md:h-full min-h-0 overflow-hidden p-2 md:p-4">
-        <aside className="h-full min-h-0 overflow-hidden rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md flex flex-col">
-          <div className="border-b border-[#E8E8C6]/20 px-4 md:px-5 py-3 md:py-5 shrink-0">
-            <h2 className="text-[#E8E8C6] text-sm md:text-lg font-black tracking-widest uppercase text-center leading-snug">
+        <aside className="h-full min-h-0 overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/90 shadow-retro-panel backdrop-blur-md flex flex-col">
+          <div className="border-b border-retro-ink/20 px-4 md:px-5 py-3 md:py-5 shrink-0">
+            <h2 className="text-retro-ink text-sm md:text-lg font-black tracking-widest uppercase text-center leading-snug">
               {t("debates.interventions_title", "Debate Interventions")}
             </h2>
-            <p className="text-[#E8E8C6]/40 text-[10px] font-mono tracking-widest uppercase mt-2 mb-3 md:mb-4 truncate text-center">
+            <p className="text-retro-ink/40 text-[10px] font-mono tracking-widest uppercase mt-2 mb-3 md:mb-4 truncate text-center">
               {activeDebate?.title ??
                 t("debates.interventions_empty", "No debate selected")}
             </p>
 
-            <div className="hidden md:flex flex-wrap justify-center gap-x-4 gap-y-2 px-2 mt-4 pt-4 border-t border-[#E8E8C6]/10">
+            <div className="hidden md:flex flex-wrap justify-center gap-x-4 gap-y-2 px-2 mt-4 pt-4 border-t border-retro-ink/10">
               {Object.entries(EMOTION_COLORS).map(([emotion, color]) => (
                 <div key={emotion} className="flex items-center gap-1.5">
                   <span
                     className="w-1.5 h-1.5 rounded-none"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-[#E8E8C6]/60 text-[8px] uppercase tracking-widest">
+                  <span className="text-retro-ink/60 text-[8px] uppercase tracking-widest">
                     {emotion}
                   </span>
                 </div>
@@ -541,13 +541,13 @@ export default function Debates() {
             </div>
           </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 md:px-5 py-3 md:py-6 space-y-4 md:space-y-6 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#E8E8C6]/10 hover:[&::-webkit-scrollbar-thumb]:bg-[#E8E8C6]/30 [&::-webkit-scrollbar-thumb]:rounded-none">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 md:px-5 py-3 md:py-6 space-y-4 md:space-y-6 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-retro-ink/10 hover:[&::-webkit-scrollbar-thumb]:bg-retro-ink/30 [&::-webkit-scrollbar-thumb]:rounded-none">
             {interventionsQuery.isLoading ? (
-              <p className="text-[#E8E8C6]/60 text-[10px] tracking-widest uppercase text-center mt-10">
+              <p className="text-retro-ink/60 text-[10px] tracking-widest uppercase text-center mt-10">
                 {t("common.loading", "Loading...")}
               </p>
             ) : interventions.length === 0 ? (
-              <p className="text-[#E8E8C6]/60 text-[10px] tracking-widest uppercase text-center text-balance mt-10">
+              <p className="text-retro-ink/60 text-[10px] tracking-widest uppercase text-center text-balance mt-10">
                 {t(
                   "debates.interventions_none",
                   "This debate has no generated interventions yet.",
@@ -568,7 +568,7 @@ export default function Debates() {
                   );
                   const emotionColor =
                     EMOTION_COLORS[intervention.emotion.toUpperCase()] ||
-                    "#E8E8C6";
+                    "var(--retro-ink)";
 
                   return (
                     <article
@@ -580,7 +580,7 @@ export default function Debates() {
                           src={speaker?.avatar_download_url ?? undefined}
                           alt={speaker?.name ?? intervention.speaker_id}
                         />
-                        <AvatarFallback className="bg-[#252525] text-[#E8E8C6] font-mono text-[10px]">
+                        <AvatarFallback className="bg-retro-canvas text-retro-ink font-mono text-[10px]">
                           {(speaker?.name ?? "?").charAt(0).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
@@ -588,28 +588,28 @@ export default function Debates() {
                       <div
                         className={`max-w-[82%] ${alignRight ? "items-end" : "items-start"} flex flex-col gap-1.5`}
                       >
-                        <p className="text-[#E8E8C6]/80 text-[10px] font-bold tracking-[0.2em] uppercase">
+                        <p className="text-retro-ink/80 text-[10px] font-bold tracking-[0.2em] uppercase">
                           {speaker?.name ?? intervention.speaker_id}
                         </p>
 
                         <div
-                          className={`w-full rounded-none border px-3 md:px-4 py-2.5 md:py-3 shadow-[0_4px_10px_rgba(0,0,0,0.5)] ${alignRight ? "bg-[#252525] border-[#E8E8C6]/20" : "bg-[#E8E8C6]/5 border-[#E8E8C6]/20"}`}
+                          className={`w-full rounded-none border px-3 md:px-4 py-2.5 md:py-3 shadow-retro-soft ${alignRight ? "bg-retro-canvas border-retro-ink/20" : "bg-retro-ink/5 border-retro-ink/20"}`}
                         >
-                          <p className="text-[#E8E8C6] text-[11px] md:text-xs leading-relaxed font-mono">
+                          <p className="text-retro-ink text-[11px] md:text-xs leading-relaxed font-mono">
                             {intervention.content}
                           </p>
                         </div>
 
-                        <div className="w-full rounded-none border border-[#E8E8C6]/10 px-3 py-2 mt-1">
+                        <div className="w-full rounded-none border border-retro-ink/10 px-3 py-2 mt-1">
                           <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.2em]">
                             <span style={{ color: emotionColor }}>
                               {intervention.emotion}
                             </span>
-                            <span className="text-[#E8E8C6]/60">
+                            <span className="text-retro-ink/60">
                               {Math.round(intensity * 100)}%
                             </span>
                           </div>
-                          <div className="mt-2 h-1 w-full rounded-none bg-[#252525] overflow-hidden">
+                          <div className="mt-2 h-1 w-full rounded-none bg-retro-canvas overflow-hidden">
                             <div
                               className="h-full rounded-none transition-all duration-1000 ease-out"
                               style={{

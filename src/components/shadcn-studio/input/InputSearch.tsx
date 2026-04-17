@@ -47,18 +47,18 @@ const InputSearch = ({
 
   return (
     <div className="w-full relative group">
-      <div className="flex items-center px-6 py-3 w-full bg-[#252525]/50 border border-[#E8E8C6]/20 transition-colors focus-within:border-[#E8E8C6]/50">
-        <SearchIcon className="size-5 text-[#E8E8C6]/40 mr-3 shrink-0" />
+      <div className="flex items-center px-6 py-3 w-full bg-retro-canvas/50 border border-retro-ink/20 transition-colors focus-within:border-retro-ink/50">
+        <SearchIcon className="size-5 text-retro-ink/40 mr-3 shrink-0" />
         <Input
           id={id}
           type="search"
           placeholder={placeholder}
           value={value}
           onChange={handleChange}
-          className="flex-1 min-w-0 bg-transparent border-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 p-0 h-auto text-xs md:text-sm uppercase tracking-widest outline-none shadow-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none"
+          className="flex-1 min-w-0 bg-transparent border-none focus-visible:ring-0 focus-visible:ring-offset-0 text-retro-ink placeholder:text-retro-ink/40 p-0 h-auto text-xs md:text-sm uppercase tracking-widest outline-none shadow-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none"
         />
         {isLoading && (
-          <div className="shrink-0 ml-3 text-[#E8E8C6]/60 flex items-center justify-center">
+          <div className="shrink-0 ml-3 text-retro-ink/60 flex items-center justify-center">
             <LoaderCircleIcon className="size-4 animate-spin" />
             <span className="sr-only">Loading...</span>
           </div>

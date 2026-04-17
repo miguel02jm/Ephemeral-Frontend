@@ -137,10 +137,10 @@ export function AppSidebar() {
   };
 
   const sidebarThemeClassName =
-    "border-r border-[#E8E8C6]/20 bg-[#252525]/95 text-[#E8E8C6] backdrop-blur-md [--sidebar:#252525] [--sidebar-foreground:#E8E8C6] [--sidebar-accent:#e8e8c61a] [--sidebar-accent-foreground:#E8E8C6] [--sidebar-border:#e8e8c633] [--sidebar-ring:#E8E8C6]";
+    "border-r border-retro-ink/20 bg-retro-canvas/95 text-retro-ink backdrop-blur-md [--sidebar:var(--retro-canvas)] [--sidebar-foreground:var(--retro-ink)] [--sidebar-accent:rgb(232_232_198/0.1)] [--sidebar-accent-foreground:var(--retro-ink)] [--sidebar-border:rgb(232_232_198/0.2)] [--sidebar-ring:var(--retro-ink)]";
 
   const navButtonClassName =
-    "h-11 rounded-none border border-transparent text-[#E8E8C6]/85 hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] data-[active=true]:border-[#E8E8C6]/30 data-[active=true]:bg-[#E8E8C6]/10";
+    "h-11 rounded-none border border-transparent text-retro-ink/85 hover:bg-retro-ink/10 hover:text-retro-ink data-[active=true]:border-retro-ink/30 data-[active=true]:bg-retro-ink/10";
 
   return (
     <>
@@ -148,23 +148,23 @@ export function AppSidebar() {
         collapsible={animate ? "icon" : "none"}
         className={sidebarThemeClassName}
       >
-        <SidebarHeader className="border-b border-[#E8E8C6]/15 px-3 py-3">
+        <SidebarHeader className="border-b border-retro-ink/15 px-3 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 size="lg"
                 asChild
-                className="h-14 overflow-visible rounded-none border border-transparent text-[#E8E8C6] hover:bg-[#E8E8C6]/10 group-data-[collapsible=icon]:overflow-hidden"
+                className="h-14 overflow-visible rounded-none border border-transparent text-retro-ink hover:bg-retro-ink/10 group-data-[collapsible=icon]:overflow-hidden"
               >
                 <Link to="/">
                   <div className="relative flex aspect-square size-8 items-center justify-center rounded-lg">
-                    <Logo className="absolute size-24 max-w-none text-[#E8E8C6]" />
+                    <Logo className="absolute size-24 max-w-none text-retro-ink" />
                   </div>
                   <div className="flex flex-col flex-1 text-left gap-1 ml-2 z-10">
                     <span className="truncate font-heading text-2xl font-black leading-none tracking-widest uppercase">
                       Ephemeral
                     </span>
-                    <span className="truncate text-[10px] font-mono leading-none tracking-[0.2em] uppercase text-[#E8E8C6]/60">
+                    <span className="truncate text-[10px] font-mono leading-none tracking-[0.2em] uppercase text-retro-ink/60">
                       dev version
                     </span>
                   </div>
@@ -176,7 +176,7 @@ export function AppSidebar() {
 
         <SidebarContent className="px-2 py-3">
           <SidebarGroup>
-            <SidebarGroupLabel className="px-2 font-mono text-[10px] tracking-[0.24em] uppercase text-[#E8E8C6]/55">
+            <SidebarGroupLabel className="px-2 font-mono text-[10px] tracking-[0.24em] uppercase text-retro-ink/55">
               {t("sidebar.platform")}
             </SidebarGroupLabel>
             <SidebarMenu>
@@ -202,12 +202,12 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                       </CollapsibleTrigger>
                       <CollapsibleContent>
-                        <SidebarMenuSub className="mx-2 border-[#E8E8C6]/20 py-1">
+                        <SidebarMenuSub className="mx-2 border-retro-ink/20 py-1">
                           {item.items.map((subItem) => (
                             <SidebarMenuSubItem key={subItem.title}>
                               <SidebarMenuSubButton
                                 asChild
-                                className="rounded-none text-[#E8E8C6]/75 hover:bg-[#E8E8C6]/8 hover:text-[#E8E8C6]"
+                                className="rounded-none text-retro-ink/75 hover:bg-retro-ink/8 hover:text-retro-ink"
                               >
                                 <Link to={subItem.url}>
                                   {subItem.icon && (
@@ -245,7 +245,7 @@ export function AppSidebar() {
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-[#E8E8C6]/15 px-3 py-3">
+        <SidebarFooter className="border-t border-retro-ink/15 px-3 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
               {isAuthenticated && user ? (
@@ -253,7 +253,7 @@ export function AppSidebar() {
                   <DropdownMenuTrigger asChild>
                     <SidebarMenuButton
                       size="lg"
-                      className="h-12 rounded-none border border-[#E8E8C6]/20 bg-[#E8E8C6]/5 text-[#E8E8C6] hover:bg-[#E8E8C6]/10 data-[state=open]:bg-[#E8E8C6]/12 data-[state=open]:text-[#E8E8C6]"
+                      className="h-12 rounded-none border border-retro-ink/20 bg-retro-ink/5 text-retro-ink hover:bg-retro-ink/10 data-[state=open]:bg-retro-ink/12 data-[state=open]:text-retro-ink"
                     >
                       <Avatar className="h-8 w-8 rounded-lg">
                         <AvatarImage
@@ -273,7 +273,7 @@ export function AppSidebar() {
                     </SidebarMenuButton>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
-                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 text-[#E8E8C6] backdrop-blur-md"
+                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-none border border-retro-ink/20 bg-retro-canvas/95 text-retro-ink backdrop-blur-md"
                     side={isMobile ? "bottom" : "right"}
                     align="end"
                     sideOffset={4}
@@ -301,7 +301,7 @@ export function AppSidebar() {
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
-                      <DropdownMenuItem className="rounded-none focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6]">
+                      <DropdownMenuItem className="rounded-none focus:bg-retro-ink/10 focus:text-retro-ink">
                         <Link
                           to="/myProfile"
                           className="flex w-full items-center gap-2 font-heading text-base font-black tracking-[0.16em] uppercase"
@@ -314,7 +314,7 @@ export function AppSidebar() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={handleLogout}
-                      className="rounded-none focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6]"
+                      className="rounded-none focus:bg-retro-ink/10 focus:text-retro-ink"
                     >
                       <LogOut className="size-5" />
                       <span className="font-heading text-base font-black tracking-[0.16em] uppercase">
@@ -326,7 +326,7 @@ export function AppSidebar() {
               ) : (
                 <SidebarMenuButton
                   size="lg"
-                  className="h-12 rounded-none border border-[#E8E8C6]/20 bg-[#E8E8C6]/5 text-[#E8E8C6] hover:bg-[#E8E8C6]/10"
+                  className="h-12 rounded-none border border-retro-ink/20 bg-retro-ink/5 text-retro-ink hover:bg-retro-ink/10"
                   onClick={() => {
                     setAuthModalInitialView("login");
                     setIsAuthModalOpen(true);

@@ -19,7 +19,7 @@ export default function UserProfile() {
           <div className="mx-auto flex w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
             <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start lg:justify-center lg:gap-10">
               <nav className="w-full lg:w-72 lg:shrink-0">
-                <div className="space-y-2 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+                <div className="space-y-2 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-4 text-retro-ink shadow-retro-panel backdrop-blur-md">
                   <NavItem
                     icon={User}
                     label={t("user.my_account")}
@@ -35,11 +35,11 @@ export default function UserProfile() {
                 </div>
               </nav>
 
-              <Separator className="bg-[#E8E8C6]/20 lg:hidden" />
+              <Separator className="bg-retro-ink/20 lg:hidden" />
 
               <Separator
                 orientation="vertical"
-                className="hidden h-auto! self-stretch bg-[#E8E8C6]/20 lg:block"
+                className="hidden h-auto! self-stretch bg-retro-ink/20 lg:block"
               />
 
               <div className="w-full min-w-0 max-w-3xl">

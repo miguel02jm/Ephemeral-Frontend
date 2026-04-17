@@ -67,6 +67,12 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
   });
 
   const includeSharedSources = watch("include_shared_sources") ?? false;
+  const inputClassName =
+    "h-10 rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
+  const textareaClassName =
+    "rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
+  const labelClassName =
+    "block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70";
 
   const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -172,24 +178,24 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
   return (
     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
-      <DialogTitle className="text-5xl font-heading font-bold text-text-primary uppercase mb-4">
+      <DialogTitle className="mb-4 font-heading text-5xl font-black leading-none tracking-widest uppercase text-retro-ink">
         {t(isEditing ? "speaker.edit_epher" : "speaker.create_epher")}
       </DialogTitle>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="border rounded p-2 flex flex-col gap-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="flex flex-col gap-2 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-2 shadow-retro-soft">
           <label
             htmlFor={`profile-upload-${isEditing ? "edit" : "create"}`}
-            className="cursor-pointer rounded bg-input overflow-hidden h-[300px] shrink-0"
+            className="h-[300px] shrink-0 cursor-pointer overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/70"
           >
             {profilePreview ? (
               <img
                 src={profilePreview}
                 alt="Profile Preview"
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
+              <div className="flex h-full w-full items-center justify-center text-retro-ink/55">
                 <IconPhotoScan stroke={1} className="h-16 w-16" />
               </div>
             )}
@@ -204,49 +210,47 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
           <TextArea
             placeholder={t("speaker.avatar_description")}
-            className="w-full flex-1 resize-none bg-input my-1"
+            className={`my-1 w-full flex-1 resize-none ${textareaClassName}`}
           />
 
           <ButtonRippleEffect
             text={t("speaker.generate_avatar")}
             type="button"
             disabled
-            className="bg-primary py-2 rounded w-full"
+            className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
           />
         </div>
 
-        <div className="lg:col-span-2 flex flex-col gap-3">
+        <div className="flex flex-col gap-3 lg:col-span-2">
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-card-foreground">
+            <label className={labelClassName}>
               {t("speaker.name")} <span className="text-destructive">*</span>
             </label>
             <InputStartIcon
               placeholder={t("speaker.name_placeholder")}
               {...register("name")}
               aria-invalid={errors.name ? "true" : "false"}
-              className="bg-input"
+              className={inputClassName}
             />
             <ErrorMessage message={errors.name?.message} />
           </div>
 
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-card-foreground">
+            <label className={labelClassName}>
               {t("speaker.personality")}{" "}
               <span className="text-destructive">*</span>
             </label>
             <TextArea
               placeholder={t("speaker.personality_placeholder")}
               {...register("personality")}
-              className="w-full min-h-[100px] resize-none bg-input"
+              className={`w-full min-h-[100px] resize-none ${textareaClassName}`}
               aria-invalid={errors.personality ? "true" : "false"}
             />
             <ErrorMessage message={errors.personality?.message} />
           </div>
 
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-card-foreground">
-              {t("speaker.voice")}
-            </label>
+            <label className={labelClassName}>{t("speaker.voice")}</label>
             <AudioRecorderInline onAudioSave={handleAudioSave} />
           </div>
 
@@ -260,14 +264,14 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
               }
               aria-label={t("speaker.include_shared_sources")}
             />
-            <label className="text-sm font-medium text-card-foreground cursor-pointer select-none">
+            <label className="cursor-pointer select-none font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-retro-ink/75">
               {t("speaker.include_shared_sources")}
             </label>
           </div>
 
           {error && <ErrorMessage message={error} />}
 
-          <div className="flex justify-end mt-auto">
+          <div className="mt-auto flex justify-end">
             <ButtonRippleEffect
               text={
                 isSubmitting
@@ -276,7 +280,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
               }
               type="submit"
               disabled={isSubmitting}
-              className="bg-primary text-primary-foreground rounded font-primary font-semibold py-3 px-8"
+              className="h-12 rounded-none border border-retro-ink bg-retro-ink px-8 font-heading text-sm font-black uppercase tracking-[0.14em] text-retro-canvas hover:bg-retro-ink/90 hover:text-retro-canvas"
             />
           </div>
         </div>

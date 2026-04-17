@@ -157,7 +157,7 @@ export default function AudioRecorderInline({
   };
 
   return (
-    <div className="bg-input border rounded p-4 min-h-[200px] flex flex-col">
+    <div className="flex min-h-[200px] flex-col rounded-none border border-retro-ink/20 bg-retro-canvas/70 p-4 text-retro-ink">
       <div className="flex justify-start items-center mb-3">
         {!isRecording && !audioURL && (
           <div className="flex gap-2">
@@ -165,13 +165,13 @@ export default function AudioRecorderInline({
               type="button"
               onClick={startRecording}
               icon={<Mic size={16} />}
-              className="bg-primary text-primary-foreground rounded-lg"
+              className="h-10 w-10 rounded-none border border-retro-ink bg-retro-ink text-retro-canvas hover:bg-retro-ink/90"
             />
             <ButtonRippleEffect
               type="button"
               onClick={() => fileInputRef.current?.click()}
               icon={<Upload size={16} />}
-              className="bg-primary text-primary-foreground rounded-lg"
+              className="h-10 w-10 rounded-none border border-retro-ink/45 bg-retro-canvas/90 text-retro-ink hover:bg-retro-ink/10 hover:text-retro-ink"
             />
             <input
               ref={fileInputRef}
@@ -188,7 +188,7 @@ export default function AudioRecorderInline({
               type="button"
               onClick={deleteRecording}
               icon={<Trash2 size={16} />}
-              className="bg-red-500"
+              className="h-10 w-10 rounded-none border border-rose-400/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 hover:text-rose-200"
             />
           </div>
         )}
@@ -196,7 +196,7 @@ export default function AudioRecorderInline({
 
       <div className="flex-1 flex items-center justify-center">
         {!isRecording && !audioURL && (
-          <p className="text-center text-sm text-muted-foreground px-4">
+          <p className="px-4 text-center font-mono text-[11px] uppercase tracking-[0.12em] text-retro-ink/60">
             {t("speaker.voice_placeholder")}
           </p>
         )}
@@ -204,12 +204,12 @@ export default function AudioRecorderInline({
         {isRecording && (
           <div className="w-full">
             <div className="text-center mb-3">
-              <div className="text-2xl font-body font-bold">
+              <div className="font-heading text-4xl font-black tracking-[0.14em] uppercase text-retro-ink">
                 {formatTime(recordingTime)}
               </div>
               <div className="flex items-center justify-center gap-2 mt-1">
                 <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-                <span className="text-xs font-body">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-retro-ink/70">
                   {isPaused ? "Pausado" : "Grabando"}
                 </span>
               </div>
@@ -218,14 +218,14 @@ export default function AudioRecorderInline({
               <button
                 type="button"
                 onClick={pauseRecording}
-                className="hover:scale-110 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-none border border-retro-ink/45 bg-retro-canvas/90 text-retro-ink transition-transform hover:scale-105 hover:bg-retro-ink/10 active:scale-95"
               >
                 {isPaused ? <Play size={20} /> : <Pause size={20} />}
               </button>
               <button
                 type="button"
                 onClick={stopRecording}
-                className="hover:scale-110 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-none border border-rose-400/40 bg-rose-500/10 text-rose-300 transition-transform hover:scale-105 hover:bg-rose-500/20 hover:text-rose-200 active:scale-95"
               >
                 <Square size={24} />
               </button>
@@ -235,7 +235,7 @@ export default function AudioRecorderInline({
 
         {audioURL && (
           <div className="flex flex-col items-center gap-2 w-full">
-            <div className="text-xs font-body truncate max-w-[280px] text-center">
+            <div className="max-w-[280px] truncate text-center font-mono text-[10px] uppercase tracking-[0.12em] text-retro-ink/70">
               {fileName}
             </div>
             <AudioPlayer>

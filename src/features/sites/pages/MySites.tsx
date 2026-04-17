@@ -72,19 +72,19 @@ export default function MySites() {
   );
 
   const panelClassName =
-    "rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 sm:p-5 md:p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md";
+    "rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-4 sm:p-5 md:p-6 shadow-retro-panel backdrop-blur-md";
   const inputClassName =
-    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+    "h-10 rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
   const selectClassName =
-    "h-10 w-full rounded-none border border-[#E8E8C6]/20 bg-[#252525]/70 px-2.5 py-1 text-sm text-[#E8E8C6] outline-none focus-visible:border-[#E8E8C6]/50";
+    "h-10 w-full rounded-none border border-retro-ink/20 bg-retro-canvas/70 px-2.5 py-1 text-sm text-retro-ink outline-none focus-visible:border-retro-ink/50";
   const selectTriggerClassName =
     "flex items-center justify-between gap-2 text-left";
   const dropdownContentClassName =
-    "rounded-none border border-[#E8E8C6]/20 bg-[#252525] p-0 text-[#E8E8C6] shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-md";
+    "rounded-none border border-retro-ink/20 bg-retro-canvas p-0 text-retro-ink shadow-retro-dropdown backdrop-blur-md";
   const dropdownItemClassName =
-    "cursor-pointer rounded-none px-4 py-2 text-xs uppercase tracking-widest text-[#E8E8C6]/80 transition-colors hover:bg-[#E8E8C6]/10 focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6] data-[state=checked]:bg-[#E8E8C6]/10 data-[state=checked]:text-[#E8E8C6]";
+    "cursor-pointer rounded-none px-4 py-2 text-xs uppercase tracking-widest text-retro-ink/80 transition-colors hover:bg-retro-ink/10 focus:bg-retro-ink/10 focus:text-retro-ink data-[state=checked]:bg-retro-ink/10 data-[state=checked]:text-retro-ink";
   const labelClassName =
-    "font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70";
+    "font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70";
 
   async function handleRegisterSite() {
     setMessage(null);
@@ -184,11 +184,11 @@ export default function MySites() {
               {t("sites.subtitle")}
             </p>
           </div>
-          <Globe className="size-8 shrink-0 self-end text-[#E8E8C6]/70 sm:size-10 sm:self-auto" />
+          <Globe className="size-8 shrink-0 self-end text-retro-ink/70 sm:size-10 sm:self-auto" />
         </header>
 
         <section
-          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
+          className={`${panelClassName} flex flex-col gap-4 text-retro-ink`}
         >
           <h2 className="font-heading text-xl font-black tracking-widest uppercase sm:text-2xl">
             {t("sites.register_title")}
@@ -228,7 +228,7 @@ export default function MySites() {
                         (speaker) => speaker.speaker_id === speakerId,
                       )?.name ?? t("sites.speaker_label")}
                     </span>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-[#E8E8C6]/60" />
+                    <ChevronDown className="h-4 w-4 shrink-0 text-retro-ink/60" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className={dropdownContentClassName}>
@@ -252,7 +252,7 @@ export default function MySites() {
           </div>
 
           <Button
-            className="h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 font-heading text-sm font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525] sm:w-fit"
+            className="h-12 w-full rounded-none border border-retro-ink bg-retro-ink px-5 font-heading text-sm font-black tracking-widest uppercase text-retro-canvas hover:bg-retro-ink/90 hover:text-retro-canvas sm:w-fit"
             onClick={handleRegisterSite}
             disabled={isBusy || speakers.length === 0}
           >
@@ -261,7 +261,7 @@ export default function MySites() {
 
           {message && (
             <p
-              className="rounded-none border border-[#E8E8C6]/25 bg-[#E8E8C6]/8 px-3 py-2 font-mono text-xs tracking-widest uppercase text-[#E8E8C6]/80"
+              className="rounded-none border border-retro-ink/25 bg-retro-ink/8 px-3 py-2 font-mono text-xs tracking-widest uppercase text-retro-ink/80"
               role="status"
             >
               {message}
@@ -270,12 +270,12 @@ export default function MySites() {
         </section>
 
         <section
-          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
+          className={`${panelClassName} flex flex-col gap-4 text-retro-ink`}
         >
           <h2 className="font-heading text-xl font-black tracking-widest uppercase sm:text-2xl">
             {t("sites.instructions_title")}
           </h2>
-          <ol className="list-decimal space-y-2 pl-5 font-mono text-[11px] tracking-[0.08em] uppercase text-[#E8E8C6]/75 sm:text-xs">
+          <ol className="list-decimal space-y-2 pl-5 font-mono text-[11px] tracking-[0.08em] uppercase text-retro-ink/75 sm:text-xs">
             <li>{t("sites.instructions_step_1")}</li>
             <li>{t("sites.instructions_step_2")}</li>
             <li>{t("sites.instructions_step_3")}</li>
@@ -283,18 +283,18 @@ export default function MySites() {
         </section>
 
         <section
-          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
+          className={`${panelClassName} flex flex-col gap-4 text-retro-ink`}
         >
           <h2 className="font-heading text-xl font-black tracking-widest uppercase sm:text-2xl">
             {t("sites.my_sites_title")}
           </h2>
 
           {sitesQuery.isLoading ? (
-            <p className="font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/60">
+            <p className="font-mono text-xs tracking-[0.12em] uppercase text-retro-ink/60">
               {t("common.loading")}
             </p>
           ) : sortedSites.length === 0 ? (
-            <p className="font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/60">
+            <p className="font-mono text-xs tracking-[0.12em] uppercase text-retro-ink/60">
               {t("sites.empty")}
             </p>
           ) : (
@@ -306,7 +306,7 @@ export default function MySites() {
                 return (
                   <article
                     key={site.site_id}
-                    className="flex flex-col gap-3 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/65 p-4"
+                    className="flex flex-col gap-3 rounded-none border border-retro-ink/20 bg-retro-canvas/65 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -332,7 +332,7 @@ export default function MySites() {
                         <Label className={labelClassName}>
                           {t("sites.meta_label")}
                         </Label>
-                        <pre className="overflow-x-auto rounded-none border border-[#E8E8C6]/20 bg-[#252525]/80 px-3 py-2 font-mono text-xs tracking-[0.08em] text-[#E8E8C6]/80">
+                        <pre className="overflow-x-auto rounded-none border border-retro-ink/20 bg-retro-canvas/80 px-3 py-2 font-mono text-xs tracking-[0.08em] text-retro-ink/80">
                           {site.meta_tag}
                         </pre>
                       </div>
@@ -354,7 +354,7 @@ export default function MySites() {
                                     speaker.speaker_id === selectedSpeaker,
                                 )?.name ?? t("sites.speaker_label")}
                               </span>
-                              <ChevronDown className="h-4 w-4 shrink-0 text-[#E8E8C6]/60" />
+                              <ChevronDown className="h-4 w-4 shrink-0 text-retro-ink/60" />
                             </button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent
@@ -388,7 +388,7 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 w-full justify-center rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
+                        className="h-10 w-full justify-center rounded-none border-retro-ink/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-retro-ink hover:bg-retro-ink/10 hover:text-retro-ink sm:w-auto"
                         onClick={() => copyMetaTag(site.meta_tag)}
                         disabled={isBusy}
                       >
@@ -399,7 +399,7 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 w-full justify-center rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
+                        className="h-10 w-full justify-center rounded-none border-retro-ink/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-retro-ink hover:bg-retro-ink/10 hover:text-retro-ink sm:w-auto"
                         onClick={() =>
                           handleUpdateSiteSpeaker(site.domain, site.site_id)
                         }
@@ -410,7 +410,7 @@ export default function MySites() {
 
                       <Button
                         size="sm"
-                        className="h-10 w-full justify-center rounded-none border border-[#E8E8C6] bg-[#E8E8C6] font-heading text-xs font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525] sm:w-auto"
+                        className="h-10 w-full justify-center rounded-none border border-retro-ink bg-retro-ink font-heading text-xs font-black tracking-widest uppercase text-retro-canvas hover:bg-retro-ink/90 hover:text-retro-canvas sm:w-auto"
                         onClick={() => handleVerifySite(site.domain)}
                         disabled={isBusy}
                       >

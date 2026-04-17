@@ -28,11 +28,11 @@ export default function DeleteAccountForm({
   };
 
   return (
-    <div className="flex flex-col text-[#E8E8C6]">
+    <div className="flex flex-col text-retro-ink">
       <DialogTitle className="mb-2 font-heading text-4xl font-black leading-none tracking-widest uppercase">
         {t("user.delete_account")}
       </DialogTitle>
-      <DialogDescription className="mb-4 font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/55">
+      <DialogDescription className="mb-4 font-mono text-xs tracking-[0.12em] uppercase text-retro-ink/55">
         {t("user.delete_account_description")}
       </DialogDescription>
 
