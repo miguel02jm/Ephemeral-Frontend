@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import {
   CheckCircle2,
   CircleAlert,
+  ChevronDown,
   Copy,
   Globe,
   ShieldCheck,
@@ -15,6 +16,13 @@ import {
   useRegisterSiteMutation,
   useVerifySiteMutation,
 } from "@/features/sites/api";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -62,6 +70,21 @@ export default function MySites() {
       ),
     [sitesQuery.data],
   );
+
+  const panelClassName =
+    "rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 md:p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md";
+  const inputClassName =
+    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+  const selectClassName =
+    "h-10 w-full rounded-none border border-[#E8E8C6]/20 bg-[#252525]/70 px-2.5 py-1 text-sm text-[#E8E8C6] outline-none focus-visible:border-[#E8E8C6]/50";
+  const selectTriggerClassName =
+    "flex items-center justify-between gap-2 text-left";
+  const dropdownContentClassName =
+    "rounded-none border border-[#E8E8C6]/20 bg-[#252525] p-0 text-[#E8E8C6] shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-md";
+  const dropdownItemClassName =
+    "cursor-pointer rounded-none px-4 py-2 text-xs uppercase tracking-widest text-[#E8E8C6]/80 transition-colors hover:bg-[#E8E8C6]/10 focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6] data-[state=checked]:bg-[#E8E8C6]/10 data-[state=checked]:text-[#E8E8C6]";
+  const labelClassName =
+    "font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70";
 
   async function handleRegisterSite() {
     setMessage(null);
@@ -150,57 +173,86 @@ export default function MySites() {
   }
 
   return (
-    <div className="w-full h-full min-h-0 overflow-y-auto bg-background text-foreground p-6 md:p-8">
+    <div className="w-full h-full min-h-0 overflow-y-auto bg-background p-6 text-foreground md:p-8">
       <div className="max-w-5xl mx-auto flex flex-col gap-6">
         <header className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-4xl md:text-5xl font-heading uppercase">
+            <h1 className="font-heading text-4xl font-black tracking-widest uppercase md:text-5xl">
               {t("sites.title")}
             </h1>
-            <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
+            <p className="mt-2 max-w-3xl font-mono text-xs tracking-[0.12em] uppercase text-muted-foreground">
               {t("sites.subtitle")}
             </p>
           </div>
-          <Globe className="size-10 text-primary shrink-0" />
+          <Globe className="size-10 shrink-0 text-[#E8E8C6]/70" />
         </header>
 
-        <section className="rounded-xl border border-border bg-card p-4 md:p-6 flex flex-col gap-4">
-          <h2 className="text-2xl font-heading uppercase">
+        <section
+          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
+        >
+          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
             {t("sites.register_title")}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="md:col-span-2 space-y-1">
-              <Label htmlFor="domain-input">{t("sites.domain_label")}</Label>
+              <Label htmlFor="domain-input" className={labelClassName}>
+                {t("sites.domain_label")}
+              </Label>
               <Input
                 id="domain-input"
                 placeholder="https://mi-blog.com"
                 value={domain}
                 onChange={(event) => setDomain(event.target.value)}
                 disabled={isBusy}
+                className={inputClassName}
               />
             </div>
 
             <div className="space-y-1">
-              <Label htmlFor="speaker-select">{t("sites.speaker_label")}</Label>
-              <select
-                id="speaker-select"
-                className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm"
-                value={speakerId}
-                onChange={(event) => setSpeakerId(event.target.value)}
-                disabled={isBusy || speakersLoading || speakers.length === 0}
-              >
-                {speakers.map((speaker) => (
-                  <option key={speaker.speaker_id} value={speaker.speaker_id}>
-                    {speaker.name}
-                  </option>
-                ))}
-              </select>
+              <Label htmlFor="speaker-select" className={labelClassName}>
+                {t("sites.speaker_label")}
+              </Label>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    id="speaker-select"
+                    type="button"
+                    className={`${selectClassName} ${selectTriggerClassName}`}
+                    disabled={
+                      isBusy || speakersLoading || speakers.length === 0
+                    }
+                  >
+                    <span className="truncate">
+                      {speakers.find(
+                        (speaker) => speaker.speaker_id === speakerId,
+                      )?.name ?? t("sites.speaker_label")}
+                    </span>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-[#E8E8C6]/60" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className={dropdownContentClassName}>
+                  <DropdownMenuRadioGroup
+                    value={speakerId}
+                    onValueChange={setSpeakerId}
+                  >
+                    {speakers.map((speaker) => (
+                      <DropdownMenuRadioItem
+                        key={speaker.speaker_id}
+                        value={speaker.speaker_id}
+                        className={dropdownItemClassName}
+                      >
+                        {speaker.name}
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
 
           <Button
-            className="w-full md:w-fit"
+            className="h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 font-heading text-sm font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525] md:w-fit"
             onClick={handleRegisterSite}
             disabled={isBusy || speakers.length === 0}
           >
@@ -208,34 +260,43 @@ export default function MySites() {
           </Button>
 
           {message && (
-            <p className="text-sm text-muted-foreground" role="status">
+            <p
+              className="rounded-none border border-[#E8E8C6]/25 bg-[#E8E8C6]/8 px-3 py-2 font-mono text-xs tracking-widest uppercase text-[#E8E8C6]/80"
+              role="status"
+            >
               {message}
             </p>
           )}
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-4 md:p-6 flex flex-col gap-4">
-          <h2 className="text-2xl font-heading uppercase">
+        <section
+          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
+        >
+          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
             {t("sites.instructions_title")}
           </h2>
-          <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-2">
+          <ol className="list-decimal space-y-2 pl-5 font-mono text-xs tracking-[0.08em] uppercase text-[#E8E8C6]/75">
             <li>{t("sites.instructions_step_1")}</li>
             <li>{t("sites.instructions_step_2")}</li>
             <li>{t("sites.instructions_step_3")}</li>
           </ol>
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-4 md:p-6 flex flex-col gap-4">
-          <h2 className="text-2xl font-heading uppercase">
+        <section
+          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
+        >
+          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
             {t("sites.my_sites_title")}
           </h2>
 
           {sitesQuery.isLoading ? (
-            <p className="text-sm text-muted-foreground">
+            <p className="font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/60">
               {t("common.loading")}
             </p>
           ) : sortedSites.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("sites.empty")}</p>
+            <p className="font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/60">
+              {t("sites.empty")}
+            </p>
           ) : (
             <div className="flex flex-col gap-4">
               {sortedSites.map((site) => {
@@ -245,20 +306,20 @@ export default function MySites() {
                 return (
                   <article
                     key={site.site_id}
-                    className="rounded-lg border border-border/70 p-4 flex flex-col gap-3"
+                    className="flex flex-col gap-3 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/65 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-body font-semibold">
+                        <h3 className="font-heading text-base font-black tracking-[0.14em] uppercase">
                           {site.domain}
                         </h3>
                         {site.is_verified ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/50 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-600">
+                          <span className="inline-flex items-center gap-1 rounded-none border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase text-emerald-300">
                             <CheckCircle2 className="size-3" />
                             {t("sites.status_verified")}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-600/50 bg-amber-500/10 px-2 py-0.5 text-xs text-amber-600">
+                          <span className="inline-flex items-center gap-1 rounded-none border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase text-amber-300">
                             <CircleAlert className="size-3" />
                             {t("sites.status_pending")}
                           </span>
@@ -268,34 +329,58 @@ export default function MySites() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
                       <div className="md:col-span-2 space-y-1">
-                        <Label>{t("sites.meta_label")}</Label>
-                        <pre className="text-xs bg-muted/50 rounded-md px-3 py-2 overflow-x-auto border border-border/70">
+                        <Label className={labelClassName}>
+                          {t("sites.meta_label")}
+                        </Label>
+                        <pre className="overflow-x-auto rounded-none border border-[#E8E8C6]/20 bg-[#252525]/80 px-3 py-2 font-mono text-xs tracking-[0.08em] text-[#E8E8C6]/80">
                           {site.meta_tag}
                         </pre>
                       </div>
 
                       <div className="flex flex-col gap-2">
-                        <Label>{t("sites.speaker_label")}</Label>
-                        <select
-                          className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm"
-                          value={selectedSpeaker}
-                          onChange={(event) =>
-                            setSiteSpeakerSelections((prev) => ({
-                              ...prev,
-                              [site.site_id]: event.target.value,
-                            }))
-                          }
-                          disabled={isBusy || speakers.length === 0}
-                        >
-                          {speakers.map((speaker) => (
-                            <option
-                              key={speaker.speaker_id}
-                              value={speaker.speaker_id}
+                        <Label className={labelClassName}>
+                          {t("sites.speaker_label")}
+                        </Label>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <button
+                              type="button"
+                              className={`${selectClassName} ${selectTriggerClassName}`}
+                              disabled={isBusy || speakers.length === 0}
                             >
-                              {speaker.name}
-                            </option>
-                          ))}
-                        </select>
+                              <span className="truncate">
+                                {speakers.find(
+                                  (speaker) =>
+                                    speaker.speaker_id === selectedSpeaker,
+                                )?.name ?? t("sites.speaker_label")}
+                              </span>
+                              <ChevronDown className="h-4 w-4 shrink-0 text-[#E8E8C6]/60" />
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            className={dropdownContentClassName}
+                          >
+                            <DropdownMenuRadioGroup
+                              value={selectedSpeaker}
+                              onValueChange={(nextValue) =>
+                                setSiteSpeakerSelections((prev) => ({
+                                  ...prev,
+                                  [site.site_id]: nextValue,
+                                }))
+                              }
+                            >
+                              {speakers.map((speaker) => (
+                                <DropdownMenuRadioItem
+                                  key={speaker.speaker_id}
+                                  value={speaker.speaker_id}
+                                  className={dropdownItemClassName}
+                                >
+                                  {speaker.name}
+                                </DropdownMenuRadioItem>
+                              ))}
+                            </DropdownMenuRadioGroup>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </div>
                     </div>
 
@@ -303,6 +388,7 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
+                        className="h-10 rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6]"
                         onClick={() => copyMetaTag(site.meta_tag)}
                         disabled={isBusy}
                       >
@@ -313,6 +399,7 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
+                        className="h-10 rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6]"
                         onClick={() =>
                           handleUpdateSiteSpeaker(site.domain, site.site_id)
                         }
@@ -323,6 +410,7 @@ export default function MySites() {
 
                       <Button
                         size="sm"
+                        className="h-10 rounded-none border border-[#E8E8C6] bg-[#E8E8C6] font-heading text-xs font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525]"
                         onClick={() => handleVerifySite(site.domain)}
                         disabled={isBusy}
                       >
