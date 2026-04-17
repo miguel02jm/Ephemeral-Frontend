@@ -1,24 +1,29 @@
 import type { Speaker } from "../types/Speaker";
+import { cn } from "@/core/lib/utils";
 
 interface SpeakerCarouselCardProps {
   speaker: Speaker;
   isSelected: boolean;
   onClick: (speakerId: string) => void;
+  className?: string;
 }
 
 export default function SpeakerCarouselCard({
   speaker,
   isSelected,
   onClick,
+  className,
 }: SpeakerCarouselCardProps) {
   return (
     <div
       onClick={() => onClick(speaker.speaker_id)}
-      className={`relative w-40 h-56 flex-shrink-0 cursor-pointer transition-all duration-300 overflow-hidden rounded-sm group ${
+      className={cn(
+        "group relative h-56 w-40 shrink-0 cursor-pointer overflow-hidden rounded-none transition-all duration-300",
         isSelected
-          ? "border-[3px] border-primary scale-105 z-10 shadow-[0_0_20px_rgba(233,61,130,0.4)]"
-          : "border border-border opacity-70 hover:opacity-100"
-      }`}
+          ? "z-10 scale-[1.03] border border-[#E8E8C6]/70 opacity-100 shadow-[0_0_24px_rgba(232,232,198,0.18)]"
+          : "border border-[#E8E8C6]/20 opacity-75 hover:border-[#E8E8C6]/45 hover:opacity-100",
+        className,
+      )}
     >
       <img
         src={
@@ -26,15 +31,15 @@ export default function SpeakerCarouselCard({
           "https://placehold.co/160x224/0a0f18/ffffff?text=?"
         }
         alt={speaker.name}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
       />
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/40 to-transparent" />
 
-      <div className="absolute bottom-0 left-0 right-0 p-3 flex flex-col items-center">
+      <div className="absolute bottom-0 left-0 right-0 border-t border-[#E8E8C6]/15 bg-[#252525]/75 p-3">
         <span
-          className={`text-2xl font-heading uppercase tracking-wider ${
-            isSelected ? "text-foreground" : "text-muted-foreground"
+          className={`block truncate text-center font-heading text-sm font-black uppercase tracking-[0.16em] ${
+            isSelected ? "text-[#E8E8C6]" : "text-[#E8E8C6]/70"
           }`}
         >
           {speaker.name}

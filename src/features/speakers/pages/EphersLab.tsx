@@ -2,14 +2,12 @@ import { useState, useEffect } from "react";
 import {
   AudioPlayer,
   AudioPlayerElement,
-  AudioPlayerControlBar,
   AudioPlayerPlayButton,
-  AudioPlayerSeekBackwardButton,
-  AudioPlayerSeekForwardButton,
   AudioPlayerTimeDisplay,
   AudioPlayerTimeRange,
   AudioPlayerDurationDisplay,
   AudioPlayerMuteButton,
+  AudioPlayerVolumeRange,
 } from "@/components/ai-elements/audio-player";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
 import { useTranslation } from "react-i18next";
@@ -24,6 +22,7 @@ import CreateSourceModal from "../components/ephermodal/CreateSourceModal";
 import type { ModalView } from "../types/ModalView";
 import type { Speaker } from "../types/Speaker";
 import SpeakerCarousel from "../components/SpeakerCarousel";
+import SpeakerCarouselCard from "../components/SpeakerCarouselCard";
 
 export default function EphersLab() {
   const { t } = useTranslation();
@@ -65,6 +64,16 @@ export default function EphersLab() {
   const selected =
     speakers.find((s) => s.speaker_id === selectedSpeakerId) ??
     (speakers.length > 0 ? speakers[0] : undefined);
+  const selectedName = selected?.name ?? "";
+  const selectedNameLength = Math.max(1, selectedName.length);
+  const selectedNameFluidVw = Math.max(
+    1.2,
+    Math.min(8.6, 122 / selectedNameLength),
+  );
+  const selectedNameMaxRem = Math.max(
+    1,
+    Math.min(8.25, 42 / selectedNameLength),
+  );
 
   const openCreate = () => {
     setModalView({ type: "create" });
@@ -130,8 +139,9 @@ export default function EphersLab() {
           <ButtonRippleEffect
             icon={<Plus className="w-4 h-4" />}
             text={t("speaker.create_epher")}
-            variant="default"
+            variant="outline"
             size="sm"
+            className="h-10 rounded-none border border-[#E8E8C6]/60 bg-[#252525]/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:bg-[#313131] hover:text-[#E8E8C6]"
             onClick={openCreate}
           />
         </div>
@@ -145,63 +155,89 @@ export default function EphersLab() {
   }
 
   return (
-    <div className="relative w-full h-full bg-[#0a0f18] text-white overflow-hidden font-sans select-none flex flex-col justify-between">
-      <div className="absolute inset-0 z-0">
-        <img
-          src={selected?.avatar_download_url ?? undefined}
-          alt={selected?.name ?? ""}
-          className="w-full h-full object-cover object-center opacity-40 transition-opacity duration-500"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f18] via-transparent to-[#0a0f18] opacity-90" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0f18] opacity-100" />
-      </div>
-
-      <div className="relative z-10 p-8 pt-12 flex-1 flex flex-col">
-        <div className="flex justify-between items-start w-full max-w-[1600px] mx-auto">
-          <div className="w-[400px] flex flex-col">
-            <h1 className="text-9xl leading-none font-heading uppercase text-foreground">
-              {selected?.name}
+    <div className="relative flex h-full min-h-0 flex-col justify-between overflow-y-auto bg-background font-sans text-foreground select-none lg:overflow-hidden">
+      <div className="relative z-10 flex flex-1 flex-col p-4 pt-6 md:p-8 md:pt-12">
+        <div className="mx-auto grid w-full max-w-425 grid-cols-1 gap-6 md:gap-8 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-start xl:gap-16 2xl:gap-24">
+          <div className="w-full min-w-0 max-w-full md:max-w-120 xl:justify-self-start">
+            <h1
+              className="w-full whitespace-nowrap font-heading uppercase leading-none text-foreground"
+              style={{
+                fontSize: `clamp(0.5rem, min(${selectedNameFluidVw}vw, ${selectedNameMaxRem}rem), 8.25rem)`,
+              }}
+              title={selectedName}
+            >
+              {selectedName}
             </h1>
 
-            <p className="text-base text-muted-foreground leading-relaxed mb-6 pr-4">
+            <p className="mb-6 pr-0 text-sm leading-relaxed text-muted-foreground md:pr-4 md:text-base">
               {selected?.personality}
             </p>
 
             <div className="mb-6">
               {selected?.voice_download_url ? (
-                <AudioPlayer>
-                  <AudioPlayerElement src={selected.voice_download_url} />
-                  <AudioPlayerControlBar>
-                    <AudioPlayerSeekBackwardButton />
-                    <AudioPlayerPlayButton />
-                    <AudioPlayerSeekForwardButton />
-                    <AudioPlayerTimeDisplay />
-                    <AudioPlayerTimeRange />
-                    <AudioPlayerDurationDisplay />
-                    <AudioPlayerMuteButton />
-                  </AudioPlayerControlBar>
-                </AudioPlayer>
+                <div className="rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 px-4 py-4 shadow-2xl backdrop-blur-md overflow-visible">
+                  <AudioPlayer className="w-full flex flex-col gap-4 overflow-visible">
+                    <AudioPlayerElement src={selected.voice_download_url} />
+
+                    <div className="w-full flex items-center gap-4">
+                      <AudioPlayerTimeDisplay />
+                      <div className="flex-1 h-1 relative flex items-center">
+                        <AudioPlayerTimeRange />
+                      </div>
+                      <AudioPlayerDurationDisplay />
+                    </div>
+
+                    <div className="flex items-center justify-between overflow-visible mt-4">
+                      <div className="w-1/3" />
+
+                      <div className="w-1/3 flex items-center justify-center overflow-visible">
+                        <AudioPlayerPlayButton className="relative z-10 overflow-visible [&::part(icon)]:w-6! [&::part(icon)]:h-6!" />
+                      </div>
+
+                      <div className="w-1/3 flex items-center justify-end gap-3">
+                        <AudioPlayerMuteButton className="[&::part(icon)]:w-5! [&::part(icon)]:h-5!" />
+                        <div className="w-20">
+                          <AudioPlayerVolumeRange />
+                        </div>
+                      </div>
+                    </div>
+                  </AudioPlayer>
+                </div>
               ) : (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-[10px] uppercase tracking-widest text-[#E8E8C6]/60">
                   {t("speaker.no_preview")}
                 </p>
               )}
             </div>
           </div>
 
-          <EpherSourcesPanel
-            speakerId={selected!.speaker_id}
-            onAddSource={openAddSource}
-          />
+          <div className="flex shrink-0 items-center justify-center self-center md:px-3 xl:px-6 2xl:px-8">
+            {selected ? (
+              <SpeakerCarouselCard
+                speaker={selected}
+                isSelected={true}
+                onClick={() => {}}
+                className="h-72 w-52 cursor-default opacity-100 sm:h-80 sm:w-56 md:h-96 md:w-64 xl:h-112 xl:w-72"
+              />
+            ) : null}
+          </div>
+
+          <div className="w-full min-w-0 max-w-full md:max-w-100 xl:justify-self-end">
+            <EpherSourcesPanel
+              speakerId={selected!.speaker_id}
+              onAddSource={openAddSource}
+            />
+          </div>
         </div>
       </div>
 
-      <div className="relative z-20 flex justify-center gap-3 px-8 pb-3">
+      <div className="relative z-20 mx-auto flex w-full max-w-425 flex-wrap justify-center gap-3 px-4 pb-3 sm:px-8">
         <ButtonRippleEffect
           icon={<Plus className="w-4 h-4" />}
           text={t("speaker.create_epher")}
-          variant="default"
+          variant="outline"
           size="sm"
+          className="h-10 w-full rounded-none border border-[#E8E8C6]/60 bg-[#252525]/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:bg-[#313131] hover:text-[#E8E8C6] sm:w-auto"
           onClick={openCreate}
         />
         <ButtonRippleEffect
@@ -209,6 +245,7 @@ export default function EphersLab() {
           text={t("speaker.edit")}
           variant="outline"
           size="sm"
+          className="h-10 w-full rounded-none border border-[#E8E8C6]/35 bg-[#252525]/90 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
           onClick={openEdit}
         />
         <ButtonRippleEffect
@@ -216,6 +253,7 @@ export default function EphersLab() {
           text={t("speaker.delete")}
           variant="destructive"
           size="sm"
+          className="h-10 w-full rounded-none border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-xs font-black tracking-widest uppercase text-rose-300 hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
           onClick={openDelete}
         />
       </div>
