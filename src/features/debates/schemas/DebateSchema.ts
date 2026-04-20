@@ -26,6 +26,7 @@ export const debateSchema = z.object({
   debate_id: z.string(),
   title: z.string(),
   speakers: z.array(debateSpeakerSchema),
+  website_url: z.string().nullable(),
   status: debateStatusSchema,
   processing_started_at: z.string().nullable(),
   processing_finished_at: z.string().nullable(),

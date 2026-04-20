@@ -318,10 +318,21 @@ export default function Debates() {
                         {debate.title}
                       </h3>
                       <button
-                        className="mt-2 px-6 py-2 border border-retro-ink bg-transparent text-retro-ink text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-retro-ink hover:text-retro-canvas transition-colors"
-                        onClick={(e) => e.stopPropagation()}
+                        className={
+                          `mt-2 px-6 py-2 border border-retro-ink bg-transparent text-retro-ink text-[10px] uppercase tracking-[0.2em] font-bold transition-colors ` +
+                          (debate.website_url
+                            ? `hover:bg-retro-ink hover:text-retro-canvas cursor-pointer`
+                            : `opacity-40 cursor-not-allowed`)
+                        }
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (!debate.website_url) return;
+                          window.open(debate.website_url, "_blank", "noopener,noreferrer");
+                        }}
+                        disabled={!debate.website_url}
+                        title={debate.website_url ? "Visit source website" : "No source URL available"}
                       >
-                        More details
+                        Visit website
                       </button>
                     </div>
                     <div className="w-full flex justify-between items-center border-t border-retro-ink/10 pt-4 mt-4">
