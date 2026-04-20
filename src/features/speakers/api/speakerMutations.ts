@@ -3,6 +3,7 @@ import type {
   CreateSpeakerData,
   EditSpeakerData,
   PresignedUrlRequest,
+  SpeakerAvatarPreviewRequest,
 } from "../types/Speaker";
 import * as speakerApi from "../client/speakerApi";
 import { speakersQueryKeys } from "./queryKeys";
@@ -11,6 +12,13 @@ export function useSpeakerUploadUrlMutation() {
   return useMutation({
     mutationFn: (request: PresignedUrlRequest) =>
       speakerApi.getSpeakerUploadUrl(request),
+  });
+}
+
+export function useGenerateSpeakerAvatarPreviewMutation() {
+  return useMutation({
+    mutationFn: (request: SpeakerAvatarPreviewRequest) =>
+      speakerApi.generateSpeakerAvatarPreview(request),
   });
 }
 

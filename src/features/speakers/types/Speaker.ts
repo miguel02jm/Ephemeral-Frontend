@@ -38,6 +38,16 @@ export interface PresignedUrlResponse {
   file_key: string;
 }
 
+export interface SpeakerAvatarPreviewRequest {
+  prompt: string;
+}
+
+export interface SpeakerAvatarPreviewResponse {
+  technical_prompt: string;
+  image_base64: string;
+  mime_type: string;
+}
+
 export type PresignedUrlRequest =
   | { file_type: "avatar"; content_type: string }
   | { file_type: "voice"; content_type: string };

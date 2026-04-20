@@ -85,7 +85,10 @@
     "cancel": "Cancel",
 
     "avatar_description": "Describe the appearance of your Epher",
+    "avatar_prompt_required": "Write an appearance description before generating the avatar.",
+    "avatar_generation_hint": "Generate a temporary preview. It will be saved only when you confirm this Epher.",
     "generate_avatar": "Generate Avatar",
+    "generating_avatar": "Generating avatar...",
     "name": "Name",
     "name_placeholder": "Write its name",
     "personality": "Personality",

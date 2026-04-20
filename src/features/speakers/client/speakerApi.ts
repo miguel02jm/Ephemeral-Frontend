@@ -6,6 +6,8 @@ import type {
   EditSpeakerData,
   PresignedUrlRequest,
   PresignedUrlResponse,
+  SpeakerAvatarPreviewRequest,
+  SpeakerAvatarPreviewResponse,
   Speaker,
   SpeakerDeletedResponse,
 } from "../types/Speaker";
@@ -38,6 +40,13 @@ const speakerMutationResponseSchema = z.object({
   speaker_id: z.string(),
 });
 
+const speakerAvatarPreviewResponseSchema: z.ZodType<SpeakerAvatarPreviewResponse> =
+  z.object({
+    technical_prompt: z.string(),
+    image_base64: z.string().min(1),
+    mime_type: z.string().min(1),
+  });
+
 function mapSpeaker(apiSpeaker: z.infer<typeof speakerApiSchema>): Speaker {
   return {
     speaker_id: apiSpeaker.speaker_id,
@@ -59,6 +68,22 @@ export async function getSpeakerUploadUrl(request: PresignedUrlRequest) {
     return presignedUploadUrlSchema.parse(response.data);
   } catch (error) {
     throw new Error(toApiErrorMessage(error, "Failed to get upload URL"));
+  }
+}
+
+export async function generateSpeakerAvatarPreview(
+  request: SpeakerAvatarPreviewRequest,
+) {
+  try {
+    const response = await apiClient.post(
+      "/speakers/generate-avatar-preview",
+      request,
+    );
+    return speakerAvatarPreviewResponseSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(
+      toApiErrorMessage(error, "Failed to generate speaker avatar preview"),
+    );
   }
 }
 
