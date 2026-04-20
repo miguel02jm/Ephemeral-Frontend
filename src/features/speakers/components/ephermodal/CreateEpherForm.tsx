@@ -67,6 +67,14 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
   });
 
   const includeSharedSources = watch("include_shared_sources") ?? false;
+  const avatarPrompt = (watch("avatar_prompt") || "").trim();
+
+  const inputClassName =
+    "h-10 rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
+  const textareaClassName =
+    "rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
+  const labelClassName =
+    "block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70";
 
   const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -180,7 +188,11 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
         <div className="border rounded p-2 flex flex-col gap-2">
           <label
             htmlFor={`profile-upload-${isEditing ? "edit" : "create"}`}
+<<<<<<< Updated upstream
             className="cursor-pointer rounded bg-input overflow-hidden h-[300px] shrink-0"
+=======
+            className="h-[300px] shrink-0 cursor-pointer overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/70"
+>>>>>>> Stashed changes
           >
             {profilePreview ? (
               <img
@@ -204,14 +216,26 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
           <TextArea
             placeholder={t("speaker.avatar_description")}
+<<<<<<< Updated upstream
             className="w-full flex-1 resize-none bg-input my-1"
+=======
+            {...register("avatar_prompt")}
+            className={`my-1 w-full flex-1 resize-none ${textareaClassName}`}
+            aria-invalid={errors.avatar_prompt ? "true" : "false"}
+>>>>>>> Stashed changes
           />
 
           <ButtonRippleEffect
             text={t("speaker.generate_avatar")}
             type="button"
+<<<<<<< Updated upstream
             disabled
             className="bg-primary py-2 rounded w-full"
+=======
+            onClick={handleGenerateAvatar}
+            disabled={generateAvatarPreviewMutation.isPending || !avatarPrompt}
+            className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
+>>>>>>> Stashed changes
           />
         </div>
 
@@ -230,14 +254,23 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           </div>
 
           <div className="space-y-2">
+<<<<<<< Updated upstream
             <label className="block text-sm font-bold text-card-foreground">
               {t("speaker.personality")}{" "}
               <span className="text-destructive">*</span>
+=======
+            <label className={labelClassName}>
+              {t("speaker.personality")} <span className="text-destructive">*</span>
+>>>>>>> Stashed changes
             </label>
             <TextArea
               placeholder={t("speaker.personality_placeholder")}
               {...register("personality")}
+<<<<<<< Updated upstream
               className="w-full min-h-[100px] resize-none bg-input"
+=======
+              className={`w-full min-h-[100px] resize-none ${textareaClassName}`}
+>>>>>>> Stashed changes
               aria-invalid={errors.personality ? "true" : "false"}
             />
             <ErrorMessage message={errors.personality?.message} />

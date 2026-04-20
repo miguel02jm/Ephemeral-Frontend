@@ -315,12 +315,23 @@ export default function Debates() {
                       <h3 className="text-[#E8E8C6] text-lg font-black tracking-widest uppercase text-center leading-snug drop-shadow-md">
                         {debate.title}
                       </h3>
-                      <button
-                        className="mt-2 px-6 py-2 border border-[#E8E8C6] bg-transparent text-[#E8E8C6] text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-[#E8E8C6] hover:text-[#252525] transition-colors"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        More details
-                      </button>
+                       <button
+                         className={
+                           `mt-2 px-6 py-2 border border-[#E8E8C6] bg-transparent text-[#E8E8C6] text-[10px] uppercase tracking-[0.2em] font-bold transition-colors ` +
+                           (debate.website_url
+                             ? `hover:bg-[#E8E8C6] hover:text-[#252525] cursor-pointer`
+                             : `opacity-40 cursor-not-allowed`)
+                         }
+                         onClick={(e) => {
+                           e.stopPropagation();
+                           if (!debate.website_url) return;
+                           window.open(debate.website_url, "_blank", "noopener,noreferrer");
+                         }}
+                         disabled={!debate.website_url}
+                         title={debate.website_url ? "Visit source website" : "No source URL available"}
+                       >
+                         Visit website
+                       </button>
                     </div>
                     <div className="w-full flex justify-between items-center border-t border-[#E8E8C6]/10 pt-4 mt-4">
                       <div className="flex gap-1">

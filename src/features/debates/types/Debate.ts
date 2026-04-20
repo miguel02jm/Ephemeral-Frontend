@@ -20,16 +20,17 @@ export interface DebateSpeaker {
 }
 
 export interface Debate {
-	debate_id: string;
-	title: string;
-	speakers: DebateSpeaker[];
-	status: DebateStatus;
-	processing_started_at: string | null;
-	processing_finished_at: string | null;
-	audio_file_key: string | null;
-	audio_url: string | null;
-	created_at: string;
-	updated_at: string | null;
+  debate_id: string;
+  title: string;
+  speakers: DebateSpeaker[];
+  website_url: string | null;
+  status: DebateStatus;
+  processing_started_at: string | null;
+  processing_finished_at: string | null;
+  audio_file_key: string | null;
+  audio_url: string | null;
+  created_at: string;
+  updated_at: string | null;
 }
 
 export interface DeleteDebateResponse {
