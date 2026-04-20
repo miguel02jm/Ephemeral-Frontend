@@ -11,6 +11,7 @@ export const createSpeakerSchema = z.object({
     .min(1, "Personality is required")
     .max(250, "You exceeded the 250 characters"),
   avatar: z.instanceof(File).nullable().optional(),
+  avatar_prompt: z.string().max(600, "Maximum 600 characters").optional(),
   voice: z.instanceof(File).nullable().optional(),
   include_shared_sources: z.boolean().default(true),
 });

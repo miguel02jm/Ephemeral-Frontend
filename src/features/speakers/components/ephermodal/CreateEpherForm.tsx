@@ -14,6 +14,7 @@ import {
 import {
   useCreateSpeakerMutation,
   useEditSpeakerMutation,
+  useGenerateSpeakerAvatarPreviewMutation,
   useSpeakerUploadUrlMutation,
 } from "../../api/useSpeakers";
 import type {
@@ -43,10 +44,16 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
     blob: Blob;
     name: string;
   } | null>(null);
+  const [generatedAvatarBlob, setGeneratedAvatarBlob] = useState<Blob | null>(
+    null,
+  );
+  const [generatedAvatarMimeType, setGeneratedAvatarMimeType] =
+    useState<string>("image/png");
 
   const createSpeakerMutation = useCreateSpeakerMutation();
   const editSpeakerMutation = useEditSpeakerMutation();
   const speakerUploadUrlMutation = useSpeakerUploadUrlMutation();
+  const generateAvatarPreviewMutation = useGenerateSpeakerAvatarPreviewMutation();
 
   const {
     register,
@@ -61,22 +68,34 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
       name: speaker?.name || "",
       personality: speaker?.personality || "",
       avatar: null,
+      avatar_prompt: "",
       voice: null,
       include_shared_sources: isEditing ? false : true,
     },
   });
 
   const includeSharedSources = watch("include_shared_sources") ?? false;
+<<<<<<< HEAD
+=======
+<<<<<<< Updated upstream
+=======
+  const avatarPrompt = (watch("avatar_prompt") || "").trim();
+>>>>>>> feature/speakers
   const inputClassName =
     "h-10 rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
   const textareaClassName =
     "rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
   const labelClassName =
     "block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70";
+<<<<<<< HEAD
+=======
+>>>>>>> Stashed changes
+>>>>>>> feature/speakers
 
   const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
     setValue("avatar", file, { shouldValidate: true });
+    setGeneratedAvatarBlob(null);
 
     if (file) {
       const reader = new FileReader();
@@ -89,6 +108,46 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
   const handleAudioSave = (blob: Blob, fileName: string) => {
     setAudioFile({ blob, name: fileName });
+  };
+
+  const base64ToBlob = (base64Data: string, mimeType: string): Blob => {
+    const binaryString = atob(base64Data);
+    const binaryLength = binaryString.length;
+    const bytes = new Uint8Array(binaryLength);
+
+    for (let index = 0; index < binaryLength; index += 1) {
+      bytes[index] = binaryString.charCodeAt(index);
+    }
+
+    return new Blob([bytes], { type: mimeType });
+  };
+
+  const handleGenerateAvatar = async () => {
+    setError(null);
+
+    if (!avatarPrompt) {
+      setError(t("speaker.avatar_prompt_required"));
+      return;
+    }
+
+    try {
+      const generated = await generateAvatarPreviewMutation.mutateAsync({
+        prompt: avatarPrompt,
+      });
+
+      setGeneratedAvatarMimeType(generated.mime_type);
+      setGeneratedAvatarBlob(
+        base64ToBlob(generated.image_base64, generated.mime_type),
+      );
+      setProfilePreview(
+        `data:${generated.mime_type};base64,${generated.image_base64}`,
+      );
+
+      // Keep generated avatar as the selected visual source until user uploads another file.
+      setValue("avatar", null, { shouldValidate: false });
+    } catch (err: any) {
+      setError(err.message || "Failed to generate avatar preview.");
+    }
   };
 
   const uploadFileToR2 = async (
@@ -134,6 +193,15 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
       if (data.avatar) {
         avatarFileKey = await uploadFileToR2(data.avatar as File, "avatar");
+      } else if (generatedAvatarBlob) {
+        const generatedAvatarFile = new File(
+          [generatedAvatarBlob],
+          `avatar-generated-${Date.now()}.png`,
+          {
+            type: generatedAvatarMimeType,
+          },
+        );
+        avatarFileKey = await uploadFileToR2(generatedAvatarFile, "avatar");
       }
 
       if (audioFile) {
@@ -186,7 +254,15 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
         <div className="flex flex-col gap-2 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-2 shadow-retro-soft">
           <label
             htmlFor={`profile-upload-${isEditing ? "edit" : "create"}`}
+<<<<<<< HEAD
             className="h-[300px] shrink-0 cursor-pointer overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/70"
+=======
+<<<<<<< Updated upstream
+            className="cursor-pointer rounded bg-input overflow-hidden h-[300px] shrink-0"
+=======
+            className="h-75 shrink-0 cursor-pointer overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/70"
+>>>>>>> Stashed changes
+>>>>>>> feature/speakers
           >
             {profilePreview ? (
               <img
@@ -210,14 +286,49 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
           <TextArea
             placeholder={t("speaker.avatar_description")}
+<<<<<<< HEAD
             className={`my-1 w-full flex-1 resize-none ${textareaClassName}`}
+=======
+<<<<<<< Updated upstream
+            className="w-full flex-1 resize-none bg-input my-1"
+=======
+            {...register("avatar_prompt")}
+            className={`my-1 w-full flex-1 resize-none ${textareaClassName}`}
+            aria-invalid={errors.avatar_prompt ? "true" : "false"}
+>>>>>>> Stashed changes
+>>>>>>> feature/speakers
           />
+          <ErrorMessage message={errors.avatar_prompt?.message} />
+
+          {generateAvatarPreviewMutation.isPending ? (
+            <p className="text-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-retro-ink/70">
+              {t("speaker.generating_avatar")}
+            </p>
+          ) : (
+            <p className="text-center font-mono text-[10px] uppercase tracking-[0.12em] text-retro-ink/60">
+              {t("speaker.avatar_generation_hint")}
+            </p>
+          )}
 
           <ButtonRippleEffect
-            text={t("speaker.generate_avatar")}
+            text={
+              generateAvatarPreviewMutation.isPending
+                ? t("speaker.generating_avatar")
+                : t("speaker.generate_avatar")
+            }
             type="button"
+<<<<<<< Updated upstream
             disabled
+<<<<<<< HEAD
             className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
+=======
+            className="bg-primary py-2 rounded w-full"
+=======
+            onClick={handleGenerateAvatar}
+            disabled={generateAvatarPreviewMutation.isPending || !avatarPrompt}
+            className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
+>>>>>>> Stashed changes
+>>>>>>> feature/speakers
           />
         </div>
 
@@ -243,7 +354,15 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
             <TextArea
               placeholder={t("speaker.personality_placeholder")}
               {...register("personality")}
+<<<<<<< HEAD
               className={`w-full min-h-[100px] resize-none ${textareaClassName}`}
+=======
+<<<<<<< Updated upstream
+              className="w-full min-h-[100px] resize-none bg-input"
+=======
+              className={`w-full min-h-25 resize-none ${textareaClassName}`}
+>>>>>>> Stashed changes
+>>>>>>> feature/speakers
               aria-invalid={errors.personality ? "true" : "false"}
             />
             <ErrorMessage message={errors.personality?.message} />
