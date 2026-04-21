@@ -19,6 +19,10 @@ import EphersLab from "./features/speakers/pages/EphersLab";
 import MySites from "./features/sites/pages/MySites";
 import Introduction from "./core/pages/docs/Introduction";
 import FirstSteps from "./core/pages/docs/FirstSteps";
+import CreateEphers from "./features/docs/pages/CreateEphers";
+import GenerateDebate from "./features/docs/pages/GenerateDebate";
+import LinkEpherToWebsite from "./features/docs/pages/LinkEpherToWebsite";
+import FAQDocs from "./features/docs/pages/FAQDocs";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 import { useSettingsStore } from "./core/store/settingsStore";
 import { useSidebarStore } from "./core/store/uiStore";
@@ -83,6 +87,10 @@ export default function App() {
                 <Route path="/developer/my-sites" element={<MySites />} />
                 <Route path="/docs/introduction" element={<Introduction />} />
                 <Route path="/docs/first-steps" element={<FirstSteps />} />
+                <Route path="/docs/create-ephers" element={<CreateEphers />} />
+                <Route path="/docs/generate-debate" element={<GenerateDebate />} />
+                <Route path="/docs/link-epher" element={<LinkEpherToWebsite />} />
+                <Route path="/docs/faq" element={<FAQDocs />} />
                 <Route path="/myProfile" element={<UserSettings />} />
                 <Route path="/About" element={<About />} />
                 <Route path="/auth/callback" element={<AuthCallback />} />

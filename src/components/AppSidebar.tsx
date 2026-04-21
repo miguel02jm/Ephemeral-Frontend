@@ -99,14 +99,24 @@ const DATA = {
       isActive: false,
       items: [
         {
-          title: "sidebar.introduction",
-          url: "/docs/introduction",
+          title: "sidebar.create_ephers",
+          url: "/docs/create-ephers",
           icon: BookMarked,
         },
         {
-          title: "sidebar.first_steps",
-          url: "/docs/first-steps",
+          title: "sidebar.generate_debate",
+          url: "/docs/generate-debate",
           icon: Footprints,
+        },
+        {
+          title: "sidebar.link_epher",
+          url: "/docs/link-epher",
+          icon: Globe,
+        },
+        {
+          title: "sidebar.faq",
+          url: "/docs/faq",
+          icon: BookOpen,
         },
       ],
     },
