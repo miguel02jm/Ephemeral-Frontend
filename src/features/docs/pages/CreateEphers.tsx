@@ -12,13 +12,14 @@ export default function CreateEphers() {
 
   return (
     <div className="w-full h-full min-h-0 overflow-y-auto bg-background p-4 md:p-8 text-foreground">
-      <div className="max-w-5xl mx-auto flex flex-col gap-4 md:gap-6">
-        <header className="flex flex-col gap-3">
-          <div>
-            <h1 className={headerClass}>{t("docs.create_ephers.title")}</h1>
-            <p className={subtitleClass}>{t("docs.create_ephers.subtitle")}</p>
-          </div>
-        </header>
+      <div className="max-w-5xl mx-auto flex flex-col gap-4 md:gap-6 min-h-[calc(100dvh-8rem)]">
+        <div className="flex-1 flex flex-col gap-3">
+          <header className="flex flex-col gap-3">
+            <div>
+              <h1 className={headerClass}>{t("docs.create_ephers.title")}</h1>
+              <p className={subtitleClass}>{t("docs.create_ephers.subtitle")}</p>
+            </div>
+          </header>
 
         <section className={`${panelClassName} flex flex-col gap-3`}> 
           <h2 className="font-heading text-xl font-black tracking-widest uppercase sm:text-2xl">{t("docs.create_ephers.what_is_title")}</h2>
@@ -47,9 +48,10 @@ export default function CreateEphers() {
           </ol>
 
           <p className="text-xs text-muted-foreground mt-3">{t("docs.create_ephers.rag_troubleshooting")}</p>
-        </section>
+          </section>
+        </div>
+        <DocsPagination />
       </div>
-      <DocsPagination />
     </div>
   );
 }

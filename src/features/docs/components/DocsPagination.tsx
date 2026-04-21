@@ -25,29 +25,31 @@ export default function DocsPagination() {
         <div>
           {prev ? (
             <button
+              type="button"
               onClick={() => navigate(prev.path)}
+              aria-label={t(prev.titleKey)}
+              title={t(prev.titleKey)}
               className="inline-flex items-center gap-2 rounded-none border border-retro-ink/20 bg-retro-canvas/90 px-4 py-2 text-retro-ink hover:bg-retro-ink/6"
             >
-              <ChevronLeft className="size-4" />
+              <ChevronLeft className="size-4" aria-hidden />
               <span className="font-heading text-sm font-black uppercase tracking-[0.12em]">{t(prev.titleKey)}</span>
             </button>
-          ) : (
-            <div />
-          )}
+          ) : null}
         </div>
 
         <div>
           {next ? (
             <button
+              type="button"
               onClick={() => navigate(next.path)}
+              aria-label={t(next.titleKey)}
+              title={t(next.titleKey)}
               className="inline-flex items-center gap-2 rounded-none border border-retro-ink/20 bg-retro-canvas/90 px-4 py-2 text-retro-ink hover:bg-retro-ink/6"
             >
               <span className="font-heading text-sm font-black uppercase tracking-[0.12em]">{t(next.titleKey)}</span>
-              <ChevronRight className="size-4" />
+              <ChevronRight className="size-4" aria-hidden />
             </button>
-          ) : (
-            <div />
-          )}
+          ) : null}
         </div>
       </div>
     </div>
