@@ -2,39 +2,59 @@ import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { DialogTitle } from "@headlessui/react";
-import { motion } from "motion/react";
+import { useTranslation } from "react-i18next";
 
+import TextArea from "@/components/shadcn-studio/textarea/TextArea";
 import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
-import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
-import InputFile from "@/components/shadcn-studio/input/inputFile";
-import ErrorMessage from "@/components/ErrorMessage";
-import SwitchSquare from "@/components/shadcn-studio/switch/switch-14";
-
+import ErrorMessage from "../../../../components/ErrorMessage";
 import {
   createSpeakerSchema,
-  type CreateSpeakerFormInput,
-  type CreateSpeakerFormValues,
+  editSpeakerSchema,
 } from "../../schemas/speakerSchema";
-
 import {
   useCreateSpeakerMutation,
   useEditSpeakerMutation,
+  useGenerateSpeakerAvatarPreviewMutation,
   useSpeakerUploadUrlMutation,
-} from "../../api/speakerMutations";
+} from "../../api/useSpeakers";
+import type {
+  CreateSpeakerFormInput,
+  CreateSpeakerFormValues,
+} from "../../schemas/speakerSchema";
+import type { EditSpeakerData, Speaker } from "../../types/Speaker";
+import { IconPhotoScan } from "@tabler/icons-react";
+import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
+import AudioRecorderInline from "../AudioRecorder";
+import SwitchSquare from "@/components/shadcn-studio/switch/switch-14";
 
-import type { Speaker } from "../../types/Speaker";
-
-interface CreateEpherFormProps {
+interface EpherFormProps {
   closeModal: () => void;
-  speaker?: Speaker | null;
+  speaker?: Speaker;
 }
 
-export default function EpherForm({ closeModal, speaker }: CreateEpherFormProps) {
+export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
+  const { t } = useTranslation();
+  const isEditing = !!speaker;
+
   const [error, setError] = useState<string | null>(null);
+  const [profilePreview, setProfilePreview] = useState<string | null>(
+    speaker?.avatar_download_url || null,
+  );
+  const [audioFile, setAudioFile] = useState<{
+    blob: Blob;
+    name: string;
+  } | null>(null);
+  const [generatedAvatarBlob, setGeneratedAvatarBlob] = useState<Blob | null>(
+    null,
+  );
+  const [generatedAvatarMimeType, setGeneratedAvatarMimeType] =
+    useState<string>("image/png");
 
   const createSpeakerMutation = useCreateSpeakerMutation();
   const editSpeakerMutation = useEditSpeakerMutation();
-  const uploadUrlMutation = useSpeakerUploadUrlMutation();
+  const speakerUploadUrlMutation = useSpeakerUploadUrlMutation();
+  const generateAvatarPreviewMutation =
+    useGenerateSpeakerAvatarPreviewMutation();
 
   const {
     register,
@@ -43,34 +63,96 @@ export default function EpherForm({ closeModal, speaker }: CreateEpherFormProps)
     watch,
     formState: { errors, isSubmitting },
   } = useForm<CreateSpeakerFormInput, unknown, CreateSpeakerFormValues>({
-    resolver: zodResolver(createSpeakerSchema),
+    resolver: zodResolver(isEditing ? editSpeakerSchema : createSpeakerSchema),
     mode: "onSubmit",
     defaultValues: {
-      name: speaker?.name ?? "",
-      personality: speaker?.personality ?? "",
-      avatar: undefined,
-      avatar_prompt: undefined,
-      voice: undefined,
-      include_shared_sources: true,
+      name: speaker?.name || "",
+      personality: speaker?.personality || "",
+      avatar: null,
+      avatar_prompt: "",
+      voice: null,
+      include_shared_sources: isEditing ? false : true,
     },
   });
 
-  const isShared = watch("include_shared_sources") ?? true;
-
+  const includeSharedSources = watch("include_shared_sources") ?? false;
+  const avatarPrompt = (watch("avatar_prompt") || "").trim();
   const inputClassName =
     "h-10 rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
+  const textareaClassName =
+    "rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
   const labelClassName =
     "block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70";
 
-  const handleFileChange = (field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
+    setValue("avatar", file, { shouldValidate: true });
+    setGeneratedAvatarBlob(null);
+
     if (file) {
-      setValue(field as any, file, { shouldValidate: true });
+      const reader = new FileReader();
+      reader.onloadend = () => setProfilePreview(reader.result as string);
+      reader.readAsDataURL(file);
+    } else {
+      setProfilePreview(speaker?.avatar_download_url || null);
     }
   };
 
-  const uploadFileToR2 = async (file: File): Promise<string> => {
-    const presignResponse = await uploadUrlMutation.mutateAsync(file.type);
+  const handleAudioSave = (blob: Blob, fileName: string) => {
+    setAudioFile({ blob, name: fileName });
+  };
+
+  const base64ToBlob = (base64Data: string, mimeType: string): Blob => {
+    const binaryString = atob(base64Data);
+    const binaryLength = binaryString.length;
+    const bytes = new Uint8Array(binaryLength);
+
+    for (let index = 0; index < binaryLength; index += 1) {
+      bytes[index] = binaryString.charCodeAt(index);
+    }
+
+    return new Blob([bytes], { type: mimeType });
+  };
+
+  const handleGenerateAvatar = async () => {
+    setError(null);
+
+    if (!avatarPrompt) {
+      setError(t("speaker.avatar_prompt_required"));
+      return;
+    }
+
+    try {
+      const generated = await generateAvatarPreviewMutation.mutateAsync({
+        prompt: avatarPrompt,
+      });
+
+      setGeneratedAvatarMimeType(generated.mime_type);
+      setGeneratedAvatarBlob(
+        base64ToBlob(generated.image_base64, generated.mime_type),
+      );
+      setProfilePreview(
+        `data:${generated.mime_type};base64,${generated.image_base64}`,
+      );
+
+      // Keep generated avatar as the selected visual source until user uploads another file.
+      setValue("avatar", null, { shouldValidate: false });
+    } catch (err: any) {
+      setError(err.message || "Failed to generate avatar preview.");
+    }
+  };
+
+  const uploadFileToR2 = async (
+    file: File,
+    fileType: "avatar" | "voice",
+  ): Promise<string> => {
+    if (!file.type) throw new Error("We don't recognize the file's type.");
+
+    const presignResponse = await speakerUploadUrlMutation.mutateAsync(
+      fileType === "avatar"
+        ? { file_type: "avatar", content_type: file.type }
+        : { file_type: "voice", content_type: file.type },
+    );
 
     const r2Response = await fetch(presignResponse.presigned_url, {
       method: "PUT",
@@ -88,29 +170,64 @@ export default function EpherForm({ closeModal, speaker }: CreateEpherFormProps)
   const onSubmit: SubmitHandler<CreateSpeakerFormValues> = async (data) => {
     setError(null);
 
+    if (!isEditing && !audioFile && !data.voice) {
+      setError("A voice recording or audio file is required.");
+      return;
+    }
+
     try {
-      let avatar_key: string | undefined = undefined;
-      let voice_key: string | undefined = undefined;
-
-      if (data.avatar instanceof File) {
-        avatar_key = await uploadFileToR2(data.avatar as File);
-      }
-      if (data.voice instanceof File) {
-        voice_key = await uploadFileToR2(data.voice as File);
+      if (isEditing && !speaker) {
+        throw new Error("Speaker not found");
       }
 
-      const payload = {
-        name: data.name,
-        personality: data.personality,
-        avatar_file_key: avatar_key,
-        voice_file_key: voice_key,
-        include_shared_sources: data.include_shared_sources,
-      } as any;
+      let avatarFileKey: string | null = null;
+      let voiceFileKey: string | null = null;
 
-      if (speaker) {
-        await editSpeakerMutation.mutateAsync({ speakerId: speaker.speaker_id, payload });
+      if (data.avatar) {
+        avatarFileKey = await uploadFileToR2(data.avatar as File, "avatar");
+      } else if (generatedAvatarBlob) {
+        const generatedAvatarFile = new File(
+          [generatedAvatarBlob],
+          `avatar-generated-${Date.now()}.png`,
+          {
+            type: generatedAvatarMimeType,
+          },
+        );
+        avatarFileKey = await uploadFileToR2(generatedAvatarFile, "avatar");
+      }
+
+      if (audioFile) {
+        const audioAsFile = new File([audioFile.blob], audioFile.name, {
+          type: audioFile.blob.type || "audio/wav",
+        });
+        voiceFileKey = await uploadFileToR2(audioAsFile, "voice");
+      } else if (data.voice) {
+        voiceFileKey = await uploadFileToR2(data.voice as File, "voice");
+      }
+
+      if (isEditing) {
+        const editPayload: EditSpeakerData = {
+          name: data.name,
+          personality: data.personality,
+          include_shared_sources: data.include_shared_sources,
+          ...(avatarFileKey !== null && { avatar_file_key: avatarFileKey }),
+          ...(voiceFileKey !== null && { voice_file_key: voiceFileKey }),
+        };
+
+        await editSpeakerMutation.mutateAsync({
+          speakerId: speaker.speaker_id,
+          payload: editPayload,
+        });
       } else {
-        await createSpeakerMutation.mutateAsync(payload);
+        const createPayload = {
+          name: data.name,
+          personality: data.personality,
+          avatar_file_key: avatarFileKey,
+          voice_file_key: voiceFileKey!,
+          include_shared_sources: data.include_shared_sources,
+        };
+
+        await createSpeakerMutation.mutateAsync(createPayload);
       }
 
       closeModal();
@@ -120,55 +237,132 @@ export default function EpherForm({ closeModal, speaker }: CreateEpherFormProps)
   };
 
   return (
-    <div>
-      <div className="p-6">
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-          <div className="flex items-center gap-3">
-            <DialogTitle className="font-heading text-5xl font-black leading-none tracking-widest uppercase text-retro-ink">
-              {speaker ? "Edit Epher" : "Create Epher"}
-            </DialogTitle>
+    <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
+      <DialogTitle className="mb-4 font-heading text-5xl font-black leading-none tracking-widest uppercase text-retro-ink">
+        {t(isEditing ? "speaker.edit_epher" : "speaker.create_epher")}
+      </DialogTitle>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="flex flex-col gap-2 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-2 shadow-retro-soft">
+          <label
+            htmlFor={`profile-upload-${isEditing ? "edit" : "create"}`}
+            className="h-75 shrink-0 cursor-pointer overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/70"
+          >
+            {profilePreview ? (
+              <img
+                src={profilePreview}
+                alt="Profile Preview"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-retro-ink/55">
+                <IconPhotoScan stroke={1} className="h-16 w-16" />
+              </div>
+            )}
+          </label>
+          <input
+            id={`profile-upload-${isEditing ? "edit" : "create"}`}
+            type="file"
+            accept="image/*"
+            onChange={handleProfileImageUpload}
+            className="hidden"
+          />
+
+          <TextArea
+            placeholder={t("speaker.avatar_description")}
+            {...register("avatar_prompt")}
+            className={`my-1 w-full flex-1 resize-none ${textareaClassName}`}
+            aria-invalid={errors.avatar_prompt ? "true" : "false"}
+          />
+          <ErrorMessage message={errors.avatar_prompt?.message} />
+
+          {generateAvatarPreviewMutation.isPending ? (
+            <p className="text-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-retro-ink/70">
+              {t("speaker.generating_avatar")}
+            </p>
+          ) : (
+            <p className="text-center font-mono text-[10px] uppercase tracking-[0.12em] text-retro-ink/60">
+              {t("speaker.avatar_generation_hint")}
+            </p>
+          )}
+
+          <ButtonRippleEffect
+            text={
+              generateAvatarPreviewMutation.isPending
+                ? t("speaker.generating_avatar")
+                : t("speaker.generate_avatar")
+            }
+            type="button"
+            onClick={handleGenerateAvatar}
+            disabled={generateAvatarPreviewMutation.isPending || !avatarPrompt}
+            className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
+          />
+        </div>
+
+        <div className="flex flex-col gap-3 lg:col-span-2">
+          <div className="space-y-2">
+            <label className={labelClassName}>
+              {t("speaker.name")} <span className="text-destructive">*</span>
+            </label>
+            <InputStartIcon
+              placeholder={t("speaker.name_placeholder")}
+              {...register("name")}
+              aria-invalid={errors.name ? "true" : "false"}
+              className={inputClassName}
+            />
+            <ErrorMessage message={errors.name?.message} />
           </div>
 
-          <p className="-mt-2 font-mono text-xs uppercase tracking-[0.12em] text-retro-ink/60">
-            {speaker ? `Editing ${speaker.name}` : "Create a new epher"}
-          </p>
+          <div className="space-y-2">
+            <label className={labelClassName}>
+              {t("speaker.personality")}{" "}
+              <span className="text-destructive">*</span>
+            </label>
+            <TextArea
+              placeholder={t("speaker.personality_placeholder")}
+              {...register("personality")}
+              className={`w-full min-h-25 resize-none ${textareaClassName}`}
+              aria-invalid={errors.personality ? "true" : "false"}
+            />
+            <ErrorMessage message={errors.personality?.message} />
+          </div>
 
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-              <label className={labelClassName}>Name</label>
-              <InputStartIcon id="speaker-name" placeholder="Name" {...register("name")} className={inputClassName} />
-              {errors.name && <ErrorMessage message={errors.name.message!} />}
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label className={labelClassName}>Personality</label>
-              <InputStartIcon id="speaker-personality" placeholder="Short description" {...register("personality")} className={inputClassName} />
-              {errors.personality && <ErrorMessage message={errors.personality.message!} />}
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label className={labelClassName}>Avatar</label>
-              <InputFile id="speaker-avatar" accept="image/*" onChange={handleFileChange("avatar")} className={inputClassName} />
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label className={labelClassName}>Voice (wav/mp3)</label>
-              <InputFile id="speaker-voice" accept="audio/*" onChange={handleFileChange("voice")} className={inputClassName} />
-            </div>
+          <div className="space-y-2">
+            <label className={labelClassName}>{t("speaker.voice")}</label>
+            <AudioRecorderInline onAudioSave={handleAudioSave} />
           </div>
 
           <div className="flex items-center gap-3">
-            <SwitchSquare checked={isShared} onCheckedChange={(val) => setValue("include_shared_sources", val, { shouldValidate: false })} aria-label="Include shared sources" />
-            <label className="cursor-pointer select-none font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-retro-ink/75">Include shared sources</label>
+            <SwitchSquare
+              checked={includeSharedSources}
+              onCheckedChange={(value) =>
+                setValue("include_shared_sources", value, {
+                  shouldValidate: false,
+                })
+              }
+              aria-label={t("speaker.include_shared_sources")}
+            />
+            <label className="cursor-pointer select-none font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-retro-ink/75">
+              {t("speaker.include_shared_sources")}
+            </label>
           </div>
 
           {error && <ErrorMessage message={error} />}
 
-          <div className="flex justify-end gap-2 mt-2">
-            <ButtonRippleEffect text={isSubmitting ? "Saving..." : speaker ? "Save" : "Create"} size="sm" type="submit" disabled={isSubmitting} className="h-12 rounded-none border border-retro-ink bg-retro-ink px-6 font-heading text-sm font-black uppercase tracking-[0.14em] text-retro-canvas hover:bg-retro-ink/90 hover:text-retro-canvas" />
+          <div className="mt-auto flex justify-end">
+            <ButtonRippleEffect
+              text={
+                isSubmitting
+                  ? t(isEditing ? "user.saving" : "user.saving")
+                  : t(isEditing ? "user.save_changes" : "speaker.confirm_epher")
+              }
+              type="submit"
+              disabled={isSubmitting}
+              className="h-12 rounded-none border border-retro-ink bg-retro-ink px-8 font-heading text-sm font-black uppercase tracking-[0.14em] text-retro-canvas hover:bg-retro-ink/90 hover:text-retro-canvas"
+            />
           </div>
-        </form>
+        </div>
       </div>
-    </div>
+    </form>
   );
 }

@@ -52,8 +52,8 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
   };
 
   return (
-    <div className="group flex items-center gap-2 rounded-none border border-retro-ink/15 bg-retro-canvas/70 px-2.5 py-2 text-[10px] uppercase tracking-widest text-retro-ink/80">
-      <FileText size={12} className="shrink-0 text-retro-ink/45" />
+    <div className="group flex items-center gap-2 rounded-md border border-border bg-surface-page/70 px-2.5 py-2 text-[10px] uppercase tracking-widest text-foreground/80">
+      <FileText size={12} className="shrink-0 text-text-secondary" />
 
       {editing ? (
         <input
@@ -68,7 +68,7 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
               setEditing(false);
             }
           }}
-          className="flex-1 border-b border-retro-ink/30 bg-transparent font-mono text-[10px] tracking-widest text-retro-ink outline-none"
+          className="flex-1 border-b border-border bg-transparent font-mono text-[10px] tracking-widest text-foreground outline-none"
         />
       ) : (
         <span className="flex-1 truncate font-mono">{source.name}</span>
@@ -80,23 +80,23 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
             <IconButtonSoft
               icon={MoreHorizontal}
               srText="Options"
-              colorClasses="size-6 bg-transparent text-retro-ink/45 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-retro-ink/10 hover:text-retro-ink"
+              colorClasses="size-6 bg-transparent text-text-secondary opacity-0 transition-opacity group-hover:opacity-100 hover:bg-surface-quiet hover:text-foreground"
             />
           </span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="min-w-40 rounded-none border border-retro-ink/20 bg-retro-canvas p-0 text-retro-ink shadow-retro-dropdown"
+          className="min-w-40 rounded-md border border-border bg-surface-page p-0 text-foreground shadow-floating"
         >
           <DropdownMenuItem
-            className="cursor-pointer gap-2 rounded-none px-3 py-2 text-[10px] uppercase tracking-widest text-retro-ink/80 focus:bg-retro-ink/10 focus:text-retro-ink"
+            className="cursor-pointer gap-2 rounded-md px-3 py-2 text-[10px] uppercase tracking-widest text-foreground/80 focus:bg-surface-quiet focus:text-foreground"
             onSelect={() => setEditing(true)}
           >
             <Pencil size={13} />
             {t("source.edit_title")}
           </DropdownMenuItem>
           <DropdownMenuItem
-            className="cursor-pointer gap-2 rounded-none px-3 py-2 text-[10px] uppercase tracking-widest text-rose-300 focus:bg-rose-500/20 focus:text-rose-200"
+            className="cursor-pointer gap-2 rounded-md px-3 py-2 text-[10px] uppercase tracking-widest text-rose-300 focus:bg-rose-500/20 focus:text-rose-200"
             onSelect={() => onDelete(source)}
           >
             <Trash2 size={13} />
@@ -188,9 +188,9 @@ export default function EpherSourcesPanel({
 
   return (
     <div className="flex w-full max-w-100 flex-col">
-      <div className="rounded-none border border-retro-ink/20 bg-retro-canvas/90 shadow-retro-panel backdrop-blur-md">
+      <div className="rounded-md border border-border bg-surface-page/90 shadow-floating backdrop-blur-md">
         <div className="flex flex-col gap-3 px-4 pb-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-retro-ink">
+          <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-foreground">
             <Brain size={13} />
             <span>{t("source.epher_knowledge")}</span>
           </div>
@@ -198,18 +198,18 @@ export default function EpherSourcesPanel({
             onClick={onAddSource}
             variant="outline"
             size="sm"
-            className="h-12 w-full justify-center gap-2 rounded-none border-2 border-retro-ink! bg-retro-ink! px-5 font-heading text-sm font-black uppercase tracking-[0.14em] text-retro-canvas! shadow-retro-cta-glow hover:bg-retro-ink/90! hover:text-retro-canvas! sm:w-auto"
+            className="h-12 w-full justify-center gap-2 rounded-md border border-border bg-brand-dark px-5 font-heading text-sm font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-auto"
           >
             <Plus size={16} />
             {t("source.add_source")}
           </RippleButton>
         </div>
 
-        <Separator className="bg-retro-ink/15" />
+        <Separator className="bg-border" />
 
-        <div className="max-h-44 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-retro-ink/15 hover:[&::-webkit-scrollbar-thumb]:bg-retro-ink/30 [&::-webkit-scrollbar-thumb]:rounded-none">
+        <div className="max-h-44 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full">
           {filteredSources.length === 0 ? (
-            <p className="py-2 text-center font-mono text-[10px] uppercase tracking-widest text-retro-ink/55">
+            <p className="py-2 text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary">
               {t("source.no_sources_yet")}
             </p>
           ) : (
@@ -240,20 +240,20 @@ export default function EpherSourcesPanel({
         }}
         className="relative z-50"
       >
-        <div className="fixed inset-0 flex items-center justify-center bg-retro-scrim/65 backdrop-blur-[2px]">
+        <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="w-full max-w-md rounded-none border border-retro-ink/20 bg-retro-canvas/95 text-retro-ink shadow-retro-panel backdrop-blur-md"
+            className="w-full max-w-md rounded-md border border-border bg-surface-page/95 text-foreground shadow-floating backdrop-blur-md"
           >
             <DialogPanel className="p-6 flex flex-col gap-4">
-              <DialogTitle className="text-3xl font-heading font-black uppercase tracking-widest text-retro-ink">
+              <DialogTitle className="text-3xl font-heading font-black uppercase tracking-[0.08em] text-foreground">
                 {t("source.delete_shared_title")}
               </DialogTitle>
 
-              <p className="font-mono text-xs uppercase tracking-widest text-retro-ink/70">
+              <p className="font-mono text-xs uppercase tracking-widest text-text-secondary">
                 {t("source.delete_shared_description", {
                   name: sourceToDelete?.name,
                 })}
@@ -266,7 +266,7 @@ export default function EpherSourcesPanel({
                   text={t("source.cancel")}
                   variant="outline"
                   size="sm"
-                  className="h-10 w-full rounded-none border border-retro-ink/35 bg-retro-canvas/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-retro-ink hover:bg-retro-ink/10 hover:text-retro-ink sm:w-auto"
+                  className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                   onClick={() => {
                     if (deleteScopePending) return;
                     setDeleteError(null);
@@ -282,7 +282,7 @@ export default function EpherSourcesPanel({
                   }
                   variant="outline"
                   size="sm"
-                  className="h-10 w-full rounded-none border border-retro-ink/35 bg-retro-canvas/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-retro-ink hover:bg-retro-ink/10 hover:text-retro-ink sm:w-auto"
+                  className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                   onClick={() => handleSharedDelete("speaker")}
                   disabled={Boolean(deleteScopePending)}
                 />
@@ -294,7 +294,7 @@ export default function EpherSourcesPanel({
                   }
                   variant="destructive"
                   size="sm"
-                  className="h-10 w-full rounded-none border border-rose-400/40 bg-rose-500/10 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
+                  className="h-10 w-full rounded-md border border-rose-400/40 bg-rose-500/10 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
                   onClick={() => handleSharedDelete("global")}
                   disabled={Boolean(deleteScopePending)}
                 />

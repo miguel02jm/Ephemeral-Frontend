@@ -34,7 +34,7 @@ export default function EpherDeleteModal({
       await deleteSpeakerMutation.mutateAsync(speaker.speaker_id);
       onClose();
     } catch (err: any) {
-      setError(err.message || "Failed to delete the speaker.");
+      setError(err.message || t("speaker.delete_failed"));
     }
 
     setIsDeleting(false);
@@ -48,27 +48,27 @@ export default function EpherDeleteModal({
 
   return (
     <Dialog open={isOpen} onClose={handleClose} className="relative z-50">
-      <div className="fixed inset-0 flex items-center justify-center bg-retro-scrim/65 backdrop-blur-[2px]">
+      <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="w-full max-w-md rounded-none border border-retro-ink/20 bg-retro-canvas/95 text-retro-ink shadow-retro-panel backdrop-blur-md"
+          className="w-full max-w-md rounded-md border border-border bg-surface-page/95 text-foreground shadow-floating backdrop-blur-md"
         >
           <DialogPanel className="p-6 flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <DialogTitle className="font-heading text-5xl font-black leading-none tracking-widest uppercase text-retro-ink">
+              <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase text-foreground">
                 {t("speaker.delete_epher")}
               </DialogTitle>
             </div>
 
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-retro-ink/60">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
               <Trans
                 i18nKey="speaker.delete_epher_confirmation"
                 values={{ name: speaker?.name }}
                 components={{
-                  strong: <span className="font-bold text-retro-ink" />,
+                  strong: <span className="font-bold text-foreground" />,
                 }}
               />
             </p>
@@ -81,7 +81,7 @@ export default function EpherDeleteModal({
                 size="sm"
                 onClick={handleClose}
                 disabled={isDeleting}
-                className="h-10 rounded-none border border-retro-ink/35 bg-retro-canvas/90 px-4 font-heading text-[10px] font-black uppercase tracking-widest text-retro-ink hover:bg-retro-ink/10 hover:text-retro-ink"
+                className="h-10 rounded-md border border-border bg-surface-page/90 px-4 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange"
               />
               <ButtonRippleEffect
                 text={isDeleting ? t("speaker.deleting") : t("speaker.delete")}
@@ -90,7 +90,7 @@ export default function EpherDeleteModal({
                 icon={<Trash2 className="w-4 h-4" />}
                 onClick={handleConfirm}
                 disabled={isDeleting}
-                className="h-10 rounded-none border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 hover:bg-rose-500/20 hover:text-rose-200"
+                className="h-10 rounded-md border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200"
               />
             </div>
           </DialogPanel>

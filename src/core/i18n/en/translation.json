@@ -5,10 +5,8 @@
     "ephers_lab": "Ephers Lab",
     "developer_sites": "Developer / My Sites",
     "documentation": "Documentation",
-    "create_ephers": "Create Ephers",
-    "generate_debate": "Generate a Debate",
-    "link_epher": "Link an Epher to your website",
-    "faq": "FAQ",
+    "introduction": "Introduction",
+    "first_steps": "First Steps",
     "my_account": "My Account",
     "logout": "Log Out"
   },
@@ -168,64 +166,5 @@
     "verify_button": "Verify Site",
     "verify_success": "Domain {{domain}} verified successfully.",
     "verify_error": "Verification failed. Ensure the meta tag is published in your website head."
-  },
-  "docs": {
-    "create_ephers": {
-      "title": "Create Ephers",
-      "subtitle": "Create and enrich personas for your debates with documents and voice files.",
-      "what_is_title": "What is an Epher?",
-      "what_is": "An Epher is a persona (speaker) you create to represent a distinct voice in debates. Each Epher can have an avatar, voice and knowledge sources.",
-      "create_title": "Create an Epher",
-      "create_step_1": "Open Ephers Lab from the sidebar.",
-      "create_step_2": "Click 'Create Epher' and fill the form: name, personality, avatar (optional) and voice (optional).",
-      "create_step_3": "Confirm to save the new Epher.",
-      "rag_title": "Add documents to the RAG system",
-      "rag_description": "To make an Epher knowledgeable, upload PDF documents as sources; these are indexed and later used during debate generation.",
-      "rag_step_1": "Go to Ephers Lab and select an Epher.",
-      "rag_step_2": "Click 'Add Source' to open the upload dialog.",
-      "rag_step_3": "Select a PDF file and confirm. The frontend requests a presigned upload URL.",
-      "rag_step_4": "The file is uploaded directly to storage using the presigned URL.",
-      "rag_step_5": "Server indexing begins; indexing time depends on file size.",
-      "rag_troubleshooting": "If upload or indexing fails, check your network and try again. Contact support with the file name and Epher id if the issue persists."
-    },
-    "generate_debate": {
-      "title": "Generate a Debate",
-      "subtitle": "Create debates from web content or uploaded sources using your Ephers.",
-      "quick_title": "Quick flow: generate a debate",
-      "step_1": "Open the Debates page from the sidebar.",
-      "step_2": "Click Create Debate and paste a source URL or paste the content.",
-      "step_3": "Select the Ephers and optionally an official Epher.",
-      "step_4": "Submit and wait for the generation process to complete (statuses are shown).",
-      "step_5": "Play or download the generated audio from the debate card.",
-      "extension_title": "Install and use the browser extension",
-      "extension_description": "The extension allows you to capture web pages and create debates quickly.",
-      "extension_step_1": "Open the Ephemeral-Extension folder and load the unpacked extension in your browser.",
-      "extension_step_2": "Open the extension and click Pair. Authenticate with your Ephemeral account.",
-      "extension_step_3": "Use the extension button on any page to capture content and create a debate.",
-      "extension_troubleshooting": "If pairing fails, ensure you are logged in and the browser permits the extension. Check the extension console for errors."
-    },
-    "link_epher": {
-      "title": "Link an Epher to your website",
-      "subtitle": "Assign an official Epher to represent your website by verifying domain ownership.",
-      "register_title": "Register and verify a website",
-      "register_description": "Register your domain and verify ownership by adding the provided meta tag to your site's head.",
-      "step_1": "Open Developer / My Sites from the sidebar.",
-      "step_2": "Enter your domain and select an official Epher.",
-      "step_3": "Click Save Domain to generate the verification snippet.",
-      "step_4": "Copy the meta tag snippet and paste it in the <head> of your homepage.",
-      "step_5": "Publish changes and click Verify Site in the dashboard.",
-      "troubleshooting": "If verification fails, confirm the meta tag is on the homepage and that caching or CDN is not serving an older version."
-    },
-    "faq": {
-      "title": "FAQ",
-      "subtitle": "Common questions and answers for end users.",
-      "questions_title": "Frequently Asked Questions",
-      "q_visit_website": "Why doesn't the 'Visit website' button appear?",
-      "a_visit_website": "The 'Visit website' button appears when a debate has a source URL recorded. If the debate was created without a source URL, the button will be disabled.",
-      "q_audio_issue": "My audio is not generating or it takes too long, what can I do?",
-      "a_audio_issue": "Audio generation uses background workers. Check the debate status. If it stays stuck, refresh or contact support including the debate ID.",
-      "q_extension_pair": "The extension won't pair with my account, why?",
-      "a_extension_pair": "Make sure you are logged in and the browser allows the extension. If the token expired, restart the pairing process."
-    }
   }
 }

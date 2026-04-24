@@ -1,308 +1,256 @@
-# Design System Inspired by Ephemeral Frontend
+# Design System Inspired by Ephemeral
 
 ## 1. Visual Theme & Atmosphere
 
-Ephemeral Frontend uses a deliberate two-layer visual architecture: a semantic Token System and an expressive Retro Layer. The Token System is mode-aware (`:root` + `.dark`) and drives reusable primitives (`background`, `foreground`, `card`, `input`, `border`, `ring`, `destructive`). The Retro Layer is the product voice for high-emphasis modules (Auth, Sidebar, Debates, Speakers, Sites): charcoal surfaces, cream ink, square geometry, strong uppercase typography, and dense bordered panels.
+Ephemeral website feels like a startup's internal wiki that escaped into the wild — warm, irreverent, and deliberately anti-corporate. The background isn't the expected crisp white or dark void of developer tools; it's a warm, sage-tinted cream (`#fdfdf8`) that gives every surface a handmade, paper-like quality. Colors lean into earthy olive greens and muted sage rather than the conventional blues and purples of the SaaS world. It's as if someone designed a developer analytics platform inside a cozy garden shed.
 
-The engineering requirement is controlled coexistence. Semantic components must remain token-based and mode-safe. Retro components may remain dark in light mode, but only through functional retro tokens, never through uncontrolled hardcoded literals mixed into semantic surfaces.
+The personality is the star: hand-drawn hedgehog illustrations, quirky action figures, and playful imagery replace the stock photography and abstract gradients typical of B2B SaaS. IBM Plex Sans Variable serves as the typographic foundation — a font with genuine technical credibility (created by IBM, widely used in developer contexts) deployed here with bold weights (700, 800) on headings and generous line-heights on body text. The typography says "we're serious engineers" while everything around it says "but we don't take ourselves too seriously."
 
-This system is identifiable by its “square editorial panel” rhythm: strong border contrast, mono metadata channels, heading-first controls, and selective blur/shadow in elevated overlays. Hierarchy is produced by tokenized color and border intensity first, then elevation layers.
+The interaction design carries the same spirit: hover states flash Ephemeral Orange (`#F54E00`) text — a hidden brand color that doesn't appear at rest but surprises on interaction. Dark near-black buttons (`#1e1f23`) use opacity reduction on hover rather than color shifts, and active states scale slightly. The border system uses sage-tinted grays (`#bfc1b7`) that harmonize with the olive text palette. Built on Tailwind CSS with Radix UI and shadcn/ui primitives, the technical foundation is modern and component-driven, but the visual output is stubbornly unique.
 
 **Key Characteristics:**
-- Dual architecture: Token System (semantic) + Retro Layer (expressive)
-- Strict semantic light/dark parity from global CSS variables
-- Retro identity anchored to charcoal/cream contrast and R0 corners (`rounded-none`)
-- Normalized heading controls using Micro 5 (`font-heading`) with fixed tracking contracts
-- Strong interaction-state consistency: `hover`, `focus-visible`, `disabled`, `aria-invalid`
-- Depth managed by explicit elevation tiers, not freeform shadows
-- Responsive behavior centered on `sm` and `md`, with explicit sidebar collapse/drawer rules
+- Warm sage/olive color palette instead of conventional blues — earthy and approachable
+- IBM Plex Sans Variable font at bold weights (700/800) for headings with generous 1.50+ line-heights
+- Hidden brand orange (`#F54E00`) that only appears on hover interactions — a delightful surprise
+- Hand-drawn hedgehog illustrations and playful imagery — deliberately anti-corporate
+- Sage-tinted borders (`#bfc1b7`) and backgrounds (`#eeefe9`) creating a unified warm-green system
+- Dark near-black CTAs (`#1e1f23`) with opacity-based hover states
+- Content-heavy editorial layout — the site reads like a magazine, not a typical landing page
+- Tailwind CSS + Radix UI + shadcn/ui component architecture
 
 ## 2. Color Palette & Roles
 
-### Primary (Brand Hazards)
-- **Ephemeral Cream** (`#e8e8c6`): Primary identity accent and semantic `--primary`; used for high-emphasis CTA fills, retro text, and strong borders.
-- **Retro Canvas Charcoal** (`#252525`): Primary retro background and dark semantic background.
+### Primary
+- **Olive Ink** (`#4d4f46`): Primary text color — a distinctive olive-gray that gives all text a warm, earthy tone
+- **Deep Olive** (`#23251d`): Link text and high-emphasis headings — near-black with green undertone
+- **Ephemeral Orange** (`#F54E00`): Hidden brand accent — appears only on hover states, a vibrant orange that surprises
 
 ### Secondary & Accent
-- **Muted Gray** (`#878787`): Metadata and secondary informational text.
-- **Dark Card Slate** (`#474843`): Dark card surface.
-- **Retro Border Alpha** (`rgb(232 232 198 / 0.35)`): Base retro border intensity.
-- **Retro Border Strong** (`rgb(232 232 198 / 0.70)`): Active/selected retro borders.
-- **Retro Hover Slate** (`#313131`): Hover darkening for retro controls.
+- **Amber Gold** (`#F7A501`): Secondary hover accent on dark buttons — warm gold that pairs with the orange
+- **Gold Border** (`#b17816`): Special button borders — an amber-gold for featured CTAs
+- **Focus Blue** (`#3b82f6`): Focus ring color (Tailwind default) — the only blue in the system, reserved for accessibility
 
 ### Surface & Background
-- **Light App Background** (`#fbf7f4`): semantic `--background` in light mode.
-- **Light Card** (`#fefdfb`): semantic `--card` in light mode.
-- **Dark App Background** (`#252525`): semantic `--background` in dark mode.
-- **Dark Card** (`#474843`): semantic `--card` in dark mode.
-- **Input Light** (`#f9f8f4`): semantic `--input` in light mode.
-- **Input Dark** (`#252525`): semantic `--input` in dark mode.
-- **Overlay Scrim** (`rgb(10 10 10 / 0.8)`): blocking overlays for modal/sheet contexts.
+- **Warm Parchment** (`#fdfdf8`): Primary page background — warm near-white with yellow-green undertone
+- **Sage Cream** (`#eeefe9`): Input backgrounds, secondary surfaces — light sage tint
+- **Light Sage** (`#e5e7e0`): Button backgrounds, tertiary surfaces — muted sage-green
+- **Warm Tan** (`#d4c9b8`): Featured button backgrounds — warm tan/khaki for emphasis
+- **Hover White** (`#f4f4f4`): Universal hover background state
 
 ### Neutrals & Text
-- **Foreground Light** (`#252525`): semantic `--foreground` in light mode.
-- **Foreground Dark** (`#e8e8c6`): semantic `--foreground` in dark mode.
-- **Retro Ink** (`#e8e8c6`): default retro text color on dark retro surfaces.
-- **Retro Muted Ink** (`#e8e8c6` with alpha): secondary retro labels/help text.
-- **Inverted Control Text** (`#252525`): text on cream-filled CTA surfaces.
+- **Olive Ink** (`#4d4f46`): Primary body and UI text
+- **Muted Olive** (`#65675e`): Secondary text, button labels on light backgrounds
+- **Sage Placeholder** (`#9ea096`): Placeholder text, disabled states — warm sage-green
+- **Sage Border** (`#bfc1b7`): Primary border color — olive-tinted gray for all borders
+- **Light Border** (`#b6b7af`): Secondary border, toolbar borders — slightly darker sage
 
 ### Semantic & Accent
-- **Destructive** (`#ff4d5b`): canonical error/destructive token.
-- **Success/Warning Families**: emerald and amber utility ramps for status messaging.
-- **Debate Emotion Palette**: reserved for emotion visualization in debates.
-
-Normalized functional aliases for retro hardcoded values:
-
-```css
-/* Recommended extension in src/index.css */
-:root,
-.dark {
-  --color-retro-canvas: #252525;
-  --color-retro-ink: #e8e8c6;
-  --color-retro-border: rgb(232 232 198 / 0.35);
-  --color-retro-border-strong: rgb(232 232 198 / 0.70);
-  --color-retro-panel: rgb(37 37 37 / 0.90);
-  --color-retro-panel-hover: #313131;
-  --color-retro-glow: rgb(232 232 198 / 0.25);
-  --color-retro-scrim: rgb(10 10 10 / 0.80);
-}
-```
+- **Ephemeral Orange** (`#F54E00`): Hover text accent — signals interactivity and brand personality
+- **Amber Gold** (`#F7A501`): Dark button hover accent — warmth signal
+- **Focus Blue** (`#3b82f6` at 50% opacity): Keyboard focus rings — accessibility-only color
+- **Dark Text** (`#111827`): High-contrast link text — near-black for important links
 
 ### Gradient System
-Decorative gradients are not part of the base UI language. Gradient usage is constrained to media legibility overlays (for example, top-to-bottom dark overlays on image cards). Gradients must not replace semantic surface tokens.
+- No gradients on the marketing site — Ephemeral visual language is deliberately flat and warm
+- Depth is achieved through layered surfaces and border containment, not color transitions
 
 ## 3. Typography Rules
 
 ### Font Family
-- **Micro 5** (`@fontsource/micro-5`): mapped to `--font-heading`; used for display/control identity in retro contexts.
-- **Geist Variable** (`@fontsource-variable/geist`): mapped to `--font-sans`; global semantic UI default.
+- **Display & Body**: `IBM Plex Sans Variable` — variable font (100–700+ weight range). Fallbacks: `IBM Plex Sans, -apple-system, system-ui, Avenir Next, Avenir, Segoe UI, Helvetica Neue, Helvetica, Ubuntu, Roboto, Noto, Arial`
+- **Monospace**: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New` — system monospace stack
+- **Code Display**: `Source Code Pro` — with fallbacks: `Menlo, Consolas, Monaco`
 
 ### Hierarchy
 
 | Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
-|---|---|---|---|---|---|---|
-| Hero Display | Micro 5 | `text-5xl` to `text-6xl` | 700-900 | `leading-none` | `0.14em` | Major section heroes |
-| Section Heading | Micro 5 | `text-2xl` to `text-5xl` | 700-900 | `leading-none` | `0.12em` | Screen-level headings |
-| Control Label | Micro 5 | `text-xs` to `text-sm` | 700-900 | `leading-none` | `0.12em` | Buttons/tabs in retro layer |
-| Meta Label | Micro 5 | `text-[10px]` to `text-xs` | 700 | `leading-none` | `0.10em` | Micro labels and tags |
-| Body Core | Onest | `text-sm` to `text-base` | 400-600 | 1.4-1.6 | default | Form and content text |
-| Metadata Mono | Mono | `text-[10px]` to `text-xs` | 500-700 | 1.2-1.4 | `0.08em` to `0.24em` | Time/status/technical labels |
-| Semantic UI Default | Geist | framework default | 400-600 | default | default | Primitive baseline |
+|------|------|------|--------|-------------|----------------|-------|
+| Display Hero | IBM Plex Sans Variable | 30px | 800 | 1.20 | -0.75px | Extra-bold, tight, maximum impact |
+| Section Heading | IBM Plex Sans Variable | 36px | 700 | 1.50 | 0px | Large but generous line-height |
+| Feature Heading | IBM Plex Sans Variable | 24px | 700 | 1.33 | 0px | Feature section titles |
+| Card Heading | IBM Plex Sans Variable | 21.4px | 700 | 1.40 | -0.54px | Slightly unusual size (scaled) |
+| Sub-heading | IBM Plex Sans Variable | 20px | 700 | 1.40 | -0.5px | Content sub-sections |
+| Sub-heading Uppercase | IBM Plex Sans Variable | 20px | 700 | 1.40 | 0px | Uppercase transform for labels |
+| Body Emphasis | IBM Plex Sans Variable | 19.3px | 600 | 1.56 | -0.48px | Semi-bold callout text |
+| Label Uppercase | IBM Plex Sans Variable | 18px | 700 | 1.50 | 0px | Uppercase category labels |
+| Body Semi | IBM Plex Sans Variable | 18px | 600 | 1.56 | 0px | Semi-bold body text |
+| Body | IBM Plex Sans Variable | 16px | 400 | 1.50 | 0px | Standard reading text |
+| Body Medium | IBM Plex Sans Variable | 16px | 500 | 1.50 | 0px | Medium-weight body |
+| Body Relaxed | IBM Plex Sans Variable | 15px | 400 | 1.71 | 0px | Relaxed line-height for long reads |
+| Nav / UI | IBM Plex Sans Variable | 15px | 600 | 1.50 | 0px | Navigation and UI labels |
+| Caption | IBM Plex Sans Variable | 14px | 400–700 | 1.43 | 0px | Small text, various weights |
+| Small Label | IBM Plex Sans Variable | 13px | 500–700 | 1.00–1.50 | 0px | Tags, badges, micro labels |
+| Micro | IBM Plex Sans Variable | 12px | 400–700 | 1.33 | 0px | Smallest text, some uppercase |
+| Code | Source Code Pro | 14px | 500 | 1.43 | 0px | Code snippets and terminal |
 
 ### Principles
-- **`font-heading` is normalized, not freeform.** Heading usage must follow one of four fixed scales: `heading-display`, `heading-section`, `heading-control`, `heading-meta`.
-- **Retro buttons always use `heading-control`.** No per-screen custom tracking values.
-- **Body readability belongs to Onest.** Avoid `font-heading` in long-form text.
-- **Mono is a metadata channel.** Use for labels/status/time, not primary narrative content.
-- **Semantic typography stays tokenized.** Default content should resolve through semantic foreground tokens.
-
-### Note on Font Substitutes
-If Micro 5 is unavailable, use a narrow display fallback and reduce tracking slightly for micro labels (about `-0.01em`) to avoid over-spacing. Onest and Geist can be substituted with equivalent variable sans families with minimal layout impact when line-height contracts are preserved.
+- **Bold heading dominance**: Headings use 700–800 weight — Ephemeral typography is confident and assertive, not whispery
+- **Generous body line-heights**: Body text at 1.50–1.71 line-height creates extremely comfortable reading — the site is content-heavy and optimized for long sessions
+- **Fractional sizes**: Several sizes (21.4px, 19.3px, 13.7px) suggest a fluid/scaled type system rather than fixed stops — likely computed from Tailwind's rem scale at non-standard base
+- **Uppercase as category signal**: Bold uppercase labels (18px–20px weight 700) are used for product category headings — a magazine-editorial convention
+- **Selective negative tracking**: Letter-spacing tightens on display text (-0.75px at 30px) but relaxes to 0px on body — headlines compress, body breathes
 
 ## 4. Component Stylings
 
 ### Buttons
-
-**Primary - Semantic Button**
-- Variables: `--primary`, `--primary-foreground`, `--ring`
-- Base classes: `rounded-lg h-8 px-2.5 border border-transparent text-sm font-medium`
-- Hover: `hover:bg-primary/80`
-- Focus: `focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50`
-- Disabled: `disabled:opacity-50 disabled:pointer-events-none`
-
-**Primary - Retro CTA**
-- Variables: `--color-retro-ink`, `--color-retro-canvas`, `--color-retro-border`
-- Base classes: `rounded-none h-10..h-12 px-4 border`
-- Typography: `font-heading uppercase leading-none tracking-[0.12em]`
-- Hover: retro panel darkening or ink alpha treatment
-- Focus: semantic ring + strong retro border token
-- Disabled: semantic disabled contract
-
-**Secondary - Retro Outline**
-- Background: transparent or retro panel alpha
-- Text: `var(--color-retro-ink)`
-- Border: `var(--color-retro-border)`
-- Radius: `rounded-none`
-- Hover: low retro ink wash
-
-**Destructive Variants**
-- Semantic destructive keeps token contract (`destructive` + alpha ramps)
-- Retro destructive keeps retro geometry + destructive semantics with AA contrast
+- **Dark Primary**: `#1e1f23` background, white text, 6px radius, `10px 12px` padding. Hover: opacity 0.7 with Amber Gold text. Active: opacity 0.8 with slight scale transform. The main CTA — dark and confident
+- **Sage Light**: `#e5e7e0` background, Olive Ink (`#4d4f46`) text, 4px radius, `4px` padding. Hover: `#f4f4f4` bg with Ephemeral Orange text. Compact utility button
+- **Warm Tan Featured**: `#d4c9b8` background, black text, no visible radius. Hover: same orange text flash. Featured/premium actions
+- **Input-style**: `#eeefe9` background, Sage Placeholder (`#9ea096`) text, 4px radius, 1px `#b6b7af` border. Looks like a search/filter control
+- **Near-white Ghost**: `#fdfdf8` background, Olive Ink text, 4px radius, transparent 1px border. Minimal presence
+- **Hover pattern**: All buttons flash Ephemeral Orange (`#F54E00`) or Amber Gold (`#F7A501`) text on hover — the brand's signature interaction surprise
 
 ### Cards & Containers
-
-**Semantic Card Layer**
-- `bg-card text-card-foreground border-border`
-- Radius: `rounded-lg` or `rounded-xl`
-- Use: neutral reusable surfaces
-
-**Retro Feature Panel**
-- Variables: `--color-retro-panel`, `--color-retro-border`, `--color-retro-ink`
-- Base: `rounded-none border bg-[var(--color-retro-panel)] text-[var(--color-retro-ink)]`
-- Optional: `backdrop-blur-md` only in approved elevation tiers
-
-**Speaker/Debate Emphasis Card**
-- Square geometry (`rounded-none`)
-- Selected state through border-strong + glow token
-- Motion emphasis via scale/opacity/brightness, not arbitrary color drift
+- **Bordered Card**: Warm Parchment (`#fdfdf8`) or white background, 1px `#bfc1b7` border, 4px–6px radius — clean and minimal
+- **Sage Surface Card**: `#eeefe9` background for secondary content containers
+- **Shadow Card**: `0px 25px 50px -12px rgba(0, 0, 0, 0.25)` — a single deep shadow for elevated content (modals, dropdowns)
+- **Hover**: Orange text flash on interactive cards — consistent with button behavior
 
 ### Inputs & Forms
-- **Semantic Input Contract** (`components/ui/input.tsx`):
-  - `h-8 w-full rounded-lg border border-input px-2.5 py-1`
-  - `focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50`
-  - `aria-invalid:border-destructive aria-invalid:ring-destructive/20`
-  - `disabled:bg-input/50 disabled:opacity-50`
-- **Retro Input Override**:
-  - `rounded-none`
-  - `bg-[var(--color-retro-panel)]`
-  - `text-[var(--color-retro-ink)]` with muted retro placeholders
-  - preserve semantic focus ring behavior
-- **Autofill**: remains normalized via global autofill token mapping.
+- **Default**: `#eeefe9` background, `#9ea096` placeholder text, 1px `#b6b7af` border, 4px radius, `2px 0px 2px 8px` padding
+- **Focus**: `#3b82f6` ring at 50% opacity (Tailwind blue focus ring)
+- **Text color**: `#374151` for input values — darker than primary text for readability
+- **Border variations**: Multiple border patterns — some inputs use compound borders (top, left, bottom-only)
 
 ### Navigation
-- Sidebar/nav uses semantic sidebar tokens plus retro visual rules in product modules.
-- Nav items must define explicit `default`, `hover`, `active`, `focus-visible` states.
-- Active state uses stronger border and higher ink-alpha background.
-- Sidebar trigger behavior must preserve collapse motion and keyboard focus visibility.
+- **Top nav**: Warm background, IBM Plex Sans at 15px weight 600
+- **Dropdown menus**: Rich mega-menu structure with product categories
+- **Link color**: Deep Olive (`#23251d`) for nav links, underline on hover
+- **CTA**: Dark Primary button (#1e1f23) in the nav — "Get started - free"
+- **Mobile**: Collapses to hamburger with simplified menu
 
 ### Image Treatment
-- Use ratio-preserving containers and `object-cover`.
-- Apply dark overlays where needed for text legibility.
-- Preserve role-based geometry (`rounded-none` retro cards, `rounded-full` avatars).
-- Hover effects on media must not reduce readable contrast.
+- **Hand-drawn illustrations**: Hedgehog mascot and quirky illustrations — the signature visual element
+- **Product screenshots**: UI screenshots embedded in device frames or clean containers
+- **Action figures**: Playful product photography of hedgehog figurines — anti-corporate
+- **Trust logos**: Enterprise logos (Airbus, GOV.UK) displayed in a muted trust bar
+- **Aspect ratios**: Mixed — illustrations are irregular, screenshots are 16:9 or widescreen
 
-### StoryStream Timeline Item (Distinctive)
-Ephemeral equivalent: **Retro Stream Panel Item** in debates/speakers activity flows.
-
-- Square panel shell with retro border hierarchy
-- Mono/uppercase metadata rail for status and time
-- Primary title in normalized `font-heading`
-- Optional media block with controlled dark overlay
-- Selected state through tokenized border intensity + glow
+### AI Chat Widget
+- Floating Ephemeral AI assistant with speech bubble — an interactive product demo embedded in the marketing site
 
 ## 5. Layout Principles
 
 ### Spacing System
-- Primary spacing rhythm: `2, 3, 4, 5, 6, 8, 10, 12`.
-- Inline controls: `gap-2` or `gap-3`.
-- Form/panel groups: `gap-4` or `gap-6`.
-- Section spacing: `py-6` minimum, `py-10` desktop preferred.
-- Dense metadata clusters should remain compact without harming readability.
+- **Base unit**: 8px
+- **Scale**: 2px, 4px, 6px, 8px, 10px, 12px, 16px, 18px, 24px, 32px, 34px
+- **Section padding**: 32px–48px vertical between sections (compact for a content-heavy site)
+- **Card padding**: 4px–12px internal (notably compact)
+- **Component gaps**: 4px–8px between related elements
 
 ### Grid & Container
-- App shell: Sidebar + Content with structural pivot at `md`.
-- Debates: split layout in `md+` (`68/32`), stacked below `md`.
-- Settings/Sites: centered constrained containers (`max-w-3xl` to `max-w-6xl`).
-- Sidebar dimensions: desktop `16rem`, icon rail `3rem`, mobile drawer `18rem`.
+- **Max width**: 1536px (largest breakpoint), with content containers likely 1200px–1280px
+- **Column patterns**: Varied — single column for text content, 2-3 column grids for feature cards, asymmetric layouts for product demos
+- **Breakpoints**: 13 defined — 1px, 425px, 482px, 640px, 768px, 767px, 800px, 900px, 1024px, 1076px, 1160px, 1280px, 1536px
 
 ### Whitespace Philosophy
-Whitespace is functional segmentation, not decorative minimalism. Ephemeral uses framed panel groups with controlled macro gaps to separate interaction zones, while preserving high-density micro-layouts for metadata and controls.
+- **Content-dense by design**: Ephemeral site is information-rich — whitespace is measured, not lavish
+- **Editorial pacing**: Content sections flow like a magazine with varied layouts keeping the eye moving
+- **Illustrations as breathing room**: Hand-drawn hedgehog art breaks up dense content sections naturally
 
 ### Border Radius Scale
-- **R0 (`rounded-none`)**: retro identity panels and retro CTAs
-- **R1 (`rounded-[4px]`)**: micro-controls only
-- **R2 (`rounded-lg`)**: semantic controls baseline
-- **R3 (`rounded-xl` / `rounded-2xl`)**: semantic container surfaces
-- **R4 (`rounded-full` / pill)**: avatars, badges, switches
-
-Precedence: retro context enforces R0; semantic primitives default to R2 unless explicitly promoted to R3/R4 by component contract.
+- **2px**: Small inline elements, tags (`span`)
+- **4px**: Primary UI components — buttons, inputs, dropdowns, menu items (`button`, `div`, `combobox`)
+- **6px**: Secondary containers — larger buttons, list items, card variants (`button`, `div`, `li`)
+- **9999px**: Pill shape — badges, status indicators, rounded tags (`span`, `div`)
 
 ## 6. Depth & Elevation
 
 | Level | Treatment | Use |
-|---|---|---|
-| L0 | Flat surface, no elevation effect | Base canvas and neutral sections |
-| L1 | Border-only separation | Semantic inputs/cards |
-| L2 | Focus ring layer (`ring-3`) | Keyboard and accessibility focus |
-| L3 | Soft panel elevation | Static retro panel containers |
-| L4 | Medium elevation + optional blur | Dropdown/popover surfaces |
-| L5 | Mid-high overlay tier | Floating sidebar states |
-| L6 | High elevation + controlled blur | Dialog/sheet content |
-| L7 | Scrim + backdrop | Blocking overlays |
-| L8 | Critical float tier | Toast/high-priority floating UI |
+|-------|-----------|-----|
+| Level 0 (Flat) | No shadow, warm parchment background | Page canvas, most surfaces |
+| Level 1 (Border) | `1px solid #bfc1b7` (Sage Border) | Card containment, input borders, section dividers |
+| Level 2 (Compound Border) | Multiple 1px borders on different sides | Input groupings, toolbar elements |
+| Level 3 (Deep Shadow) | `0px 25px 50px -12px rgba(0, 0, 0, 0.25)` | Modals, floating elements, mega-menu dropdowns |
 
-Depth must follow explicit z-index/elevation policy. Heavy shadows are restricted to dark retro overlays; light-mode surfaces must preserve legibility and avoid atmospheric over-shadowing.
+### Shadow Philosophy
+Ephemeral elevation system is remarkably minimal — only one shadow definition exists in the entire system. Depth is communicated through:
+- **Border containment**: Sage-tinted borders (`#bfc1b7`) at 1px create gentle warm separation
+- **Surface color shifts**: Moving from `#fdfdf8` to `#eeefe9` to `#e5e7e0` creates layered depth without shadows
+- **The single shadow**: The one defined shadow (`0 25px 50px -12px`) is reserved for floating elements — modals, dropdowns, popovers. It's a deep, dramatic shadow that creates clear separation when needed
 
 ### Decorative Depth
-- Allowed: border emphasis, focus rings, constrained blur in elevated layers.
-- Allowed with restrictions: heavy shadow in dark retro overlays only.
-- Not allowed: unconstrained blur/shadow on light semantic surfaces.
+- **Illustration layering**: Hand-drawn hedgehog art creates visual depth naturally
+- **No gradients or glow**: The flat, warm surface system relies entirely on border and surface-color differentiation
+- **No glassmorphism**: Fully opaque surfaces throughout
 
 ## 7. Do's and Don'ts
 
 ### Do
-- **Do** keep Token System and Retro Layer ownership explicit per component.
-- **Do** migrate retro hardcoded values to functional retro tokens.
-- **Do** enforce radius hierarchy and precedence rules.
-- **Do** use normalized `font-heading` scale for retro controls.
-- **Do** preserve full interactive-state matrix (`hover`, `focus-visible`, `disabled`, `aria-invalid`).
-- **Do** maintain semantic token parity across light/dark modes.
-- **Do** validate contrast when alpha overlays or blur are introduced.
+- Use the olive/sage color family (#4d4f46, #23251d, #bfc1b7) for text and borders — the warm green undertone is essential to the brand
+- Flash Ephemeral Orange (#F54E00) on hover states — it's the hidden brand signature
+- Use IBM Plex Sans at bold weights (700/800) for headings — the font carries technical credibility
+- Keep body text at generous line-heights (1.50–1.71) — the content-heavy site demands readability
+- Maintain the warm parchment background (#fdfdf8) — not pure white, never cold
+- Use 4px border-radius for most UI elements — keep corners subtle and functional
+- Include playful, hand-drawn illustration elements — the personality is the differentiator
+- Apply opacity-based hover states (0.7 opacity) on dark buttons rather than color shifts
 
 ### Don't
-- **Don't** mix semantic backgrounds with hardcoded retro text in the same component.
-- **Don't** add new one-off hex values for retro components.
-- **Don't** use arbitrary `font-heading` tracking values by screen.
-- **Don't** mix R0 and R3 geometry without explicit design rationale.
-- **Don't** apply heavy blur/shadow on light surfaces outside elevation rules.
-- **Don't** remove focus-visible behavior from keyboard paths.
+- Use blue, purple, or typical tech-SaaS colors — Ephemeral palette is deliberately olive/sage
+- Add heavy shadows — the system uses one shadow for floating elements only; everything else uses borders
+- Make the design look "polished" or "premium" in a conventional sense — Ephemeral charm is its irreverent, scrappy energy
+- Use tight line-heights on body text — the generous 1.50+ spacing is essential for the content-heavy layout
+- Apply large border-radius (12px+) on cards — Ephemeral uses 4px–6px, keeping things tight and functional
+- Remove the orange hover flash — it's a core interaction pattern, not decoration
+- Replace illustrations with stock photography — the hand-drawn hedgehog art is the brand
+- Use pure white (#ffffff) as page background — the warm sage-cream (#fdfdf8) tint is foundational
 
 ## 8. Responsive Behavior
 
 ### Breakpoints
-
 | Name | Width | Key Changes |
-|---|---|---|
-| Small Mobile | <640px | Single-column stacks, full-width actions, compact panel spacing |
-| Mobile / Tablet Edge | 640-767px | Gradual spacing/type density increase |
-| Tablet Core | 768-1023px | Major structural shift: split layouts + desktop sidebar logic |
-| Desktop | >=1024px | Dual-pane composition and expanded rails |
-| Large Desktop | >=1280px | Wider grids and larger macro spacing |
-
-`md` is the principal structural breakpoint and must remain stable.
+|------|-------|-------------|
+| Mobile Small | <425px | Single column, compact padding, stacked cards |
+| Mobile | 425px–640px | Slight layout adjustments, larger touch targets |
+| Tablet | 640px–768px | 2-column grids begin, nav partially visible |
+| Tablet Large | 768px–1024px | Multi-column layouts, expanded navigation |
+| Desktop | 1024px–1280px | Full layout, 3-column feature grids, expanded mega-menu |
+| Large Desktop | 1280px–1536px | Max-width container, generous margins |
+| Extra Large | >1536px | Centered container at max-width |
 
 ### Touch Targets
-- Primary actions: `h-10` minimum, `h-12` recommended.
-- Icon actions: minimum effective area equivalent to `size-8`.
-- Focus-visible states remain mandatory for keyboard/touch-keyboard navigation.
+- Buttons: 4px–6px radius with `4px–12px` padding — compact but usable
+- Nav links: 15px text at weight 600 with adequate padding
+- Mobile: Hamburger menu with simplified navigation
+- Inputs: Generous vertical padding for thumb-friendly forms
 
 ### Collapsing Strategy
-- Sidebar collapses from full width to icon rail, then becomes drawer on mobile.
-- Split feature layouts stack below `md`.
-- CTA groups collapse from inline rows to full-width vertical stacks.
-- Type and spacing compress before reducing hierarchy signals.
+- **Navigation**: Full mega-menu with dropdowns → hamburger menu on mobile
+- **Feature grids**: 3-column → 2-column → single column stacked
+- **Typography**: Display sizes reduce across breakpoints (30px → smaller)
+- **Illustrations**: Scale within containers, some may hide on mobile for space
+- **Section spacing**: Reduces proportionally while maintaining readability
 
 ### Image Behavior
-- Preserve aspect ratios and readability overlays across breakpoints.
-- Keep role-based clipping behavior by component type.
-- Avoid hover-only critical information on mobile.
-- Keep performance-safe loading defaults (`lazy` below first fold where applicable).
+- Illustrations scale responsively within containers
+- Product screenshots maintain aspect ratios
+- Trust logos reflow into multi-row grids on mobile
+- AI chat widget may reposition or simplify on small screens
 
 ## 9. Agent Prompt Guide
 
 ### Quick Color Reference
-- **Primary CTA**: Ephemeral Cream (`#e8e8c6`)
-- **Semantic Background (Light)**: `#fbf7f4`
-- **Semantic Background (Dark)**: `#252525`
-- **Retro Canvas Token**: `--color-retro-canvas`
-- **Retro Ink Token**: `--color-retro-ink`
-- **Destructive**: `#ff4d5b` (`--destructive`)
-- **Retro Border Token**: `--color-retro-border`
-- **Focus Ring**: `--ring` via `ring-ring/50`
+- Primary Text: Olive Ink (`#4d4f46`)
+- Dark Text: Deep Olive (`#23251d`)
+- Hover Accent: Ephemeral Orange (`#F54E00`)
+- Dark CTA: Near-Black (`#1e1f23`)
+- Button Surface: Light Sage (`#e5e7e0`)
+- Page Background: Warm Parchment (`#fdfdf8`)
+- Border: Sage Border (`#bfc1b7`)
+- Placeholder: Sage Placeholder (`#9ea096`)
 
 ### Example Component Prompts
-1. *"Create a retro panel container for Ephemeral using only token variables (`--color-retro-panel`, `--color-retro-ink`, `--color-retro-border`), square corners (`rounded-none`), and explicit hover/focus/disabled states."*
-2. *"Design a semantic primary button aligned with the UI primitive contract: `rounded-lg`, `h-8`, `bg-primary`, `text-primary-foreground`, `focus-visible:ring-3 ring-ring/50`, and disabled parity."*
-3. *"Build a retro CTA button with normalized heading-control typography (`font-heading uppercase leading-none tracking-[0.12em]`), R0 corners, and responsive height from `h-10` to `h-12`."*
-4. *"Implement a modal shell with L7 scrim (`--color-retro-scrim`), L6 dialog panel, and 150-220ms motion timing while preserving light-mode legibility constraints."*
-5. *"Create a responsive split panel that stacks below `md`, using semantic tokens for base layout and retro panel treatment only inside identity modules."*
+- "Create a hero section on warm parchment background (#fdfdf8) with 30px IBM Plex Sans heading at weight 800, line-height 1.20, letter-spacing -0.75px, olive ink text (#4d4f46), and a dark CTA button (#1e1f23, 6px radius, white text, opacity 0.7 on hover)"
+- "Design a feature card with #fdfdf8 background, 1px #bfc1b7 border, 4px radius, IBM Plex Sans heading at 20px weight 700, and 16px body text at weight 400 with 1.50 line-height in olive ink (#4d4f46)"
+- "Build a navigation bar with warm background, IBM Plex Sans links at 15px weight 600 in deep olive (#23251d), underline on hover, and a dark CTA button (#1e1f23) at the right"
+- "Create a button group: primary dark (#1e1f23, white text, 6px radius), secondary sage (#e5e7e0, #4d4f46 text, 4px radius), and ghost/text button — all flash #F54E00 orange text on hover"
+- "Design an input field with #eeefe9 background, 1px #b6b7af border, 4px radius, #9ea096 placeholder text, focus ring in #3b82f6 at 50% opacity"
 
 ### Iteration Guide
 When refining existing screens generated with this design system:
-1. **Audit layer ownership.** Classify each component as Token System or Retro Layer before styling.
-2. **Audit color semantics.** Replace retro hardcoded literals with approved retro tokens.
-3. **Audit radius precedence.** Enforce R0-R4 hierarchy based on component context.
-4. **Audit heading consistency.** Ensure retro controls use normalized `font-heading` contracts.
-5. **Audit depth policy.** Map elevated elements to defined elevation levels and remove ad-hoc shadow values.
-6. **Audit interaction states.** Confirm complete default/hover/focus-visible/disabled/invalid coverage.
-7. **Audit responsiveness.** Validate behavior at `<640`, `sm`, `md`, and desktop breakpoints.
+1. Verify the background is warm parchment (#fdfdf8) not pure white — the sage-cream warmth is essential
+2. Check that all text uses the olive family (#4d4f46, #23251d) not pure black or neutral gray
+3. Ensure hover states flash Ephemeral Orange (#F54E00) — if hovering feels bland, you're missing this
+4. Confirm borders use sage-tinted gray (#bfc1b7) not neutral gray — warmth runs through every element
+5. The overall tone should feel like a fun, scrappy startup wiki — never corporate-polished or sterile

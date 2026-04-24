@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 
 import { LoaderCircleIcon, SearchIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Input } from "@/components/ui/input";
 
@@ -15,13 +16,15 @@ interface InputSearchProps {
 const InputSearch = ({
   value: externalValue,
   onChange: externalOnChange,
-  placeholder = "Search...",
+  placeholder,
 }: InputSearchProps) => {
   const [internalValue, setInternalValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const { t } = useTranslation();
 
   const isControlled = externalValue !== undefined;
   const value = isControlled ? externalValue : internalValue;
+  const resolvedPlaceholder = placeholder ?? t("common.search", "Search...");
 
   const id = useId();
 
@@ -46,24 +49,22 @@ const InputSearch = ({
   };
 
   return (
-    <div className="w-full relative group">
-      <div className="flex items-center px-6 py-3 w-full bg-retro-canvas/50 border border-retro-ink/20 transition-colors focus-within:border-retro-ink/50">
-        <SearchIcon className="size-5 text-retro-ink/40 mr-3 shrink-0" />
-        <Input
-          id={id}
-          type="search"
-          placeholder={placeholder}
-          value={value}
-          onChange={handleChange}
-          className="flex-1 min-w-0 bg-transparent border-none focus-visible:ring-0 focus-visible:ring-offset-0 text-retro-ink placeholder:text-retro-ink/40 p-0 h-auto text-xs md:text-sm uppercase tracking-widest outline-none shadow-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none"
-        />
-        {isLoading && (
-          <div className="shrink-0 ml-3 text-retro-ink/60 flex items-center justify-center">
-            <LoaderCircleIcon className="size-4 animate-spin" />
-            <span className="sr-only">Loading...</span>
-          </div>
-        )}
-      </div>
+    <div className="relative w-full">
+      <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+      <Input
+        id={id}
+        type="search"
+        placeholder={resolvedPlaceholder}
+        value={value}
+        onChange={handleChange}
+        className="h-11 rounded-md border-border bg-surface-page/90 pl-10 pr-10 text-foreground shadow-floating placeholder:text-text-tertiary focus-visible:bg-surface-page [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none"
+      />
+      {isLoading && (
+        <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center text-text-secondary">
+          <LoaderCircleIcon className="size-4 animate-spin" />
+          <span className="sr-only">{t("common.loading", "Loading...")}</span>
+        </div>
+      )}
     </div>
   );
 };

@@ -27,5 +27,6 @@ dist-ssr
 
 frontend-copilot-rules.instructions.md
 ANALISIS_FRONTEND.md
-DESIGN_EXAMPLE.md
+FRONTEND_REFACTOR_LOG.md
 DESIGN.md
+.agents

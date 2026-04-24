@@ -20,8 +20,8 @@ export default function SpeakerCarouselCard({
       className={cn(
         "group relative h-56 w-40 shrink-0 cursor-pointer overflow-hidden rounded-none transition-all duration-300",
         isSelected
-          ? "z-10 scale-[1.03] border border-retro-ink/70 opacity-100 shadow-retro-glow"
-          : "border border-retro-ink/20 opacity-75 hover:border-retro-ink/45 hover:opacity-100",
+          ? "z-10 scale-[1.03] border border-border opacity-100 shadow-floating"
+          : "border border-border/70 opacity-80 hover:border-border hover:opacity-100",
         className,
       )}
     >
@@ -36,10 +36,10 @@ export default function SpeakerCarouselCard({
 
       <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/40 to-transparent" />
 
-      <div className="absolute bottom-0 left-0 right-0 border-t border-retro-ink/15 bg-retro-canvas/75 p-3">
+      <div className="absolute bottom-0 left-0 right-0 border-t border-border bg-surface-page/80 p-3">
         <span
           className={`block truncate text-center font-heading text-sm font-black uppercase tracking-[0.16em] ${
-            isSelected ? "text-retro-ink" : "text-retro-ink/70"
+            isSelected ? "text-foreground" : "text-text-secondary"
           }`}
         >
           {speaker.name}

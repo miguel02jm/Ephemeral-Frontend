@@ -101,12 +101,12 @@ export default function EphersLab() {
 
   if (!isAuthenticated) {
     return (
-      <div className="w-full h-full bg-background flex items-center justify-center">
-        <div className="mx-4 w-full max-w-2xl rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-8 text-center text-retro-ink shadow-retro-panel">
-          <h2 className="mb-2 font-heading text-4xl font-black uppercase tracking-widest text-retro-ink">
+      <div className="flex h-full w-full items-center justify-center bg-background">
+        <div className="mx-4 w-full max-w-2xl rounded-md border border-border bg-surface-page/90 p-8 text-center text-foreground shadow-floating">
+          <h2 className="mb-2 font-heading text-4xl font-black uppercase tracking-[0.08em] text-foreground">
             {t("speaker.guest_heading")}
           </h2>
-          <p className="mx-auto max-w-xl font-mono text-xs uppercase tracking-[0.12em] text-retro-ink/65">
+          <p className="mx-auto max-w-xl font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
             {t("speaker.guest_subtext")}
           </p>
         </div>
@@ -116,8 +116,8 @@ export default function EphersLab() {
 
   if (isAuthenticated && isSpeakersLoading) {
     return (
-      <div className="w-full h-full bg-background flex items-center justify-center">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-retro-ink/65">
+      <div className="flex h-full w-full items-center justify-center bg-background">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
           {t("common.loading")}
         </p>
       </div>
@@ -126,15 +126,15 @@ export default function EphersLab() {
 
   if (isAuthenticated && speakers.length === 0) {
     return (
-      <div className="w-full h-full bg-background flex items-center justify-center">
-        <div className="mx-4 flex w-full max-w-2xl flex-col items-center gap-6 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-8 text-retro-ink shadow-retro-panel">
-          <h2 className="font-heading text-4xl font-black uppercase tracking-widest text-retro-ink">
+      <div className="flex h-full w-full items-center justify-center bg-background">
+        <div className="mx-4 flex w-full max-w-2xl flex-col items-center gap-6 rounded-md border border-border bg-surface-page/90 p-8 text-foreground shadow-floating">
+          <h2 className="font-heading text-4xl font-black uppercase tracking-[0.08em] text-foreground">
             {t("speaker.no_speakers_yet")}
           </h2>
-          <p className="max-w-lg text-center font-mono text-xs uppercase tracking-[0.12em] text-retro-ink/65">
+          <p className="max-w-lg text-center font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
             {t(
               "speaker.no_speakers_yet_sub",
-              "Crea tu primer Epher para empezar a generar voces y contenidos.",
+              "Create your first Epher to start generating voices and content.",
             )}
           </p>
 
@@ -143,7 +143,7 @@ export default function EphersLab() {
             text={t("speaker.create_epher")}
             variant="outline"
             size="sm"
-            className="h-10 rounded-none border border-retro-ink/60 bg-retro-canvas/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-retro-ink shadow-retro-button hover:bg-retro-panel-hover hover:text-retro-ink"
+            className="h-10 rounded-md border border-border bg-surface-page/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-foreground shadow-floating transition-colors hover:bg-surface-quiet hover:text-brand-orange"
             onClick={openCreate}
           />
         </div>
@@ -157,12 +157,12 @@ export default function EphersLab() {
   }
 
   return (
-    <div className="relative flex h-full min-h-0 flex-col justify-between overflow-y-auto bg-background font-sans text-retro-ink select-none lg:overflow-hidden">
+    <div className="relative flex h-full min-h-0 flex-col justify-between overflow-y-auto bg-background font-sans text-foreground select-none lg:overflow-hidden">
       <div className="relative z-10 flex flex-1 flex-col p-4 pt-6 md:p-8 md:pt-12">
         <div className="mx-auto grid w-full max-w-425 grid-cols-1 gap-6 md:gap-8 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-start xl:gap-16 2xl:gap-24">
           <div className="w-full min-w-0 max-w-full md:max-w-120 xl:justify-self-start">
             <h1
-              className="w-full whitespace-nowrap font-heading uppercase leading-none text-retro-ink"
+              className="w-full whitespace-nowrap font-heading uppercase leading-none text-foreground"
               style={{
                 fontSize: `clamp(0.5rem, min(${selectedNameFluidVw}vw, ${selectedNameMaxRem}rem), 8.25rem)`,
               }}
@@ -171,13 +171,13 @@ export default function EphersLab() {
               {selectedName}
             </h1>
 
-            <p className="mb-6 pr-0 text-sm leading-relaxed text-retro-ink/70 md:pr-4 md:text-base">
+            <p className="mb-6 pr-0 text-sm leading-relaxed text-text-secondary md:pr-4 md:text-base">
               {selected?.personality}
             </p>
 
             <div className="mb-6">
               {selected?.voice_download_url ? (
-                <div className="overflow-visible rounded-none border border-retro-ink/20 bg-retro-canvas/95 px-4 py-4 shadow-retro-panel backdrop-blur-md">
+                <div className="overflow-visible rounded-md border border-border bg-surface-page/95 px-4 py-4 shadow-floating backdrop-blur-md">
                   <AudioPlayer className="w-full flex flex-col gap-4 overflow-visible">
                     <AudioPlayerElement src={selected.voice_download_url} />
 
@@ -206,7 +206,7 @@ export default function EphersLab() {
                   </AudioPlayer>
                 </div>
               ) : (
-                <p className="text-[10px] uppercase tracking-widest text-retro-ink/60">
+                <p className="text-[10px] uppercase tracking-widest text-text-secondary">
                   {t("speaker.no_preview")}
                 </p>
               )}
@@ -239,7 +239,7 @@ export default function EphersLab() {
           text={t("speaker.create_epher")}
           variant="outline"
           size="sm"
-          className="h-10 w-full rounded-none border border-retro-ink/60 bg-retro-canvas/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-retro-ink shadow-retro-button hover:bg-retro-panel-hover hover:text-retro-ink sm:w-auto"
+          className="h-10 w-full rounded-md border border-border bg-surface-page/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-foreground shadow-floating transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
           onClick={openCreate}
         />
         <ButtonRippleEffect
@@ -247,7 +247,7 @@ export default function EphersLab() {
           text={t("speaker.edit")}
           variant="outline"
           size="sm"
-          className="h-10 w-full rounded-none border border-retro-ink/35 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-widest uppercase text-retro-ink hover:bg-retro-ink/10 hover:text-retro-ink sm:w-auto"
+          className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-4 font-heading text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
           onClick={openEdit}
         />
         <ButtonRippleEffect
@@ -255,7 +255,7 @@ export default function EphersLab() {
           text={t("speaker.delete")}
           variant="destructive"
           size="sm"
-          className="h-10 w-full rounded-none border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-xs font-black tracking-widest uppercase text-rose-300 hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
+          className="h-10 w-full rounded-md border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-xs font-black tracking-widest uppercase text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
           onClick={openDelete}
         />
       </div>

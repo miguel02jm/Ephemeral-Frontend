@@ -35,7 +35,7 @@ export default function EpherModal({
   return (
     <Dialog open={isOpen} onClose={closeModal} className="relative z-50">
       <div
-        className="fixed inset-0 bg-retro-scrim/65 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-bg-scrim/65 backdrop-blur-[2px]"
         aria-hidden="true"
       />
 
@@ -45,7 +45,7 @@ export default function EpherModal({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="w-full max-w-7xl max-h-[95vh] overflow-y-auto rounded-none border border-retro-ink/20 bg-retro-canvas/95 text-retro-ink shadow-retro-panel backdrop-blur-md"
+          className="w-full max-w-7xl max-h-[95vh] overflow-y-auto rounded-md border border-border bg-surface-page/95 text-foreground shadow-floating backdrop-blur-md"
         >
           <div className="p-6">
             <AnimatePresence mode="wait">

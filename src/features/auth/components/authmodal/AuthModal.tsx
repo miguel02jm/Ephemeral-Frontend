@@ -14,6 +14,7 @@ interface AuthModalProps {
   setIsOpen: (isOpen: boolean) => void;
   onLoginSuccess?: () => Promise<void>;
   initialView?: AuthView;
+  onLoginDismiss?: () => void;
 }
 
 export default function AuthModal({
@@ -21,6 +22,7 @@ export default function AuthModal({
   setIsOpen,
   onLoginSuccess,
   initialView = "login",
+  onLoginDismiss,
 }: AuthModalProps) {
   const [view, setView] = useState<AuthView>(initialView);
   const [mode, setMode] = useState<AuthMode>("verificationAccount");
@@ -49,9 +51,16 @@ export default function AuthModal({
   };
 
   return (
-    <Dialog open={isOpen} onClose={props.closeModal} className="relative z-70">
+    <Dialog
+      open={isOpen}
+      onClose={() => {
+        props.closeModal();
+        onLoginDismiss?.();
+      }}
+      className="relative z-70"
+    >
       <div
-        className="fixed inset-0 bg-retro-scrim/80 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-bg-scrim backdrop-blur-[2px]"
         aria-hidden="true"
       />
 
@@ -61,7 +70,7 @@ export default function AuthModal({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="w-full max-w-md overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/95 p-6 text-retro-ink shadow-retro-panel backdrop-blur-md"
+          className="w-full max-w-md overflow-hidden rounded-md border border-border bg-surface-page/95 p-6 text-foreground shadow-floating backdrop-blur-md md:p-8"
         >
           <AnimatePresence mode="wait">
             <motion.div

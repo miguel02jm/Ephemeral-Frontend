@@ -3,8 +3,6 @@ import { useSidebarStore } from "../core/store/uiStore";
 import { useIsMobile } from "@/core/hooks/use-mobile";
 import type { LucideIcon } from "lucide-react";
 import { useAuthStore } from "@/features/auth/store/authStore";
-import AuthModal from "@/features/auth/components/authmodal/AuthModal";
-import { postPairingTokenToExtension } from "@/features/auth/client/extensionBridge";
 import {
   useCurrentUserQuery,
   useLogoutMutation,
@@ -126,11 +124,6 @@ const DATA = {
 export function AppSidebar() {
   const {
     animate,
-    isAuthModalOpen,
-    setIsAuthModalOpen,
-    fromExtension,
-    authModalInitialView,
-    setAuthModalInitialView,
   } = useSidebarStore();
   const isMobile = useIsMobile();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -147,10 +140,10 @@ export function AppSidebar() {
   };
 
   const sidebarThemeClassName =
-    "border-r border-retro-ink/20 bg-retro-canvas/95 text-retro-ink backdrop-blur-md [--sidebar:var(--retro-canvas)] [--sidebar-foreground:var(--retro-ink)] [--sidebar-accent:rgb(232_232_198/0.1)] [--sidebar-accent-foreground:var(--retro-ink)] [--sidebar-border:rgb(232_232_198/0.2)] [--sidebar-ring:var(--retro-ink)]";
+    "border-r border-border bg-surface-page/95 text-foreground backdrop-blur-md [--sidebar:var(--surface-page)] [--sidebar-foreground:var(--text-primary)] [--sidebar-accent:var(--surface-muted)] [--sidebar-accent-foreground:var(--text-primary)] [--sidebar-border:var(--border)] [--sidebar-ring:var(--focus-ring)]";
 
   const navButtonClassName =
-    "h-11 rounded-none border border-transparent text-retro-ink/85 hover:bg-retro-ink/10 hover:text-retro-ink data-[active=true]:border-retro-ink/30 data-[active=true]:bg-retro-ink/10";
+    "h-11 rounded-md border border-transparent text-foreground/85 transition-colors hover:bg-surface-quiet hover:text-foreground data-[active=true]:border-border data-[active=true]:bg-surface-muted";
 
   return (
     <>
@@ -158,24 +151,24 @@ export function AppSidebar() {
         collapsible={animate ? "icon" : "none"}
         className={sidebarThemeClassName}
       >
-        <SidebarHeader className="border-b border-retro-ink/15 px-3 py-3">
+        <SidebarHeader className="border-b border-border px-3 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 size="lg"
                 asChild
-                className="h-14 overflow-visible rounded-none border border-transparent text-retro-ink hover:bg-retro-ink/10 group-data-[collapsible=icon]:overflow-hidden"
+                className="h-14 overflow-visible rounded-md border border-transparent text-foreground hover:bg-surface-quiet group-data-[collapsible=icon]:overflow-hidden"
               >
                 <Link to="/">
                   <div className="relative flex aspect-square size-8 items-center justify-center rounded-lg">
-                    <Logo className="absolute size-24 max-w-none text-retro-ink" />
+                    <Logo className="absolute size-24 max-w-none text-foreground" />
                   </div>
                   <div className="flex flex-col flex-1 text-left gap-1 ml-2 z-10">
                     <span className="truncate font-heading text-2xl font-black leading-none tracking-widest uppercase">
                       Ephemeral
                     </span>
-                    <span className="truncate text-[10px] font-mono leading-none tracking-[0.2em] uppercase text-retro-ink/60">
-                      dev version
+                    <span className="truncate text-[10px] font-mono leading-none tracking-[0.2em] uppercase text-text-tertiary">
+                      {t("sidebar.dev_version")}
                     </span>
                   </div>
                 </Link>
@@ -186,7 +179,7 @@ export function AppSidebar() {
 
         <SidebarContent className="px-2 py-3">
           <SidebarGroup>
-            <SidebarGroupLabel className="px-2 font-mono text-[10px] tracking-[0.24em] uppercase text-retro-ink/55">
+            <SidebarGroupLabel className="px-2 font-mono text-[10px] tracking-[0.24em] uppercase text-text-tertiary">
               {t("sidebar.platform")}
             </SidebarGroupLabel>
             <SidebarMenu>
@@ -212,12 +205,12 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                       </CollapsibleTrigger>
                       <CollapsibleContent>
-                        <SidebarMenuSub className="mx-2 border-retro-ink/20 py-1">
+                        <SidebarMenuSub className="mx-2 border-border py-1">
                           {item.items.map((subItem) => (
                             <SidebarMenuSubItem key={subItem.title}>
                               <SidebarMenuSubButton
                                 asChild
-                                className="rounded-none text-retro-ink/75 hover:bg-retro-ink/8 hover:text-retro-ink"
+                                className="rounded-md text-foreground/75 hover:bg-surface-quiet hover:text-foreground"
                               >
                                 <Link to={subItem.url}>
                                   {subItem.icon && (
@@ -255,7 +248,7 @@ export function AppSidebar() {
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-retro-ink/15 px-3 py-3">
+        <SidebarFooter className="border-t border-border px-3 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
               {isAuthenticated && user ? (
@@ -263,7 +256,7 @@ export function AppSidebar() {
                   <DropdownMenuTrigger asChild>
                     <SidebarMenuButton
                       size="lg"
-                      className="h-12 rounded-none border border-retro-ink/20 bg-retro-ink/5 text-retro-ink hover:bg-retro-ink/10 data-[state=open]:bg-retro-ink/12 data-[state=open]:text-retro-ink"
+                      className="h-12 rounded-md border border-border bg-surface-quiet text-foreground hover:bg-surface-muted data-[state=open]:bg-surface-muted data-[state=open]:text-foreground"
                     >
                       <Avatar className="h-8 w-8 rounded-lg">
                         <AvatarImage
@@ -283,7 +276,7 @@ export function AppSidebar() {
                     </SidebarMenuButton>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
-                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-none border border-retro-ink/20 bg-retro-canvas/95 text-retro-ink backdrop-blur-md"
+                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-md border border-border bg-surface-page/95 text-foreground backdrop-blur-md"
                     side={isMobile ? "bottom" : "right"}
                     align="end"
                     sideOffset={4}
@@ -311,7 +304,7 @@ export function AppSidebar() {
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
-                      <DropdownMenuItem className="rounded-none focus:bg-retro-ink/10 focus:text-retro-ink">
+                      <DropdownMenuItem className="rounded-md focus:bg-surface-quiet focus:text-foreground">
                         <Link
                           to="/myProfile"
                           className="flex w-full items-center gap-2 font-heading text-base font-black tracking-[0.16em] uppercase"
@@ -324,7 +317,7 @@ export function AppSidebar() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={handleLogout}
-                      className="rounded-none focus:bg-retro-ink/10 focus:text-retro-ink"
+                      className="rounded-md focus:bg-surface-quiet focus:text-foreground"
                     >
                       <LogOut className="size-5" />
                       <span className="font-heading text-base font-black tracking-[0.16em] uppercase">
@@ -336,16 +329,19 @@ export function AppSidebar() {
               ) : (
                 <SidebarMenuButton
                   size="lg"
-                  className="h-12 rounded-none border border-retro-ink/20 bg-retro-ink/5 text-retro-ink hover:bg-retro-ink/10"
+                  className="h-12 rounded-md border border-border bg-surface-quiet text-foreground hover:bg-surface-muted"
                   onClick={() => {
-                    setAuthModalInitialView("login");
-                    setIsAuthModalOpen(true);
+                    const sidebarState = useSidebarStore.getState();
+                    sidebarState.setFromExtension(false);
+                    sidebarState.setAuthModalSuccessRedirectTo(null);
+                    sidebarState.setAuthModalInitialView("login");
+                    sidebarState.setIsAuthModalOpen(true);
                   }}
-                  tooltip="Sign In"
+                  tooltip={t("sidebar.sign_in")}
                 >
                   <LogIn className="size-5" />
                   <span className="font-heading text-base font-black tracking-[0.16em] uppercase group-data-[collapsible=icon]:hidden">
-                    Sign In
+                    {t("sidebar.sign_in")}
                   </span>
                 </SidebarMenuButton>
               )}
@@ -354,12 +350,6 @@ export function AppSidebar() {
         </SidebarFooter>
       </Sidebar>
 
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        setIsOpen={setIsAuthModalOpen}
-        onLoginSuccess={fromExtension ? postPairingTokenToExtension : undefined}
-        initialView={authModalInitialView}
-      />
     </>
   );
 }

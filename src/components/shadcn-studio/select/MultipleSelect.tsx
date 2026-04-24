@@ -1,6 +1,7 @@
-import { Label } from '@/components/ui/label'
-import type { Option } from '@/components/ui/multi-select'
-import MultipleSelector from '@/components/ui/multi-select'
+import { Label } from "@/components/ui/label";
+import type { Option } from "@/components/ui/multi-select";
+import MultipleSelector from "@/components/ui/multi-select";
+import { useTranslation } from "react-i18next";
 
 const categories: Option[] = [
   {
@@ -69,33 +70,40 @@ const categories: Option[] = [
     value: 'sportswear',
     label: 'Sportswear'
   }
-]
+] as const;
 
 const MultipleSelect = () => {
+  const { t } = useTranslation();
+
   return (
-    <div className='w-full max-w-xs space-y-2'>
-      <Label>Multiselect with placeholder and clear</Label>
+    <div className="w-full max-w-xs space-y-2">
+      <Label>{t("common.multiselect_example_label", "Categories")}</Label>
       <MultipleSelector
         commandProps={{
-          label: 'Select categories'
+          label: t("common.multiselect_command_label", "Select categories"),
         }}
         defaultOptions={categories}
-        placeholder='Select categories'
-        emptyIndicator={<p className='text-center text-sm'>No results found</p>}
-        className='w-full'
+        placeholder={t("common.multiselect_placeholder", "Select categories")}
+        emptyIndicator={
+          <p className="text-center text-sm">
+            {t("common.multiselect_empty", "No results found")}
+          </p>
+        }
+        className="w-full"
       />
-      <p className='text-muted-foreground text-xs' role='region' aria-live='polite'>
-        Inspired by{' '}
+      <p className="text-xs text-text-secondary" role="region" aria-live="polite">
+        {t("common.inspired_by", "Inspired by")} {" "}
         <a
-          href='https://shadcnui-expansions.typeart.cc/docs/multiple-selector'
-          className='hover:text-primary underline'
-          target='_blank'
+          href="https://shadcnui-expansions.typeart.cc/docs/multiple-selector"
+          className="underline hover:text-brand-orange"
+          target="_blank"
+          rel="noreferrer"
         >
-          shadcn/ui expressions
+          {t("common.shadcn_expressions", "shadcn/ui expansions")}
         </a>
       </p>
     </div>
-  )
-}
+  );
+};
 
-export default MultipleSelect
+export default MultipleSelect;

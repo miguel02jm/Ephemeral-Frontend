@@ -124,26 +124,26 @@ const ProfileSettings: React.FC = () => {
         file_key: profileImageKey,
       });
     } catch (err: any) {
-      setSaveError(err.message ?? "Failed to save changes");
+      setSaveError(err.message ?? t("user.failed_save_changes"));
     } finally {
       setIsSaving(false);
     }
   };
 
   const inputClassName =
-    "h-10 rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
+    "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const textareaClassName =
-    "min-h-[120px] resize-y rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
+    "min-h-[120px] resize-y border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   return (
-    <div className="min-h-0 bg-transparent font-sans text-retro-ink">
-      <div className="mb-8 flex flex-col items-center gap-4 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-4 shadow-retro-panel backdrop-blur-md sm:mb-10 sm:p-6">
+    <div className="min-h-0 bg-transparent text-foreground">
+      <div className="mb-8 flex flex-col items-center gap-4 rounded-md border border-border bg-surface-page/95 p-4 shadow-floating backdrop-blur-md sm:mb-10 sm:p-6">
         <div className="relative inline-block">
           <img
             src={displayImage ?? placeholderUrl}
             alt={t("user.profile_avatar_alt")}
-            className="h-32 w-32 rounded-full border-2 border-retro-ink/35 object-cover"
+            className="h-32 w-32 rounded-full border-2 border-border object-cover"
           />
         </div>
 
@@ -159,7 +159,7 @@ const ProfileSettings: React.FC = () => {
           <IconButtonSoft
             icon={Camera}
             srText={t("user.change_profile_picture")}
-            colorClasses="bg-retro-ink text-retro-canvas hover:bg-retro-ink/90"
+            colorClasses="bg-brand-dark text-surface-page hover:bg-brand-dark/90"
             onClick={() => fileInputRef.current?.click()}
           />
 
@@ -178,7 +178,7 @@ const ProfileSettings: React.FC = () => {
             <IconButtonSoft
               icon={X}
               srText={t("user.cancel_image_change")}
-              colorClasses="bg-retro-ink/10 text-retro-ink hover:bg-retro-ink/20"
+              colorClasses="bg-surface-muted text-foreground hover:bg-surface-quiet"
               onClick={clearPendingProfileImage}
             />
           )}
@@ -189,10 +189,10 @@ const ProfileSettings: React.FC = () => {
         className="space-y-6 sm:space-y-8"
         onSubmit={handleSubmit(handleSave)}
       >
-        <div className="space-y-6 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-4 shadow-retro-panel backdrop-blur-md sm:space-y-8 sm:p-6">
+        <div className="space-y-6 rounded-md border border-border bg-surface-page/95 p-4 shadow-floating backdrop-blur-md sm:space-y-8 sm:p-6">
           <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 md:gap-x-8 md:gap-y-8">
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary">
                 {t("user.username")} <span className="text-destructive">*</span>
               </label>
               <InputStartIcon
@@ -206,7 +206,7 @@ const ProfileSettings: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary">
                 {t("user.email")} <span className="text-destructive">*</span>
               </label>
               <InputStartIcon
@@ -219,11 +219,11 @@ const ProfileSettings: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary">
                 {t("user.password")}
               </label>
               <InputPassword
-                placeholder="••••••••"
+                placeholder={t("user.password_placeholder")}
                 className={inputClassName}
                 {...register("password")}
               />
@@ -234,7 +234,7 @@ const ProfileSettings: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70">
+            <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary">
               {t("user.description_label")}
             </label>
             <TextArea
@@ -255,7 +255,7 @@ const ProfileSettings: React.FC = () => {
           <ButtonRippleEffect
             type="submit"
             disabled={isSaving}
-            className="h-12 w-full rounded-none border border-retro-ink bg-retro-ink px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-retro-canvas hover:bg-retro-ink/90 sm:w-auto"
+            className="h-12 w-full rounded-md border border-border bg-brand-dark px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 sm:w-auto"
           >
             {isSaving ? t("user.saving") : t("user.save_changes")}
           </ButtonRippleEffect>
@@ -263,7 +263,7 @@ const ProfileSettings: React.FC = () => {
           <ButtonRippleEffect
             type="button"
             onClick={() => setIsDeleteModalOpen(true)}
-            className="h-12 w-full rounded-none border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive hover:bg-destructive/25 sm:w-auto"
+            className="h-12 w-full rounded-md border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive transition-colors hover:bg-destructive/25 sm:w-auto"
           >
             {t("user.delete_account")}
           </ButtonRippleEffect>

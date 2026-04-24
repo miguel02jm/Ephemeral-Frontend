@@ -30,13 +30,13 @@ export default function LoginForm({
   const loginMutation = useLoginMutation();
 
   const inputClassName =
-    "h-10 rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
+    "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-none border border-retro-ink bg-retro-ink text-sm text-retro-canvas font-heading font-black uppercase tracking-[0.14em] hover:bg-retro-ink/90 hover:text-retro-canvas";
+    "h-12 w-full rounded-md border border-border bg-brand-dark text-sm text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-dark/90 hover:text-surface-page";
 
   const secondaryButtonClassName =
-    "h-12 w-full rounded-none border border-retro-ink/45 bg-transparent text-sm text-retro-ink font-heading font-black uppercase tracking-[0.12em] hover:bg-retro-ink/10";
+    "h-12 w-full rounded-md border border-border bg-surface-page/70 text-sm text-foreground font-heading font-black uppercase tracking-[0.12em] transition-colors hover:bg-surface-quiet hover:text-brand-orange";
 
   const {
     register,
@@ -56,17 +56,19 @@ export default function LoginForm({
       }
       closeModal();
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : "Login failed");
+      setServerError(
+        error instanceof Error ? error.message : t("auth.login_failed"),
+      );
     }
   };
 
   return (
-    <div className="space-y-6 text-retro-ink">
+    <div className="space-y-6 text-foreground">
       <div>
-        <DialogTitle className="font-heading text-5xl font-black leading-none tracking-widest uppercase md:text-6xl">
+        <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.signin")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-retro-ink/55">
+        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.login_description")}
         </DialogDescription>
       </div>
@@ -98,7 +100,7 @@ export default function LoginForm({
         {serverError && <ErrorMessage message={serverError} />}
 
         <div className="flex justify-between text-sm">
-          <span className="text-retro-ink/55">
+          <span className="text-text-secondary">
             {t("auth.reset_credential_question")}
           </span>
           <button
@@ -107,7 +109,7 @@ export default function LoginForm({
               setMode?.("resetPassword");
               switchView("email");
             }}
-            className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-retro-ink hover:text-retro-ink/75"
+            className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
           >
             {t("auth.click_here")}
           </button>
@@ -134,13 +136,16 @@ export default function LoginForm({
       </form>
 
       <div className="text-center text-sm">
-        <span className="font-mono text-xs uppercase tracking-widest text-retro-ink/55">
-          {t("auth.signup_question")}{" "}
+        <span className="font-mono text-xs uppercase tracking-widest text-text-secondary">
+          {t("auth.signup_question")} {" "}
         </span>
         <button
           type="button"
-          onClick={() => switchView("register")}
-          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-retro-ink hover:text-retro-ink/75"
+          onClick={() => {
+            setMode?.("verificationAccount");
+            switchView("register");
+          }}
+          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
         >
           {t("auth.signup")}
         </button>

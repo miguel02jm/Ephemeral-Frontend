@@ -33,7 +33,7 @@ export default function OtpVerificationForm({
   const setResetOtpCode = useAuthStore((state) => state.setResetOtpCode);
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-none border border-retro-ink bg-retro-ink text-sm text-retro-canvas font-heading font-black uppercase tracking-[0.14em] hover:bg-retro-ink/90 hover:text-retro-canvas";
+    "h-12 w-full rounded-md border border-border bg-brand-dark text-sm text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-dark/90 hover:text-surface-page";
 
   const {
     handleSubmit,
@@ -50,15 +50,18 @@ export default function OtpVerificationForm({
     if (!currentEmail) {
       setServerError(
         mode === "resetPassword"
-          ? "Session expired. Please enter your email again to reset your password."
-          : "Session expired. Please register again to verify your account.",
+          ? t("auth.otp_session_expired_reset")
+          : t("auth.otp_session_expired_register"),
       );
+
       if (mode === "resetPassword") {
         setMode?.("resetPassword");
         switchView("email");
       } else {
+        setMode?.("verificationAccount");
         switchView("register");
       }
+
       return;
     }
 
@@ -83,18 +86,18 @@ export default function OtpVerificationForm({
       }
     } catch (error) {
       setServerError(
-        error instanceof Error ? error.message : "Error verifying OTP code",
+        error instanceof Error ? error.message : t("auth.verify_otp_failed"),
       );
     }
   };
 
   return (
-    <div className="space-y-6 text-retro-ink">
+    <div className="space-y-6 text-foreground">
       <div>
-        <DialogTitle className="font-heading text-4xl font-black leading-none tracking-widest uppercase md:text-5xl">
+        <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.verification_code")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-retro-ink/55">
+        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.verification_code_description")}
         </DialogDescription>
       </div>
@@ -109,7 +112,7 @@ export default function OtpVerificationForm({
                 maxLength={6}
                 value={field.value}
                 onChange={field.onChange}
-                className="**:data-[slot=input-otp-slot]:h-11 **:data-[slot=input-otp-slot]:w-11 **:data-[slot=input-otp-slot]:rounded-none **:data-[slot=input-otp-slot]:border-retro-ink/25 **:data-[slot=input-otp-slot]:bg-retro-canvas/70 **:data-[slot=input-otp-slot]:text-retro-ink **:data-[slot=input-otp-slot]:shadow-none"
+                className="**:data-[slot=input-otp-slot]:h-11 **:data-[slot=input-otp-slot]:w-11 **:data-[slot=input-otp-slot]:rounded-md **:data-[slot=input-otp-slot]:border-border **:data-[slot=input-otp-slot]:bg-surface-page/80 **:data-[slot=input-otp-slot]:text-foreground **:data-[slot=input-otp-slot]:shadow-none"
               />
             )}
           />
@@ -127,15 +130,22 @@ export default function OtpVerificationForm({
       </form>
 
       <div className="text-center text-sm">
-        <span className="font-mono text-xs uppercase tracking-widest text-retro-ink/55">
-          {t("auth.signup_question")}{" "}
-        </span>
         <button
           type="button"
-          onClick={() => switchView("register")}
-          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-retro-ink hover:text-retro-ink/75"
+          onClick={() => {
+            if (mode === "resetPassword") {
+              setMode?.("resetPassword");
+              switchView("email");
+            } else {
+              setMode?.("verificationAccount");
+              switchView("register");
+            }
+          }}
+          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
         >
-          {t("auth.signup")}
+          {mode === "resetPassword"
+            ? t("auth.back_to_email")
+            : t("auth.back_to_register")}
         </button>
       </div>
     </div>

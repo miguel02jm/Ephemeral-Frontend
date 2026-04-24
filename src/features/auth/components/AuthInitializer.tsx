@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSidebarStore } from "@/core/store/uiStore";
 import { useAuthStore } from "../store/authStore";
 import { useRefreshSessionMutation } from "../api/index";
 import { postPairingTokenToExtension } from "../client/extensionBridge";
 
 export function AuthInitializer() {
+  const { t } = useTranslation();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const refreshSessionMutation = useRefreshSessionMutation();
   const setIsAuthModalOpen = useSidebarStore(
@@ -26,7 +28,7 @@ export function AuthInitializer() {
       try {
         await refreshSessionMutation.mutateAsync();
       } catch (err) {
-        console.error("❌ Error initializing authentication:", err);
+        console.error("Error initializing authentication:", err);
       } finally {
         setLoading(false);
       }
@@ -44,7 +46,7 @@ export function AuthInitializer() {
     if (isAuthenticated) {
       extensionHandled.current = true;
       postPairingTokenToExtension().catch((err) =>
-        console.error("❌ Failed to post pairing token:", err),
+        console.error("Failed to post pairing token:", err),
       );
     } else {
       const mode = params.get("mode");
@@ -63,7 +65,7 @@ export function AuthInitializer() {
   if (loading) {
     return (
       <div className="fixed inset-0 z-120 flex items-center justify-center bg-bg-primary">
-        <p className="text-text-tertiary">Loading...</p>
+        <p className="text-text-tertiary">{t("common.initializing")}</p>
       </div>
     );
   }

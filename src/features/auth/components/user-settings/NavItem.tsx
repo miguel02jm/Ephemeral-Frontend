@@ -18,17 +18,17 @@ const NavItem = ({
   <button
     type="button"
     onClick={onClick}
-    className={`flex w-full items-center gap-3 rounded-none border px-4 py-3 transition-colors ${
+    className={`flex w-full items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/30 ${
       active
-        ? "border-retro-ink/35 bg-retro-ink/10 text-retro-ink"
-        : "border-retro-ink/15 bg-retro-canvas/70 text-retro-ink/80 hover:bg-retro-ink/8 hover:text-retro-ink"
+        ? "border-border bg-surface-muted text-foreground"
+        : "border-transparent bg-transparent text-text-secondary hover:bg-surface-quiet hover:text-foreground"
     }`}
   >
     {avatar ? (
       <img
         src={avatar}
-        alt="User"
-        className="size-7 rounded-full border border-retro-ink/35 object-cover"
+        alt={label}
+        className="size-7 rounded-full border border-border object-cover"
       />
     ) : Icon ? (
       <Icon className="h-5 w-5 shrink-0" />
@@ -37,7 +37,7 @@ const NavItem = ({
       {label}
     </span>
     {badge && (
-      <span className="rounded-none border border-retro-ink/40 bg-retro-ink/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest uppercase text-retro-ink">
+      <span className="rounded-md border border-border bg-surface-quiet px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest uppercase text-text-secondary">
         {badge}
       </span>
     )}
