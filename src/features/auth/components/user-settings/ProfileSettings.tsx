@@ -7,7 +7,7 @@ import axios from "axios";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
 import ErrorMessage from "@/components/ErrorMessage";
 import { useUserStore } from "@/features/auth/store/userStore";
@@ -252,21 +252,21 @@ const ProfileSettings: React.FC = () => {
         {saveError && <ErrorMessage message={saveError} />}
 
         <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:items-start sm:justify-start sm:gap-4 sm:pt-6">
-          <ButtonRippleEffect
+          <RippleEffectButton
             type="submit"
             disabled={isSaving}
             className="h-12 w-full rounded-md border border-border bg-brand-dark px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 sm:w-auto"
           >
             {isSaving ? t("user.saving") : t("user.save_changes")}
-          </ButtonRippleEffect>
+          </RippleEffectButton>
 
-          <ButtonRippleEffect
+          <RippleEffectButton
             type="button"
             onClick={() => setIsDeleteModalOpen(true)}
             className="h-12 w-full rounded-md border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive transition-colors hover:bg-destructive/25 sm:w-auto"
           >
             {t("user.delete_account")}
-          </ButtonRippleEffect>
+          </RippleEffectButton>
         </div>
       </form>
 

@@ -8,7 +8,7 @@ import { Mail } from "lucide-react";
 import { useAuthStore } from "../../store/authStore";
 import { useRequestPasswordResetOtpMutation } from "@/features/auth/api/index";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import {
   resetPasswordEmailSchema,
@@ -76,7 +76,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
 
         {serverError && <ErrorMessage message={serverError} />}
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="submit"
           text={t("auth.send_code")}
           disabled={isSubmitting}

@@ -1,18 +1,19 @@
 @import "tailwindcss";
-@import "@fontsource-variable/ibm-plex-sans";
-@import "@fontsource/source-code-pro";
+@import "@fontsource-variable/onest";
+@import "@fontsource/micro-5";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: "IBM Plex Sans Variable", sans-serif;
-  --font-body: "IBM Plex Sans Variable", sans-serif;
-  --font-primary: "IBM Plex Sans Variable", sans-serif;
-  --font-secondary: "Source Code Pro", ui-monospace, monospace;
-  --font-sans: "IBM Plex Sans Variable", sans-serif;
-  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  --font-heading: "Micro 5", sans-serif;
+  --font-body: "Onest Variable", sans-serif;
+
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
+  --font-primary: var(--font-body);
+  --font-secondary: var(--font-body);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

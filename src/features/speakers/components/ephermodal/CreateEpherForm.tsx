@@ -5,7 +5,7 @@ import { DialogTitle } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import {
   createSpeakerSchema,
@@ -286,7 +286,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
             </p>
           )}
 
-          <ButtonRippleEffect
+          <RippleEffectButton
             text={
               generateAvatarPreviewMutation.isPending
                 ? t("speaker.generating_avatar")
@@ -350,7 +350,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           {error && <ErrorMessage message={error} />}
 
           <div className="mt-auto flex justify-end">
-            <ButtonRippleEffect
+            <RippleEffectButton
               text={
                 isSubmitting
                   ? t(isEditing ? "user.saving" : "user.saving")

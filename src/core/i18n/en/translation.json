@@ -166,5 +166,82 @@
     "verify_button": "Verify Site",
     "verify_success": "Domain {{domain}} verified successfully.",
     "verify_error": "Verification failed. Ensure the meta tag is published in your website head."
+  },
+  "landing": {
+    "kicker": "Introducing Ephemeral",
+    "hero_title": "The platform that represents the evolution of digital storytelling",
+    "hero_description": "Create fully customizable speakers, generate high-quality debates, and connect your agents to your own websites.",
+    "cta_dashboard": "Go to Debates",
+    "cta_login": "Create account — free",
+    "cta_learn_more": "Learn more",
+    "hero_card_label": "Live Snapshot",
+    "hero_metrics": {
+      "debates": "Debates",
+      "speakers": "Speakers"
+    },
+    "hero_card_secondary": "Insights",
+    "hero_card_copy": "Quick overview of recent activity and performance metrics.",
+
+    "features_kicker": "Features",
+    "features_title": "What Ephemeral Can Do",
+    "features": {
+      "debates": {
+        "title": "AI-Powered Debates",
+        "description": "Generate balanced debates with multiple AI speakers",
+        "detail": "Create discussions with up to 4 speakers. Our AI orchestrates natural, emotionally expressive dialogues using real knowledge from your sources."
+      },
+      "speakers": {
+        "title": "Custom AI Speakers",
+        "description": "Build virtual presenters with custom voices and avatars",
+        "detail": "Upload a voice sample and generate a unique avatar. Each speaker has its own personality and knowledge base."
+      },
+      "sources": {
+        "title": "Knowledge Sources",
+        "description": "Feed your speakers with real documents and articles",
+        "detail": "Upload PDFs, articles, or any text. Speakers retrieve relevant context using semantic search to ground their responses in facts."
+      },
+      "sites": {
+        "title": "Domain Integration",
+        "description": "Associate your speakers with verified domains",
+        "detail": "Verify ownership of a domain and link it to a speaker. When users visit, they hear the speaker associated with that content."
+      }
+    },
+
+    "testimonials_kicker": "Beta Feedback",
+    "testimonials_title": "What Our Beta Testers Say",
+
+    "final_kicker": "Get started",
+    "final_title": "Ready to generate your first debate?",
+    "final_description": "Sign in to create debates, manage Ephers, and embed them in your sites."
+  },
+
+  "footer": {
+    "branding": {
+      "description": "The platform that represents the evolution of digital storytelling. Create speakers, generate debates, and connect your content."
+    },
+    "social": {
+      "x": "X (Twitter)",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    },
+    "downloads": {
+      "title": "Download Extension",
+      "chrome": "For Google Chrome",
+      "firefox": "For Mozilla Firefox",
+      "edge": "For Microsoft Edge"
+    },
+    "platform": {
+      "title": "Platform",
+      "buy_credits": "Buy Credits",
+      "account": "Account",
+      "changelog": "Changelog"
+    },
+    "legal": {
+      "title": "Legal",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "usage_guide": "Legitimate Use Guide"
+    },
+    "copyright": "Ephemeral Audio Technologies. All rights reserved."
   }
 }

@@ -5,7 +5,7 @@ import { Trash2 } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
 
 import { useDeleteSpeakerMutation } from "../../api/useSpeakers";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import type { Speaker } from "../../types/Speaker";
 
@@ -76,14 +76,14 @@ export default function EpherDeleteModal({
             {error && <ErrorMessage message={error} />}
 
             <div className="flex justify-end gap-3 mt-2">
-              <ButtonRippleEffect
+              <RippleEffectButton
                 text={t("speaker.cancel")}
                 size="sm"
                 onClick={handleClose}
                 disabled={isDeleting}
                 className="h-10 rounded-md border border-border bg-surface-page/90 px-4 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange"
               />
-              <ButtonRippleEffect
+              <RippleEffectButton
                 text={isDeleting ? t("speaker.deleting") : t("speaker.delete")}
                 variant="destructive"
                 size="sm"

@@ -57,31 +57,34 @@ The interaction design carries the same spirit: hover states flash Ephemeral Ora
 ## 3. Typography Rules
 
 ### Font Family
-- **Display & Body**: `IBM Plex Sans Variable` — variable font (100–700+ weight range). Fallbacks: `IBM Plex Sans, -apple-system, system-ui, Avenir Next, Avenir, Segoe UI, Helvetica Neue, Helvetica, Ubuntu, Roboto, Noto, Arial`
-- **Monospace**: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New` — system monospace stack
-- **Code Display**: `Source Code Pro` — with fallbacks: `Menlo, Consolas, Monaco`
+- **Headings**: `Micro 5` — display font for ALL titles, headings, buttons, and any text with bold/display intent. Fallbacks: `sans-serif`
+- **Body**: `Onest Variable` — variable font for ALL non-heading content: body text, UI labels, kickers, captions, and everything else. Fallbacks: `sans-serif`
+
+### IMPORTANT: Font Ownership Rule
+- If it's NOT a heading → use `font-body`
+- If it IS a heading (h1-h6, titles, section headers) OR a button → use `font-heading`
+- There are no exceptions.
 
 ### Hierarchy
 
 | Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
 |------|------|------|--------|-------------|----------------|-------|
-| Display Hero | IBM Plex Sans Variable | 30px | 800 | 1.20 | -0.75px | Extra-bold, tight, maximum impact |
-| Section Heading | IBM Plex Sans Variable | 36px | 700 | 1.50 | 0px | Large but generous line-height |
-| Feature Heading | IBM Plex Sans Variable | 24px | 700 | 1.33 | 0px | Feature section titles |
-| Card Heading | IBM Plex Sans Variable | 21.4px | 700 | 1.40 | -0.54px | Slightly unusual size (scaled) |
-| Sub-heading | IBM Plex Sans Variable | 20px | 700 | 1.40 | -0.5px | Content sub-sections |
-| Sub-heading Uppercase | IBM Plex Sans Variable | 20px | 700 | 1.40 | 0px | Uppercase transform for labels |
-| Body Emphasis | IBM Plex Sans Variable | 19.3px | 600 | 1.56 | -0.48px | Semi-bold callout text |
-| Label Uppercase | IBM Plex Sans Variable | 18px | 700 | 1.50 | 0px | Uppercase category labels |
-| Body Semi | IBM Plex Sans Variable | 18px | 600 | 1.56 | 0px | Semi-bold body text |
-| Body | IBM Plex Sans Variable | 16px | 400 | 1.50 | 0px | Standard reading text |
-| Body Medium | IBM Plex Sans Variable | 16px | 500 | 1.50 | 0px | Medium-weight body |
-| Body Relaxed | IBM Plex Sans Variable | 15px | 400 | 1.71 | 0px | Relaxed line-height for long reads |
-| Nav / UI | IBM Plex Sans Variable | 15px | 600 | 1.50 | 0px | Navigation and UI labels |
-| Caption | IBM Plex Sans Variable | 14px | 400–700 | 1.43 | 0px | Small text, various weights |
-| Small Label | IBM Plex Sans Variable | 13px | 500–700 | 1.00–1.50 | 0px | Tags, badges, micro labels |
-| Micro | IBM Plex Sans Variable | 12px | 400–700 | 1.33 | 0px | Smallest text, some uppercase |
-| Code | Source Code Pro | 14px | 500 | 1.43 | 0px | Code snippets and terminal |
+| Display Hero | Micro 5 | 30px | 800 | 1.20 | -0.75px | Extra-bold, tight, maximum impact |
+| Section Heading | Micro 5 | 36px | 700 | 1.50 | 0px | Large but generous line-height |
+| Feature Heading | Micro 5 | 24px | 700 | 1.33 | 0px | Feature section titles |
+| Card Heading | Micro 5 | 21.4px | 700 | 1.40 | -0.54px | Slightly unusual size (scaled) |
+| Sub-heading | Micro 5 | 20px | 700 | 1.40 | -0.5px | Content sub-sections |
+| Sub-heading Uppercase | Micro 5 | 20px | 700 | 1.40 | 0px | Uppercase transform for labels |
+| Label Uppercase (Kicker) | Onest Variable | 18px | 700 | 1.50 | 0px | Uppercase category labels, kickers |
+| Body Emphasis | Onest Variable | 19.3px | 600 | 1.56 | -0.48px | Semi-bold callout text |
+| Body Semi | Onest Variable | 18px | 600 | 1.56 | 0px | Semi-bold body text |
+| Body | Onest Variable | 16px | 400 | 1.50 | 0px | Standard reading text |
+| Body Medium | Onest Variable | 16px | 500 | 1.50 | 0px | Medium-weight body |
+| Body Relaxed | Onest Variable | 15px | 400 | 1.71 | 0px | Relaxed line-height for long reads |
+| Nav / UI | Onest Variable | 15px | 600 | 1.50 | 0px | Navigation and UI labels |
+| Caption | Onest Variable | 14px | 400–700 | 1.43 | 0px | Small text, various weights |
+| Small Label | Onest Variable | 13px | 500–700 | 1.00–1.50 | 0px | Tags, badges, micro labels |
+| Micro | Onest Variable | 12px | 400–700 | 1.33 | 0px | Smallest text, some uppercase |
 
 ### Principles
 - **Bold heading dominance**: Headings use 700–800 weight — Ephemeral typography is confident and assertive, not whispery
@@ -179,8 +182,8 @@ Ephemeral elevation system is remarkably minimal — only one shadow definition 
 ### Do
 - Use the olive/sage color family (#4d4f46, #23251d, #bfc1b7) for text and borders — the warm green undertone is essential to the brand
 - Flash Ephemeral Orange (#F54E00) on hover states — it's the hidden brand signature
-- Use IBM Plex Sans at bold weights (700/800) for headings — the font carries technical credibility
-- Keep body text at generous line-heights (1.50–1.71) — the content-heavy site demands readability
+- Use Micro 5 at bold weights (700/800) for headings — the font carries technical credibility
+- Use Onest Variable for body text — maintains consistency across all non-heading content
 - Maintain the warm parchment background (#fdfdf8) — not pure white, never cold
 - Use 4px border-radius for most UI elements — keep corners subtle and functional
 - Include playful, hand-drawn illustration elements — the personality is the differentiator
@@ -217,8 +220,8 @@ Ephemeral elevation system is remarkably minimal — only one shadow definition 
 
 ### Collapsing Strategy
 - **Navigation**: Full mega-menu with dropdowns → hamburger menu on mobile
-- **Feature grids**: 3-column → 2-column → single column stacked
-- **Typography**: Display sizes reduce across breakpoints (30px → smaller)
+- Feature grids: 3-column → 2-column → single column stacked
+- Typography: Display sizes reduce across breakpoints (30px → smaller)
 - **Illustrations**: Scale within containers, some may hide on mobile for space
 - **Section spacing**: Reduces proportionally while maintaining readability
 
@@ -241,9 +244,9 @@ Ephemeral elevation system is remarkably minimal — only one shadow definition 
 - Placeholder: Sage Placeholder (`#9ea096`)
 
 ### Example Component Prompts
-- "Create a hero section on warm parchment background (#fdfdf8) with 30px IBM Plex Sans heading at weight 800, line-height 1.20, letter-spacing -0.75px, olive ink text (#4d4f46), and a dark CTA button (#1e1f23, 6px radius, white text, opacity 0.7 on hover)"
-- "Design a feature card with #fdfdf8 background, 1px #bfc1b7 border, 4px radius, IBM Plex Sans heading at 20px weight 700, and 16px body text at weight 400 with 1.50 line-height in olive ink (#4d4f46)"
-- "Build a navigation bar with warm background, IBM Plex Sans links at 15px weight 600 in deep olive (#23251d), underline on hover, and a dark CTA button (#1e1f23) at the right"
+- "Create a hero section on warm parchment background (#fdfdf8) with 30px Micro 5 heading at weight 800, line-height 1.20, letter-spacing -0.75px, olive ink text (#4d4f46), and a dark CTA button (#1e1f23, 6px radius, white text, opacity 0.7 on hover)"
+- "Design a feature card with #fdfdf8 background, 1px #bfc1b7 border, 4px radius, Micro 5 heading at 20px weight 700, and 16px body text at weight 400 with 1.50 line-height in olive ink (#4d4f46)"
+- "Build a navigation bar with warm background, Onest Variable links at 15px weight 600 in deep olive (#23251d), underline on hover, and a dark CTA button (#1e1f23) at the right"
 - "Create a button group: primary dark (#1e1f23, white text, 6px radius), secondary sage (#e5e7e0, #4d4f46 text, 4px radius), and ghost/text button — all flash #F54E00 orange text on hover"
 - "Design an input field with #eeefe9 background, 1px #b6b7af border, 4px radius, #9ea096 placeholder text, focus ring in #3b82f6 at 50% opacity"
 

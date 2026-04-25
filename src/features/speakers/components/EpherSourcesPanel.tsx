@@ -10,10 +10,9 @@ import {
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
-import { RippleButton } from "@/components/ui/ripple-button";
 import { Separator } from "@/components/ui/separator";
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import ErrorMessage from "@/components/ErrorMessage";
 import {
   DropdownMenu,
@@ -194,7 +193,7 @@ export default function EpherSourcesPanel({
             <Brain size={13} />
             <span>{t("source.epher_knowledge")}</span>
           </div>
-          <RippleButton
+          <RippleEffectButton
             onClick={onAddSource}
             variant="outline"
             size="sm"
@@ -202,7 +201,7 @@ export default function EpherSourcesPanel({
           >
             <Plus size={16} />
             {t("source.add_source")}
-          </RippleButton>
+          </RippleEffectButton>
         </div>
 
         <Separator className="bg-border" />
@@ -262,7 +261,7 @@ export default function EpherSourcesPanel({
               {deleteError && <ErrorMessage message={deleteError} />}
 
               <div className="mt-2 flex flex-wrap justify-end gap-2">
-                <ButtonRippleEffect
+                <RippleEffectButton
                   text={t("source.cancel")}
                   variant="outline"
                   size="sm"
@@ -274,7 +273,7 @@ export default function EpherSourcesPanel({
                   }}
                   disabled={Boolean(deleteScopePending)}
                 />
-                <ButtonRippleEffect
+                <RippleEffectButton
                   text={
                     deleteScopePending === "speaker"
                       ? t("source.deleting")
@@ -286,7 +285,7 @@ export default function EpherSourcesPanel({
                   onClick={() => handleSharedDelete("speaker")}
                   disabled={Boolean(deleteScopePending)}
                 />
-                <ButtonRippleEffect
+                <RippleEffectButton
                   text={
                     deleteScopePending === "global"
                       ? t("source.deleting")

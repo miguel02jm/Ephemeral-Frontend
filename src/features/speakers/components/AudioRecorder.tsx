@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Mic, Square, Play, Pause, Trash2, Upload } from "lucide-react";
-import ButtonRippleEffect from "../../../components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "../../../components/shadcn-studio/button/RippleEffectButton";
 import { useTranslation } from "react-i18next";
 import {
   AudioPlayer,
@@ -161,13 +161,13 @@ export default function AudioRecorderInline({
       <div className="flex justify-start items-center mb-3">
         {!isRecording && !audioURL && (
           <div className="flex gap-2">
-            <ButtonRippleEffect
+            <RippleEffectButton
               type="button"
               onClick={startRecording}
               icon={<Mic size={16} />}
               className="h-10 w-10 rounded-md border border-border bg-brand-dark text-text-inverted transition-colors hover:bg-brand-dark/90"
             />
-            <ButtonRippleEffect
+            <RippleEffectButton
               type="button"
               onClick={() => fileInputRef.current?.click()}
               icon={<Upload size={16} />}
@@ -184,7 +184,7 @@ export default function AudioRecorderInline({
         )}
         {audioURL && (
           <div className="flex gap-2">
-            <ButtonRippleEffect
+            <RippleEffectButton
               type="button"
               onClick={deleteRecording}
               icon={<Trash2 size={16} />}

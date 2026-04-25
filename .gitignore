@@ -26,5 +26,4 @@ dist-ssr
 .env
 
 frontend-copilot-rules.instructions.md
-FRONTEND_REFACTOR_LOG.md
 .agents

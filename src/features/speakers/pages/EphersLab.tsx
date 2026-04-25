@@ -9,7 +9,7 @@ import {
   AudioPlayerMuteButton,
   AudioPlayerVolumeRange,
 } from "@/components/ai-elements/audio-player";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { Plus, Pencil, Trash2 } from "lucide-react";
@@ -138,7 +138,7 @@ export default function EphersLab() {
             )}
           </p>
 
-          <ButtonRippleEffect
+          <RippleEffectButton
             icon={<Plus className="w-4 h-4" />}
             text={t("speaker.create_epher")}
             variant="outline"
@@ -234,7 +234,7 @@ export default function EphersLab() {
       </div>
 
       <div className="relative z-20 mx-auto flex w-full max-w-425 flex-wrap justify-center gap-3 px-4 pb-3 sm:px-8">
-        <ButtonRippleEffect
+        <RippleEffectButton
           icon={<Plus className="w-4 h-4" />}
           text={t("speaker.create_epher")}
           variant="outline"
@@ -242,7 +242,7 @@ export default function EphersLab() {
           className="h-10 w-full rounded-md border border-border bg-surface-page/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-foreground shadow-floating transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
           onClick={openCreate}
         />
-        <ButtonRippleEffect
+        <RippleEffectButton
           icon={<Pencil className="w-4 h-4" />}
           text={t("speaker.edit")}
           variant="outline"
@@ -250,7 +250,7 @@ export default function EphersLab() {
           className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-4 font-heading text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
           onClick={openEdit}
         />
-        <ButtonRippleEffect
+        <RippleEffectButton
           icon={<Trash2 className="w-4 h-4" />}
           text={t("speaker.delete")}
           variant="destructive"

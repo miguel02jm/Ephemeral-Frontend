@@ -5,7 +5,7 @@ import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import InputFile from "@/components/shadcn-studio/input/inputFile";
@@ -178,7 +178,7 @@ export default function CreateSourceModal({
               {error && <ErrorMessage message={error} />}
 
               <div className="mt-2 flex justify-end gap-2">
-                <ButtonRippleEffect
+                <RippleEffectButton
                   text={
                     isSubmitting ? t("speaker.uploading") : t("speaker.confirm_source")
                   }

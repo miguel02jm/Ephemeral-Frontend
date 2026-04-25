@@ -13,7 +13,7 @@ import {
   type RegisterFormValues,
 } from "@/features/auth/schemas/authSchema";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import GoogleIcon from "@/assets/icons/google.svg?react";
@@ -109,14 +109,14 @@ export default function RegisterForm({
 
         {serverError && <ErrorMessage message={serverError} />}
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="submit"
           text={t("auth.signup")}
           disabled={isSubmitting}
           className={primaryButtonClassName}
         />
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="button"
           onClick={() => {
             closeModal();

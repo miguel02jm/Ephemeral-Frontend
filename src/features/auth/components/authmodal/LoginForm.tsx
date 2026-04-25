@@ -12,7 +12,7 @@ import {
   type LoginFormValues,
 } from "@/features/auth/schemas/authSchema";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import GoogleIcon from "@/assets/icons/google.svg?react";
@@ -115,14 +115,14 @@ export default function LoginForm({
           </button>
         </div>
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="submit"
           text={t("auth.signin")}
           disabled={isSubmitting}
           className={primaryButtonClassName}
         />
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="button"
           onClick={() => {
             closeModal();

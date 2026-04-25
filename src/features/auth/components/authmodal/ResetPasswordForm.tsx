@@ -9,7 +9,7 @@ import { useResetPasswordMutation } from "@/features/auth/api/index";
 import type { ResetPasswordFormValues } from "@/features/auth/schemas/authSchema";
 import { resetPasswordSchema } from "@/features/auth/schemas/authSchema";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import type { BaseAuthFormProps } from "../../types/auth";
 
@@ -83,7 +83,7 @@ export default function ResetPasswordForm({
 
         {serverError && <ErrorMessage message={serverError} />}
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="submit"
           text={t("auth.confirm_new_password")}
           disabled={isSubmitting}

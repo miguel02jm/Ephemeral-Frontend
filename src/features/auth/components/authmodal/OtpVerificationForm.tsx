@@ -14,7 +14,7 @@ import {
   type OtpFormValues,
 } from "@/features/auth/schemas/otpSchema";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputOTPOutlined from "@/components/shadcn-studio/input-otp/inputOTP";
 import type { BaseAuthFormProps } from "@/features/auth/types/auth";
 
@@ -121,7 +121,7 @@ export default function OtpVerificationForm({
         {errors.otp_code && <ErrorMessage message={errors.otp_code.message} />}
         {serverError && <ErrorMessage message={serverError} />}
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="submit"
           text={t("auth.verify_code")}
           disabled={isSubmitting}
