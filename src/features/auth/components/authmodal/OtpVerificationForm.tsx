@@ -8,6 +8,7 @@ import { useAuthStore } from "@/features/auth/store/authStore";
 import {
   useRegisterAccountMutation,
   useVerifyPasswordResetOtpMutation,
+  useResendOtpMutation,
 } from "@/features/auth/api/index";
 import {
   otpSchema,
@@ -27,13 +28,15 @@ export default function OtpVerificationForm({
 }: BaseAuthFormProps) {
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [resendSuccess, setResendSuccess] = useState(false);
 
   const registerAccountMutation = useRegisterAccountMutation();
   const verifyPasswordResetOtpMutation = useVerifyPasswordResetOtpMutation();
+  const resendOtpMutation = useResendOtpMutation();
   const setResetOtpCode = useAuthStore((state) => state.setResetOtpCode);
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-brand-dark text-sm text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-dark/90 hover:text-surface-page";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     handleSubmit,
@@ -97,7 +100,7 @@ export default function OtpVerificationForm({
         <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.verification_code")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-text-secondary">
+        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.verification_code_description")}
         </DialogDescription>
       </div>
@@ -121,6 +124,12 @@ export default function OtpVerificationForm({
         {errors.otp_code && <ErrorMessage message={errors.otp_code.message} />}
         {serverError && <ErrorMessage message={serverError} />}
 
+        {resendSuccess && (
+          <p className="text-center text-sm text-green-500">
+            {t("auth.otp_resent_success")}
+          </p>
+        )}
+
         <RippleEffectButton
           type="submit"
           text={t("auth.verify_code")}
@@ -130,22 +139,49 @@ export default function OtpVerificationForm({
       </form>
 
       <div className="text-center text-sm">
+        <RippleEffectButton
+          type="button"
+          onClick={async () => {
+            const currentEmail = useAuthStore.getState().email;
+            if (!currentEmail) return;
+
+            setServerError(null);
+            setResendSuccess(false);
+
+            try {
+              await resendOtpMutation.mutateAsync(currentEmail);
+              setResendSuccess(true);
+            } catch (error) {
+              setServerError(
+                error instanceof Error
+                  ? error.message
+                  : t("auth.resend_otp_failed"),
+              );
+            }
+          }}
+          disabled={resendOtpMutation.isPending}
+          text={
+            resendOtpMutation.isPending
+              ? t("common.sending")
+              : t("auth.resend_code")
+          }
+          className="h-12 w-full rounded-md bg-transparent px-10 py-5 text-2xl font-heading font-black uppercase tracking-[0.14em] text-foreground transition-colors hover:text-brand-orange"
+        />
+      </div>
+
+      <div className="text-center text-sm">
+        <span className="text-text-secondary tracking-wide">
+          {t("auth.login_question")}{" "}
+        </span>
         <button
           type="button"
           onClick={() => {
-            if (mode === "resetPassword") {
-              setMode?.("resetPassword");
-              switchView("email");
-            } else {
-              setMode?.("verificationAccount");
-              switchView("register");
-            }
+            setMode?.("verificationAccount");
+            switchView("login");
           }}
-          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
+          className="cursor-pointer font-heading text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
         >
-          {mode === "resetPassword"
-            ? t("auth.back_to_email")
-            : t("auth.back_to_register")}
+          {t("auth.signin")}
         </button>
       </div>
     </div>

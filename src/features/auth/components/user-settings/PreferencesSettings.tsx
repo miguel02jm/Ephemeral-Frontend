@@ -20,7 +20,7 @@ export default function PreferencesSettings() {
     setTheme(checked ? "dark" : "light");
   };
 
-  const languageLabel = language === "en" ? t("user.english") : t("user.spanish");
+  const languageLabel = t("user.english");
 
   return (
     <div className="space-y-4">
@@ -68,13 +68,6 @@ export default function PreferencesSettings() {
               className="rounded-md font-heading text-sm font-black tracking-[0.12em] uppercase focus:bg-surface-quiet focus:text-foreground data-[active=true]:bg-surface-muted"
             >
               {t("user.english")}
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => setLanguage("es")}
-              data-active={language === "es"}
-              className="rounded-md font-heading text-sm font-black tracking-[0.12em] uppercase focus:bg-surface-quiet focus:text-foreground data-[active=true]:bg-surface-muted"
-            >
-              {t("user.spanish")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -33,10 +33,10 @@ export default function LoginForm({
     "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-brand-dark text-sm text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-dark/90 hover:text-surface-page";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const secondaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-surface-page/70 text-sm text-foreground font-heading font-black uppercase tracking-[0.12em] transition-colors hover:bg-surface-quiet hover:text-brand-orange";
+    "h-12 w-full rounded-md border border-border bg-surface-page/70 px-10 py-5 text-2xl text-black dark:text-white font-heading font-black uppercase tracking-[0.12em] transition-colors hover:bg-surface-quiet hover:text-brand-orange";
 
   const {
     register,
@@ -68,7 +68,7 @@ export default function LoginForm({
         <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.signin")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-text-secondary">
+        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.login_description")}
         </DialogDescription>
       </div>
@@ -99,8 +99,8 @@ export default function LoginForm({
 
         {serverError && <ErrorMessage message={serverError} />}
 
-        <div className="flex justify-between text-sm">
-          <span className="text-text-secondary">
+        <div className="flex justify-between">
+          <span className="text-text-secondary tracking-wide">
             {t("auth.reset_credential_question")}
           </span>
           <button
@@ -109,7 +109,7 @@ export default function LoginForm({
               setMode?.("resetPassword");
               switchView("email");
             }}
-            className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
+            className="cursor-pointer font-heading text-base font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
           >
             {t("auth.click_here")}
           </button>
@@ -128,16 +128,16 @@ export default function LoginForm({
             closeModal();
             redirectToGoogleLogin();
           }}
-          icon={<GoogleIcon className="size-5" />}
+          icon={<GoogleIcon className="size-5 text-black dark:text-white" />}
           variant="outline"
           text={t("auth.continue_with_google")}
           className={secondaryButtonClassName}
         />
       </form>
 
-      <div className="text-center text-sm">
-        <span className="font-mono text-xs uppercase tracking-widest text-text-secondary">
-          {t("auth.signup_question")} {" "}
+      <div className="text-center">
+        <span className="font-body text-sm tracking-wide text-text-secondary">
+          {t("auth.signup_question")}{" "}
         </span>
         <button
           type="button"
@@ -145,7 +145,7 @@ export default function LoginForm({
             setMode?.("verificationAccount");
             switchView("register");
           }}
-          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
+          className="cursor-pointer font-heading text-base font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
         >
           {t("auth.signup")}
         </button>

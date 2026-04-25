@@ -11,8 +11,12 @@
     "logout": "Log Out"
   },
 
+  "dev_version": "DEV",
+
   "common": {
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "sending": "Sending...",
+    "show_password": "Show password"
   },
 
   "auth": {
@@ -23,6 +27,9 @@
     "password": "Password",
     "continue_with_google": "Continue with Google",
     "login_question": "Already have an account?",
+    "back_to_sign_in": "Back to Sign In",
+    "back_to_email": "Back to Email",
+    "back_to_register": "Back to Register",
 
 
     "signin": "Sign In",
@@ -36,9 +43,12 @@
     "recovery_email_description": "Enter your email address to send you a code",
     "send_code": "Send Code",
 
-    "verification_code": "Verification Code",
-    "verification_code_description": "We’ve sent a verification code to your email.",
+"verification_code": "Verification Code",
+    "verification_code_description": "We've sent a verification code to your email.",
     "verify_code": "Verify Code",
+    "resend_code": "Resend Code",
+    "otp_resent_success": "A new code has been sent to your email.",
+    "resend_otp_failed": "Failed to resend the code. Please try again.",
 
     "reset_password": "Reset Password",
     "reset_password_description": "Create a new password for your account",
@@ -57,6 +67,7 @@
     ,
     "username_placeholder": "E.g., user123",
     "email_placeholder": "examples@gmail.com",
+    "password_placeholder": "Enter your new password",
     "profile_avatar_alt": "Profile avatar",
     "change_profile_picture": "Change photo",
     "remove_profile_picture": "Remove photo",

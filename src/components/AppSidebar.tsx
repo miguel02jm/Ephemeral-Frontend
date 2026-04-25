@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useSidebarStore } from "../core/store/uiStore";
 import { useIsMobile } from "@/core/hooks/use-mobile";
 import type { LucideIcon } from "lucide-react";
@@ -130,6 +130,7 @@ export function AppSidebar() {
   const { data: user } = useCurrentUserQuery();
   const logoutMutation = useLogoutMutation();
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const firstLetter = user?.username?.charAt(0)?.toUpperCase() ?? "?";
   const placeholderUrl = `https://placehold.co/150x150/1a1a1a/ffffff?text=${encodeURIComponent(firstLetter)}`;
@@ -137,6 +138,7 @@ export function AppSidebar() {
 
   const handleLogout = async () => {
     await logoutMutation.mutateAsync();
+    navigate("/");
   };
 
   const sidebarThemeClassName =
@@ -168,7 +170,7 @@ export function AppSidebar() {
                       Ephemeral
                     </span>
                     <span className="truncate text-[10px] font-mono leading-none tracking-[0.2em] uppercase text-text-tertiary">
-                      {t("sidebar.dev_version")}
+                      {t("dev_version")}
                     </span>
                   </div>
                 </Link>
@@ -198,7 +200,7 @@ export function AppSidebar() {
                           className={navButtonClassName}
                         >
                           {item.icon && <item.icon className="size-5" />}
-                          <span className="font-heading font-black text-lg tracking-widest uppercase">
+<span className="font-heading font-black text-xl tracking-widest uppercase">
                             {t(item.title)}
                           </span>
                           <ChevronRight className="ml-auto size-4 transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
@@ -216,7 +218,7 @@ export function AppSidebar() {
                                   {subItem.icon && (
                                     <subItem.icon className="size-4" />
                                   )}
-                                  <span className="font-heading text-sm font-black tracking-[0.18em] uppercase">
+                                  <span className="font-heading text-lg font-black tracking-[0.18em] uppercase">
                                     {t(subItem.title)}
                                   </span>
                                 </Link>

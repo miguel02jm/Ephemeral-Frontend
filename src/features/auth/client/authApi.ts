@@ -55,6 +55,18 @@ export async function createAccount(
   }
 }
 
+export async function resendOtp(email: string) {
+  try {
+    const response = await apiClient.post("/auth/resend-otp", {
+      email,
+    });
+
+    return createAccountResponseSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to resend OTP"));
+  }
+}
+
 export async function registerAccount(
   registerAccountRequest: RegisterAccountRequest,
 ) {
