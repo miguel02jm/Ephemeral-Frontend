@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { SkipBack, SkipForward, Download } from "lucide-react";
+import { Dialog, DialogPanel } from "@headlessui/react";
+import { motion } from "motion/react";
+import { SkipBack, SkipForward, Download, Trash2, SlidersHorizontal, X } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import InputSearch from "@/components/shadcn-studio/input/InputSearch";
 import MultipleSelector, { type Option } from "@/components/ui/multi-select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAuthStore } from "@/features/auth/store/authStore";
 import { useDebateStore } from "../store/debateStore";
 import {
   useDebateInterventionsQuery,
   useDebatesQuery,
 } from "../api/useDebates";
 import { useTranslation } from "react-i18next";
-import { useAuthStore } from "@/features/auth/store/authStore";
 import {
   AudioPlayer,
   AudioPlayerElement,
@@ -21,6 +23,9 @@ import {
   AudioPlayerMuteButton,
   AudioPlayerVolumeRange,
 } from "@/components/ai-elements/audio-player";
+import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
+import DeleteDebateModal from "../components/DeleteDebateModal";
 
 const EMOTION_COLORS: Record<string, string> = {
   HAPPY: "var(--emotion-happy)",
@@ -53,6 +58,8 @@ export default function Debates() {
   const [selectedSpeakers, setSelectedSpeakers] = useState<Option[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [dateFilter, setDateFilter] = useState<"all" | "week" | "month">("all");
+  const [debateToDelete, setDebateToDelete] = useState<string | null>(null);
+  const [isFiltersModalOpen, setIsFiltersModalOpen] = useState(false);
 
   const speakerOptions: Option[] = Array.from(
     new Map(
@@ -246,14 +253,23 @@ export default function Debates() {
     <div className="flex h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] flex-col overflow-hidden bg-background font-sans select-none md:flex-row">
       <section className="flex h-[58%] min-h-0 w-full flex-col overflow-hidden md:h-full md:w-[68%]">
         <div className="relative z-50 mx-auto flex w-full max-w-400 shrink-0 flex-col gap-3 overflow-visible px-4 pb-2 pt-4 md:flex-row md:items-center md:gap-4 md:px-8 md:pt-6">
-          <div className="w-full md:w-125">
-            <InputSearch
-              value={searchQuery}
-              onChange={handleSearch}
-              placeholder={t("debates.search_placeholder")}
-            />
+          <div className="flex w-full items-center gap-2 md:w-auto md:flex-1">
+            <div className="flex-1">
+              <InputSearch
+                value={searchQuery}
+                onChange={handleSearch}
+                placeholder={t("debates.search_placeholder")}
+              />
+            </div>
+            <button
+              onClick={() => setIsFiltersModalOpen(true)}
+              className="flex h-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface-page/80 px-3 text-text-secondary transition-colors hover:bg-surface-quiet hover:text-foreground md:hidden"
+            >
+              <SlidersHorizontal className="w-5 h-5" />
+            </button>
           </div>
-          <div className="relative z-50 w-full md:flex-1 min-w-0">
+
+          <div className="relative z-50 hidden w-full md:block md:w-auto md:flex-1">
             <MultipleSelector
               value={selectedSpeakers}
               onChange={handleSpeakerChange}
@@ -270,9 +286,9 @@ export default function Debates() {
           <Tabs
             value={dateFilter}
             onValueChange={handleDateFilter}
-            className="w-full md:w-auto"
+            className="hidden md:block md:w-auto"
           >
-            <TabsList className="w-full rounded-none border-b border-border bg-background p-0 md:w-auto">
+            <TabsList className="rounded-none border-b border-border bg-background p-0 md:w-auto">
               {DATE_FILTERS.map((val) => (
                 <TabsTrigger
                   key={val}
@@ -285,6 +301,74 @@ export default function Debates() {
             </TabsList>
           </Tabs>
         </div>
+
+        <Dialog open={isFiltersModalOpen} onClose={() => setIsFiltersModalOpen(false)} className="relative z-50 md:hidden">
+          <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
+            <DialogPanel
+              as={motion.div}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="w-full max-w-sm rounded-md border border-border bg-surface-page/95 p-6 text-foreground shadow-floating backdrop-blur-md"
+            >
+              <div className="mb-6">
+                <h3 className="font-heading text-2xl font-black uppercase tracking-[0.08em]">
+                  {t("debates.filters")}
+                </h3>
+              </div>
+
+              <div className="space-y-4">
+                <div className="space-y-3">
+                  <label className="font-heading text-lg font-black uppercase tracking-widest text-text-secondary">
+                    {t("debates.speakers")}
+                  </label>
+                  <MultipleSelector
+                    value={selectedSpeakers}
+                    onChange={handleSpeakerChange}
+                    options={speakerOptions}
+                    placeholder={t("debates.speaker_filter_placeholder")}
+                    maxSelected={3}
+                    emptyIndicator={
+                      <p className="text-center text-sm text-text-secondary">
+                        {t("debates.no_speakers_found")}
+                      </p>
+                    }
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <label className="font-heading text-lg font-black uppercase tracking-widest text-text-secondary">
+                    {t("debates.date_range")}
+                  </label>
+                  <Tabs
+                    value={dateFilter}
+                    onValueChange={handleDateFilter}
+                    className="w-full"
+                  >
+                    <TabsList className="grid w-full grid-cols-3 rounded-md border border-border bg-background p-0">
+                      {DATE_FILTERS.map((val) => (
+                        <TabsTrigger
+                          key={val}
+                          value={val}
+                          className="h-10 rounded-none border-b-2 border-transparent bg-background data-[state=active]:border-brand-dark data-[state=active]:bg-surface-muted"
+                        >
+                          {dateFilterLabel(val)}
+                        </TabsTrigger>
+                      ))}
+                    </TabsList>
+                  </Tabs>
+                </div>
+              </div>
+
+              <RippleEffectButton
+                text={t("debates.apply_filters")}
+                onClick={() => setIsFiltersModalOpen(false)}
+                className="mt-6 w-full h-12 rounded-md border border-border bg-brand-orange px-4 font-heading text-xl font-black uppercase tracking-widest text-surface-page transition-colors hover:bg-brand-orange/90"
+              />
+            </DialogPanel>
+          </div>
+        </Dialog>
 
         <div className="flex-1 min-h-0 overflow-hidden px-2 py-2 md:px-4 md:py-3">
           <div
@@ -327,33 +411,33 @@ export default function Debates() {
                       <h3 className="text-center font-heading text-lg font-black uppercase tracking-[0.08em] leading-snug text-foreground">
                         {debate.title}
                       </h3>
-                      <button
-                        className={
-                          `mt-2 rounded-md border border-border px-6 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground transition-colors ` +
-                          (debate.website_url
-                            ? `cursor-pointer hover:bg-surface-quiet hover:text-brand-orange`
-                            : `cursor-not-allowed opacity-40`)
-                        }
+                      <RippleEffectButton
+                        text={t("debates.visit_website")}
+                        disabled={!debate.website_url}
                         onClick={(e) => {
                           e.stopPropagation();
                           if (!debate.website_url) return;
                           window.open(debate.website_url, "_blank", "noopener,noreferrer");
                         }}
-                        disabled={!debate.website_url}
-                        title={
-                          debate.website_url
-                            ? t("debates.visit_website")
-                            : t("debates.no_source_url")
-                        }
-                      >
-                        {t("debates.visit_website")}
-                      </button>
+                        className="mt-2 rounded-md border border-border bg-transparent px-6 py-2 text-xl font-heading font-black uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40"
+                      />
                     </div>
                     <div className="mt-4 flex w-full items-center justify-between border-t border-border pt-4">
-                      <div className="flex gap-1">
-                        <div className="h-1.5 w-1.5 bg-text-secondary/40"></div>
-                        <div className="h-1.5 w-1.5 bg-text-secondary/40"></div>
-                        <div className="h-1.5 w-1.5 bg-text-secondary/20"></div>
+                      <div className="flex items-center gap-3">
+                        <IconButtonSoft
+                          icon={Trash2}
+                          srText={t("debates.delete_debate")}
+                          colorClasses="bg-rose-500/10 text-rose-400 hover:bg-rose-500/20"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDebateToDelete(debate.debate_id);
+                          }}
+                        />
+                        <div className="flex gap-1">
+                          <div className="h-1.5 w-1.5 bg-text-secondary/40"></div>
+                          <div className="h-1.5 w-1.5 bg-text-secondary/40"></div>
+                          <div className="h-1.5 w-1.5 bg-text-secondary/20"></div>
+                        </div>
                       </div>
                       <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
                         {formatDebateDate(debate.created_at)}
@@ -376,31 +460,41 @@ export default function Debates() {
                       minWidth: "min(99vw, 44rem)",
                     }}
                   >
-                    <div className="flex flex-col gap-4">
-                      <div className="flex -space-x-2">
-                        {debate.speakers.slice(0, 4).map((speaker) => (
-                          <Avatar
-                            key={speaker.speaker_id}
-                            className="size-14 ring-2 ring-background"
-                          >
-                            <AvatarImage
-                              src={speaker.avatar_download_url ?? undefined}
-                              alt={speaker.name}
-                            />
-                            <AvatarFallback>
-                              {speaker.name.charAt(0)}
-                            </AvatarFallback>
-                          </Avatar>
-                        ))}
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex -space-x-2">
+                          {debate.speakers.slice(0, 4).map((speaker) => (
+                            <Avatar
+                              key={speaker.speaker_id}
+                              className="size-12 ring-2 ring-background"
+                            >
+                              <AvatarImage
+                                src={speaker.avatar_download_url ?? undefined}
+                                alt={speaker.name}
+                              />
+                              <AvatarFallback>
+                                {speaker.name.charAt(0)}
+                              </AvatarFallback>
+                            </Avatar>
+                          ))}
+                        </div>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDebateToDelete(debate.debate_id);
+                          }}
+                          className="rounded-md bg-rose-500/10 p-2 text-rose-400 transition-colors hover:bg-rose-500/20"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
-                      <h3 className="line-clamp-3 text-base font-heading font-black uppercase tracking-[0.08em] leading-snug text-foreground md:text-sm">
+                      <h3 className="line-clamp-2 text-base font-heading font-black uppercase tracking-[0.08em] leading-snug text-foreground">
                         {debate.title}
                       </h3>
+                      <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
+                        {formatDebateDate(debate.created_at)}
+                      </p>
                     </div>
-
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
-                      {formatDebateDate(debate.created_at)}
-                    </p>
                   </div>
                 ))}
               </div>
@@ -638,6 +732,12 @@ export default function Debates() {
           </div>
         </aside>
       </div>
+
+      <DeleteDebateModal
+        isOpen={debateToDelete !== null}
+        debate={debates.find((d) => d.debate_id === debateToDelete) ?? null}
+        onClose={() => setDebateToDelete(null)}
+      />
     </div>
   );
 }
