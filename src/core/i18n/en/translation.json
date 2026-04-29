@@ -8,7 +8,12 @@
     "introduction": "Introduction",
     "first_steps": "First Steps",
     "my_account": "My Account",
-    "logout": "Log Out"
+    "logout": "Log Out",
+    "sign_in": "Sign In",
+    "create_ephers": "Create Ephers",
+    "generate_debate": "Generate Debate",
+    "link_epher": "Link Epher",
+    "faq": "FAQ"
   },
 
   "dev_version": "DEV",
@@ -16,7 +21,12 @@
   "common": {
     "loading": "Loading...",
     "sending": "Sending...",
-    "show_password": "Show password"
+    "show_password": "Show password",
+    "mic_access_error": "Microphone access denied. Please allow microphone access in your browser settings.",
+    "audio_file_invalid": "Invalid audio file. Please upload a valid audio file (MP3, WAV, or OGG).",
+    "recording_paused": "Recording paused",
+    "recording_active": "Recording...",
+    "unexpected_error": "An unexpected error occurred. Please try again."
   },
 
   "auth": {
@@ -83,7 +93,9 @@
     "appearance": "Appearance",
     "language": "Language",
 
-    "english": "English"
+    "english": "English",
+    "spanish": "Español",
+    "toggle_theme": "Toggle dark mode"
   },
 
   "speaker": {
@@ -107,8 +119,11 @@
     "voice": "Voice",
     "voice_placeholder": "Begin to record your voice or upload an audio file",
     "include_shared_sources": "Add shared sources to this Epher",
-
-    "confirm_epher": "Confirm new Epher",
+    "file_upload_failed": "Failed to upload file. Please try again.",
+    "assigned_to": "Assigned to {{name}}",
+    "source_file": "Source file",
+    "delete_failed": "Failed to delete. Please try again.",
+    "edit": "Edit",
 
     "source_name": "Document name",
     "source_name_placeholder": "E.g., Research paper 2025",
@@ -120,7 +135,7 @@
     "guest_heading": "Welcome to Ephers Lab",
     "guest_subtext": "Sign in to create and manage your Ephers.",
     "no_preview": "No audio preview available for this Epher.",
-    "edit": "Edit"
+    "confirm_epher": "Confirm new Epher"
   },
 
   "source": {
@@ -176,6 +191,7 @@
     "guest_subtext": "Sign in to manage domain verifications and official Epher associations.",
     "register_title": "Register Domain",
     "domain_label": "Website domain or URL",
+    "domain_placeholder": "example.com",
     "speaker_label": "Official Epher",
     "register_button": "Save Domain",
     "register_validation": "Please provide a domain and select an Epher.",
@@ -203,6 +219,14 @@
   "landing": {
     "kicker": "Introducing Ephemeral",
     "hero_title": "The platform that represents the evolution of digital storytelling",
+    "hero_title_words": {
+      "platform": "platform",
+      "evolution": "evolution",
+      "digital_storytelling": "digital storytelling",
+      "connector_before_platform": "The",
+      "connector_after_platform": "that represents the",
+      "connector_before_ds": "of"
+    },
     "hero_description": "Create fully customizable speakers, generate high-quality debates, and connect your agents to your own websites.",
     "cta_dashboard": "Go to Debates",
     "cta_login": "Create account — free",
@@ -276,5 +300,61 @@
       "usage_guide": "Legitimate Use Guide"
     },
     "copyright": "Ephemeral Audio Technologies. All rights reserved."
+  },
+
+  "docs": {
+    "create_ephers": {
+      "title": "Create Your First Epher",
+      "subtitle": "Learn how to create and customize your first AI speaker",
+      "what_is_title": "What is an Epher?",
+      "what_is": "An Epher is a personalized AI speaker with a unique appearance, personality and voice, that can participate in debates with other Ephers about the web content you choose.",
+      "create_title": "How to Create an Epher",
+      "create_step_1": "Go to Ephers Lab in the sidebar",
+      "create_step_2": "Click 'Create Epher' button",
+      "create_step_3": "Define its appearance, name, personality and upload a voice sample",
+      "rag_title": "Adding Knowledge Sources",
+      "rag_description": "Add documents so your Epher can answer questions accurately.",
+      "rag_step_1": "Open your Epher in Ephers Lab",
+      "rag_step_2": "Click 'Add Source' in the sources panel",
+      "rag_step_3": "Upload a document (PDF, TXT, etc.)",
+      "rag_step_4": "Wait for the document to be processed",
+      "rag_step_5": "Your Epher can now participate in debates taking into account all the knowledge about the document",
+      "rag_troubleshooting": "If the document is not processed, try converting it to another format or reduce the file size."
+    },
+
+    "generate_debate": {
+      "title": "Generate a Debate",
+      "subtitle": "Create AI-powered debates with multiple speakers",
+      "quick_title": "How to Generate a Debate",
+      "step_1": "Install the Ephemeral extension in your browser",
+      "step_2": "Provide a topic to discuss (preferably a web article or similar)",
+      "step_3": "Select 2-4 Ephers for the debate",
+      "step_4": "Click the 'Generate Debate' button",
+      "step_5": "Wait for the process to complete and listen to the generated content"
+    },
+
+    "link_epher": {
+      "title": "Link Your Epher to a Website",
+      "subtitle": "Associate your Epher with a verified domain of your own",
+      "register_title": "Register Your Domain",
+      "register_description": "Register and verify your domain to link it to an Epher.",
+      "step_1": "Go to Developer / My Sites in the sidebar",
+      "step_2": "Enter your domain URL",
+      "step_3": "Select an Epher to represent your site",
+      "step_4": "Copy the meta tag shown",
+      "step_5": "Add the meta tag to your website and verify",
+      "troubleshooting": "Make sure the meta tag is in the <head> section of your web page."
+    },
+
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Common questions about Ephemeral",
+      "q_visit_website": "What happens when I associate an Epher to my web page? Will visitors hear my Epher automatically?",
+      "a_visit_website": "Exactly. The Epher will be associated to the tertulias that are generated on said web page, although the rest of the users can deactivate it.",
+      "q_audio_issue": "Why does the debate generation fail?",
+      "a_audio_issue": "It may be due to different causes, such as failure to generate the debate script, problems with the audio files or browser settings.",
+      "q_extension_pair": "How do I log in to the extension?",
+      "a_extension_pair": "Open the extension, click on the login button and you will be redirected to the login page of the main website. Once you log in, the account will be authenticated."
+    }
   }
 }

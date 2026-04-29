@@ -70,23 +70,23 @@ export function HeroSection() {
             className="max-w-2xl"
           >
             <h1 className="max-w-3xl font-heading text-4xl font-black uppercase tracking-[0.02em] sm:text-5xl md:text-6xl lg:text-7xl">
-              The{" "}
+              {t("landing.hero_title_words.connector_before_platform")}{" "}
               <AnimatedWord
-                text="platform"
+                text={t("landing.hero_title_words.platform")}
                 fillColor="#f54e00"
                 delay={0}
                 duration={0.8}
               />{" "}
-              that represents the{" "}
+              {t("landing.hero_title_words.connector_after_platform")}{" "}
               <AnimatedWord
-                text="evolution"
+                text={t("landing.hero_title_words.evolution")}
                 fillColor="#f54e00"
                 delay={0.6}
                 duration={0.8}
               />{" "}
-              of{" "}
+              {t("landing.hero_title_words.connector_before_ds")}{" "}
               <AnimatedWord
-                text="digital storytelling"
+                text={t("landing.hero_title_words.digital_storytelling")}
                 fillColor="#f54e00"
                 delay={1.2}
                 duration={0.8}

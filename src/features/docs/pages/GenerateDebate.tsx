@@ -27,20 +27,8 @@ export default function GenerateDebate() {
             </ol>
           </section>
 
-          <section className={`${panelClassName} flex flex-col gap-3`}>
-            <h2 className="font-heading text-xl font-black uppercase tracking-[0.08em] sm:text-2xl">{t("docs.generate_debate.extension_title")}</h2>
-            <p className="text-sm text-foreground">{t("docs.generate_debate.extension_description")}</p>
-
-            <ol className="mt-2 list-decimal space-y-2 pl-5 font-mono text-[11px] uppercase tracking-[0.08em] text-text-secondary sm:text-xs">
-              <li>{t("docs.generate_debate.extension_step_1")}</li>
-              <li>{t("docs.generate_debate.extension_step_2")}</li>
-              <li>{t("docs.generate_debate.extension_step_3")}</li>
-            </ol>
-
-            <p className="mt-3 text-xs text-text-secondary">{t("docs.generate_debate.extension_troubleshooting")}</p>
-          </section>
+          <DocsPagination />
         </div>
-        <DocsPagination />
       </div>
     </div>
   );
