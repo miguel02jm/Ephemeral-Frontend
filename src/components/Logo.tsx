@@ -1,13 +1,17 @@
 import React from "react";
 
 export const Logo = (props: React.SVGProps<SVGSVGElement>) => {
+  const { style, ...rest } = props;
+  const mergedStyle = { display: "block", ...(style || {}) } as React.CSSProperties;
+
   return (
     <svg
       version="1.0"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 900 675"
-      preserveAspectRatio="xMidYMid meet"
-      {...props}
+      preserveAspectRatio="xMidYMid slice"
+      style={mergedStyle}
+      {...rest}
     >
       <g
         transform="translate(0.000000,675.000000) scale(0.100000,-0.100000)"

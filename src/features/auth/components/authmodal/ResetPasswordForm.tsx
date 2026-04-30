@@ -9,13 +9,14 @@ import { useResetPasswordMutation } from "@/features/auth/api/index";
 import type { ResetPasswordFormValues } from "@/features/auth/schemas/authSchema";
 import { resetPasswordSchema } from "@/features/auth/schemas/authSchema";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import type { BaseAuthFormProps } from "../../types/auth";
 
 export default function ResetPasswordForm({
   switchView,
   closeModal,
+  setMode,
 }: BaseAuthFormProps) {
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -26,10 +27,10 @@ export default function ResetPasswordForm({
   const resetPasswordMutation = useResetPasswordMutation();
 
   const inputClassName =
-    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+    "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] text-sm text-[#252525] font-heading font-black uppercase tracking-[0.14em] hover:bg-[#E8E8C6]/90 hover:text-[#252525]";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     register,
@@ -52,18 +53,18 @@ export default function ResetPasswordForm({
       closeModal();
     } catch (error) {
       setServerError(
-        error instanceof Error ? error.message : "Failed to reset password",
+        error instanceof Error ? error.message : t("auth.reset_password_failed"),
       );
     }
   };
 
   return (
-    <div className="space-y-6 text-[#E8E8C6]">
+    <div className="space-y-6 text-foreground">
       <div>
-        <DialogTitle className="font-heading text-5xl font-black leading-none tracking-widest uppercase md:text-6xl">
+        <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.reset_password")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/55">
+        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.reset_password_description")}
         </DialogDescription>
       </div>
@@ -82,7 +83,7 @@ export default function ResetPasswordForm({
 
         {serverError && <ErrorMessage message={serverError} />}
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="submit"
           text={t("auth.confirm_new_password")}
           disabled={isSubmitting}
@@ -91,15 +92,15 @@ export default function ResetPasswordForm({
       </form>
 
       <div className="text-center text-sm">
-        <span className="font-mono text-xs uppercase tracking-widest text-[#E8E8C6]/55">
-          {t("auth.signup_question")}{" "}
-        </span>
         <button
           type="button"
-          onClick={() => switchView("register")}
-          className="font-heading text-sm font-black uppercase tracking-widest text-[#E8E8C6] hover:text-[#E8E8C6]/75"
+          onClick={() => {
+            setMode?.("resetPassword");
+            switchView("email");
+          }}
+          className="font-heading text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
         >
-          {t("auth.signup")}
+          {t("auth.back_to_email")}
         </button>
       </div>
     </div>

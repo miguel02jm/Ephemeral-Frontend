@@ -8,7 +8,7 @@ import { Mail } from "lucide-react";
 import { useAuthStore } from "../../store/authStore";
 import { useRequestPasswordResetOtpMutation } from "@/features/auth/api/index";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import {
   resetPasswordEmailSchema,
@@ -24,10 +24,10 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
   const requestOtpMutation = useRequestPasswordResetOtpMutation();
 
   const inputClassName =
-    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+    "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] text-sm text-[#252525] font-heading font-black uppercase tracking-[0.14em] hover:bg-[#E8E8C6]/90 hover:text-[#252525]";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     register,
@@ -47,18 +47,20 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
       switchView("otp");
     } catch (error) {
       setServerError(
-        error instanceof Error ? error.message : "Failed to send reset code",
+        error instanceof Error
+          ? error.message
+          : t("auth.send_reset_code_failed"),
       );
     }
   };
 
   return (
-    <div className="space-y-6 text-[#E8E8C6]">
+    <div className="space-y-6 text-foreground">
       <div>
-        <DialogTitle className="font-heading text-5xl font-black leading-none tracking-widest uppercase md:text-6xl">
+        <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.recovery_email")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/55">
+        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.recovery_email_description")}
         </DialogDescription>
       </div>
@@ -76,7 +78,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
 
         {serverError && <ErrorMessage message={serverError} />}
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="submit"
           text={t("auth.send_code")}
           disabled={isSubmitting}
@@ -85,15 +87,18 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
       </form>
 
       <div className="text-center text-sm">
-        <span className="font-mono text-xs uppercase tracking-widest text-[#E8E8C6]/55">
-          {t("auth.signup_question")}{" "}
+        <span className="text-text-secondary tracking-wide">
+          {t("auth.login_question")}{" "}
         </span>
         <button
           type="button"
-          onClick={() => switchView("register")}
-          className="font-heading text-sm font-black uppercase tracking-widest text-[#E8E8C6] hover:text-[#E8E8C6]/75"
+          onClick={() => {
+            setMode?.("verificationAccount");
+            switchView("login");
+          }}
+          className="cursor-pointer font-heading text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
         >
-          {t("auth.signup")}
+          {t("auth.signin")}
         </button>
       </div>
     </div>

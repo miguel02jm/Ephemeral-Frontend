@@ -185,7 +185,7 @@ const CommandEmpty = ({
   return (
     <div
       className={cn(
-        "px-2 py-4 text-center text-xs uppercase tracking-widest text-[#E8E8C6]/60",
+        "px-2 py-4 text-center text-xs uppercase tracking-widest text-text-secondary",
         className,
       )}
       cmdk-empty=""
@@ -383,7 +383,7 @@ const MultipleSelector = ({
     const Item = (
       <CommandItem
         value={inputValue}
-        className="cursor-pointer px-4 py-2 uppercase tracking-widest text-[#E8E8C6]/80 text-xs hover:bg-[#E8E8C6]/10 aria-selected:bg-[#E8E8C6]/10 aria-selected:text-[#E8E8C6] transition-colors"
+        className="cursor-pointer px-4 py-2 text-xs uppercase tracking-widest text-foreground/80 transition-colors hover:bg-surface-quiet aria-selected:bg-surface-muted aria-selected:text-foreground"
         onMouseDown={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -425,12 +425,12 @@ const MultipleSelector = ({
     // For async search that showing emptyIndicator
     if (onSearch && !creatable && Object.keys(options).length === 0) {
       return (
-        <CommandItem
-          value="-"
-          disabled
-          className="px-4 py-2 text-center uppercase tracking-widest text-xs text-[#E8E8C6]/60"
-        >
-          {emptyIndicator}
+      <CommandItem
+        value="-"
+        disabled
+        className="px-4 py-2 text-center text-xs uppercase tracking-widest text-text-secondary"
+      >
+        {emptyIndicator}
         </CommandItem>
       );
     }
@@ -480,7 +480,7 @@ const MultipleSelector = ({
     >
       <div
         className={cn(
-          "relative min-h-[46px] w-full flex flex-wrap items-center bg-[#252525]/50 border border-[#E8E8C6]/20 transition-colors focus-within:border-[#E8E8C6]/50 outline-none has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
+          "relative min-h-[46px] w-full flex flex-wrap items-center rounded-md border border-border bg-surface-page/90 transition-colors focus-within:border-focus-ring focus-within:ring-2 focus-within:ring-focus-ring/30 outline-none has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
           {
             "p-1.5": selected.length !== 0,
             "px-6 py-3": selected.length === 0,
@@ -500,7 +500,7 @@ const MultipleSelector = ({
               <div
                 key={option.value}
                 className={cn(
-                  "animate-fadeIn bg-[#E8E8C6]/10 border border-[#E8E8C6]/30 text-[#E8E8C6] hover:bg-[#E8E8C6]/20 uppercase tracking-widest relative inline-flex h-8 cursor-default items-center rounded-none pr-8 pl-3 text-[10px] sm:text-[11px] font-bold transition-all disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pr-3",
+                  "animate-fadeIn relative inline-flex h-8 cursor-default items-center rounded-md border border-border bg-surface-muted px-3 pr-8 text-[10px] font-bold uppercase tracking-widest text-foreground transition-all hover:bg-surface-quiet disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pr-3",
                   badgeClassName,
                 )}
                 data-fixed={option.fixed}
@@ -508,7 +508,7 @@ const MultipleSelector = ({
               >
                 {option.label}
                 <button
-                  className="text-[#E8E8C6]/50 hover:text-[#E8E8C6] hover:bg-[#E8E8C6]/20 focus-visible:bg-[#E8E8C6]/20 absolute -inset-y-px -right-px flex w-8 items-center justify-center rounded-none border-l border-[#E8E8C6]/30 p-0 outline-hidden transition-colors outline-none focus-visible:ring-0"
+                  className="absolute -inset-y-px -right-px flex w-8 items-center justify-center rounded-r-md border-l border-border p-0 text-text-secondary transition-colors outline-none hover:bg-surface-quiet hover:text-foreground focus-visible:bg-surface-quiet focus-visible:text-foreground focus-visible:ring-0"
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       handleUnselect(option);
@@ -526,7 +526,6 @@ const MultipleSelector = ({
               </div>
             );
           })}
-          {/* Avoid having the "Search" Icon */}
           <CommandPrimitive.Input
             {...inputProps}
             ref={inputRef}
@@ -558,7 +557,7 @@ const MultipleSelector = ({
                 : placeholder
             }
             className={cn(
-              "text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 uppercase tracking-widest text-xs md:text-sm flex-1 bg-transparent min-w-0 border-none outline-none shadow-none disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
+              "flex-1 min-w-0 border-none bg-transparent text-xs uppercase tracking-widest text-foreground placeholder:text-text-tertiary outline-none shadow-none disabled:cursor-not-allowed md:text-sm [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
               {
                 "w-full": hidePlaceholderWhenSelected,
                 "px-1": selected.length === 0,
@@ -574,7 +573,7 @@ const MultipleSelector = ({
               onChange?.(selected.filter((s) => s.fixed));
             }}
             className={cn(
-              "text-[#E8E8C6]/50 hover:text-[#E8E8C6] absolute right-2 top-1/2 -translate-y-1/2 flex size-6 items-center justify-center rounded-none transition-colors outline-none",
+              "absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-text-secondary transition-colors outline-none hover:bg-surface-quiet hover:text-foreground",
               (hideClearAllButton ||
                 disabled ||
                 selected.length < 1 ||
@@ -590,7 +589,7 @@ const MultipleSelector = ({
       <div className="relative">
         <div
           className={cn(
-            "absolute top-2 z-10 w-full overflow-hidden rounded-none border border-[#E8E8C6]/20 bg-[#252525] shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-md",
+            "absolute top-2 z-10 w-full overflow-hidden rounded-md border border-border bg-surface-page shadow-floating backdrop-blur-md",
             "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
             !open && "hidden",
           )}
@@ -598,7 +597,7 @@ const MultipleSelector = ({
         >
           {open && (
             <CommandList
-              className="text-[#E8E8C6] shadow-lg outline-none"
+              className="text-foreground shadow-lg outline-none"
               onMouseLeave={() => {
                 setOnScrollbar(false);
               }}
@@ -622,7 +621,7 @@ const MultipleSelector = ({
                     <CommandGroup
                       key={key}
                       heading={key}
-                      className="h-full overflow-auto text-[#E8E8C6]/50 uppercase tracking-widest text-[10px] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-bold"
+                      className="h-full overflow-auto text-text-secondary uppercase tracking-widest text-[10px] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-bold"
                     >
                       <>
                         {dropdowns.map((option) => {
@@ -649,7 +648,7 @@ const MultipleSelector = ({
                                 onChange?.(newOptions);
                               }}
                               className={cn(
-                                "cursor-pointer px-4 py-2 uppercase tracking-widest text-[#E8E8C6]/80 text-xs hover:bg-[#E8E8C6]/10 aria-selected:bg-[#E8E8C6]/10 aria-selected:text-[#E8E8C6] transition-colors",
+                                "cursor-pointer px-4 py-2 text-xs uppercase tracking-widest text-foreground/80 transition-colors hover:bg-surface-quiet aria-selected:bg-surface-muted aria-selected:text-foreground",
                                 option.disable &&
                                   "pointer-events-none cursor-not-allowed opacity-50",
                               )}

@@ -66,9 +66,9 @@ export const MenuItem = ({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="absolute right-0 top-full pt-2 z-[100] min-w-[180px]"
+          className="absolute right-0 top-full z-[100] min-w-[180px] pt-2"
         >
-          <div className="bg-bg-secondary rounded shadow-xl border border-primary/50 overflow-hidden">
+          <div className="overflow-hidden rounded-md border border-border bg-surface-panel shadow-floating">
             <div className="py-2">{children}</div>
           </div>
         </motion.div>
@@ -84,7 +84,7 @@ export const HoveredLink = ({
   className,
 }: HoveredLinkProps) => {
   const baseClasses =
-    "px-4 py-2.5 text-text-primary hover:text-primary transition-all duration-150 cursor-pointer";
+    "cursor-pointer px-4 py-2.5 text-foreground transition-all duration-150 hover:text-brand-orange";
 
   if (to) {
     return (

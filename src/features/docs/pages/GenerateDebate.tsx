@@ -1,0 +1,35 @@
+import { useTranslation } from "react-i18next";
+import DocsPagination from "../components/DocsPagination";
+
+export default function GenerateDebate() {
+  const { t } = useTranslation();
+
+  const panelClassName =
+    "rounded-md border border-border bg-surface-page/95 p-4 shadow-floating backdrop-blur-md sm:p-5 md:p-6";
+
+  return (
+    <div className="w-full h-full min-h-0 overflow-y-auto bg-background p-4 text-foreground md:p-8">
+      <div className="mx-auto flex min-h-[calc(100dvh-8rem)] max-w-5xl flex-col gap-4 md:gap-6">
+        <div className="flex flex-1 flex-col gap-4">
+          <header>
+            <h1 className="font-heading text-3xl font-black uppercase tracking-[0.08em]">{t("docs.generate_debate.title")}</h1>
+            <p className="mt-2 max-w-3xl font-mono text-[10px] uppercase tracking-[0.12em] text-text-secondary sm:text-xs">{t("docs.generate_debate.subtitle")}</p>
+          </header>
+
+          <section className={`${panelClassName} flex flex-col gap-3`}>
+            <h2 className="font-heading text-xl font-black uppercase tracking-[0.08em] sm:text-2xl">{t("docs.generate_debate.quick_title")}</h2>
+            <ol className="list-decimal space-y-2 pl-5 font-mono text-[11px] uppercase tracking-[0.08em] text-text-secondary sm:text-xs">
+              <li>{t("docs.generate_debate.step_1")}</li>
+              <li>{t("docs.generate_debate.step_2")}</li>
+              <li>{t("docs.generate_debate.step_3")}</li>
+              <li>{t("docs.generate_debate.step_4")}</li>
+              <li>{t("docs.generate_debate.step_5")}</li>
+            </ol>
+          </section>
+
+          <DocsPagination />
+        </div>
+      </div>
+    </div>
+  );
+}

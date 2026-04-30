@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 import { useAuthStore } from "../store/authStore";
 import * as userApi from "../client/userApi";
@@ -11,6 +12,7 @@ import {
 } from "../api/index";
 
 export default function AuthCallback() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
@@ -89,5 +91,5 @@ export default function AuthCallback() {
     setIsAuthenticated,
   ]);
 
-  return <div>Processing authentication...</div>;
+  return <div>{t("common.processing_authentication")}</div>;
 }

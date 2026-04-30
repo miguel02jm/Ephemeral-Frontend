@@ -8,13 +8,14 @@ import { useAuthStore } from "@/features/auth/store/authStore";
 import {
   useRegisterAccountMutation,
   useVerifyPasswordResetOtpMutation,
+  useResendOtpMutation,
 } from "@/features/auth/api/index";
 import {
   otpSchema,
   type OtpFormValues,
 } from "@/features/auth/schemas/otpSchema";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputOTPOutlined from "@/components/shadcn-studio/input-otp/inputOTP";
 import type { BaseAuthFormProps } from "@/features/auth/types/auth";
 
@@ -27,13 +28,15 @@ export default function OtpVerificationForm({
 }: BaseAuthFormProps) {
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [resendSuccess, setResendSuccess] = useState(false);
 
   const registerAccountMutation = useRegisterAccountMutation();
   const verifyPasswordResetOtpMutation = useVerifyPasswordResetOtpMutation();
+  const resendOtpMutation = useResendOtpMutation();
   const setResetOtpCode = useAuthStore((state) => state.setResetOtpCode);
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] text-sm text-[#252525] font-heading font-black uppercase tracking-[0.14em] hover:bg-[#E8E8C6]/90 hover:text-[#252525]";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     handleSubmit,
@@ -50,15 +53,18 @@ export default function OtpVerificationForm({
     if (!currentEmail) {
       setServerError(
         mode === "resetPassword"
-          ? "Session expired. Please enter your email again to reset your password."
-          : "Session expired. Please register again to verify your account.",
+          ? t("auth.otp_session_expired_reset")
+          : t("auth.otp_session_expired_register"),
       );
+
       if (mode === "resetPassword") {
         setMode?.("resetPassword");
         switchView("email");
       } else {
+        setMode?.("verificationAccount");
         switchView("register");
       }
+
       return;
     }
 
@@ -83,18 +89,18 @@ export default function OtpVerificationForm({
       }
     } catch (error) {
       setServerError(
-        error instanceof Error ? error.message : "Error verifying OTP code",
+        error instanceof Error ? error.message : t("auth.verify_otp_failed"),
       );
     }
   };
 
   return (
-    <div className="space-y-6 text-[#E8E8C6]">
+    <div className="space-y-6 text-foreground">
       <div>
-        <DialogTitle className="font-heading text-4xl font-black leading-none tracking-widest uppercase md:text-5xl">
+        <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.verification_code")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/55">
+        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.verification_code_description")}
         </DialogDescription>
       </div>
@@ -109,7 +115,7 @@ export default function OtpVerificationForm({
                 maxLength={6}
                 value={field.value}
                 onChange={field.onChange}
-                className="**:data-[slot=input-otp-slot]:h-11 **:data-[slot=input-otp-slot]:w-11 **:data-[slot=input-otp-slot]:rounded-none **:data-[slot=input-otp-slot]:border-[#E8E8C6]/25 **:data-[slot=input-otp-slot]:bg-[#252525]/70 **:data-[slot=input-otp-slot]:text-[#E8E8C6] **:data-[slot=input-otp-slot]:shadow-none"
+                className="**:data-[slot=input-otp-slot]:h-11 **:data-[slot=input-otp-slot]:w-11 **:data-[slot=input-otp-slot]:rounded-md **:data-[slot=input-otp-slot]:border-border **:data-[slot=input-otp-slot]:bg-surface-page/80 **:data-[slot=input-otp-slot]:text-foreground **:data-[slot=input-otp-slot]:shadow-none"
               />
             )}
           />
@@ -118,7 +124,13 @@ export default function OtpVerificationForm({
         {errors.otp_code && <ErrorMessage message={errors.otp_code.message} />}
         {serverError && <ErrorMessage message={serverError} />}
 
-        <ButtonRippleEffect
+        {resendSuccess && (
+          <p className="text-center text-sm text-green-500">
+            {t("auth.otp_resent_success")}
+          </p>
+        )}
+
+        <RippleEffectButton
           type="submit"
           text={t("auth.verify_code")}
           disabled={isSubmitting}
@@ -127,15 +139,49 @@ export default function OtpVerificationForm({
       </form>
 
       <div className="text-center text-sm">
-        <span className="font-mono text-xs uppercase tracking-widest text-[#E8E8C6]/55">
-          {t("auth.signup_question")}{" "}
+        <RippleEffectButton
+          type="button"
+          onClick={async () => {
+            const currentEmail = useAuthStore.getState().email;
+            if (!currentEmail) return;
+
+            setServerError(null);
+            setResendSuccess(false);
+
+            try {
+              await resendOtpMutation.mutateAsync(currentEmail);
+              setResendSuccess(true);
+            } catch (error) {
+              setServerError(
+                error instanceof Error
+                  ? error.message
+                  : t("auth.resend_otp_failed"),
+              );
+            }
+          }}
+          disabled={resendOtpMutation.isPending}
+          text={
+            resendOtpMutation.isPending
+              ? t("common.sending")
+              : t("auth.resend_code")
+          }
+          className="h-12 w-full rounded-md bg-transparent px-10 py-5 text-2xl font-heading font-black uppercase tracking-[0.14em] text-foreground transition-colors hover:text-brand-orange"
+        />
+      </div>
+
+      <div className="text-center text-sm">
+        <span className="text-text-secondary tracking-wide">
+          {t("auth.login_question")}{" "}
         </span>
         <button
           type="button"
-          onClick={() => switchView("register")}
-          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-[#E8E8C6] hover:text-[#E8E8C6]/75"
+          onClick={() => {
+            setMode?.("verificationAccount");
+            switchView("login");
+          }}
+          className="cursor-pointer font-heading text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
         >
-          {t("auth.signup")}
+          {t("auth.signin")}
         </button>
       </div>
     </div>

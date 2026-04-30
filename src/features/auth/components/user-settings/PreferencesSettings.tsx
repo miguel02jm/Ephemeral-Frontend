@@ -20,33 +20,29 @@ export default function PreferencesSettings() {
     setTheme(checked ? "dark" : "light");
   };
 
-  const languageLabel = language === "en" ? t("english") : t("spanish");
+  const languageLabel = language === "en" ? t("user.english") : t("user.spanish");
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
-        <h3 className="font-heading text-lg font-black tracking-[0.16em] uppercase">
+      <div className="flex flex-col gap-4 rounded-md border border-border bg-surface-page/95 p-4 text-foreground shadow-floating backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <h3 className="font-heading text-base font-black tracking-[0.16em] uppercase sm:text-lg">
           {t("user.appearance")}
         </h3>
 
-        <div className="relative inline-grid h-8 grid-cols-[1fr_1fr] items-center text-sm font-medium">
+        <div className="flex items-center gap-3 self-start sm:self-auto">
+          <Sun className="size-4 text-text-secondary" />
           <Switch
             checked={isDark}
             onCheckedChange={handleThemeToggle}
-            className="peer absolute inset-0 rounded-none border border-[#E8E8C6]/30 data-[state=unchecked]:bg-[#E8E8C6]/15 data-[size=default]:h-[inherit] data-[size=default]:w-auto data-[state=checked]:bg-[#E8E8C6] [&_span]:z-10 [&_span]:rounded-none [&_span]:bg-[#252525] [&_span]:transition-transform [&_span]:duration-300 [&_span]:ease-[cubic-bezier(0.16,1,0.3,1)] [&_span]:group-data-[size=default]/switch:h-full [&_span]:group-data-[size=default]/switch:w-1/2 [&_span]:data-[state=checked]:translate-x-8.75 [&_span]:data-[state=checked]:rtl:-translate-x-8.75"
-            aria-label="Toggle light/dark mode"
+            className="border-border data-checked:bg-brand-dark data-unchecked:bg-surface-muted"
+            aria-label={t("user.toggle_theme")}
           />
-          <span className="pointer-events-none relative ml-0.5 flex items-center justify-center px-2 text-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] peer-data-[state=checked]:invisible peer-data-[state=unchecked]:translate-x-full peer-data-[state=unchecked]:rtl:-translate-x-full">
-            <Sun className="size-3.5" />
-          </span>
-          <span className="peer-data-[state=checked]:text-background pointer-events-none relative mr-0.5 flex items-center justify-center px-2 text-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] peer-data-[state=checked]:-translate-x-full peer-data-[state=unchecked]:invisible peer-data-[state=checked]:rtl:translate-x-full">
-            <Moon className="size-3.5" />
-          </span>
+          <Moon className="size-4 text-text-secondary" />
         </div>
       </div>
 
-      <div className="flex items-center justify-between rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
-        <h3 className="font-heading text-lg font-black tracking-[0.16em] uppercase">
+      <div className="flex flex-col gap-4 rounded-md border border-border bg-surface-page/95 p-4 text-foreground shadow-floating backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <h3 className="font-heading text-base font-black tracking-[0.16em] uppercase sm:text-lg">
           {t("user.language")}
         </h3>
 
@@ -54,24 +50,31 @@ export default function PreferencesSettings() {
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              className="min-w-36 justify-between gap-2 rounded-none border-[#E8E8C6]/35 bg-[#252525]/70 text-[#E8E8C6] hover:bg-[#E8E8C6]/10"
+              className="w-full min-w-36 justify-between gap-2 rounded-md border-border bg-surface-page/70 text-foreground hover:bg-surface-quiet sm:w-auto"
             >
               <span className="font-heading text-sm font-black tracking-[0.12em] uppercase">
                 {languageLabel}
               </span>
-              <ChevronDown className="size-4 text-[#E8E8C6]/65" />
+              <ChevronDown className="size-4 text-text-secondary" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
-            className="min-w-36 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 text-[#E8E8C6]"
+            className="min-w-36 rounded-md border border-border bg-surface-page/95 text-foreground shadow-floating"
           >
             <DropdownMenuItem
               onClick={() => setLanguage("en")}
               data-active={language === "en"}
-              className="rounded-none font-heading text-sm font-black tracking-[0.12em] uppercase focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6] data-[active=true]:bg-[#E8E8C6]/10"
+              className="rounded-md font-heading text-sm font-black tracking-[0.12em] uppercase focus:bg-surface-quiet focus:text-foreground data-[active=true]:bg-surface-muted"
             >
               {t("user.english")}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => setLanguage("es")}
+              data-active={language === "es"}
+              className="rounded-md font-heading text-sm font-black tracking-[0.12em] uppercase focus:bg-surface-quiet focus:text-foreground data-[active=true]:bg-surface-muted"
+            >
+              {t("user.spanish")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

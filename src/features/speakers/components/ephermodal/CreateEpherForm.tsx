@@ -5,7 +5,7 @@ import { DialogTitle } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import {
   createSpeakerSchema,
@@ -61,7 +61,8 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
   const createSpeakerMutation = useCreateSpeakerMutation();
   const editSpeakerMutation = useEditSpeakerMutation();
   const speakerUploadUrlMutation = useSpeakerUploadUrlMutation();
-  const generateAvatarPreviewMutation = useGenerateSpeakerAvatarPreviewMutation();
+  const generateAvatarPreviewMutation =
+    useGenerateSpeakerAvatarPreviewMutation();
 
   const {
     register,
@@ -249,7 +250,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
   return (
     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
-      <DialogTitle className="text-5xl font-heading font-bold text-text-primary uppercase mb-4">
+      <DialogTitle className="mb-4 font-heading text-5xl font-black leading-none tracking-widest uppercase text-retro-ink">
         {t(isEditing ? "speaker.edit_epher" : "speaker.create_epher")}
       </DialogTitle>
 
@@ -263,10 +264,10 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
               <img
                 src={profilePreview}
                 alt="Profile Preview"
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
+              <div className="flex h-full w-full items-center justify-center text-retro-ink/55">
                 <IconPhotoScan stroke={1} className="h-16 w-16" />
               </div>
             )}
@@ -281,8 +282,8 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
           <TextArea
             placeholder={t("speaker.avatar_description")}
-            {...register("avatar_prompt")}
-            className="h-20 w-full resize-none text-xs"
+{...register("avatar_prompt")}
+            className={`my-1 w-full flex-1 resize-none ${textareaClassName}`}
             aria-invalid={errors.avatar_prompt ? "true" : "false"}
           />
           <ErrorMessage message={errors.avatar_prompt?.message} />
@@ -297,25 +298,20 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
             </p>
           )}
 
-          <ButtonRippleEffect
+          <RippleEffectButton
             text={
               generateAvatarPreviewMutation.isPending
                 ? t("speaker.generating_avatar")
                 : t("speaker.generate_avatar")
             }
             type="button"
-<<<<<<< Updated upstream
-            disabled
-            className="bg-primary py-2 rounded w-full"
-=======
             onClick={handleGenerateAvatar}
             disabled={generateAvatarPreviewMutation.isPending || !avatarPrompt}
-            className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
->>>>>>> Stashed changes
+className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
           />
         </div>
 
-<div className="flex flex-col gap-6 lg:col-span-2">
+        <div className="flex flex-col gap-6 lg:col-span-2">
           <div className="space-y-2">
             <label className={labelClassName}>
               {t("speaker.name")} <span className="text-destructive">*</span>
@@ -330,18 +326,14 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-card-foreground">
+            <label className={labelClassName}>
               {t("speaker.personality")}{" "}
               <span className="text-destructive">*</span>
             </label>
             <TextArea
               placeholder={t("speaker.personality_placeholder")}
               {...register("personality")}
-<<<<<<< Updated upstream
-              className="w-full min-h-[100px] resize-none bg-input"
-=======
               className={`w-full min-h-25 resize-none ${textareaClassName}`}
->>>>>>> Stashed changes
               aria-invalid={errors.personality ? "true" : "false"}
             />
             <ErrorMessage message={errors.personality?.message} />
@@ -351,6 +343,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
             <label className={labelClassName}>
               {t("speaker.voice")} <span className="text-destructive">*</span>
             </label>
+            <AudioRecorderInline onAudioSave={handleAudioSave} />
             <AudioRecorderInline onAudioSave={handleAudioSave} />
           </div>
 
@@ -404,15 +397,15 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
               }
               aria-label={t("speaker.include_shared_sources")}
             />
-            <label className="text-sm font-medium text-card-foreground cursor-pointer select-none">
+            <label className="cursor-pointer select-none font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-retro-ink/75">
               {t("speaker.include_shared_sources")}
             </label>
           </div>
 
           {error && <ErrorMessage message={error} />}
 
-          <div className="flex justify-end mt-auto">
-            <ButtonRippleEffect
+          <div className="mt-auto flex justify-end">
+            <RippleEffectButton
               text={
                 isSubmitting
                   ? t(isEditing ? "user.saving" : "user.saving")
@@ -420,7 +413,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
               }
               type="submit"
               disabled={isSubmitting}
-              className="bg-primary text-primary-foreground rounded font-primary font-semibold py-3 px-8"
+              className="h-12 rounded-none border border-retro-ink bg-retro-ink px-8 font-heading text-sm font-black uppercase tracking-[0.14em] text-retro-canvas hover:bg-retro-ink/90 hover:text-retro-canvas"
             />
           </div>
         </div>

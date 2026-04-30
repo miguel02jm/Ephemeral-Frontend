@@ -5,7 +5,7 @@ import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import InputFile from "@/components/shadcn-studio/input/inputFile";
@@ -55,6 +55,10 @@ export default function CreateSourceModal({
   });
 
   const isShared = watch("is_shared") ?? false;
+  const inputClassName =
+    "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
+  const labelClassName =
+    "block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary";
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -64,7 +68,9 @@ export default function CreateSourceModal({
   };
 
   const uploadFileToR2 = async (file: File): Promise<string> => {
-    const presignResponse = await sourceUploadUrlMutation.mutateAsync(file.type);
+    const presignResponse = await sourceUploadUrlMutation.mutateAsync(
+      file.type,
+    );
 
     const r2Response = await fetch(presignResponse.presigned_url, {
       method: "PUT",
@@ -73,7 +79,7 @@ export default function CreateSourceModal({
     });
 
     if (!r2Response.ok) {
-      throw new Error("Error uploading the file to storage. Please try again.");
+      throw new Error(t("speaker.file_upload_failed"));
     }
 
     return presignResponse.file_key;
@@ -95,7 +101,7 @@ export default function CreateSourceModal({
 
       onClose();
     } catch (err: any) {
-      setError(err.message || "An unexpected error happened.");
+      setError(err.message || t("common.unexpected_error"));
     }
   };
 
@@ -103,13 +109,13 @@ export default function CreateSourceModal({
 
   return (
     <Dialog open={isOpen} onClose={onClose} className="relative z-50">
-      <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+      <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="w-full max-w-md bg-card rounded shadow"
+          className="w-full max-w-md rounded-md border border-border bg-surface-page/95 text-foreground shadow-floating backdrop-blur-md"
         >
           <DialogPanel className="p-6">
             <form
@@ -117,27 +123,23 @@ export default function CreateSourceModal({
               onSubmit={handleSubmit(onSubmit)}
             >
               <div className="flex items-center gap-3">
-                <DialogTitle className="text-5xl font-heading font-bold text-text-primary uppercase">
-                  {t("add_document")}
+                <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase text-foreground">
+                  {t("source.add_source")}
                 </DialogTitle>
               </div>
 
-              <p className="text-sm text-muted-foreground -mt-2">
-                {t("assign_to")}:{" "}
-                <span className="text-foreground font-medium">
-                  {speaker.name}
-                </span>
+              <p className="-mt-2 font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
+                {t("speaker.assigned_to", { name: speaker.name })}
               </p>
 
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                  <label className="text-sm font-medium text-foreground">
-                    {t("speaker.source_name")}
-                  </label>
+                  <label className={labelClassName}>{t("speaker.source_name")}</label>
                   <InputStartIcon
                     id="source-name"
                     placeholder={t("speaker.source_name_placeholder")}
                     {...register("name")}
+                    className={inputClassName}
                   />
                   {errors.name && (
                     <ErrorMessage message={errors.name.message!} />
@@ -145,11 +147,12 @@ export default function CreateSourceModal({
                 </div>
 
                 <div className="flex flex-col gap-1">
+                  <label className={labelClassName}>{t("speaker.source_file")}</label>
                   <InputFile
                     id="source-file-upload"
-                    label={t("add_document")}
                     accept=".pdf"
                     onChange={handleFileChange}
+                    className={inputClassName}
                   />
                   {errors.sourceFile && (
                     <ErrorMessage
@@ -167,24 +170,22 @@ export default function CreateSourceModal({
                   }
                   aria-label={t("speaker.is_shared")}
                 />
-                <label className="text-sm font-medium text-foreground cursor-pointer select-none">
+                <label className="cursor-pointer select-none font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary">
                   {t("speaker.is_shared")}
                 </label>
               </div>
 
               {error && <ErrorMessage message={error} />}
 
-              <div className="flex justify-end gap-2 mt-2">
-                <ButtonRippleEffect
+              <div className="mt-2 flex justify-end gap-2">
+                <RippleEffectButton
                   text={
-                    isSubmitting
-                      ? t("speaker.uploading")
-                      : t("speaker.confirm_source")
+                    isSubmitting ? t("speaker.uploading") : t("speaker.confirm_source")
                   }
-                  variant="default"
                   size="sm"
                   type="submit"
                   disabled={isSubmitting}
+                  className="h-12 rounded-md border border-border bg-brand-dark px-6 font-heading text-sm font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page"
                 />
               </div>
             </form>

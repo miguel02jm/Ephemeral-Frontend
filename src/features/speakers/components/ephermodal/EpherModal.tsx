@@ -1,5 +1,5 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 
 import EpherForm from "./CreateEpherForm";
@@ -34,7 +34,10 @@ export default function EpherModal({
 
   return (
     <Dialog open={isOpen} onClose={closeModal} className="relative z-50">
-      <div className="fixed inset-0 bg-black/50" aria-hidden="true" />
+      <div
+        className="fixed inset-0 bg-bg-scrim/65 backdrop-blur-[2px]"
+        aria-hidden="true"
+      />
 
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <DialogPanel
@@ -42,7 +45,7 @@ export default function EpherModal({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="w-full max-w-7xl bg-card rounded shadow max-h-[95vh] overflow-y-auto"
+          className="w-full max-w-7xl max-h-[95vh] overflow-y-auto rounded-md border border-border bg-surface-page/95 text-foreground shadow-floating backdrop-blur-md"
         >
           <div className="p-6">
             <AnimatePresence mode="wait">

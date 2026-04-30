@@ -10,10 +10,9 @@ import {
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
-import { RippleButton } from "@/components/ui/ripple-button";
 import { Separator } from "@/components/ui/separator";
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import ErrorMessage from "@/components/ErrorMessage";
 import {
   DropdownMenu,
@@ -52,8 +51,8 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
   };
 
   return (
-    <div className="group flex items-center gap-2 rounded-none border border-[#E8E8C6]/15 bg-[#252525]/70 px-2.5 py-2 text-[10px] uppercase tracking-widest text-[#E8E8C6]/80">
-      <FileText size={12} className="shrink-0 text-[#E8E8C6]/45" />
+    <div className="group flex items-center gap-2 rounded-md border border-border bg-surface-page/70 px-2.5 py-2 text-[10px] uppercase tracking-widest text-foreground/80">
+      <FileText size={12} className="shrink-0 text-text-secondary" />
 
       {editing ? (
         <input
@@ -68,7 +67,7 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
               setEditing(false);
             }
           }}
-          className="flex-1 border-b border-[#E8E8C6]/30 bg-transparent font-mono text-[10px] tracking-widest text-[#E8E8C6] outline-none"
+          className="flex-1 border-b border-border bg-transparent font-mono text-[10px] tracking-widest text-foreground outline-none"
         />
       ) : (
         <span className="flex-1 truncate font-mono">{source.name}</span>
@@ -80,23 +79,23 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
             <IconButtonSoft
               icon={MoreHorizontal}
               srText="Options"
-              colorClasses="size-6 bg-transparent text-[#E8E8C6]/45 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6]"
+              colorClasses="size-6 bg-transparent text-text-secondary opacity-0 transition-opacity group-hover:opacity-100 hover:bg-surface-quiet hover:text-foreground"
             />
           </span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="min-w-40 rounded-none border border-[#E8E8C6]/20 bg-[#252525] p-0 text-[#E8E8C6] shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+          className="min-w-40 rounded-md border border-border bg-surface-page p-0 text-foreground shadow-floating"
         >
           <DropdownMenuItem
-            className="cursor-pointer gap-2 rounded-none px-3 py-2 text-[10px] uppercase tracking-widest text-[#E8E8C6]/80 focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6]"
+            className="cursor-pointer gap-2 rounded-md px-3 py-2 text-[10px] uppercase tracking-widest text-foreground/80 focus:bg-surface-quiet focus:text-foreground"
             onSelect={() => setEditing(true)}
           >
             <Pencil size={13} />
             {t("source.edit_title")}
           </DropdownMenuItem>
           <DropdownMenuItem
-            className="cursor-pointer gap-2 rounded-none px-3 py-2 text-[10px] uppercase tracking-widest text-rose-300 focus:bg-rose-500/20 focus:text-rose-200"
+            className="cursor-pointer gap-2 rounded-md px-3 py-2 text-[10px] uppercase tracking-widest text-rose-300 focus:bg-rose-500/20 focus:text-rose-200"
             onSelect={() => onDelete(source)}
           >
             <Trash2 size={13} />
@@ -188,28 +187,28 @@ export default function EpherSourcesPanel({
 
   return (
     <div className="flex w-full max-w-100 flex-col">
-      <div className="rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+      <div className="rounded-md border border-border bg-surface-page/90 shadow-floating backdrop-blur-md">
         <div className="flex flex-col gap-3 px-4 pb-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#E8E8C6]">
+          <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-foreground">
             <Brain size={13} />
             <span>{t("source.epher_knowledge")}</span>
           </div>
-          <RippleButton
+          <RippleEffectButton
             onClick={onAddSource}
             variant="outline"
             size="sm"
-            className="h-12 w-full justify-center gap-2 rounded-none border-2 border-[#E8E8C6]! bg-[#E8E8C6]! px-5 font-heading text-sm font-black uppercase tracking-[0.14em] text-[#252525]! shadow-[0_0_18px_rgba(232,232,198,0.35)] hover:bg-[#f3f3dd]! hover:text-[#252525]! sm:w-auto"
+            className="h-12 w-full justify-center gap-2 rounded-md border border-border bg-brand-dark px-5 font-heading text-sm font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-auto"
           >
             <Plus size={16} />
             {t("source.add_source")}
-          </RippleButton>
+          </RippleEffectButton>
         </div>
 
-        <Separator className="bg-[#E8E8C6]/15" />
+        <Separator className="bg-border" />
 
-        <div className="max-h-44 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#E8E8C6]/15 hover:[&::-webkit-scrollbar-thumb]:bg-[#E8E8C6]/30 [&::-webkit-scrollbar-thumb]:rounded-none">
+        <div className="max-h-44 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full">
           {filteredSources.length === 0 ? (
-            <p className="py-2 text-center font-mono text-[10px] uppercase tracking-widest text-[#E8E8C6]/55">
+            <p className="py-2 text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary">
               {t("source.no_sources_yet")}
             </p>
           ) : (
@@ -240,20 +239,20 @@ export default function EpherSourcesPanel({
         }}
         className="relative z-50"
       >
-        <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+        <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="w-full max-w-md rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md"
+            className="w-full max-w-md rounded-md border border-border bg-surface-page/95 text-foreground shadow-floating backdrop-blur-md"
           >
             <DialogPanel className="p-6 flex flex-col gap-4">
-              <DialogTitle className="text-3xl font-heading font-black uppercase tracking-widest text-[#E8E8C6]">
+              <DialogTitle className="text-3xl font-heading font-black uppercase tracking-[0.08em] text-foreground">
                 {t("source.delete_shared_title")}
               </DialogTitle>
 
-              <p className="font-mono text-xs uppercase tracking-widest text-[#E8E8C6]/70">
+              <p className="font-mono text-xs uppercase tracking-widest text-text-secondary">
                 {t("source.delete_shared_description", {
                   name: sourceToDelete?.name,
                 })}
@@ -262,11 +261,11 @@ export default function EpherSourcesPanel({
               {deleteError && <ErrorMessage message={deleteError} />}
 
               <div className="mt-2 flex flex-wrap justify-end gap-2">
-                <ButtonRippleEffect
+                <RippleEffectButton
                   text={t("source.cancel")}
                   variant="outline"
                   size="sm"
-                  className="h-10 w-full rounded-none border border-[#E8E8C6]/35 bg-[#252525]/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
+                  className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                   onClick={() => {
                     if (deleteScopePending) return;
                     setDeleteError(null);
@@ -274,7 +273,7 @@ export default function EpherSourcesPanel({
                   }}
                   disabled={Boolean(deleteScopePending)}
                 />
-                <ButtonRippleEffect
+                <RippleEffectButton
                   text={
                     deleteScopePending === "speaker"
                       ? t("source.deleting")
@@ -282,11 +281,11 @@ export default function EpherSourcesPanel({
                   }
                   variant="outline"
                   size="sm"
-                  className="h-10 w-full rounded-none border border-[#E8E8C6]/35 bg-[#252525]/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
+                  className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                   onClick={() => handleSharedDelete("speaker")}
                   disabled={Boolean(deleteScopePending)}
                 />
-                <ButtonRippleEffect
+                <RippleEffectButton
                   text={
                     deleteScopePending === "global"
                       ? t("source.deleting")
@@ -294,7 +293,7 @@ export default function EpherSourcesPanel({
                   }
                   variant="destructive"
                   size="sm"
-                  className="h-10 w-full rounded-none border border-rose-400/40 bg-rose-500/10 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
+                  className="h-10 w-full rounded-md border border-rose-400/40 bg-rose-500/10 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
                   onClick={() => handleSharedDelete("global")}
                   disabled={Boolean(deleteScopePending)}
                 />

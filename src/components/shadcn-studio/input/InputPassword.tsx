@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/core/lib/utils";
+import { useTranslation } from "react-i18next";
 
 interface InputPasswordProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -17,6 +18,7 @@ interface InputPasswordProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
   ({ label, showLabel = false, className, ...rest }, ref) => {
+    const { t } = useTranslation();
     const [isVisible, setIsVisible] = useState(false);
     const internalRef = useRef<HTMLInputElement>(null);
 
@@ -65,7 +67,7 @@ const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
           >
             {isVisible ? <EyeOffIcon /> : <EyeIcon />}
             <span className="sr-only">
-              {isVisible ? "Hide password" : "Show password"}
+              {isVisible ? t("common.hide_password") : t("common.show_password")}
             </span>
           </Button>
         </div>

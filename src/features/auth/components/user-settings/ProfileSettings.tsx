@@ -7,7 +7,7 @@ import axios from "axios";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import TextArea from "@/components/shadcn-studio/textarea/TextArea";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
 import ErrorMessage from "@/components/ErrorMessage";
 import { useUserStore } from "@/features/auth/store/userStore";
@@ -124,26 +124,26 @@ const ProfileSettings: React.FC = () => {
         file_key: profileImageKey,
       });
     } catch (err: any) {
-      setSaveError(err.message ?? "Failed to save changes");
+      setSaveError(err.message ?? t("user.failed_save_changes"));
     } finally {
       setIsSaving(false);
     }
   };
 
   const inputClassName =
-    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+    "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const textareaClassName =
-    "min-h-[120px] resize-y rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+    "min-h-[120px] resize-y border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   return (
-    <div className="min-h-160 bg-transparent font-sans text-[#E8E8C6]">
-      <div className="mb-10 flex flex-col items-center gap-4 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+    <div className="min-h-0 bg-transparent text-foreground">
+      <div className="mb-8 flex flex-col items-center gap-4 rounded-md border border-border bg-surface-page/95 p-4 shadow-floating backdrop-blur-md sm:mb-10 sm:p-6">
         <div className="relative inline-block">
           <img
             src={displayImage ?? placeholderUrl}
             alt={t("user.profile_avatar_alt")}
-            className="h-32 w-32 rounded-full border-2 border-[#E8E8C6]/35 object-cover"
+            className="h-32 w-32 rounded-full border-2 border-border object-cover"
           />
         </div>
 
@@ -159,7 +159,7 @@ const ProfileSettings: React.FC = () => {
           <IconButtonSoft
             icon={Camera}
             srText={t("user.change_profile_picture")}
-            colorClasses="bg-[#E8E8C6] text-[#252525] hover:bg-[#E8E8C6]/90"
+            colorClasses="bg-brand-dark text-surface-page hover:bg-brand-dark/90"
             onClick={() => fileInputRef.current?.click()}
           />
 
@@ -178,18 +178,21 @@ const ProfileSettings: React.FC = () => {
             <IconButtonSoft
               icon={X}
               srText={t("user.cancel_image_change")}
-              colorClasses="bg-[#E8E8C6]/10 text-[#E8E8C6] hover:bg-[#E8E8C6]/20"
+              colorClasses="bg-surface-muted text-foreground hover:bg-surface-quiet"
               onClick={clearPendingProfileImage}
             />
           )}
         </div>
       </div>
 
-      <form className="space-y-8" onSubmit={handleSubmit(handleSave)}>
-        <div className="space-y-8 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+      <form
+        className="space-y-6 sm:space-y-8"
+        onSubmit={handleSubmit(handleSave)}
+      >
+        <div className="space-y-6 rounded-md border border-border bg-surface-page/95 p-4 shadow-floating backdrop-blur-md sm:space-y-8 sm:p-6">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 md:gap-x-8 md:gap-y-8">
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary">
                 {t("user.username")} <span className="text-destructive">*</span>
               </label>
               <InputStartIcon
@@ -203,7 +206,7 @@ const ProfileSettings: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary">
                 {t("user.email")} <span className="text-destructive">*</span>
               </label>
               <InputStartIcon
@@ -216,11 +219,11 @@ const ProfileSettings: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
+              <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary">
                 {t("user.password")}
               </label>
               <InputPassword
-                placeholder="••••••••"
+                placeholder={t("user.password_placeholder")}
                 className={inputClassName}
                 {...register("password")}
               />
@@ -231,7 +234,7 @@ const ProfileSettings: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70">
+            <label className="block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary">
               {t("user.description_label")}
             </label>
             <TextArea
@@ -248,22 +251,22 @@ const ProfileSettings: React.FC = () => {
 
         {saveError && <ErrorMessage message={saveError} />}
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:justify-start gap-4">
-          <ButtonRippleEffect
+        <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:items-start sm:justify-start sm:gap-4 sm:pt-6">
+          <RippleEffectButton
             type="submit"
             disabled={isSaving}
-            className="h-12 rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-[#252525] hover:bg-[#E8E8C6]/90"
+            className="h-12 w-full rounded-md border border-border bg-brand-dark px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 sm:w-auto"
           >
             {isSaving ? t("user.saving") : t("user.save_changes")}
-          </ButtonRippleEffect>
+          </RippleEffectButton>
 
-          <ButtonRippleEffect
+          <RippleEffectButton
             type="button"
             onClick={() => setIsDeleteModalOpen(true)}
-            className="h-12 rounded-none border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive hover:bg-destructive/25"
+            className="h-12 w-full rounded-md border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive transition-colors hover:bg-destructive/25 sm:w-auto"
           >
             {t("user.delete_account")}
-          </ButtonRippleEffect>
+          </RippleEffectButton>
         </div>
       </form>
 

@@ -26,6 +26,7 @@ dist-ssr
 .env
 
 frontend-copilot-rules.instructions.md
+.agents
 ANALISIS_FRONTEND.md
 DESIGN.md
 DESIGN_EXAMPLE.md

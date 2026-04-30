@@ -13,7 +13,7 @@ import {
   type RegisterFormValues,
 } from "@/features/auth/schemas/authSchema";
 import ErrorMessage from "@/components/ErrorMessage";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import InputPassword from "@/components/shadcn-studio/input/InputPassword";
 import GoogleIcon from "@/assets/icons/google.svg?react";
@@ -22,6 +22,7 @@ import type { BaseAuthFormProps } from "@/features/auth/types/auth";
 export default function RegisterForm({
   switchView,
   closeModal,
+  setMode,
 }: BaseAuthFormProps) {
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -30,13 +31,13 @@ export default function RegisterForm({
   const createAccountMutation = useCreateAccountMutation();
 
   const inputClassName =
-    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+    "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] text-sm text-[#252525] font-heading font-black uppercase tracking-[0.14em] hover:bg-[#E8E8C6]/90 hover:text-[#252525]";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const secondaryButtonClassName =
-    "h-12 w-full rounded-none border border-[#E8E8C6]/45 bg-transparent text-sm text-[#E8E8C6] font-heading font-black uppercase tracking-[0.12em] hover:bg-[#E8E8C6]/10";
+    "h-12 w-full rounded-md border border-border bg-surface-page/70 px-10 py-5 text-2xl text-black dark:text-white font-heading font-black uppercase tracking-[0.12em] transition-colors hover:bg-surface-quiet hover:text-brand-orange";
 
   const {
     register,
@@ -52,21 +53,22 @@ export default function RegisterForm({
     try {
       await createAccountMutation.mutateAsync(data);
       setEmail(data.email);
+      setMode?.("verificationAccount");
       switchView("otp");
     } catch (error) {
       setServerError(
-        error instanceof Error ? error.message : "Register failed",
+        error instanceof Error ? error.message : t("auth.register_failed"),
       );
     }
   };
 
   return (
-    <div className="space-y-6 text-[#E8E8C6]">
+    <div className="space-y-6 text-foreground">
       <div>
-        <DialogTitle className="font-heading text-5xl font-black leading-none tracking-widest uppercase md:text-6xl">
+        <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.signup")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/55">
+        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.signup_description")}
         </DialogDescription>
       </div>
@@ -107,36 +109,39 @@ export default function RegisterForm({
 
         {serverError && <ErrorMessage message={serverError} />}
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="submit"
           text={t("auth.signup")}
           disabled={isSubmitting}
           className={primaryButtonClassName}
         />
 
-        <ButtonRippleEffect
+        <RippleEffectButton
           type="button"
           onClick={() => {
             closeModal();
             redirectToGoogleLogin();
           }}
-          icon={<GoogleIcon className="size-5" />}
+          icon={<GoogleIcon className="size-5 text-black dark:text-white" />}
           variant="outline"
           text={t("auth.continue_with_google")}
           className={secondaryButtonClassName}
         />
       </form>
 
-      <div className="text-center">
-        <span className="font-mono text-xs uppercase tracking-widest text-[#E8E8C6]/55">
-          {t("auth.login_question")}{" "}
+<div className="text-center">
+        <span className="font-body text-sm tracking-wide text-text-secondary">
+          {t("auth.login_question")} {" "}
         </span>
         <button
           type="button"
-          onClick={() => switchView("login")}
-          className="cursor-pointer font-heading text-sm font-black uppercase tracking-widest text-[#E8E8C6] hover:text-[#E8E8C6]/75"
+          onClick={() => {
+            setMode?.("verificationAccount");
+            switchView("login");
+          }}
+          className="cursor-pointer font-heading text-base font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
         >
-          {t("login")}
+          {t("auth.signin")}
         </button>
       </div>
     </div>

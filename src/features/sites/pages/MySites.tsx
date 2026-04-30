@@ -72,19 +72,18 @@ export default function MySites() {
   );
 
   const panelClassName =
-    "rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 md:p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md";
+    "rounded-md border border-border bg-surface-page/95 p-4 shadow-floating backdrop-blur-md sm:p-5 md:p-6";
   const inputClassName =
-    "h-10 rounded-none border-[#E8E8C6]/20 bg-[#252525]/70 text-[#E8E8C6] placeholder:text-[#E8E8C6]/40 focus-visible:border-[#E8E8C6]/50 focus-visible:ring-[#E8E8C6]/20";
+    "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
   const selectClassName =
-    "h-10 w-full rounded-none border border-[#E8E8C6]/20 bg-[#252525]/70 px-2.5 py-1 text-sm text-[#E8E8C6] outline-none focus-visible:border-[#E8E8C6]/50";
-  const selectTriggerClassName =
-    "flex items-center justify-between gap-2 text-left";
+    "h-11 w-full rounded-md border border-border bg-surface-page/80 px-3 py-2 text-sm text-foreground outline-none focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
+  const selectTriggerClassName = "flex items-center justify-between gap-2 text-left";
   const dropdownContentClassName =
-    "rounded-none border border-[#E8E8C6]/20 bg-[#252525] p-0 text-[#E8E8C6] shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-md";
+    "rounded-md border border-border bg-surface-page p-0 text-foreground shadow-floating";
   const dropdownItemClassName =
-    "cursor-pointer rounded-none px-4 py-2 text-xs uppercase tracking-widest text-[#E8E8C6]/80 transition-colors hover:bg-[#E8E8C6]/10 focus:bg-[#E8E8C6]/10 focus:text-[#E8E8C6] data-[state=checked]:bg-[#E8E8C6]/10 data-[state=checked]:text-[#E8E8C6]";
+    "cursor-pointer rounded-md px-4 py-2 text-xs uppercase tracking-widest text-foreground/80 transition-colors hover:bg-surface-quiet focus:bg-surface-quiet focus:text-foreground data-[state=checked]:bg-surface-muted data-[state=checked]:text-foreground";
   const labelClassName =
-    "font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#E8E8C6]/70";
+    "font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-text-secondary";
 
   async function handleRegisterSite() {
     setMessage(null);
@@ -159,49 +158,45 @@ export default function MySites() {
 
   if (!isAuthenticated) {
     return (
-      <div className="w-full h-full bg-background flex items-center justify-center p-8">
-        <div className="text-center max-w-2xl">
-          <h2 className="font-heading text-4xl text-muted-foreground mb-2 uppercase">
+      <div className="flex h-full w-full items-center justify-center bg-background p-8">
+        <div className="max-w-2xl text-center">
+          <h2 className="mb-2 font-heading text-4xl uppercase tracking-[0.08em] text-text-secondary">
             {t("sites.guest_heading")}
           </h2>
-          <p className="text-base text-muted-foreground">
-            {t("sites.guest_subtext")}
-          </p>
+          <p className="text-base text-text-secondary">{t("sites.guest_subtext")}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-full min-h-0 overflow-y-auto bg-background p-6 text-foreground md:p-8">
-      <div className="max-w-5xl mx-auto flex flex-col gap-6">
-        <header className="flex items-start justify-between gap-4">
+    <div className="w-full h-full min-h-0 overflow-y-auto bg-background p-4 text-foreground md:p-8">
+      <div className="mx-auto flex max-w-5xl flex-col gap-4 md:gap-6">
+        <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div>
-            <h1 className="font-heading text-4xl font-black tracking-widest uppercase md:text-5xl">
+            <h1 className="font-heading text-3xl font-black tracking-[0.08em] uppercase sm:text-4xl md:text-5xl">
               {t("sites.title")}
             </h1>
-            <p className="mt-2 max-w-3xl font-mono text-xs tracking-[0.12em] uppercase text-muted-foreground">
+            <p className="mt-2 max-w-3xl font-mono text-[10px] tracking-[0.12em] uppercase text-text-secondary sm:text-xs">
               {t("sites.subtitle")}
             </p>
           </div>
-          <Globe className="size-10 shrink-0 text-[#E8E8C6]/70" />
+          <Globe className="size-8 shrink-0 self-end text-text-secondary sm:size-10 sm:self-auto" />
         </header>
 
-        <section
-          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
-        >
-          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
+        <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
+          <h2 className="font-heading text-xl font-black tracking-[0.08em] uppercase sm:text-2xl">
             {t("sites.register_title")}
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div className="md:col-span-2 space-y-1">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
+            <div className="space-y-1 md:col-span-2">
               <Label htmlFor="domain-input" className={labelClassName}>
                 {t("sites.domain_label")}
               </Label>
               <Input
                 id="domain-input"
-                placeholder="https://mi-blog.com"
+                placeholder={t("sites.domain_placeholder")}
                 value={domain}
                 onChange={(event) => setDomain(event.target.value)}
                 disabled={isBusy}
@@ -219,16 +214,13 @@ export default function MySites() {
                     id="speaker-select"
                     type="button"
                     className={`${selectClassName} ${selectTriggerClassName}`}
-                    disabled={
-                      isBusy || speakersLoading || speakers.length === 0
-                    }
+                    disabled={isBusy || speakersLoading || speakers.length === 0}
                   >
                     <span className="truncate">
-                      {speakers.find(
-                        (speaker) => speaker.speaker_id === speakerId,
-                      )?.name ?? t("sites.speaker_label")}
+                      {speakers.find((speaker) => speaker.speaker_id === speakerId)?.name ??
+                        t("sites.speaker_label")}
                     </span>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-[#E8E8C6]/60" />
+                    <ChevronDown className="h-4 w-4 shrink-0 text-text-secondary" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className={dropdownContentClassName}>
@@ -252,7 +244,7 @@ export default function MySites() {
           </div>
 
           <Button
-            className="h-12 w-full rounded-none border border-[#E8E8C6] bg-[#E8E8C6] px-5 font-heading text-sm font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525] md:w-fit"
+            className="h-12 w-full rounded-md border border-border bg-brand-dark px-5 font-heading text-sm font-black tracking-widest uppercase text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-fit"
             onClick={handleRegisterSite}
             disabled={isBusy || speakers.length === 0}
           >
@@ -261,7 +253,7 @@ export default function MySites() {
 
           {message && (
             <p
-              className="rounded-none border border-[#E8E8C6]/25 bg-[#E8E8C6]/8 px-3 py-2 font-mono text-xs tracking-widest uppercase text-[#E8E8C6]/80"
+              className="rounded-md border border-border bg-surface-page/80 px-3 py-2 font-mono text-xs tracking-widest uppercase text-foreground/80"
               role="status"
             >
               {message}
@@ -269,32 +261,28 @@ export default function MySites() {
           )}
         </section>
 
-        <section
-          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
-        >
-          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
+        <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
+          <h2 className="font-heading text-xl font-black tracking-[0.08em] uppercase sm:text-2xl">
             {t("sites.instructions_title")}
           </h2>
-          <ol className="list-decimal space-y-2 pl-5 font-mono text-xs tracking-[0.08em] uppercase text-[#E8E8C6]/75">
+          <ol className="list-decimal space-y-2 pl-5 font-mono text-[11px] tracking-[0.08em] uppercase text-text-secondary sm:text-xs">
             <li>{t("sites.instructions_step_1")}</li>
             <li>{t("sites.instructions_step_2")}</li>
             <li>{t("sites.instructions_step_3")}</li>
           </ol>
         </section>
 
-        <section
-          className={`${panelClassName} flex flex-col gap-4 text-[#E8E8C6]`}
-        >
-          <h2 className="font-heading text-2xl font-black tracking-widest uppercase">
+        <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
+          <h2 className="font-heading text-xl font-black tracking-[0.08em] uppercase sm:text-2xl">
             {t("sites.my_sites_title")}
           </h2>
 
           {sitesQuery.isLoading ? (
-            <p className="font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/60">
+            <p className="font-mono text-xs tracking-[0.12em] uppercase text-text-secondary">
               {t("common.loading")}
             </p>
           ) : sortedSites.length === 0 ? (
-            <p className="font-mono text-xs tracking-[0.12em] uppercase text-[#E8E8C6]/60">
+            <p className="font-mono text-xs tracking-[0.12em] uppercase text-text-secondary">
               {t("sites.empty")}
             </p>
           ) : (
@@ -306,20 +294,20 @@ export default function MySites() {
                 return (
                   <article
                     key={site.site_id}
-                    className="flex flex-col gap-3 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/65 p-4"
+                    className="flex flex-col gap-3 rounded-md border border-border bg-surface-page/70 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-heading text-base font-black tracking-[0.14em] uppercase">
+                        <h3 className="break-all font-heading text-sm font-black tracking-[0.14em] uppercase sm:break-normal sm:text-base">
                           {site.domain}
                         </h3>
                         {site.is_verified ? (
-                          <span className="inline-flex items-center gap-1 rounded-none border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase text-emerald-300">
                             <CheckCircle2 className="size-3" />
                             {t("sites.status_verified")}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-none border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase text-amber-300">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase text-amber-300">
                             <CircleAlert className="size-3" />
                             {t("sites.status_pending")}
                           </span>
@@ -327,20 +315,16 @@ export default function MySites() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
-                      <div className="md:col-span-2 space-y-1">
-                        <Label className={labelClassName}>
-                          {t("sites.meta_label")}
-                        </Label>
-                        <pre className="overflow-x-auto rounded-none border border-[#E8E8C6]/20 bg-[#252525]/80 px-3 py-2 font-mono text-xs tracking-[0.08em] text-[#E8E8C6]/80">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:items-end">
+                      <div className="space-y-1 md:col-span-2">
+                        <Label className={labelClassName}>{t("sites.meta_label")}</Label>
+                        <pre className="overflow-x-auto rounded-md border border-border bg-surface-page/80 px-3 py-2 font-mono text-xs tracking-[0.08em] text-foreground/80">
                           {site.meta_tag}
                         </pre>
                       </div>
 
                       <div className="flex flex-col gap-2">
-                        <Label className={labelClassName}>
-                          {t("sites.speaker_label")}
-                        </Label>
+                        <Label className={labelClassName}>{t("sites.speaker_label")}</Label>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <button
@@ -350,16 +334,13 @@ export default function MySites() {
                             >
                               <span className="truncate">
                                 {speakers.find(
-                                  (speaker) =>
-                                    speaker.speaker_id === selectedSpeaker,
+                                  (speaker) => speaker.speaker_id === selectedSpeaker,
                                 )?.name ?? t("sites.speaker_label")}
                               </span>
-                              <ChevronDown className="h-4 w-4 shrink-0 text-[#E8E8C6]/60" />
+                              <ChevronDown className="h-4 w-4 shrink-0 text-text-secondary" />
                             </button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent
-                            className={dropdownContentClassName}
-                          >
+                          <DropdownMenuContent className={dropdownContentClassName}>
                             <DropdownMenuRadioGroup
                               value={selectedSpeaker}
                               onValueChange={(nextValue) =>
@@ -384,11 +365,11 @@ export default function MySites() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6]"
+                        className="h-10 w-full justify-center rounded-md border border-border bg-surface-page/70 font-heading text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                         onClick={() => copyMetaTag(site.meta_tag)}
                         disabled={isBusy}
                       >
@@ -399,7 +380,7 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 rounded-none border-[#E8E8C6]/35 bg-transparent font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6]"
+                        className="h-10 w-full justify-center rounded-md border border-border bg-surface-page/70 font-heading text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                         onClick={() =>
                           handleUpdateSiteSpeaker(site.domain, site.site_id)
                         }
@@ -410,7 +391,7 @@ export default function MySites() {
 
                       <Button
                         size="sm"
-                        className="h-10 rounded-none border border-[#E8E8C6] bg-[#E8E8C6] font-heading text-xs font-black tracking-widest uppercase text-[#252525] hover:bg-[#E8E8C6]/90 hover:text-[#252525]"
+                        className="h-10 w-full justify-center rounded-md border border-border bg-brand-dark font-heading text-xs font-black tracking-widest uppercase text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-auto"
                         onClick={() => handleVerifySite(site.domain)}
                         disabled={isBusy}
                       >

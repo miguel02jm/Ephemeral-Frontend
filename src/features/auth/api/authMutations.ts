@@ -19,6 +19,12 @@ export function useCreateAccountMutation() {
   });
 }
 
+export function useResendOtpMutation() {
+  return useMutation({
+    mutationFn: (email: string) => authApi.resendOtp(email),
+  });
+}
+
 export function useLoginMutation() {
   const queryClient = useQueryClient();
 

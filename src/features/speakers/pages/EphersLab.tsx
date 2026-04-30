@@ -9,7 +9,7 @@ import {
   AudioPlayerMuteButton,
   AudioPlayerVolumeRange,
 } from "@/components/ai-elements/audio-player";
-import ButtonRippleEffect from "@/components/shadcn-studio/button/ButtonRippleEffect";
+import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { Plus, Pencil, Trash2 } from "lucide-react";
@@ -101,12 +101,12 @@ export default function EphersLab() {
 
   if (!isAuthenticated) {
     return (
-      <div className="w-full h-full bg-background flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="font-heading text-4xl text-muted-foreground mb-2">
+      <div className="flex h-full w-full items-center justify-center bg-background">
+        <div className="mx-4 w-full max-w-2xl rounded-md border border-border bg-surface-page/90 p-8 text-center text-foreground shadow-floating">
+          <h2 className="mb-2 font-heading text-4xl font-black uppercase tracking-[0.08em] text-foreground">
             {t("speaker.guest_heading")}
           </h2>
-          <p className="text-base text-muted-foreground max-w-xl mx-auto">
+          <p className="mx-auto max-w-xl font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
             {t("speaker.guest_subtext")}
           </p>
         </div>
@@ -116,32 +116,34 @@ export default function EphersLab() {
 
   if (isAuthenticated && isSpeakersLoading) {
     return (
-      <div className="w-full h-full bg-background flex items-center justify-center">
-        <p className="text-muted-foreground">{t("common.loading")}</p>
+      <div className="flex h-full w-full items-center justify-center bg-background">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
+          {t("common.loading")}
+        </p>
       </div>
     );
   }
 
   if (isAuthenticated && speakers.length === 0) {
     return (
-      <div className="w-full h-full bg-background flex items-center justify-center">
-        <div className="flex flex-col items-center gap-6">
-          <h2 className="font-heading text-4xl text-muted-foreground uppercase">
+      <div className="flex h-full w-full items-center justify-center bg-background">
+        <div className="mx-4 flex w-full max-w-2xl flex-col items-center gap-6 rounded-md border border-border bg-surface-page/90 p-8 text-foreground shadow-floating">
+          <h2 className="font-heading text-4xl font-black uppercase tracking-[0.08em] text-foreground">
             {t("speaker.no_speakers_yet")}
           </h2>
-          <p className="text-muted-foreground max-w-lg text-center">
+          <p className="max-w-lg text-center font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
             {t(
               "speaker.no_speakers_yet_sub",
-              "Crea tu primer Epher para empezar a generar voces y contenidos.",
+              "Create your first Epher to start generating voices and content.",
             )}
           </p>
 
-          <ButtonRippleEffect
+          <RippleEffectButton
             icon={<Plus className="w-4 h-4" />}
             text={t("speaker.create_epher")}
             variant="outline"
             size="sm"
-            className="h-10 rounded-none border border-[#E8E8C6]/60 bg-[#252525]/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:bg-[#313131] hover:text-[#E8E8C6]"
+            className="h-10 rounded-md border border-border bg-surface-page/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-foreground shadow-floating transition-colors hover:bg-surface-quiet hover:text-brand-orange"
             onClick={openCreate}
           />
         </div>
@@ -169,13 +171,13 @@ export default function EphersLab() {
               {selectedName}
             </h1>
 
-            <p className="mb-6 pr-0 text-sm leading-relaxed text-muted-foreground md:pr-4 md:text-base">
+            <p className="mb-6 pr-0 text-sm leading-relaxed text-text-secondary md:pr-4 md:text-base">
               {selected?.personality}
             </p>
 
             <div className="mb-6">
               {selected?.voice_download_url ? (
-                <div className="rounded-none border border-[#E8E8C6]/20 bg-[#252525]/95 px-4 py-4 shadow-2xl backdrop-blur-md overflow-visible">
+                <div className="overflow-visible rounded-md border border-border bg-surface-page/95 px-4 py-4 shadow-floating backdrop-blur-md">
                   <AudioPlayer className="w-full flex flex-col gap-4 overflow-visible">
                     <AudioPlayerElement src={selected.voice_download_url} />
 
@@ -204,7 +206,7 @@ export default function EphersLab() {
                   </AudioPlayer>
                 </div>
               ) : (
-                <p className="text-[10px] uppercase tracking-widest text-[#E8E8C6]/60">
+                <p className="text-[10px] uppercase tracking-widest text-text-secondary">
                   {t("speaker.no_preview")}
                 </p>
               )}
@@ -232,28 +234,28 @@ export default function EphersLab() {
       </div>
 
       <div className="relative z-20 mx-auto flex w-full max-w-425 flex-wrap justify-center gap-3 px-4 pb-3 sm:px-8">
-        <ButtonRippleEffect
+        <RippleEffectButton
           icon={<Plus className="w-4 h-4" />}
           text={t("speaker.create_epher")}
           variant="outline"
           size="sm"
-          className="h-10 w-full rounded-none border border-[#E8E8C6]/60 bg-[#252525]/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:bg-[#313131] hover:text-[#E8E8C6] sm:w-auto"
+          className="h-10 w-full rounded-md border border-border bg-surface-page/95 px-4 font-heading text-xs font-black tracking-widest uppercase text-foreground shadow-floating transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
           onClick={openCreate}
         />
-        <ButtonRippleEffect
+        <RippleEffectButton
           icon={<Pencil className="w-4 h-4" />}
           text={t("speaker.edit")}
           variant="outline"
           size="sm"
-          className="h-10 w-full rounded-none border border-[#E8E8C6]/35 bg-[#252525]/90 px-4 font-heading text-xs font-black tracking-widest uppercase text-[#E8E8C6] hover:bg-[#E8E8C6]/10 hover:text-[#E8E8C6] sm:w-auto"
+          className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-4 font-heading text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
           onClick={openEdit}
         />
-        <ButtonRippleEffect
+        <RippleEffectButton
           icon={<Trash2 className="w-4 h-4" />}
           text={t("speaker.delete")}
           variant="destructive"
           size="sm"
-          className="h-10 w-full rounded-none border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-xs font-black tracking-widest uppercase text-rose-300 hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
+          className="h-10 w-full rounded-md border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-xs font-black tracking-widest uppercase text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
           onClick={openDelete}
         />
       </div>

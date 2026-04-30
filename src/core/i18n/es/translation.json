@@ -122,13 +122,22 @@
       "en": "Inglés",
       "es": "Español"
     },
+    "confirm_epher": "Confirmar Epher",
+    "edit": "Editar",
+    "no_preview": "No hay vista previa de audio disponible para este Epher.",
     "file_upload_failed": "Error al subir el archivo. Por favor inténtalo de nuevo.",
     "assigned_to": "Asignado a {{name}}",
     "source_file": "Archivo fuente",
     "delete_failed": "Error al eliminar. Por favor inténtalo de nuevo.",
-    "confirm_epher": "Confirmar Epher",
-    "edit": "Editar",
-    "no_preview": "No hay vista previa de audio disponible para este Epher."
+    "source_name": "Nombre del documento",
+    "source_name_placeholder": "Ej., Artículo de investigación 2025",
+    "is_shared": "Compartir con todos los Ephers",
+    "uploading": "Subiendo...",
+    "confirm_source": "Agregar documento",
+    "no_speakers_yet": "Aún no tienes ningún Epher. Crea tu primer Epher para comenzar.",
+    "no_speakers_yet_sub": "Crea tu primer Epher para comenzar a generar voces y contenido.",
+    "guest_heading": "Bienvenido a Ephers Lab",
+    "guest_subtext": "Inicia sesión para crear y administrar tus Ephers."
   },
 
   "source": {

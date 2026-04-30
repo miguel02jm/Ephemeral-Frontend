@@ -40,15 +40,15 @@ export const AudioPlayer = ({
         "--media-control-padding": "0",
         "--media-font": "var(--font-sans)",
         "--media-font-size": "10px",
-        "--media-icon-color": "#E8E8C6",
+        "--media-icon-color": "var(--foreground)",
         "--media-preview-time-background": "var(--color-background)",
         "--media-preview-time-border-radius": "0",
         "--media-preview-time-text-shadow": "none",
-        "--media-primary-color": "#E8E8C6",
-        "--media-range-bar-color": "#E8E8C6",
+        "--media-primary-color": "var(--foreground)",
+        "--media-range-bar-color": "var(--foreground)",
         "--media-range-track-background": "rgba(255, 255, 255, 0.15)",
         "--media-secondary-color": "transparent",
-        "--media-text-color": "#E8E8C6",
+        "--media-text-color": "var(--foreground)",
         "--media-tooltip-arrow-display": "none",
         "--media-tooltip-background": "var(--color-background)",
         "--media-tooltip-border-radius": "0",
@@ -104,7 +104,7 @@ export const AudioPlayerPlayButton = ({
 }: AudioPlayerPlayButtonProps) => (
   <MediaPlayButton
     className={cn(
-      "w-12 h-12 flex items-center justify-center rounded-none border border-[#E8E8C6] bg-[#E8E8C6]/10 text-[#E8E8C6] hover:bg-[#E8E8C6] hover:text-[#252525] transition-all cursor-pointer",
+      "w-12 h-12 flex items-center justify-center rounded-md border border-border bg-surface-page/95 text-foreground transition-all cursor-pointer hover:bg-surface-quiet hover:text-brand-orange",
       className
     )}
     data-slot="audio-player-play-button"
@@ -122,7 +122,7 @@ export const AudioPlayerSeekBackwardButton = ({
   ...props
 }: AudioPlayerSeekBackwardButtonProps) => (
   <MediaSeekBackwardButton
-    className={cn("bg-transparent text-[#E8E8C6] hover:opacity-70 transition-opacity cursor-pointer", className)}
+    className={cn("bg-transparent text-foreground hover:opacity-70 transition-opacity cursor-pointer", className)}
     data-slot="audio-player-seek-backward-button"
     seekOffset={seekOffset}
     {...props}
@@ -139,7 +139,7 @@ export const AudioPlayerSeekForwardButton = ({
   ...props
 }: AudioPlayerSeekForwardButtonProps) => (
   <MediaSeekForwardButton
-    className={cn("bg-transparent text-[#E8E8C6] hover:opacity-70 transition-opacity cursor-pointer", className)}
+    className={cn("bg-transparent text-foreground hover:opacity-70 transition-opacity cursor-pointer", className)}
     data-slot="audio-player-seek-forward-button"
     seekOffset={seekOffset}
     {...props}
@@ -155,7 +155,7 @@ export const AudioPlayerTimeDisplay = ({
   ...props
 }: AudioPlayerTimeDisplayProps) => (
   <MediaTimeDisplay
-    className={cn("tabular-nums text-[10px] font-bold text-[#E8E8C6] w-10 text-right font-mono bg-transparent", className)}
+    className={cn("tabular-nums text-[10px] font-bold text-foreground w-10 text-right font-mono bg-transparent", className)}
     data-slot="audio-player-time-display"
     {...props}
   />
@@ -183,7 +183,7 @@ export const AudioPlayerDurationDisplay = ({
   ...props
 }: AudioPlayerDurationDisplayProps) => (
   <MediaDurationDisplay
-    className={cn("tabular-nums text-[10px] font-bold text-muted-foreground w-10 font-mono bg-transparent", className)}
+    className={cn("tabular-nums text-[10px] font-bold text-text-secondary w-10 font-mono bg-transparent", className)}
     data-slot="audio-player-duration-display"
     {...props}
   />
@@ -196,7 +196,7 @@ export const AudioPlayerMuteButton = ({
   ...props
 }: AudioPlayerMuteButtonProps) => (
   <MediaMuteButton
-    className={cn("bg-transparent text-muted-foreground hover:text-[#E8E8C6] transition-colors p-0 cursor-pointer", className)}
+    className={cn("bg-transparent text-text-secondary hover:text-foreground transition-colors p-0 cursor-pointer", className)}
     data-slot="audio-player-mute-button"
     {...props}
   />

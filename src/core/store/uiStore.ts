@@ -12,6 +12,8 @@ interface SidebarState {
   setFromExtension: (fromExtension: boolean) => void;
   authModalInitialView: AuthView;
   setAuthModalInitialView: (view: AuthView) => void;
+  authModalSuccessRedirectTo: string | null;
+  setAuthModalSuccessRedirectTo: (to: string | null) => void;
 }
 
 export const useSidebarStore = create<SidebarState>((set) => ({
@@ -25,4 +27,7 @@ export const useSidebarStore = create<SidebarState>((set) => ({
   authModalInitialView: "login",
   setAuthModalInitialView: (authModalInitialView) =>
     set({ authModalInitialView }),
+  authModalSuccessRedirectTo: null,
+  setAuthModalSuccessRedirectTo: (authModalSuccessRedirectTo) =>
+    set({ authModalSuccessRedirectTo }),
 }));

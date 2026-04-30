@@ -13,13 +13,13 @@ export default function UserProfile() {
   );
 
   return (
-    <div className="flex h-full min-h-0 bg-background text-foreground overflow-hidden">
-      <main className="flex-1 flex flex-col min-w-0">
+    <div className="flex h-full min-h-0 overflow-x-hidden bg-background text-foreground">
+      <main className="flex min-w-0 flex-1 flex-col">
         <div className="flex-1 overflow-y-auto custom-scrollbar">
-          <div className="flex px-8 py-8 gap-8 max-w-full mx-auto justify-center items-start">
-            <div className="flex-1 flex justify-center gap-10 items-start">
-              <nav className="w-72 shrink-0">
-                <div className="space-y-2 rounded-none border border-[#E8E8C6]/20 bg-[#252525]/90 p-4 text-[#E8E8C6] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+          <div className="mx-auto flex w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+            <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start lg:justify-center lg:gap-10">
+              <nav className="w-full lg:w-72 lg:shrink-0">
+                <div className="space-y-2 rounded-md border border-border bg-surface-page/95 p-4 text-foreground shadow-floating backdrop-blur-md">
                   <NavItem
                     icon={User}
                     label={t("user.my_account")}
@@ -35,22 +35,24 @@ export default function UserProfile() {
                 </div>
               </nav>
 
+              <Separator className="bg-border lg:hidden" />
+
               <Separator
                 orientation="vertical"
-                className="h-auto! self-stretch"
+                className="hidden h-auto! self-stretch bg-border lg:block"
               />
 
-              <div className="max-w-3xl w-full">
+              <div className="w-full min-w-0 max-w-3xl">
                 {selectedTab === "account" ? (
                   <div>
-                    <h2 className="text-4xl font-bold uppercase font-heading mb-6">
+                    <h2 className="mb-4 font-heading text-2xl font-black uppercase tracking-[0.08em] sm:mb-6 sm:text-3xl lg:text-4xl">
                       {t("user.my_account")}
                     </h2>
                     <ProfileSettings />
                   </div>
                 ) : (
                   <div>
-                    <h2 className="text-4xl font-bold uppercase font-heading mb-6">
+                    <h2 className="mb-4 font-heading text-2xl font-black uppercase tracking-[0.08em] sm:mb-6 sm:text-3xl lg:text-4xl">
                       {t("user.preferences")}
                     </h2>
                     <PreferencesSettings />

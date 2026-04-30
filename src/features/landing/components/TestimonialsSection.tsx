@@ -1,0 +1,163 @@
+import { useState, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { User } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useReducedMotion } from "motion/react";
+import { testimonials } from "@/features/landing/data/testimonials";
+
+const ITEMS_PER_VIEW = 3;
+const TOTAL_DOTS = 3;
+
+export function TestimonialsSection() {
+  const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [direction, setDirection] = useState(1);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const maxIndex = testimonials.length - ITEMS_PER_VIEW;
+  const currentDotIndex = Math.floor(activeIndex / ITEMS_PER_VIEW);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+
+    const startInterval = () => {
+      intervalRef.current = setInterval(() => {
+        setDirection(1);
+        setActiveIndex((prev) => {
+          const next = prev + ITEMS_PER_VIEW;
+          return next > maxIndex ? 0 : next;
+        });
+      }, 5000);
+    };
+
+    const stopInterval = () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+
+    if (!isPaused) {
+      startInterval();
+    } else {
+      stopInterval();
+    }
+
+    return () => stopInterval();
+  }, [isPaused, reduceMotion, maxIndex]);
+
+  const handleDotClick = (dotIndex: number) => {
+    const newIndex = dotIndex * ITEMS_PER_VIEW;
+    setDirection(newIndex > activeIndex ? 1 : -1);
+    setActiveIndex(newIndex);
+    setIsPaused(true);
+    setTimeout(() => setIsPaused(false), 3000);
+  };
+
+  const visibleTestimonials = testimonials.slice(
+    activeIndex,
+    activeIndex + ITEMS_PER_VIEW,
+  );
+
+  const slideVariants = {
+    enter: (dir: number) => ({
+      x: dir > 0 ? 100 : -100,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (dir: number) => ({
+      x: dir > 0 ? -100 : 100,
+      opacity: 0,
+    }),
+  };
+
+  return (
+    <section className="border-y border-border bg-surface-page/40 py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45 }}
+          className="max-w-4xl text-center px-4 mx-auto mb-12"
+        >
+          <h2 className="font-heading text-4xl font-black uppercase tracking-[0.06em] sm:text-4xl">
+            {t("landing.testimonials_title")}
+          </h2>
+        </motion.div>
+
+        <div
+          className="overflow-hidden min-h-[28rem] sm:min-h-[24rem] md:min-h-[20rem]"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={activeIndex}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {visibleTestimonials.map((testimonial) => (
+                <div
+                  key={testimonial.id}
+                  className="rounded-2xl border border-border bg-surface-page p-6 shadow-floating h-full min-h-[16rem] flex flex-col"
+                >
+                  <div className="flex flex-col h-full">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Avatar size="default" className="border border-border">
+                        <AvatarFallback className="bg-surface-muted">
+                          <User className="size-4 text-text-secondary" />
+                        </AvatarFallback>
+                      </Avatar>
+                      <span className="font-heading text-2xl font-bold uppercase tracking-wider text-text-primary">
+                        {testimonial.name}
+                      </span>
+                    </div>
+                    <blockquote className="flex-1">
+                      <p className="text-base leading-6 text-text-secondary italic">
+                        "{testimonial.quote}"
+                      </p>
+                    </blockquote>
+                    <div className="mt-4 pt-4 border-t border-border">
+                      <span className="font-heading text-lg font-bold uppercase tracking-widest text-brand-orange">
+                        Beta Tester
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="flex justify-center gap-2 mt-8">
+          {Array.from({ length: TOTAL_DOTS }).map((_, index) => (
+            <button
+              key={index}
+              onClick={() => handleDotClick(index)}
+              className={`size-2 rounded-full transition-all ${
+                index === currentDotIndex
+                  ? "bg-brand-orange w-6"
+                  : "bg-border hover:bg-text-secondary/50"
+              }`}
+              aria-label={`Go to testimonial group ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default TestimonialsSection;
