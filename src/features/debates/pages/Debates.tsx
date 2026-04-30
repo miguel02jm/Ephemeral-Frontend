@@ -642,7 +642,7 @@ export default function Debates() {
                     style={{ backgroundColor: color }}
                   />
                   <span className="text-[8px] uppercase tracking-widest text-text-secondary">
-                    {emotion}
+                    {t(`emotions.${emotion}`)}
                   </span>
                 </div>
               ))}
@@ -675,6 +675,10 @@ export default function Debates() {
                     EMOTION_COLORS[intervention.emotion.toUpperCase()] ||
                     "var(--foreground)";
 
+                  const cleanContent = intervention.content
+                    .replace(/\[.*?\]/g, "")
+                    .trim();
+
                   return (
                     <article
                       key={intervention.intervention_id}
@@ -701,14 +705,14 @@ export default function Debates() {
                           className={`w-full rounded-md border px-3 py-2.5 shadow-floating md:px-4 md:py-3 ${alignRight ? "border-border bg-surface-page" : "border-border bg-surface-muted"}`}
                         >
                           <p className="font-mono text-[11px] leading-relaxed text-foreground md:text-xs">
-                            {intervention.content}
+                            {cleanContent}
                           </p>
                         </div>
 
                         <div className="mt-1 w-full rounded-md border border-border px-3 py-2">
                           <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.2em]">
                             <span style={{ color: emotionColor }}>
-                              {intervention.emotion}
+                              {t(`emotions.${intervention.emotion.toUpperCase()}`)}
                             </span>
                             <span className="text-text-secondary">
                               {Math.round(intensity * 100)}%

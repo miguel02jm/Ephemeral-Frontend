@@ -310,6 +310,17 @@
     "copyright": "Ephemeral Audio Technologies. Todos los derechos reservados."
   },
 
+  "emotions": {
+    "HAPPY": "Feliz",
+    "ANGRY": "Enfadado",
+    "SAD": "Triste",
+    "AFRAID": "Asustado",
+    "DISGUSTED": "Disgustado",
+    "MELANCHOLIC": "Melancólico",
+    "SURPRISED": "Sorprendido",
+    "CALM": "Calmado"
+  },
+
   "docs": {
     "create_ephers": {
       "title": "Crea tu Primer Epher",
