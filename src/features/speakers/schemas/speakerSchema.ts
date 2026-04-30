@@ -13,6 +13,9 @@ export const createSpeakerSchema = z.object({
   avatar: z.instanceof(File).nullable().optional(),
   avatar_prompt: z.string().max(600, "Maximum 600 characters").optional(),
   voice: z.instanceof(File).nullable().optional(),
+  audio_language: z.enum(["en", "es"], {
+    errorMap: () => ({ message: "Please select a language" }),
+  }),
   include_shared_sources: z.boolean().default(true),
 });
 

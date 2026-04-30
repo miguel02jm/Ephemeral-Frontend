@@ -26,6 +26,14 @@ import { IconPhotoScan } from "@tabler/icons-react";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import AudioRecorderInline from "../AudioRecorder";
 import SwitchSquare from "@/components/shadcn-studio/switch/switch-14";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/animate-ui/components/radix/dropdown-menu";
+import { ChevronDown } from "lucide-react";
 
 interface EpherFormProps {
   closeModal: () => void;
@@ -70,13 +78,13 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
       avatar: null,
       avatar_prompt: "",
       voice: null,
+      audio_language: speaker?.audio_language || "es",
       include_shared_sources: isEditing ? false : true,
     },
   });
 
   const includeSharedSources = watch("include_shared_sources") ?? false;
-<<<<<<< Updated upstream
-=======
+  const selectedAudioLanguage = (watch("audio_language") || "es") as "en" | "es";
   const avatarPrompt = (watch("avatar_prompt") || "").trim();
   const inputClassName =
     "h-10 rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
@@ -84,7 +92,6 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
     "rounded-none border-retro-ink/20 bg-retro-canvas/70 text-retro-ink placeholder:text-retro-ink/40 focus-visible:border-retro-ink/50 focus-visible:ring-retro-ink/20";
   const labelClassName =
     "block font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-retro-ink/70";
->>>>>>> Stashed changes
 
   const handleProfileImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -211,6 +218,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
         const editPayload: EditSpeakerData = {
           name: data.name,
           personality: data.personality,
+          audio_language: data.audio_language,
           include_shared_sources: data.include_shared_sources,
           ...(avatarFileKey !== null && { avatar_file_key: avatarFileKey }),
           ...(voiceFileKey !== null && { voice_file_key: voiceFileKey }),
@@ -226,6 +234,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           personality: data.personality,
           avatar_file_key: avatarFileKey,
           voice_file_key: voiceFileKey!,
+          audio_language: data.audio_language,
           include_shared_sources: data.include_shared_sources,
         };
 
@@ -244,15 +253,11 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
         {t(isEditing ? "speaker.edit_epher" : "speaker.create_epher")}
       </DialogTitle>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="border rounded p-2 flex flex-col gap-2">
+<div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="flex flex-col gap-3 rounded-none border border-retro-ink/20 bg-retro-canvas/90 p-3 shadow-retro-soft">
           <label
             htmlFor={`profile-upload-${isEditing ? "edit" : "create"}`}
-<<<<<<< Updated upstream
-            className="cursor-pointer rounded bg-input overflow-hidden h-[300px] shrink-0"
-=======
-            className="h-75 shrink-0 cursor-pointer overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/70"
->>>>>>> Stashed changes
+            className="flex-1 min-h-64 shrink-0 cursor-pointer overflow-hidden rounded-none border border-retro-ink/20 bg-retro-canvas/70"
           >
             {profilePreview ? (
               <img
@@ -276,13 +281,9 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
 
           <TextArea
             placeholder={t("speaker.avatar_description")}
-<<<<<<< Updated upstream
-            className="w-full flex-1 resize-none bg-input my-1"
-=======
             {...register("avatar_prompt")}
-            className={`my-1 w-full flex-1 resize-none ${textareaClassName}`}
+            className="h-20 w-full resize-none text-xs"
             aria-invalid={errors.avatar_prompt ? "true" : "false"}
->>>>>>> Stashed changes
           />
           <ErrorMessage message={errors.avatar_prompt?.message} />
 
@@ -314,16 +315,16 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           />
         </div>
 
-        <div className="lg:col-span-2 flex flex-col gap-3">
+<div className="flex flex-col gap-6 lg:col-span-2">
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-card-foreground">
+            <label className={labelClassName}>
               {t("speaker.name")} <span className="text-destructive">*</span>
             </label>
             <InputStartIcon
               placeholder={t("speaker.name_placeholder")}
               {...register("name")}
               aria-invalid={errors.name ? "true" : "false"}
-              className="bg-input"
+              className={inputClassName}
             />
             <ErrorMessage message={errors.name?.message} />
           </div>
@@ -347,10 +348,50 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-card-foreground">
-              {t("speaker.voice")}
+            <label className={labelClassName}>
+              {t("speaker.voice")} <span className="text-destructive">*</span>
             </label>
             <AudioRecorderInline onAudioSave={handleAudioSave} />
+          </div>
+
+          <div className="space-y-2">
+            <label className={labelClassName}>
+              {t("speaker.audio_language")} <span className="text-destructive">*</span>
+            </label>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full justify-between gap-2 rounded-none border border-retro-ink/20 bg-retro-canvas/70 text-retro-ink hover:bg-retro-canvas/50"
+                >
+                  <span className="font-mono text-xs font-bold tracking-[0.12em] uppercase">
+                    {t(`speaker.languages.${selectedAudioLanguage}`)}
+                  </span>
+                  <ChevronDown className="size-4 text-retro-ink/55" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                className="min-w-36 rounded-none border border-retro-ink/20 bg-retro-canvas/95 shadow-retro-soft"
+              >
+                <DropdownMenuItem
+                  onClick={() => setValue("audio_language", "es", { shouldValidate: true })}
+                  data-active={selectedAudioLanguage === "es"}
+                  className="font-mono text-xs uppercase tracking-[0.08em] text-retro-ink/70 focus:bg-retro-ink/10 focus:text-retro-ink data-[active=true]:bg-retro-ink/20"
+                >
+                  {t("speaker.languages.es")}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => setValue("audio_language", "en", { shouldValidate: true })}
+                  data-active={selectedAudioLanguage === "en"}
+                  className="font-mono text-xs uppercase tracking-[0.08em] text-retro-ink/70 focus:bg-retro-ink/10 focus:text-retro-ink data-[active=true]:bg-retro-ink/20"
+                >
+                  {t("speaker.languages.en")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <ErrorMessage message={errors.audio_language?.message} />
           </div>
 
           <div className="flex items-center gap-3">

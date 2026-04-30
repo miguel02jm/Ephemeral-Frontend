@@ -1,0 +1,353 @@
+{
+  "sidebar": {
+    "platform": "Plataforma",
+    "debates": "Debates",
+    "ephers_lab": "Ephers Lab",
+    "developer_sites": "Desarrollador / Mis Sitios",
+    "documentation": "Documentación",
+    "introduction": "Introducción",
+    "first_steps": "Primeros Pasos",
+    "my_account": "Mi Cuenta",
+    "logout": "Cerrar Sesión",
+    "sign_in": "Iniciar Sesión",
+    "create_ephers": "Crear Ephers",
+    "generate_debate": "Generar Debate",
+    "link_epher": "Vincular Epher",
+    "faq": "FAQ"
+  },
+
+  "dev_version": "DEV",
+
+  "common": {
+    "loading": "Cargando...",
+    "sending": "Enviando...",
+    "show_password": "Mostrar contraseña",
+    "mic_access_error": "Acceso al micrófono denegado. Por favor permite el acceso al micrófono en la configuración de tu navegador.",
+    "audio_file_invalid": "Archivo de audio inválido. Por favor sube un archivo de audio válido (MP3, WAV, o OGG).",
+    "recording_paused": "Grabación pausada",
+    "recording_active": "Grabando...",
+    "unexpected_error": "Ocurrió un error inesperado. Por favor inténtalo de nuevo."
+  },
+
+  "auth": {
+    "signup": "Registrarse",
+    "signup_description": "Crear una nueva cuenta",
+    "email": "Correo electrónico",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "continue_with_google": "Continuar con Google",
+    "login_question": "¿Ya tienes una cuenta?",
+    "back_to_sign_in": "Volver a Iniciar Sesión",
+    "back_to_email": "Volver al Correo",
+    "back_to_register": "Volver a Registrarse",
+
+    "signin": "Iniciar Sesión",
+    "login_description": "Ingresa tus credenciales",
+    "reset_credential_question": "¿Olvidaste tus credenciales?",
+    "click_here": "Haz clic aquí",
+
+    "signup_question": "¿No tienes una cuenta?",
+
+    "recovery_email": "Correo de Recuperación",
+    "recovery_email_description": "Ingresa tu correo electrónico para enviarte un código",
+    "send_code": "Enviar Código",
+
+    "verification_code": "Código de Verificación",
+    "verification_code_description": "Hemos enviado un código de verificación a tu correo.",
+    "verify_code": "Verificar Código",
+    "resend_code": "Reenviar Código",
+    "otp_resent_success": "Se ha enviado un nuevo código a tu correo.",
+    "resend_otp_failed": "Error al reenviar el código. Inténtalo de nuevo.",
+
+    "reset_password": "Restablecer Contraseña",
+    "reset_password_description": "Crear una nueva contraseña para tu cuenta",
+    "confirm_new_password": "Confirmar nueva contraseña"
+  },
+
+  "user": {
+    "settings": "Configuración",
+    
+    "my_account": "Mi Cuenta",
+    "preferences": "Preferencias",
+
+    "email": "Correo electrónico",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "username_placeholder": "Ej., usuario123",
+    "email_placeholder": "ejemplo@gmail.com",
+    "password_placeholder": "Ingresa tu nueva contraseña",
+    "profile_avatar_alt": "Avatar de perfil",
+    "change_profile_picture": "Cambiar foto",
+    "remove_profile_picture": "Eliminar foto",
+    "cancel_image_change": "Cancelar cambio",
+    "saving": "Guardando...",
+    "description_label": "Descripción",
+    "description_placeholder": "Cuéntanos un poco sobre ti...",
+    "save_changes": "Guardar Cambios",
+    "delete_account": "Eliminar cuenta",
+
+    "delete_account_description": "¿Estás seguro de que quieres eliminar tu cuenta? Esta acción es irreversible y perderás todos tus datos.",
+
+    "appearance": "Apariencia",
+    "language": "Idioma",
+
+    "english": "Inglés",
+    "spanish": "Español",
+    "toggle_theme": "Cambiar a modo oscuro"
+  },
+
+  "speaker": {
+    "create_epher": "Crear Epher",
+    "edit_epher": "Editar Epher",
+    "delete_epher": "Eliminar Epher",
+    "delete_epher_confirmation": "¿Estás seguro de que quieres eliminar <strong>{{name}}</strong>? Esta acción no se puede deshacer.",
+    "deleting": "Eliminando...",
+    "delete": "Eliminar",
+    "cancel": "Cancelar",
+
+    "avatar_description": "Describe la apariencia de tu Epher",
+    "avatar_prompt_required": "Escribe una descripción de apariencia antes de generar el avatar.",
+    "avatar_generation_hint": "Genera una vista previa temporal. Solo se guardará cuando confirmes este Epher.",
+    "generate_avatar": "Generar Avatar",
+    "generating_avatar": "Generando avatar...",
+    "name": "Nombre",
+    "name_placeholder": "Escribe su nombre",
+    "personality": "Personalidad",
+    "personality_placeholder": "Describe la personalidad de tu nuevo Epher",
+"voice": "Voz",
+    "voice_placeholder": "Comienza a grabar tu voz o sube un archivo de audio",
+    "include_shared_sources": "Agregar fuentes compartidas a este Epher",
+    "audio_language": "Idioma del Audio",
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "file_upload_failed": "Error al subir el archivo. Por favor inténtalo de nuevo.",
+    "assigned_to": "Asignado a {{name}}",
+    "source_file": "Archivo fuente",
+    "delete_failed": "Error al eliminar. Por favor inténtalo de nuevo.",
+    "confirm_epher": "Confirmar Epher",
+    "edit": "Editar",
+    "no_preview": "No hay vista previa de audio disponible para este Epher."
+  },
+
+  "source": {
+    "epher_knowledge": "Conocimiento del Epher",
+
+    "add_source": "Agregar Fuente",
+    "edit_title": "Editar título",
+    "delete": "Eliminar",
+    "cancel": "Cancelar",
+    "deleting": "Eliminando...",
+    "delete_error": "Error al eliminar la fuente",
+    "delete_shared_title": "Eliminar Fuente Compartida",
+    "delete_shared_description": "Elige si eliminar \"{{name}}\" solo de este Epher o de todos los Ephers.",
+    "delete_only_this_epher": "Solo este Epher",
+    "delete_for_all_ephers": "Todos los Ephers",
+    "no_sources_yet": "Aún no hay fuentes"
+  },
+
+  "debates": {
+    "guest_heading": "Bienvenido a tu Feed de Debates",
+    "guest_subtext": "Inicia sesión para visualizar y administrar tus debates creados.",
+    "no_debates_yet": "Aún no tienes debates. Genera tu primer debate para comenzar.",
+    "no_debates_yet_sub": "Crea tu primer debate sobre contenido interesante usando la extensión web.",
+    "no_audio_available": "Audio no disponible",
+    "search_placeholder": "Buscar debates...",
+    "speaker_filter_placeholder": "Filtrar por speakers",
+    "no_speakers_found": "No se encontraron speakers",
+    "filter_all": "Todos",
+    "filter_week": "Semana",
+    "filter_month": "Mes",
+    "visit_website": "Visitar Sitio Web",
+    "no_source_url": "Sin URL de origen",
+    "download_audio": "Descargar audio",
+    "interventions_title": "Intervenciones",
+    "interventions_empty": "Selecciona un debate",
+    "interventions_none": "Aún no hay intervenciones",
+    "delete_debate": "Eliminar debate",
+    "delete_debate_confirmation": "¿Estás seguro de que quieres eliminar <strong>{{title}}</strong>? Esta acción no se puede deshacer.",
+    "delete_debate_failed": "Error al eliminar el debate.",
+    "cancel": "Cancelar",
+    "deleting": "Eliminando...",
+    "delete": "Eliminar",
+    "filters": "Filtros",
+    "apply_filters": "Aplicar Filtros",
+    "date_range": "Rango de Fechas",
+    "speakers": "Speakers"
+  },
+
+  "sites": {
+    "title": "Desarrollador / Mis Sitios",
+    "subtitle": "Registra un dominio, verifica la propiedad con una etiqueta meta y asigna un Epher oficial para representar tu sitio web.",
+    "guest_heading": "Área de Desarrollador",
+    "guest_subtext": "Inicia sesión para administrar verificaciones de dominios y asociaciones de Ephers oficiales.",
+    "register_title": "Registrar Dominio",
+    "domain_label": "Dominio o URL del sitio web",
+    "domain_placeholder": "ejemplo.com",
+    "speaker_label": "Epher Oficial",
+    "register_button": "Guardar Dominio",
+    "register_validation": "Por favor proporciona un dominio y selecciona un Epher.",
+    "register_success": "Dominio {{domain}} guardado exitosamente.",
+    "register_error": "Error al guardar el dominio.",
+    "instructions_title": "Instrucciones para Desarrolladores",
+    "instructions_step_1": "Copia el fragmento de etiqueta meta mostrado para tu dominio.",
+    "instructions_step_2": "Pégalo dentro de la sección <head> de la página principal de tu sitio web.",
+    "instructions_step_3": "Publica tus cambios y haz clic en Verificar Sitio para completar la validación de propiedad.",
+    "my_sites_title": "Mis Sitios Registrados",
+    "empty": "Aún no tienes sitios registrados.",
+    "status_verified": "Verificado",
+    "status_pending": "Pendiente de verificación",
+    "meta_label": "Fragmento de verificación",
+    "copy_meta": "Copiar Meta Tag",
+    "copy_success": "Fragmento de verificación copiado al portapapeles.",
+    "copy_error": "No se pudo copiar el fragmento al portapapeles.",
+    "update_speaker": "Actualizar Epher",
+    "update_success": "Epher oficial actualizado para {{domain}}.",
+    "update_error": "Error al actualizar el Epher oficial.",
+    "verify_button": "Verificar Sitio",
+    "verify_success": "Dominio {{domain}} verificado exitosamente.",
+    "verify_error": "Error en la verificación. Asegúrate de que la etiqueta meta esté publicada en el head de tu sitio web."
+  },
+  "landing": {
+    "kicker": "Presentando Ephemeral",
+    "hero_title": "La plataforma que representa la evolución del storytelling digital",
+    "hero_title_words": {
+      "platform": "plataforma",
+      "evolution": "evolución",
+      "digital_storytelling": "storytelling digital",
+      "connector_before_platform": "La",
+      "connector_after_platform": "que representa la",
+      "connector_before_ds": "del"
+    },
+    "hero_description": "Crea speakers completamente personalizables, genera debates de alta calidad y conecta tus agentes a tus propios sitios web.",
+    "cta_dashboard": "Ir a Debates",
+    "cta_login": "Crear cuenta — gratis",
+    "cta_learn_more": "Saber más",
+    "hero_card_label": "Vista en Vivo",
+    "hero_metrics": {
+      "debates": "Debates",
+      "speakers": "Speakers"
+    },
+    "hero_card_secondary": "Insights",
+    "hero_card_copy": "Resumen rápido de la actividad reciente y métricas de rendimiento.",
+
+    "features_kicker": "Características",
+    "features_title": "Lo que Ephemeral Puede Hacer",
+    "features": {
+      "debates": {
+        "title": "Debates Impulsados por IA",
+        "description": "Genera debates equilibrados con múltiples speakers de IA",
+        "detail": "Crea discusiones con hasta 4 speakers. Nuestra IA orquesta diálogos naturales y emocionalmente expresivos usando conocimiento real de tus fuentes."
+      },
+      "speakers": {
+        "title": "Speakers de IA Personalizados",
+        "description": "Construye presentadores virtuales con voces y avatares personalizados",
+        "detail": "Sube una muestra de voz y genera un avatar único. Cada speaker tiene su propia personalidad y base de conocimiento."
+      },
+      "sources": {
+        "title": "Fuentes de Conocimiento",
+        "description": "alimenta tus speakers con documentos y artículos reales",
+        "detail": "Sube PDFs, artículos o cualquier texto. Los speakers recuperan contexto relevante usando búsqueda semántica para fundamentar sus respuestas en hechos."
+      },
+      "sites": {
+        "title": "Integración de Dominios",
+        "description": "Asocia tus speakers con dominios verificados",
+        "detail": "Verifica la propiedad de un dominio y vincúlalo a un speaker. Cuando los usuarios visiten, escucharán al speaker asociado a ese contenido."
+      }
+    },
+
+    "testimonials_kicker": "Comentarios Beta",
+    "testimonials_title": "Lo que dicen nuestros Beta Testers",
+
+    "final_kicker": "Comienza",
+    "final_title": "¿Listo para generar tu primer debate?",
+    "final_description": "Inicia sesión para crear debates, administrar Ephers e incorporarlos en tus sitios."
+  },
+
+  "footer": {
+    "branding": {
+      "description": "La plataforma que representa la evolución del storytelling digital. Crea speakers, genera debates y conecta tu contenido."
+    },
+    "social": {
+      "x": "X (Twitter)",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    },
+    "downloads": {
+      "title": "Descargar Extensión",
+      "chrome": "Para Google Chrome",
+      "firefox": "Para Mozilla Firefox",
+      "edge": "Para Microsoft Edge"
+    },
+    "platform": {
+      "title": "Plataforma",
+      "buy_credits": "Comprar Créditos",
+      "account": "Cuenta",
+      "changelog": "Changelog"
+    },
+    "legal": {
+      "title": "Legal",
+      "privacy": "Política de Privacidad",
+      "terms": "Términos de Servicio",
+      "usage_guide": "Guía de Uso Legítimo"
+    },
+    "copyright": "Ephemeral Audio Technologies. Todos los derechos reservados."
+  },
+
+  "docs": {
+    "create_ephers": {
+      "title": "Crea tu Primer Epher",
+      "subtitle": "Aprende a crear y personalizar tu primer speaker de IA",
+      "what_is_title": "¿Qué es un Epher?",
+      "what_is": "Un Epher es un speaker de IA personalizado con una apariencia, personalidad y voz únicas, que puede participar en debates con otros Ephers sobre el contenido web que tú elijas.",
+      "create_title": "Cómo Crear un Epher",
+      "create_step_1": "Ve a Ephers Lab en la barra lateral",
+      "create_step_2": "Haz clic en el botón 'Crear Epher'",
+      "create_step_3": "Define su apariencia, nombre, personalidad y sube una muestra de voz",
+      "rag_title": "Agregar Fuentes de Conocimiento",
+      "rag_description": "Agrega documentos para que tu Epher pueda responder con precisión.",
+      "rag_step_1": "Abre tu Epher en Ephers Lab",
+      "rag_step_2": "Haz clic en 'Agregar Fuente' en el panel de fuentes",
+      "rag_step_3": "Sube un documento (PDF, TXT, etc.)",
+      "rag_step_4": "Espera a que el documento sea procesado",
+      "rag_step_5": "Tu Epher ahora puede participar en debates teniendo en cuenta todo el conocimiento sobre el documento",
+      "rag_troubleshooting": "Si el documento no se procesa, intenta convertirlo a otro formato o reduce el tamaño del archivo."
+    },
+
+    "generate_debate": {
+      "title": "Generar un Debate",
+      "subtitle": "Crea debates impulsados por IA con múltiples speakers",
+      "quick_title": "Cómo generar un Debate",
+      "step_1": "Instala la extensión de Ephemeral en tu navegador",
+      "step_2": "Proporciona un tema para discutir (preferiblemente un artículo web o similar)",
+      "step_3": "Selecciona 2-4 Ephers para el debate",
+      "step_4": "Haz clic en el botón 'Generar Debate'",
+      "step_5": "Espera a que el proceso se complete y escucha el contenido generado"
+    },
+
+    "link_epher": {
+      "title": "Vincula tu Epher a un Sitio Web",
+      "subtitle": "Asocia tu Epher con un dominio propio verificado",
+      "register_title": "Registrar tu Dominio",
+      "register_description": "Registra y verifica tu dominio para vincularlo a un Epher.",
+      "step_1": "Ve a Desarrollador / Mis Sitios en la barra lateral",
+      "step_2": "Ingresa la URL de tu dominio",
+      "step_3": "Selecciona un Epher para representar tu sitio",
+      "step_4": "Copia la etiqueta meta mostrada",
+      "step_5": "Agrega la etiqueta meta a tu sitio web y verifica",
+      "troubleshooting": "Asegúrate de que la etiqueta meta esté en la sección <head> de tu página web."
+    },
+
+    "faq": {
+      "title": "Preguntas Frecuentes",
+      "subtitle": "Preguntas comunes sobre Ephemeral",
+      "q_visit_website": "¿Qué ocurre cuando asocio un Epher a mi página web? ¿Los visitantes escucharán mi Epher automáticamente?",
+      "a_visit_website": "Exacto. El Epher estará asociado a las tertulias que se generen en dicha página web, aunque el resto de usuarios pueden desactivarlo",
+      "q_audio_issue": "¿Por qué no falla la generación del debate?",
+      "a_audio_issue": "Puede deberse a diferentes causas, como el fallo en al generar el guión del debate, problemas con los archivos de audio o configuraciones del navegador.",
+      "q_extension_pair": "¿Cómo inicio sesión en la extensión?",
+      "a_extension_pair": "Abre la extensión, haz clic en el botón de inicio de sesión y serás redirigido a la página de inicio de sesión de la página web principal. Una vez inicies sesión, la cuenta estará autenticada."
+    }
+  }
+}

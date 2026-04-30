@@ -7,6 +7,8 @@ export default function ErrorMessage({
   message?: string;
   className?: string;
 }) {
+  if (!message) return null;
+
   return (
     <div
       className={cn(
@@ -14,7 +16,7 @@ export default function ErrorMessage({
         className,
       )}
     >
-      {message ?? ""}
+      {message}
     </div>
   );
 }

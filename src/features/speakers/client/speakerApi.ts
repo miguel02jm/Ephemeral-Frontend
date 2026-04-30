@@ -19,6 +19,7 @@ const speakerApiSchema = z
     personality: z.string(),
     avatar_file_key: z.string().nullable(),
     voice_file_key: z.string(),
+    audio_language: z.string().nullable().optional(),
     user_id: z.string(),
     avatar_download_url: z.string().nullable().optional(),
     voice_download_url: z.string().nullable().optional(),
@@ -104,6 +105,7 @@ export async function createSpeaker(speakerData: CreateSpeakerData) {
       personality: speakerData.personality,
       avatar_file_key: speakerData.avatar_file_key,
       voice_file_key: speakerData.voice_file_key,
+      audio_language: speakerData.audio_language,
       include_shared_sources: speakerData.include_shared_sources,
     };
 
@@ -126,6 +128,9 @@ export async function editSpeaker(speakerId: string, speakerData: EditSpeakerDat
       }),
       ...(speakerData.voice_file_key !== undefined && {
         voice_file_key: speakerData.voice_file_key,
+      }),
+      ...(speakerData.audio_language !== undefined && {
+        audio_language: speakerData.audio_language,
       }),
       ...(speakerData.include_shared_sources !== undefined && {
         include_shared_sources: speakerData.include_shared_sources,

@@ -4,6 +4,7 @@ export interface Speaker {
   personality: string;
   avatar_file_key: string | null;
   voice_file_key: string;
+  audio_language: string | null;
   created_at: string;
   updated_at: string;
   user_id: string;
@@ -16,6 +17,7 @@ export interface CreateSpeakerData {
   personality: string;
   avatar_file_key: string | null;
   voice_file_key: string;
+  audio_language: string;
   include_shared_sources: boolean;
 }
 
@@ -24,6 +26,7 @@ export interface EditSpeakerData {
   personality?: string;
   avatar_file_key?: string | null;
   voice_file_key?: string;
+  audio_language?: string;
   include_shared_sources?: boolean;
 }
 
