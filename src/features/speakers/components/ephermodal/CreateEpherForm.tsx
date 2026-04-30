@@ -344,7 +344,6 @@ className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/9
               {t("speaker.voice")} <span className="text-destructive">*</span>
             </label>
             <AudioRecorderInline onAudioSave={handleAudioSave} />
-            <AudioRecorderInline onAudioSave={handleAudioSave} />
           </div>
 
           <div className="space-y-2">

@@ -63,11 +63,43 @@ export default function AudioRecorderInline({
     updateLevel();
   };
 
-  const startRecording = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const getBrowserInfo = () => {
+    const ua = navigator.userAgent;
+    if (ua.includes("Brave")) return "Brave";
+    if (ua.includes("Chrome")) return "Chrome";
+    if (ua.includes("Firefox")) return "Firefox";
+    if (ua.includes("Safari")) return "Safari";
+    if (ua.includes("Edg")) return "Edge";
+    return "Unknown";
+  };
 
-      mediaRecorderRef.current = new MediaRecorder(stream);
+  const isMediaDevicesSupported = () => {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  };
+
+  const startRecording = async () => {
+    if (!isMediaDevicesSupported()) {
+      alert(t("common.mic_not_supported_error"));
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          autoGainControl: true,
+        },
+      });
+
+      const supportedMimeType = MediaRecorder.isTypeSupported("audio/webm")
+        ? "audio/webm"
+        : MediaRecorder.isTypeSupported("audio/mp4")
+        ? "audio/mp4"
+        : undefined;
+
+      mediaRecorderRef.current = new MediaRecorder(stream, {
+        mimeType: supportedMimeType,
+        audioBitsPerSecond: 192000,
+      });
       audioChunksRef.current = [];
 
       mediaRecorderRef.current.ondataavailable = (e) => {
@@ -98,7 +130,43 @@ export default function AudioRecorderInline({
         setRecordingTime((prev) => prev + 1);
       }, 1000);
     } catch (err) {
-      alert(t("common.mic_access_error"));
+      const error = err as Error;
+
+      let errorMessage = "";
+
+      switch (error.name) {
+        case "NotAllowedError":
+        case "PermissionDeniedError":
+          errorMessage = t("common.mic_access_error");
+          break;
+        case "NotFoundError":
+        case "DevicesNotFoundError":
+          errorMessage = t("common.mic_not_found_error") || "No microphone found. Please connect a microphone and try again.";
+          break;
+        case "NotReadableError":
+        case "TrackStartError":
+          errorMessage = t("common.mic_in_use_error") || "Microphone is in use by another application. Please close other apps using the microphone.";
+          break;
+        case "SecurityError":
+        case "SecurityErrorOld":
+          errorMessage = t("common.mic_security_error") || "Microphone access blocked due to security restrictions. Please use HTTPS or localhost.";
+          break;
+        case "NotSupportedError":
+          const browser = getBrowserInfo();
+          
+          if (browser === "Brave") {
+            errorMessage = t("common.mic_brave_error") || "Brave Browser puede bloquear el acceso al micrófono. Intenta: 1) Desactivar Brave Shields temporalmente, 2) Usar Chrome en su lugar, o 3) Subir un archivo de audio.";
+          } else if (error.message.includes("MediaRecorder")) {
+            errorMessage = t("common.mic_mime_error") || "El formato de grabación no es compatible. Intenta subir un archivo de audio.";
+          } else {
+            errorMessage = t("common.mic_not_supported_error") || "Microphone recording not supported in this browser.";
+          }
+          break;
+        default:
+          errorMessage = `${t("common.mic_access_error")} (${error.message})`;
+      }
+
+      alert(errorMessage);
     }
   };
 
