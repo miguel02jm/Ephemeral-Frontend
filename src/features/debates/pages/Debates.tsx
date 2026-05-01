@@ -656,82 +656,89 @@ export default function Debates() {
               </p>
             ) : interventions.length === 0 ? (
               <p className="mt-10 text-center text-[10px] uppercase tracking-widest text-text-secondary text-balance">
-                {t("debates.interventions_none")}
-              </p>
-            ) : (
-              interventions
-                .slice()
-                .sort((a, b) => a.order - b.order)
-                .map((intervention, index) => {
-                  const speaker = activeDebate?.speakers.find(
-                    (item) => item.speaker_id === intervention.speaker_id,
-                  );
-                  const alignRight = index % 2 !== 0;
-                  const intensity = Math.min(
-                    1,
-                    Math.max(0, intervention.intensity),
-                  );
-                  const emotionColor =
-                    EMOTION_COLORS[intervention.emotion.toUpperCase()] ||
-                    "var(--foreground)";
+            {t("debates.interventions_none")}
+          </p>
+        ) : (
+          interventions
+            .slice()
+            .sort((a, b) => a.order - b.order)
+            .map((intervention, index) => {
+              const speaker = activeDebate?.speakers.find(
+                (item) => item.speaker_id === intervention.speaker_id,
+              );
+              const isDeletedSpeaker = !speaker || !intervention.speaker_id;
+              const speakerName = isDeletedSpeaker
+                ? t("debates.deleted_speaker")
+                : speaker?.name ?? intervention.speaker_id ?? t("debates.deleted_speaker");
+              const avatarFallbackText = isDeletedSpeaker
+                ? t("debates.deleted_speaker_avatar")
+                : (speaker?.name ?? "?").charAt(0).toUpperCase();
+              const alignRight = index % 2 !== 0;
+              const intensity = Math.min(
+                1,
+                Math.max(0, intervention.intensity),
+              );
+              const emotionColor =
+                EMOTION_COLORS[intervention.emotion.toUpperCase()] ||
+                "var(--foreground)";
 
-                  const cleanContent = intervention.content
-                    .replace(/\[.*?\]/g, "")
-                    .trim();
+              const cleanContent = intervention.content
+                .replace(/\[.*?\]/g, "")
+                .trim();
 
-                  return (
-                    <article
-                      key={intervention.intervention_id}
-                      className={`flex gap-3 group ${alignRight ? "flex-row-reverse" : "flex-row"}`}
+              return (
+                <article
+                  key={intervention.intervention_id}
+                  className={`flex gap-3 group ${alignRight ? "flex-row-reverse" : "flex-row"}`}
+                >
+                  <Avatar className="mt-1 size-9 shrink-0 ring-2 ring-background transition-all hover:scale-105">
+                    <AvatarImage
+                      src={isDeletedSpeaker ? "/avatars/epher-deleted.svg" : speaker?.avatar_download_url ?? undefined}
+                      alt={speakerName}
+                    />
+                    <AvatarFallback className="bg-surface-page text-foreground font-mono text-[10px]">
+                      {avatarFallbackText}
+                    </AvatarFallback>
+                  </Avatar>
+
+                  <div
+                    className={`max-w-[82%] ${alignRight ? "items-end" : "items-start"} flex flex-col gap-1.5`}
+                  >
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/80">
+                      {speakerName}
+                    </p>
+
+                    <div
+                      className={`w-full rounded-md border px-3 py-2.5 shadow-floating md:px-4 md:py-3 ${alignRight ? "border-border bg-surface-page" : "border-border bg-surface-muted"}`}
                     >
-                      <Avatar className="mt-1 size-9 shrink-0 ring-2 ring-background transition-all hover:scale-105">
-                        <AvatarImage
-                          src={speaker?.avatar_download_url ?? undefined}
-                          alt={speaker?.name ?? intervention.speaker_id}
-                        />
-                        <AvatarFallback className="bg-surface-page text-foreground font-mono text-[10px]">
-                          {(speaker?.name ?? "?").charAt(0).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
+                      <p className="font-mono text-[11px] leading-relaxed text-foreground md:text-xs">
+                        {cleanContent}
+                      </p>
+                    </div>
 
-                      <div
-                        className={`max-w-[82%] ${alignRight ? "items-end" : "items-start"} flex flex-col gap-1.5`}
-                      >
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/80">
-                          {speaker?.name ?? intervention.speaker_id}
-                        </p>
-
-                        <div
-                          className={`w-full rounded-md border px-3 py-2.5 shadow-floating md:px-4 md:py-3 ${alignRight ? "border-border bg-surface-page" : "border-border bg-surface-muted"}`}
-                        >
-                          <p className="font-mono text-[11px] leading-relaxed text-foreground md:text-xs">
-                            {cleanContent}
-                          </p>
-                        </div>
-
-                        <div className="mt-1 w-full rounded-md border border-border px-3 py-2">
-                          <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.2em]">
-                            <span style={{ color: emotionColor }}>
-                              {t(`emotions.${intervention.emotion.toUpperCase()}`)}
-                            </span>
-                            <span className="text-text-secondary">
-                              {Math.round(intensity * 100)}%
-                            </span>
-                          </div>
-                          <div className="mt-2 h-1 w-full overflow-hidden rounded-none bg-surface-muted">
-                            <div
-                              className="h-full rounded-none transition-all duration-1000 ease-out"
-                              style={{
-                                width: `${intensity * 100}%`,
-                                backgroundColor: emotionColor,
-                              }}
-                            />
-                          </div>
-                        </div>
+                    <div className="mt-1 w-full rounded-md border border-border px-3 py-2">
+                      <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.2em]">
+                        <span style={{ color: emotionColor }}>
+                          {t(`emotions.${intervention.emotion.toUpperCase()}`)}
+                        </span>
+                        <span className="text-text-secondary">
+                          {Math.round(intensity * 100)}%
+                        </span>
                       </div>
-                    </article>
-                  );
-                })
+                      <div className="mt-2 h-1 w-full overflow-hidden rounded-none bg-surface-muted">
+                        <div
+                          className="h-full rounded-none transition-all duration-1000 ease-out"
+                          style={{
+                            width: `${intensity * 100}%`,
+                            backgroundColor: emotionColor,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
             )}
           </div>
         </aside>

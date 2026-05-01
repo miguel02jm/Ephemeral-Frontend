@@ -47,7 +47,7 @@ export const deleteDebateResponseSchema = z.object({
 export const interventionSchema = z.object({
   intervention_id: z.string(),
   debate_id: z.string(),
-  speaker_id: z.string(),
+  speaker_id: z.string().nullable(),
   content: z.string(),
   emotion: z.string(),
   intensity: z.number(),

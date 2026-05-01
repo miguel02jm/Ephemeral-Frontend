@@ -182,6 +182,8 @@
     "interventions_title": "Interventions",
     "interventions_empty": "Select a debate",
     "interventions_none": "No interventions yet",
+    "deleted_speaker": "Epher deleted",
+    "deleted_speaker_avatar": "ED",
     "delete_debate": "Delete debate",
     "delete_debate_confirmation": "Are you sure you want to delete <strong>{{title}}</strong>? This action cannot be undone.",
     "delete_debate_failed": "Failed to delete debate.",

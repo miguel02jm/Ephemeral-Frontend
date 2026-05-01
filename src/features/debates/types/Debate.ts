@@ -42,7 +42,7 @@ export interface DeleteDebateResponse {
 export interface DebateIntervention {
 	intervention_id: string;
 	debate_id: string;
-	speaker_id: string;
+	speaker_id: string | null;
 	content: string;
 	emotion: string;
 	intensity: number;

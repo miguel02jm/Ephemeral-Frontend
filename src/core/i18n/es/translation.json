@@ -180,6 +180,8 @@
     "interventions_title": "Intervenciones",
     "interventions_empty": "Selecciona un debate",
     "interventions_none": "Aún no hay intervenciones",
+    "deleted_speaker": "Epher eliminado",
+    "deleted_speaker_avatar": "EL",
     "delete_debate": "Eliminar debate",
     "delete_debate_confirmation": "¿Estás seguro de que quieres eliminar <strong>{{title}}</strong>? Esta acción no se puede deshacer.",
     "delete_debate_failed": "Error al eliminar el debate.",
