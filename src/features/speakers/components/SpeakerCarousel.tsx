@@ -1,18 +1,28 @@
 import type { Speaker } from "../types/Speaker";
+import type { SpeakerRelationship } from "../client/speakerApi";
 import SpeakerCarouselCard from "./SpeakerCarouselCard";
 
 interface SpeakerCarouselProps {
   speakers: Speaker[];
   selectedSpeakerId: string | null;
   onSelect: (speakerId: string) => void;
+  relationships?: SpeakerRelationship[];
 }
 
 export default function SpeakerCarousel({
   speakers,
   selectedSpeakerId,
   onSelect,
+  relationships = [],
 }: SpeakerCarouselProps) {
   const maxSpeakers = 10;
+
+  const getRelationshipWithSpeaker = (speakerId: string) => {
+    if (selectedSpeakerId === speakerId) return null;
+    return relationships.find(
+      (r) => r.other_speaker_id === speakerId
+    ) || null;
+  };
 
   return (
     <div className="relative z-20 w-full px-4 pb-6 pt-2 sm:px-8">
@@ -29,6 +39,7 @@ export default function SpeakerCarousel({
               speaker={speaker}
               isSelected={speaker.speaker_id === selectedSpeakerId}
               onClick={onSelect}
+              relationship={getRelationshipWithSpeaker(speaker.speaker_id)}
             />
           ))}
         </div>

@@ -15,7 +15,8 @@ import { useAuthStore } from "@/features/auth/store/authStore";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import EpherSourcesPanel from "../components/EpherSourcesPanel";
 import { useSpeakerStore } from "../store/speakerStore";
-import { useSpeakersQuery } from "../api/useSpeakers";
+import { useSpeakersQuery, useSpeakerRelationshipsQuery } from "../api/useSpeakers";
+import type { SpeakerRelationship } from "../client/speakerApi";
 import EpherModal from "../components/ephermodal/EpherModal";
 import EpherDeleteModal from "../components/ephermodal/DeleteEpherModal";
 import CreateSourceModal from "../components/ephermodal/CreateSourceModal";
@@ -34,6 +35,10 @@ export default function EphersLab() {
   const selectedSpeakerId = useSpeakerStore((state) => state.selectedSpeakerId);
   const setSelectedSpeakerId = useSpeakerStore(
     (state) => state.setSelectedSpeakerId,
+  );
+
+  const { data: relationships = [] } = useSpeakerRelationshipsQuery(
+    selectedSpeakerId
   );
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -268,6 +273,7 @@ export default function EphersLab() {
         speakers={speakers}
         selectedSpeakerId={selectedSpeakerId}
         onSelect={setSelectedSpeakerId}
+        relationships={relationships}
       />
 
       <EpherModal

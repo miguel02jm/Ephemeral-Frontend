@@ -23,3 +23,13 @@ export function useSpeakerSourcesQuery(speakerId: string | null) {
     enabled: isAuthenticated && Boolean(speakerId),
   });
 }
+
+export function useSpeakerRelationshipsQuery(speakerId: string | null) {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+  return useQuery({
+    queryKey: speakersQueryKeys.relationships(speakerId),
+    queryFn: () => speakerApi.getSpeakerRelationships(speakerId as string),
+    enabled: isAuthenticated && Boolean(speakerId),
+  });
+}

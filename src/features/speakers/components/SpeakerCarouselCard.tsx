@@ -1,4 +1,5 @@
 import type { Speaker } from "../types/Speaker";
+import type { SpeakerRelationship } from "../client/speakerApi";
 import { cn } from "@/core/lib/utils";
 
 interface SpeakerCarouselCardProps {
@@ -6,6 +7,22 @@ interface SpeakerCarouselCardProps {
   isSelected: boolean;
   onClick: (speakerId: string) => void;
   className?: string;
+  relationship?: SpeakerRelationship | null;
+}
+
+function getRelationshipColor(affinity: number, tension: number): string {
+  if (affinity >= 0 && tension <= 50) return "text-green-400";
+  if (affinity >= 0 && tension > 50) return "text-yellow-400";
+  if (affinity < 0 && tension <= 50) return "text-gray-400";
+  return "text-red-400";
+}
+
+function getRelationshipLabel(affinity: number, tension: number): string {
+  if (affinity >= 0 && tension <= 50) return "Ally";
+  if (affinity >= 0 && tension > 50) return "Rival";
+  if (affinity < 0 && tension <= 50) return "Cold";
+  if (affinity >= 0 && tension > 50) return "Hostile";
+  return "Neutral";
 }
 
 export default function SpeakerCarouselCard({
@@ -13,6 +30,7 @@ export default function SpeakerCarouselCard({
   isSelected,
   onClick,
   className,
+  relationship,
 }: SpeakerCarouselCardProps) {
   return (
     <div
@@ -44,6 +62,37 @@ export default function SpeakerCarouselCard({
         >
           {speaker.name}
         </span>
+        
+        {relationship && !isSelected && (
+          <div className="mt-1 flex items-center justify-center gap-2">
+            <span
+              className={cn(
+                "text-[10px] font-bold uppercase tracking-wider",
+                getRelationshipColor(
+                  relationship.affinity_score,
+                  relationship.tension_level
+                )
+              )}
+            >
+              {relationship.affinity_score > 0 ? "+" : ""}
+              {relationship.affinity_score}
+            </span>
+            <span className="text-[8px] text-text-secondary">
+              |
+            </span>
+            <span
+              className={cn(
+                "text-[10px] font-bold uppercase tracking-wider",
+                getRelationshipColor(
+                  relationship.affinity_score,
+                  relationship.tension_level
+                )
+              )}
+            >
+              {relationship.tension_level}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

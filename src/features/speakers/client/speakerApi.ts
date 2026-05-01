@@ -165,3 +165,47 @@ export async function deleteSpeaker(speakerId: string) {
     throw new Error(toApiErrorMessage(error, "Failed to delete speaker"));
   }
 }
+
+export interface SpeakerRelationship {
+  relationship_id: string;
+  other_speaker_id: string;
+  other_speaker_name: string;
+  affinity_score: number;
+  tension_level: number;
+  episodic_memory: Array<{
+    date: string;
+    debate_id: string;
+    summary: string;
+  }>;
+}
+
+const speakerRelationshipSchema = z.object({
+  relationship_id: z.string().uuid(),
+  other_speaker_id: z.string().uuid(),
+  other_speaker_name: z.string(),
+  affinity_score: z.number().min(-100).max(100),
+  tension_level: z.number().min(0).max(100),
+  episodic_memory: z.array(
+    z.object({
+      date: z.string(),
+      debate_id: z.string(),
+      summary: z.string(),
+    })
+  ),
+});
+
+const speakerRelationshipsListSchema = z.array(speakerRelationshipSchema);
+
+export async function getSpeakerRelationships(speakerId: string) {
+  try {
+    const response = await apiClient.get(
+      `/speakers/${speakerId}/relationships`
+    );
+    const parsed = speakerRelationshipsListSchema.parse(response.data);
+    return parsed;
+  } catch (error) {
+    throw new Error(
+      toApiErrorMessage(error, "Failed to fetch speaker relationships")
+    );
+  }
+}
