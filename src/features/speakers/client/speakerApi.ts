@@ -55,6 +55,7 @@ function mapSpeaker(apiSpeaker: z.infer<typeof speakerApiSchema>): Speaker {
     personality: apiSpeaker.personality,
     avatar_file_key: apiSpeaker.avatar_file_key,
     voice_file_key: apiSpeaker.voice_file_key,
+    audio_language: apiSpeaker.audio_language ?? null,
     created_at: apiSpeaker.created_at,
     updated_at: apiSpeaker.updated_at,
     user_id: apiSpeaker.user_id,

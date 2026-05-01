@@ -23,6 +23,7 @@ import type { ModalView } from "../types/ModalView";
 import type { Speaker } from "../types/Speaker";
 import SpeakerCarousel from "../components/SpeakerCarousel";
 import SpeakerCarouselCard from "../components/SpeakerCarouselCard";
+import { SpeakerLanguageBadge } from "@/components/SpeakerLanguageBadge";
 
 export default function EphersLab() {
   const { t } = useTranslation();
@@ -162,14 +163,17 @@ export default function EphersLab() {
         <div className="mx-auto grid w-full max-w-425 grid-cols-1 gap-6 md:gap-8 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-start xl:gap-16 2xl:gap-24">
           <div className="w-full min-w-0 max-w-full md:max-w-120 xl:justify-self-start">
             <h1
-              className="w-full whitespace-nowrap font-heading uppercase leading-none text-foreground"
-              style={{
-                fontSize: `clamp(0.5rem, min(${selectedNameFluidVw}vw, ${selectedNameMaxRem}rem), 8.25rem)`,
-              }}
+              className="flex w-full items-center gap-2 whitespace-nowrap font-heading text-4xl font-black uppercase leading-none tracking-[0.08em] text-foreground md:text-5xl lg:text-6xl xl:text-7xl"
               title={selectedName}
             >
-              {selectedName}
+              <span className="shrink-0 truncate">{selectedName}</span>
             </h1>
+
+            <div className="mt-4 mb-4">
+              <SpeakerLanguageBadge
+                audioLanguage={selected?.audio_language ?? null}
+              />
+            </div>
 
             <p className="mb-6 pr-0 text-sm leading-relaxed text-text-secondary md:pr-4 md:text-base">
               {selected?.personality}
