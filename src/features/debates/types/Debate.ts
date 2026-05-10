@@ -25,8 +25,6 @@ export interface Debate {
   speakers: DebateSpeaker[];
   website_url: string | null;
   status: DebateStatus;
-  processing_started_at: string | null;
-  processing_finished_at: string | null;
   audio_file_key: string | null;
   audio_url: string | null;
   created_at: string;

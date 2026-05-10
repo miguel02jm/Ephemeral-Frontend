@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { motion } from "motion/react";
-import { SkipBack, SkipForward, Download, Trash2, SlidersHorizontal, X } from "lucide-react";
+import { SkipBack, SkipForward, Download, Trash2, SlidersHorizontal, X, RotateCcw } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import InputSearch from "@/components/shadcn-studio/input/InputSearch";
 import MultipleSelector, { type Option } from "@/components/ui/multi-select";
@@ -26,6 +26,7 @@ import {
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
 import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import DeleteDebateModal from "../components/DeleteDebateModal";
+import { useRegenerateAudioMutation } from "../api/mutations";
 
 const EMOTION_COLORS: Record<string, string> = {
   HAPPY: "var(--emotion-happy)",
@@ -50,6 +51,7 @@ function formatDebateDate(date: string) {
 
 export default function Debates() {
   const { data: debates = [], isLoading } = useDebatesQuery();
+  const regenerateMutation = useRegenerateAudioMutation();
   const activeDebateId = useDebateStore((s) => s.activeDebateId);
   const setActiveDebateId = useDebateStore((s) => s.setActiveDebateId);
   const { t } = useTranslation();
@@ -433,6 +435,15 @@ export default function Debates() {
                             setDebateToDelete(debate.debate_id);
                           }}
                         />
+                        <IconButtonSoft
+                          icon={RotateCcw}
+                          srText={t("debates.regenerate_audio")}
+                          colorClasses="bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            regenerateMutation.mutate(debate.debate_id);
+                          }}
+                        />
                         <div className="flex gap-1">
                           <div className="h-1.5 w-1.5 bg-text-secondary/40"></div>
                           <div className="h-1.5 w-1.5 bg-text-secondary/40"></div>
@@ -486,6 +497,15 @@ export default function Debates() {
                           className="rounded-md bg-rose-500/10 p-2 text-rose-400 transition-colors hover:bg-rose-500/20"
                         >
                           <Trash2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            regenerateMutation.mutate(debate.debate_id);
+                          }}
+                          className="rounded-md bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20"
+                        >
+                          <RotateCcw className="w-4 h-4" />
                         </button>
                       </div>
                       <h3 className="line-clamp-2 text-base font-heading font-black uppercase tracking-[0.08em] leading-snug text-foreground">

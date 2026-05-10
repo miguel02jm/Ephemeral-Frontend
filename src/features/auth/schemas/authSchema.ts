@@ -5,7 +5,11 @@ export const registerSchema = z.object({
   username: z
     .string()
     .min(1, "Username is required")
-    .min(3, "At least 3 characters"),
+    .min(3, "At least 3 characters")
+    .regex(
+      /^[a-z0-9_-]+$/,
+      "Username must contain only lowercase letters, numbers, hyphens (-) and underscores (_)",
+    ),
   password: z
     .string()
     .min(1, "Password is required")
@@ -18,7 +22,11 @@ export const loginSchema = z.object({
   username: z
     .string()
     .min(1, "Username is required")
-    .min(3, "At least 3 characters"),
+    .min(3, "At least 3 characters")
+    .regex(
+      /^[a-z0-9_-]+$/,
+      "Username must contain only lowercase letters, numbers, hyphens (-) and underscores (_)",
+    ),
   password: z
     .string()
     .min(1, "Password is required")

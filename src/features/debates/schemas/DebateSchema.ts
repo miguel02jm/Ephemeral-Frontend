@@ -28,8 +28,6 @@ export const debateSchema = z.object({
   speakers: z.array(debateSpeakerSchema),
   website_url: z.string().nullable(),
   status: debateStatusSchema,
-  processing_started_at: z.string().nullable(),
-  processing_finished_at: z.string().nullable(),
   audio_file_key: z.string().nullable(),
   audio_url: z.string().nullable(),
   created_at: z.string(),

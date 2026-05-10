@@ -16,3 +16,14 @@ export function useDeleteDebateMutation() {
     },
   });
 }
+
+export function useRegenerateAudioMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (debateId: string) => debateApi.regenerateAudio(debateId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: debatesQueryKeys.list });
+    },
+  });
+}
