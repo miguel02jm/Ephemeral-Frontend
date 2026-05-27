@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useTranslation, Trans } from "react-i18next";
 
 import { useDeleteDebateMutation } from "../api/mutations";
@@ -48,7 +48,7 @@ export default function DeleteDebateModal({
   return (
     <Dialog open={isOpen} onClose={handleClose} className="relative z-50">
       <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
@@ -83,7 +83,7 @@ export default function DeleteDebateModal({
               />
             </div>
           </DialogPanel>
-        </motion.div>
+        </m.div>
       </div>
     </Dialog>
   );

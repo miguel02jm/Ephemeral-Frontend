@@ -1,5 +1,3 @@
-import { forwardRef } from "react";
-
 import {
   InputOTP,
   InputOTPGroup,
@@ -18,20 +16,18 @@ interface InputOTPOutlinedProps {
   id?: string;
 }
 
-const InputOTPOutlined = forwardRef<HTMLInputElement, InputOTPOutlinedProps>(
-  (
-    {
-      value,
-      onChange,
-      maxLength = 6,
-      label,
-      showLabel = false,
-      className,
-      id,
-      ...rest
-    },
-    _ref,
-  ) => {
+const InputOTPOutlined = (
+  {
+    value,
+    onChange,
+    maxLength = 6,
+    label,
+    showLabel = false,
+    className,
+    id,
+    ...rest
+  }: InputOTPOutlinedProps,
+) => {
     return (
       <div className={cn("space-y-3", className)}>
         {showLabel && label && <Label htmlFor={id}>{label}</Label>}
@@ -50,8 +46,7 @@ const InputOTPOutlined = forwardRef<HTMLInputElement, InputOTPOutlinedProps>(
         </InputOTP>
       </div>
     );
-  },
-);
+};
 
 InputOTPOutlined.displayName = "InputOTPOutlined";
 

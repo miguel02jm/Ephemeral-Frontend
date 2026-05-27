@@ -28,20 +28,21 @@ export function AnimatedWord({
     const element = elementRef.current;
     const gradient = `linear-gradient(90deg, ${fillColor} 0%, ${fillColor} 100%)`;
 
-    element.style.color = initialColor;
-    element.style.transition = "none";
+    element.style.cssText = `color: ${initialColor}; transition: none`;
 
     const startTime = setTimeout(() => {
-      element.style.transition = `mask-position ${duration}s ease-in-out, color ${duration}s ease-in-out`;
-      element.style.color = fillColor;
-      element.style.maskImage = gradient;
-      element.style.maskSize = "200% 100%";
-      element.style.maskPosition = "100% 0";
-      element.style.maskRepeat = "no-repeat";
-      element.style.webkitMaskImage = gradient;
-      element.style.webkitMaskSize = "200% 100%";
-      element.style.webkitMaskPosition = "100% 0";
-      element.style.webkitMaskRepeat = "no-repeat";
+      element.style.cssText = `
+        transition: mask-position ${duration}s ease-in-out, color ${duration}s ease-in-out;
+        color: ${fillColor};
+        mask-image: ${gradient};
+        mask-size: 200% 100%;
+        mask-position: 100% 0;
+        mask-repeat: no-repeat;
+        -webkit-mask-image: ${gradient};
+        -webkit-mask-size: 200% 100%;
+        -webkit-mask-position: 100% 0;
+        -webkit-mask-repeat: no-repeat;
+      `;
     }, delay * 1000);
 
     return () => clearTimeout(startTime);

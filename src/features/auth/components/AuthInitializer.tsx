@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSidebarStore } from "@/core/store/uiStore";
 import { useAuthStore } from "../store/authStore";
-import { useRefreshSessionMutation } from "../api/index";
+import { useRefreshSessionMutation } from "../api/authMutations";
 import { postPairingTokenToExtension } from "../client/extensionBridge";
 
 export function AuthInitializer() {

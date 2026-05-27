@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 
 import { HeartBeatButton } from "@/components/shadcn-studio/button/HeartBeatButton";
 import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
@@ -63,13 +63,13 @@ export function HeroSection() {
         </div>
 
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <motion.div
+          <m.div
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
             className="max-w-2xl"
           >
-            <h1 className="max-w-3xl font-heading text-4xl font-black uppercase tracking-[0.02em] sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl font-heading text-4xl font-semibold uppercase tracking-[0.02em] sm:text-5xl md:text-6xl lg:text-7xl">
               {t("landing.hero_title_words.connector_before_platform")}{" "}
               <AnimatedWord
                 text={t("landing.hero_title_words.platform")}
@@ -117,15 +117,15 @@ export function HeroSection() {
                 {t("landing.cta_learn_more")}
               </RippleEffectButton>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={reduceMotion ? undefined : { opacity: 1 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
             className="flex items-center justify-center"
           >
-            <motion.div
+            <m.div
               animate={
                 reduceMotion
                   ? undefined
@@ -149,8 +149,8 @@ export function HeroSection() {
                     "brightness(0) saturate(100%) invert(38%) sepia(100%) saturate(5000%) hue-rotate(1deg) brightness(101%) contrast(104%)",
                 }}
               />
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { FileText, Globe, Swords, Users } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { m, AnimatePresence, useReducedMotion } from "motion/react";
 
 const features = [
   {
@@ -142,7 +142,7 @@ export function FeaturesSection() {
   if (!isDesktop || reduceMotion) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 className="text-4xl font-black uppercase mb-12 text-center md:text-left">
+        <h2 className="text-4xl font-semibold uppercase mb-12 text-center md:text-left">
           {t("landing.features_title")}
         </h2>
         <div className="grid gap-6 md:grid-cols-2">
@@ -177,21 +177,21 @@ export function FeaturesSection() {
       id="features"
       className="relative overflow-hidden border-b border-border bg-surface-panel/40 flex flex-col py-16"
     >
-      <motion.div
+      <m.div
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.45 }}
         className="max-w-4xl text-center px-4 mx-auto mb-12"
       >
-        <h2 className="font-heading text-4xl font-black uppercase tracking-[0.06em]">
+        <h2 className="font-heading text-4xl font-semibold uppercase tracking-[0.06em]">
           {t("landing.features_title")}
         </h2>
-      </motion.div>
+      </m.div>
 
       <div className="flex items-center justify-center px-4 relative z-20 min-h-[450px]">
         {isCenter && (
-          <motion.div
+          <m.div
             key={`center-box-${activeFeature.id}`}
             layoutId={`box-${activeFeature.id}`}
             layout
@@ -201,7 +201,7 @@ export function FeaturesSection() {
             `}
             style={{ borderRadius: isCenterLarge ? 12 : 4 }}
           >
-            <motion.div
+            <m.div
               layoutId={`icon-${activeFeature.id}`}
               layout
               className={isCenterLarge ? "mb-6" : "mb-2"}
@@ -209,11 +209,11 @@ export function FeaturesSection() {
               <ActiveIcon
                 className={`text-brand-orange transition-all duration-500 ${isCenterLarge ? "size-16" : "size-10"}`}
               />
-            </motion.div>
+            </m.div>
 
             <AnimatePresence mode="popLayout">
               {!isCenterLarge && (
-                <motion.span
+                <m.span
                   key={`title-${activeFeature.id}`}
                   layoutId={`title-${activeFeature.id}`}
                   initial={{ opacity: 0 }}
@@ -222,13 +222,13 @@ export function FeaturesSection() {
                   className="text-lg font-heading font-bold uppercase tracking-widest text-text-secondary text-center leading-tight"
                 >
                   {t(activeFeature.titleKey)}
-                </motion.span>
+                </m.span>
               )}
             </AnimatePresence>
 
             <AnimatePresence>
               {showContent && (
-                <motion.div
+                <m.div
                   key={`content-${activeFeature.id}`}
                   initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -247,10 +247,10 @@ export function FeaturesSection() {
                       {t(activeFeature.detailKey)}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         )}
       </div>
 
@@ -265,7 +265,7 @@ export function FeaturesSection() {
               <div className="absolute inset-0 rounded-[4px] border-2 border-dashed border-border/40 bg-surface-page/5" />
 
               {!isHiddenInCarousel && (
-                <motion.button
+                <m.button
                   key={`btn-${feature.id}`}
                   layoutId={`box-${feature.id}`}
                   onClick={() => handleSelect(index)}
@@ -273,16 +273,16 @@ export function FeaturesSection() {
                   className="absolute inset-0 flex flex-col items-center justify-center border-2 border-border bg-surface-page hover:bg-surface-page/90 p-4 cursor-pointer overflow-hidden shadow-sm"
                   style={{ borderRadius: 4 }}
                 >
-                  <motion.div layoutId={`icon-${feature.id}`} className="mb-2">
+                  <m.div layoutId={`icon-${feature.id}`} className="mb-2">
                     <Icon className="size-10 text-brand-orange" />
-                  </motion.div>
-                  <motion.span
+                  </m.div>
+                  <m.span
                     layoutId={`title-${feature.id}`}
                     className="text-lg font-heading font-bold uppercase tracking-widest text-text-secondary text-center leading-tight"
                   >
                     {t(feature.titleKey)}
-                  </motion.span>
-                </motion.button>
+                  </m.span>
+                </m.button>
               )}
             </div>
           );

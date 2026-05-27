@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Trash2 } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
 
@@ -49,7 +49,7 @@ export default function EpherDeleteModal({
   return (
     <Dialog open={isOpen} onClose={handleClose} className="relative z-50">
       <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
@@ -87,14 +87,14 @@ export default function EpherDeleteModal({
                 text={isDeleting ? t("speaker.deleting") : t("speaker.delete")}
                 variant="destructive"
                 size="sm"
-                icon={<Trash2 className="w-4 h-4" />}
+                icon={<Trash2 className="size-4" />}
                 onClick={handleConfirm}
                 disabled={isDeleting}
                 className="h-10 rounded-md border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200"
               />
             </div>
           </DialogPanel>
-        </motion.div>
+        </m.div>
       </div>
     </Dialog>
   );

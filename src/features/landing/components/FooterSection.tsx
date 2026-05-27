@@ -28,27 +28,24 @@ export function FooterSection() {
               {t("footer.branding.description")}
             </p>
             <div className="flex items-center gap-4 text-text-secondary">
-              <a
-                href="#"
-                className="hover:text-brand-orange transition-colors"
+              <button
+                className="hover:text-brand-orange transition-colors cursor-pointer"
                 aria-label={t("footer.social.x")}
               >
                 <X className="size-5" />
-              </a>
-              <a
-                href="#"
-                className="hover:text-brand-orange transition-colors"
+              </button>
+              <button
+                className="hover:text-brand-orange transition-colors cursor-pointer"
                 aria-label={t("footer.social.instagram")}
               >
                 <Instagram className="size-5" />
-              </a>
-              <a
-                href="#"
-                className="hover:text-brand-orange transition-colors"
+              </button>
+              <button
+                className="hover:text-brand-orange transition-colors cursor-pointer"
                 aria-label={t("footer.social.linkedin")}
               >
                 <Linkedin className="size-5" />
-              </a>
+              </button>
             </div>
           </div>
 
@@ -58,28 +55,19 @@ export function FooterSection() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.downloads.chrome")}
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.downloads.firefox")}
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.downloads.edge")}
-                </a>
+                </button>
               </li>
             </ul>
           </div>
@@ -90,28 +78,19 @@ export function FooterSection() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.platform.buy_credits")}
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.platform.account")}
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.platform.changelog")}
-                </a>
+                </button>
               </li>
             </ul>
           </div>
@@ -122,28 +101,19 @@ export function FooterSection() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.legal.privacy")}
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.legal.terms")}
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-text-secondary hover:text-brand-orange transition-colors"
-                >
+                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
                   {t("footer.legal.usage_guide")}
-                </a>
+                </button>
               </li>
             </ul>
           </div>

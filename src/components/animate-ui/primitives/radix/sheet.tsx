@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Dialog as SheetPrimitive } from "radix-ui";
-import { AnimatePresence, motion, type HTMLMotionProps } from "motion/react";
+import { AnimatePresence, m, type HTMLMotionProps } from "motion/react";
 
 import { getStrictContext } from "@/core/lib/get-strict-context";
 import { useControlledState } from "@/core/hooks/use-controlled-state";
@@ -73,7 +73,7 @@ function SheetOverlay({
 }: SheetOverlayProps) {
   return (
     <SheetPrimitive.Overlay asChild forceMount>
-      <motion.div
+      <m.div
         key="sheet-overlay"
         data-slot="sheet-overlay"
         initial={{ opacity: 0, filter: "blur(4px)" }}
@@ -118,7 +118,7 @@ function SheetContent({
 
   return (
     <SheetPrimitive.Content asChild forceMount {...props}>
-      <motion.div
+      <m.div
         key="sheet-content"
         data-slot="sheet-content"
         data-side={side}
@@ -133,7 +133,7 @@ function SheetContent({
         transition={transition}
       >
         {children}
-      </motion.div>
+      </m.div>
     </SheetPrimitive.Content>
   );
 }

@@ -118,7 +118,6 @@ export function useLogoutMutation() {
       try {
         await authApi.logout();
       } catch {
-        // Local cleanup still happens in onSettled.
       }
     },
     onSettled: () => {

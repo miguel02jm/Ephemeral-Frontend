@@ -8,7 +8,7 @@ import {
   Plus,
 } from "lucide-react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { Separator } from "@/components/ui/separator";
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
@@ -26,8 +26,6 @@ import {
   useUpdateSourceMutation,
 } from "../api/useSpeakers";
 import type { Source } from "../types/Source";
-
-// ── SourceItem ────────────────────────────────────────────────────────────────
 
 interface SourceItemProps {
   source: Source;
@@ -56,7 +54,6 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
 
       {editing ? (
         <input
-          autoFocus
           value={name}
           onChange={(e) => setName(e.target.value)}
           onBlur={commitRename}
@@ -106,8 +103,6 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
     </div>
   );
 }
-
-// ── EpherSourcesPanel ─────────────────────────────────────────────────────────
 
 interface EpherSourcesPanelProps {
   speakerId: string;
@@ -240,7 +235,7 @@ export default function EpherSourcesPanel({
         className="relative z-50"
       >
         <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
@@ -299,7 +294,7 @@ export default function EpherSourcesPanel({
                 />
               </div>
             </DialogPanel>
-          </motion.div>
+          </m.div>
         </div>
       </Dialog>
     </div>

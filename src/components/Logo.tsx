@@ -14,7 +14,7 @@ export const Logo = (props: React.SVGProps<SVGSVGElement>) => {
       {...rest}
     >
       <g
-        transform="translate(0.000000,675.000000) scale(0.100000,-0.100000)"
+        transform="translate(0,675) scale(0.1,-0.1)"
         fill="currentColor"
         stroke="none"
       >

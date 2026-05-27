@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { User } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useReducedMotion } from "motion/react";
 import { testimonials } from "@/features/landing/data/testimonials";
@@ -13,48 +13,47 @@ export function TestimonialsSection() {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const isPausedRef = useRef(false);
   const [direction, setDirection] = useState(1);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const maxIndex = testimonials.length - ITEMS_PER_VIEW;
   const currentDotIndex = Math.floor(activeIndex / ITEMS_PER_VIEW);
 
+  const clearIntervalSafe = useCallback(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  }, []);
+
+  const startIntervalSafe = useCallback(() => {
+    clearIntervalSafe();
+    intervalRef.current = setInterval(() => {
+      setDirection(1);
+      setActiveIndex((prev) => {
+        const next = prev + ITEMS_PER_VIEW;
+        return next > maxIndex ? 0 : next;
+      });
+    }, 5000);
+  }, [clearIntervalSafe, maxIndex]);
+
   useEffect(() => {
     if (reduceMotion) return;
-
-    const startInterval = () => {
-      intervalRef.current = setInterval(() => {
-        setDirection(1);
-        setActiveIndex((prev) => {
-          const next = prev + ITEMS_PER_VIEW;
-          return next > maxIndex ? 0 : next;
-        });
-      }, 5000);
-    };
-
-    const stopInterval = () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-    };
-
-    if (!isPaused) {
-      startInterval();
-    } else {
-      stopInterval();
-    }
-
-    return () => stopInterval();
-  }, [isPaused, reduceMotion, maxIndex]);
+    startIntervalSafe();
+    return () => clearIntervalSafe();
+  }, [reduceMotion, startIntervalSafe, clearIntervalSafe]);
 
   const handleDotClick = (dotIndex: number) => {
     const newIndex = dotIndex * ITEMS_PER_VIEW;
     setDirection(newIndex > activeIndex ? 1 : -1);
     setActiveIndex(newIndex);
-    setIsPaused(true);
-    setTimeout(() => setIsPaused(false), 3000);
+    isPausedRef.current = true;
+    clearIntervalSafe();
+    setTimeout(() => {
+      isPausedRef.current = false;
+      startIntervalSafe();
+    }, 3000);
   };
 
   const visibleTestimonials = testimonials.slice(
@@ -80,25 +79,31 @@ export function TestimonialsSection() {
   return (
     <section className="border-y border-border bg-surface-page/40 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45 }}
           className="max-w-4xl text-center px-4 mx-auto mb-12"
         >
-          <h2 className="font-heading text-4xl font-black uppercase tracking-[0.06em] sm:text-4xl">
+          <h2 className="font-heading text-4xl font-semibold uppercase tracking-[0.06em] sm:text-4xl">
             {t("landing.testimonials_title")}
           </h2>
-        </motion.div>
+        </m.div>
 
         <div
           className="overflow-hidden min-h-[28rem] sm:min-h-[24rem] md:min-h-[20rem]"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          onMouseEnter={() => {
+            isPausedRef.current = true;
+            clearIntervalSafe();
+          }}
+          onMouseLeave={() => {
+            isPausedRef.current = false;
+            startIntervalSafe();
+          }}
         >
           <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
+            <m.div
               key={activeIndex}
               custom={direction}
               variants={slideVariants}
@@ -137,7 +142,7 @@ export function TestimonialsSection() {
                   </div>
                 </div>
               ))}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
 

@@ -4,13 +4,13 @@
 
 Ephemeral website feels like a startup's internal wiki that escaped into the wild — warm, irreverent, and deliberately anti-corporate. The background isn't the expected crisp white or dark void of developer tools; it's a warm, sage-tinted cream (`#fdfdf8`) that gives every surface a handmade, paper-like quality. Colors lean into earthy olive greens and muted sage rather than the conventional blues and purples of the SaaS world. It's as if someone designed a developer analytics platform inside a cozy garden shed.
 
-The personality is the star: hand-drawn hedgehog illustrations, quirky action figures, and playful imagery replace the stock photography and abstract gradients typical of B2B SaaS. IBM Plex Sans Variable serves as the typographic foundation — a font with genuine technical credibility (created by IBM, widely used in developer contexts) deployed here with bold weights (700, 800) on headings and generous line-heights on body text. The typography says "we're serious engineers" while everything around it says "but we don't take ourselves too seriously."
+The personality is the star: hand-drawn hedgehog illustrations, quirky action figures, and playful imagery replace the stock photography and abstract gradients typical of B2B SaaS. JetBrains Mono Variable serves as the typographic foundation — a font with genuine technical credibility (created by JetBrains, widely used in developer contexts) deployed here with bold weights (700, 800) on headings and generous line-heights on body text. The typography says "we're serious engineers" while everything around it says "but we don't take ourselves too seriously."
 
 The interaction design carries the same spirit: hover states flash Ephemeral Orange (`#F54E00`) text — a hidden brand color that doesn't appear at rest but surprises on interaction. Dark near-black buttons (`#1e1f23`) use opacity reduction on hover rather than color shifts, and active states scale slightly. The border system uses sage-tinted grays (`#bfc1b7`) that harmonize with the olive text palette. Built on Tailwind CSS with Radix UI and shadcn/ui primitives, the technical foundation is modern and component-driven, but the visual output is stubbornly unique.
 
 **Key Characteristics:**
 - Warm sage/olive color palette instead of conventional blues — earthy and approachable
-- IBM Plex Sans Variable font at bold weights (700/800) for headings with generous 1.50+ line-heights
+- JetBrains Mono Variable font at bold weights (700/800) for headings with generous 1.50+ line-heights
 - Hidden brand orange (`#F54E00`) that only appears on hover interactions — a delightful surprise
 - Hand-drawn hedgehog illustrations and playful imagery — deliberately anti-corporate
 - Sage-tinted borders (`#bfc1b7`) and backgrounds (`#eeefe9`) creating a unified warm-green system
@@ -58,7 +58,7 @@ The interaction design carries the same spirit: hover states flash Ephemeral Ora
 
 ### Font Family
 - **Headings**: `Micro 5` — display font for ALL titles, headings, buttons, and any text with bold/display intent. Fallbacks: `sans-serif`
-- **Body**: `Onest Variable` — variable font for ALL non-heading content: body text, UI labels, kickers, captions, and everything else. Fallbacks: `sans-serif`
+- **Body**: `JetBrains Mono Variable` — variable font for ALL non-heading content: body text, UI labels, kickers, captions, and everything else. Fallbacks: `sans-serif`
 
 ### IMPORTANT: Font Ownership Rule
 - If it's NOT a heading → use `font-body`
@@ -75,16 +75,16 @@ The interaction design carries the same spirit: hover states flash Ephemeral Ora
 | Card Heading | Micro 5 | 21.4px | 700 | 1.40 | -0.54px | Slightly unusual size (scaled) |
 | Sub-heading | Micro 5 | 20px | 700 | 1.40 | -0.5px | Content sub-sections |
 | Sub-heading Uppercase | Micro 5 | 20px | 700 | 1.40 | 0px | Uppercase transform for labels |
-| Label Uppercase (Kicker) | Onest Variable | 18px | 700 | 1.50 | 0px | Uppercase category labels, kickers |
-| Body Emphasis | Onest Variable | 19.3px | 600 | 1.56 | -0.48px | Semi-bold callout text |
-| Body Semi | Onest Variable | 18px | 600 | 1.56 | 0px | Semi-bold body text |
-| Body | Onest Variable | 16px | 400 | 1.50 | 0px | Standard reading text |
-| Body Medium | Onest Variable | 16px | 500 | 1.50 | 0px | Medium-weight body |
-| Body Relaxed | Onest Variable | 15px | 400 | 1.71 | 0px | Relaxed line-height for long reads |
-| Nav / UI | Onest Variable | 15px | 600 | 1.50 | 0px | Navigation and UI labels |
-| Caption | Onest Variable | 14px | 400–700 | 1.43 | 0px | Small text, various weights |
-| Small Label | Onest Variable | 13px | 500–700 | 1.00–1.50 | 0px | Tags, badges, micro labels |
-| Micro | Onest Variable | 12px | 400–700 | 1.33 | 0px | Smallest text, some uppercase |
+| Label Uppercase (Kicker) | JetBrains Mono Variable | 18px | 700 | 1.50 | 0px | Uppercase category labels, kickers |
+| Body Emphasis | JetBrains Mono Variable | 19.3px | 600 | 1.56 | -0.48px | Semi-bold callout text |
+| Body Semi | JetBrains Mono Variable | 18px | 600 | 1.56 | 0px | Semi-bold body text |
+| Body | JetBrains Mono Variable | 16px | 400 | 1.50 | 0px | Standard reading text |
+| Body Medium | JetBrains Mono Variable | 16px | 500 | 1.50 | 0px | Medium-weight body |
+| Body Relaxed | JetBrains Mono Variable | 15px | 400 | 1.71 | 0px | Relaxed line-height for long reads |
+| Nav / UI | JetBrains Mono Variable | 15px | 600 | 1.50 | 0px | Navigation and UI labels |
+| Caption | JetBrains Mono Variable | 14px | 400–700 | 1.43 | 0px | Small text, various weights |
+| Small Label | JetBrains Mono Variable | 13px | 500–700 | 1.00–1.50 | 0px | Tags, badges, micro labels |
+| Micro | JetBrains Mono Variable | 12px | 400–700 | 1.33 | 0px | Smallest text, some uppercase |
 
 ### Principles
 - **Bold heading dominance**: Headings use 700–800 weight — Ephemeral typography is confident and assertive, not whispery
@@ -183,7 +183,7 @@ Ephemeral elevation system is remarkably minimal — only one shadow definition 
 - Use the olive/sage color family (#4d4f46, #23251d, #bfc1b7) for text and borders — the warm green undertone is essential to the brand
 - Flash Ephemeral Orange (#F54E00) on hover states — it's the hidden brand signature
 - Use Micro 5 at bold weights (700/800) for headings — the font carries technical credibility
-- Use Onest Variable for body text — maintains consistency across all non-heading content
+- Use JetBrains Mono Variable for body text — maintains consistency across all non-heading content
 - Maintain the warm parchment background (#fdfdf8) — not pure white, never cold
 - Use 4px border-radius for most UI elements — keep corners subtle and functional
 - Include playful, hand-drawn illustration elements — the personality is the differentiator
@@ -246,7 +246,7 @@ Ephemeral elevation system is remarkably minimal — only one shadow definition 
 ### Example Component Prompts
 - "Create a hero section on warm parchment background (#fdfdf8) with 30px Micro 5 heading at weight 800, line-height 1.20, letter-spacing -0.75px, olive ink text (#4d4f46), and a dark CTA button (#1e1f23, 6px radius, white text, opacity 0.7 on hover)"
 - "Design a feature card with #fdfdf8 background, 1px #bfc1b7 border, 4px radius, Micro 5 heading at 20px weight 700, and 16px body text at weight 400 with 1.50 line-height in olive ink (#4d4f46)"
-- "Build a navigation bar with warm background, Onest Variable links at 15px weight 600 in deep olive (#23251d), underline on hover, and a dark CTA button (#1e1f23) at the right"
+- "Build a navigation bar with warm background, JetBrains Mono Variable links at 15px weight 600 in deep olive (#23251d), underline on hover, and a dark CTA button (#1e1f23) at the right"
 - "Create a button group: primary dark (#1e1f23, white text, 6px radius), secondary sage (#e5e7e0, #4d4f46 text, 4px radius), and ghost/text button — all flash #F54E00 orange text on hover"
 - "Design an input field with #eeefe9 background, 1px #b6b7af border, 4px radius, #9ea096 placeholder text, focus ring in #3b82f6 at 50% opacity"
 

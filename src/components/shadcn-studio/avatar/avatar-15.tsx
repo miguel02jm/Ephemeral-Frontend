@@ -25,9 +25,9 @@ const avatars = [
 
 const AvatarGroupSizeDemo = () => {
   return (
-    <div className='flex -space-x-2'>
+    <div className='flex -gap-x-2'>
       {avatars.map((avatar, index) => (
-        <Avatar key={index} className='ring-background size-12 ring-2'>
+        <Avatar key={avatar.name} className='ring-background size-12 ring-2'>
           <AvatarImage src={avatar.src} alt={avatar.name} />
           <AvatarFallback>{avatar.fallback}</AvatarFallback>
         </Avatar>

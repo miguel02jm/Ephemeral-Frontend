@@ -65,7 +65,7 @@ export default function MySites() {
 
   const sortedSites = useMemo(
     () =>
-      [...(sitesQuery.data ?? [])].sort((a, b) =>
+      (sitesQuery.data ?? []).toSorted((a, b) =>
         a.domain.localeCompare(b.domain),
       ),
     [sitesQuery.data],
@@ -174,7 +174,7 @@ export default function MySites() {
       <div className="mx-auto flex max-w-5xl flex-col gap-4 md:gap-6">
         <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div>
-            <h1 className="font-heading text-3xl font-black tracking-[0.08em] uppercase sm:text-4xl md:text-5xl">
+            <h1 className="font-heading text-3xl font-semibold tracking-[0.08em] uppercase sm:text-4xl md:text-5xl">
               {t("sites.title")}
             </h1>
             <p className="mt-2 max-w-3xl font-mono text-[10px] tracking-[0.12em] uppercase text-text-secondary sm:text-xs">
@@ -185,7 +185,7 @@ export default function MySites() {
         </header>
 
         <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
-          <h2 className="font-heading text-xl font-black tracking-[0.08em] uppercase sm:text-2xl">
+          <h2 className="font-heading text-xl font-semibold tracking-[0.08em] uppercase sm:text-2xl">
             {t("sites.register_title")}
           </h2>
 
@@ -220,7 +220,7 @@ export default function MySites() {
                       {speakers.find((speaker) => speaker.speaker_id === speakerId)?.name ??
                         t("sites.speaker_label")}
                     </span>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-text-secondary" />
+                    <ChevronDown className="size-4 shrink-0 text-text-secondary" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className={dropdownContentClassName}>
@@ -262,7 +262,7 @@ export default function MySites() {
         </section>
 
         <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
-          <h2 className="font-heading text-xl font-black tracking-[0.08em] uppercase sm:text-2xl">
+          <h2 className="font-heading text-xl font-semibold tracking-[0.08em] uppercase sm:text-2xl">
             {t("sites.instructions_title")}
           </h2>
           <ol className="list-decimal space-y-2 pl-5 font-mono text-[11px] tracking-[0.08em] uppercase text-text-secondary sm:text-xs">
@@ -273,7 +273,7 @@ export default function MySites() {
         </section>
 
         <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
-          <h2 className="font-heading text-xl font-black tracking-[0.08em] uppercase sm:text-2xl">
+          <h2 className="font-heading text-xl font-semibold tracking-[0.08em] uppercase sm:text-2xl">
             {t("sites.my_sites_title")}
           </h2>
 
@@ -337,7 +337,7 @@ export default function MySites() {
                                   (speaker) => speaker.speaker_id === selectedSpeaker,
                                 )?.name ?? t("sites.speaker_label")}
                               </span>
-                              <ChevronDown className="h-4 w-4 shrink-0 text-text-secondary" />
+                              <ChevronDown className="size-4 shrink-0 text-text-secondary" />
                             </button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent className={dropdownContentClassName}>

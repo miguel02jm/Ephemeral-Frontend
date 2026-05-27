@@ -5,11 +5,9 @@ import { useTranslation } from "react-i18next";
 
 import { useAuthStore } from "../store/authStore";
 import * as userApi from "../client/userApi";
-import {
-  authQueryKeys,
-  clearClientSessionState,
-  useExchangeGoogleCodeMutation,
-} from "../api/index";
+import { authQueryKeys } from "../api/queryKeys";
+import { clearClientSessionState } from "../api/sessionUtils";
+import { useExchangeGoogleCodeMutation } from "../api/authMutations";
 
 export default function AuthCallback() {
   const { t } = useTranslation();
@@ -83,8 +81,6 @@ export default function AuthCallback() {
     handle();
   }, [
     exchangeGoogleCodeMutation,
-    location.pathname,
-    location.search,
     navigate,
     queryClient,
     setAccessToken,

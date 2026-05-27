@@ -21,12 +21,12 @@ export default function CreateEphers() {
           </header>
 
           <section className={`${panelClassName} flex flex-col gap-3`}>
-            <h2 className="font-heading text-xl font-black uppercase tracking-[0.08em] sm:text-2xl">{t("docs.create_ephers.what_is_title")}</h2>
+            <h2 className="font-heading text-xl font-semibold uppercase tracking-[0.08em] sm:text-2xl">{t("docs.create_ephers.what_is_title")}</h2>
             <p className="text-sm text-foreground">{t("docs.create_ephers.what_is")}</p>
           </section>
 
           <section className={`${panelClassName} flex flex-col gap-3`}>
-            <h2 className="font-heading text-xl font-black uppercase tracking-[0.08em] sm:text-2xl">{t("docs.create_ephers.create_title")}</h2>
+            <h2 className="font-heading text-xl font-semibold uppercase tracking-[0.08em] sm:text-2xl">{t("docs.create_ephers.create_title")}</h2>
             <ol className="list-decimal space-y-2 pl-5 font-mono text-[11px] uppercase tracking-[0.08em] text-text-secondary sm:text-xs">
               <li>{t("docs.create_ephers.create_step_1")}</li>
               <li>{t("docs.create_ephers.create_step_2")}</li>
@@ -35,7 +35,7 @@ export default function CreateEphers() {
           </section>
 
           <section className={`${panelClassName} flex flex-col gap-3`}>
-            <h2 className="font-heading text-xl font-black uppercase tracking-[0.08em] sm:text-2xl">{t("docs.create_ephers.rag_title")}</h2>
+            <h2 className="font-heading text-xl font-semibold uppercase tracking-[0.08em] sm:text-2xl">{t("docs.create_ephers.rag_title")}</h2>
             <p className="text-sm text-foreground">{t("docs.create_ephers.rag_description")}</p>
 
             <ol className="mt-2 list-decimal space-y-2 pl-5 font-mono text-[11px] uppercase tracking-[0.08em] text-text-secondary sm:text-xs">

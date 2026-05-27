@@ -6,6 +6,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
+import { LazyMotion, domAnimation } from "motion/react";
 import { Menu } from "lucide-react";
 
 import { AuthInitializer } from "@/features/auth/components/AuthInitializer";
@@ -177,9 +178,11 @@ export default function App() {
   }, [theme]);
 
   return (
-    <Router>
-      <AuthInitializer />
-      <AppShell />
-    </Router>
+    <LazyMotion features={domAnimation}>
+      <Router>
+        <AuthInitializer />
+        <AppShell />
+      </Router>
+    </LazyMotion>
   );
 }

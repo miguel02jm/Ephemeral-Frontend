@@ -34,7 +34,15 @@ export default function SpeakerCarouselCard({
 }: SpeakerCarouselCardProps) {
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={() => onClick(speaker.speaker_id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick(speaker.speaker_id);
+        }
+      }}
       className={cn(
         "group relative h-56 w-40 shrink-0 cursor-pointer overflow-hidden rounded-none transition-all duration-300",
         isSelected

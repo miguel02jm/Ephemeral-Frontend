@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useState, useRef } from "react";
+import { useState, useRef } from "react";
 import type { InputHTMLAttributes } from "react";
 
 import { EyeIcon, EyeOffIcon } from "lucide-react";
@@ -16,8 +16,9 @@ interface InputPasswordProps extends InputHTMLAttributes<HTMLInputElement> {
   showLabel?: boolean;
 }
 
-const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
-  ({ label, showLabel = false, className, ...rest }, ref) => {
+const InputPassword = (
+  { label, showLabel = false, className, ref, ...rest }: InputPasswordProps & { ref?: React.Ref<HTMLInputElement> },
+) => {
     const { t } = useTranslation();
     const [isVisible, setIsVisible] = useState(false);
     const internalRef = useRef<HTMLInputElement>(null);
@@ -73,8 +74,7 @@ const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
         </div>
       </div>
     );
-  },
-);
+};
 
 InputPassword.displayName = "InputPassword";
 

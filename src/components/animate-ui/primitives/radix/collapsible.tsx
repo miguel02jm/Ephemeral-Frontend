@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
-import { AnimatePresence, motion, type HTMLMotionProps } from "motion/react";
+import { AnimatePresence, m, type HTMLMotionProps } from "motion/react";
 
 import { getStrictContext } from "@/core/lib/get-strict-context";
 import { useControlledState } from "@/core/hooks/use-controlled-state";
@@ -64,7 +64,7 @@ function CollapsibleContent({
     <AnimatePresence>
       {keepRendered ? (
         <CollapsiblePrimitive.Content asChild forceMount>
-          <motion.div
+          <m.div
             key="collapsible-content"
             data-slot="collapsible-content"
             layout
@@ -81,7 +81,7 @@ function CollapsibleContent({
       ) : (
         isOpen && (
           <CollapsiblePrimitive.Content asChild forceMount>
-            <motion.div
+            <m.div
               key="collapsible-content"
               data-slot="collapsible-content"
               layout

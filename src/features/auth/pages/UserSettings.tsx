@@ -45,14 +45,14 @@ export default function UserProfile() {
               <div className="w-full min-w-0 max-w-3xl">
                 {selectedTab === "account" ? (
                   <div>
-                    <h2 className="mb-4 font-heading text-2xl font-black uppercase tracking-[0.08em] sm:mb-6 sm:text-3xl lg:text-4xl">
+                    <h2 className="mb-4 font-heading text-2xl font-semibold uppercase tracking-[0.08em] sm:mb-6 sm:text-3xl lg:text-4xl">
                       {t("user.my_account")}
                     </h2>
                     <ProfileSettings />
                   </div>
                 ) : (
                   <div>
-                    <h2 className="mb-4 font-heading text-2xl font-black uppercase tracking-[0.08em] sm:mb-6 sm:text-3xl lg:text-4xl">
+                    <h2 className="mb-4 font-heading text-2xl font-semibold uppercase tracking-[0.08em] sm:mb-6 sm:text-3xl lg:text-4xl">
                       {t("user.preferences")}
                     </h2>
                     <PreferencesSettings />

@@ -31,7 +31,7 @@ const NavItem = ({
         className="size-7 rounded-full border border-border object-cover"
       />
     ) : Icon ? (
-      <Icon className="h-5 w-5 shrink-0" />
+      <Icon className="size-5 shrink-0" />
     ) : null}
     <span className="flex-1 text-left font-heading text-xl font-black uppercase tracking-[0.14em]">
       {label}

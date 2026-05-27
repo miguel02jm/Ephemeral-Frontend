@@ -225,7 +225,7 @@ export default function AudioRecorderInline({
   };
 
   return (
-    <div className="flex min-h-[200px] flex-col rounded-md border border-border bg-surface-page/95 p-4 text-foreground shadow-floating">
+    <div className="flex min-h-[140px] flex-col rounded-md border border-border bg-surface-page/95 p-4 text-foreground shadow-floating">
       <div className="flex justify-start items-center mb-3">
         {!isRecording && !audioURL && (
           <div className="flex gap-2">
@@ -233,13 +233,13 @@ export default function AudioRecorderInline({
               type="button"
               onClick={startRecording}
               icon={<Mic size={16} />}
-              className="h-10 w-10 rounded-md border border-border bg-brand-dark text-text-inverted transition-colors hover:bg-brand-dark/90"
+              className="size-10 rounded-md border border-border bg-brand-dark text-text-inverted transition-colors hover:bg-brand-dark/90"
             />
             <RippleEffectButton
               type="button"
               onClick={() => fileInputRef.current?.click()}
               icon={<Upload size={16} />}
-              className="h-10 w-10 rounded-md border border-border bg-surface-page/95 text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange"
+              className="size-10 rounded-md border border-border bg-surface-page/95 text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange"
             />
             <input
               ref={fileInputRef}
@@ -256,7 +256,7 @@ export default function AudioRecorderInline({
               type="button"
               onClick={deleteRecording}
               icon={<Trash2 size={16} />}
-              className="h-10 w-10 rounded-md border border-rose-400/30 bg-rose-500/10 text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200"
+              className="size-10 rounded-md border border-rose-400/30 bg-rose-500/10 text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200"
             />
           </div>
         )}
@@ -276,7 +276,7 @@ export default function AudioRecorderInline({
                 {formatTime(recordingTime)}
               </div>
               <div className="flex items-center justify-center gap-2 mt-1">
-                <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                <div className="size-2 bg-red-500 rounded-full animate-pulse" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-text-secondary">
                   {isPaused
                     ? t("common.recording_paused")
@@ -288,14 +288,14 @@ export default function AudioRecorderInline({
               <button
                 type="button"
                 onClick={pauseRecording}
-                className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface-page/95 text-foreground transition-transform hover:scale-105 hover:bg-surface-quiet active:scale-95"
+                className="flex size-10 items-center justify-center rounded-md border border-border bg-surface-page/95 text-foreground transition-transform hover:scale-105 hover:bg-surface-quiet active:scale-95"
               >
                 {isPaused ? <Play size={20} /> : <Pause size={20} />}
               </button>
               <button
                 type="button"
                 onClick={stopRecording}
-                className="flex h-10 w-10 items-center justify-center rounded-md border border-rose-400/30 bg-rose-500/10 text-rose-300 transition-transform hover:scale-105 hover:bg-rose-500/20 hover:text-rose-200 active:scale-95"
+                className="flex size-10 items-center justify-center rounded-md border border-rose-400/30 bg-rose-500/10 text-rose-300 transition-transform hover:scale-105 hover:bg-rose-500/20 hover:text-rose-200 active:scale-95"
               >
                 <Square size={24} />
               </button>

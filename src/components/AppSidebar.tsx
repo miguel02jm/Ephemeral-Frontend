@@ -58,7 +58,6 @@ import {
   LogIn,
 } from "lucide-react";
 
-// Tipos
 type NavSubItem = {
   title: string;
   url: string;
@@ -153,7 +152,7 @@ export function AppSidebar() {
         collapsible={animate ? "icon" : "none"}
         className={sidebarThemeClassName}
       >
-        <SidebarHeader className="border-b border-border px-3 py-3">
+        <SidebarHeader className="border-b border-border p-3">
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
@@ -250,7 +249,7 @@ export function AppSidebar() {
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-border px-3 py-3">
+        <SidebarFooter className="border-t border-border p-3">
           <SidebarMenu>
             <SidebarMenuItem>
               {isAuthenticated && user ? (
@@ -260,7 +259,7 @@ export function AppSidebar() {
                       size="lg"
                       className="h-12 rounded-md border border-border bg-surface-quiet text-foreground hover:bg-surface-muted data-[state=open]:bg-surface-muted data-[state=open]:text-foreground"
                     >
-                      <Avatar className="h-8 w-8 rounded-lg">
+                      <Avatar className="size-8 rounded-lg">
                         <AvatarImage
                           src={profileImageSrc}
                           alt={user.username}
@@ -285,7 +284,7 @@ export function AppSidebar() {
                   >
                     <DropdownMenuLabel className="p-0 font-normal">
                       <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                        <Avatar className="h-8 w-8 rounded-lg">
+                        <Avatar className="size-8 rounded-lg">
                           <AvatarImage
                             src={profileImageSrc}
                             alt={user.username}

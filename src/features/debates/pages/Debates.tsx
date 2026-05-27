@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { SkipBack, SkipForward, Download, Trash2, SlidersHorizontal, X, RotateCcw } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import InputSearch from "@/components/shadcn-studio/input/InputSearch";
@@ -83,9 +83,10 @@ export default function Debates() {
 
   const filteredDebates = (() => {
     const now = new Date();
-    const selectedSpeakerIds = selectedSpeakers
-      .map((option) => String(option.value).trim())
-      .filter(Boolean);
+    const selectedSpeakerIds = selectedSpeakers.flatMap((option) => {
+      const val = String(option.value).trim();
+      return val ? [val] : [];
+    });
 
     let result =
       selectedSpeakerIds.length === 0
@@ -225,7 +226,7 @@ export default function Debates() {
     return (
       <div className="flex h-full w-full items-center justify-center bg-background px-4 text-center">
         <div className="max-w-2xl">
-          <h2 className="font-heading text-3xl font-black uppercase tracking-[0.08em] text-text-secondary sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold uppercase tracking-[0.08em] text-text-secondary sm:text-4xl">
             {t("debates.guest_heading")}
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-text-secondary sm:text-base">
@@ -240,7 +241,7 @@ export default function Debates() {
     return (
       <div className="flex h-full w-full items-center justify-center bg-background px-4 text-center">
         <div className="max-w-2xl">
-          <h2 className="font-heading text-3xl font-black uppercase tracking-[0.08em] text-text-secondary sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold uppercase tracking-[0.08em] text-text-secondary sm:text-4xl">
             {t("debates.no_debates_yet")}
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-text-secondary sm:text-base">
@@ -267,7 +268,7 @@ export default function Debates() {
               onClick={() => setIsFiltersModalOpen(true)}
               className="flex h-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface-page/80 px-3 text-text-secondary transition-colors hover:bg-surface-quiet hover:text-foreground md:hidden"
             >
-              <SlidersHorizontal className="w-5 h-5" />
+              <SlidersHorizontal className="size-5" />
             </button>
           </div>
 
@@ -307,7 +308,7 @@ export default function Debates() {
         <Dialog open={isFiltersModalOpen} onClose={() => setIsFiltersModalOpen(false)} className="relative z-50 md:hidden">
           <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
             <DialogPanel
-              as={motion.div}
+              as={m.div}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
@@ -384,12 +385,20 @@ export default function Debates() {
                 return (
                   <div
                     key={debate.debate_id}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => setActiveDebateId(debate.debate_id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveDebateId(debate.debate_id);
+                      }
+                    }}
                     className="group absolute flex h-112 w-96 cursor-pointer flex-col items-center justify-between rounded-md border border-border bg-surface-page/95 p-8 shadow-floating backdrop-blur-md transition-all duration-500 ease-out hover:border-brand-dark/40"
                     style={styles}
                   >
                     <div className="flex w-full flex-1 flex-col items-center justify-center gap-6">
-                      <div className="flex -space-x-3">
+                      <div className="flex -gap-x-3">
                         {debate.speakers.map((speaker) => (
                           <Avatar
                             key={speaker.speaker_id}
@@ -445,9 +454,9 @@ export default function Debates() {
                           }}
                         />
                         <div className="flex gap-1">
-                          <div className="h-1.5 w-1.5 bg-text-secondary/40"></div>
-                          <div className="h-1.5 w-1.5 bg-text-secondary/40"></div>
-                          <div className="h-1.5 w-1.5 bg-text-secondary/20"></div>
+                          <div className="size-1.5 bg-text-secondary/40"></div>
+                          <div className="size-1.5 bg-text-secondary/40"></div>
+                          <div className="size-1.5 bg-text-secondary/20"></div>
                         </div>
                       </div>
                       <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
@@ -464,7 +473,15 @@ export default function Debates() {
                 {filteredDebates.map((debate) => (
                   <div
                     key={debate.debate_id}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => setActiveDebateId(debate.debate_id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveDebateId(debate.debate_id);
+                      }
+                    }}
                     className={`snap-center flex h-full shrink-0 cursor-pointer flex-col justify-between rounded-md border bg-surface-page/95 p-6 backdrop-blur-md transition-all duration-300 ${activeDebate?.debate_id === debate.debate_id ? "border-brand-dark/60 shadow-floating" : "border-border shadow-floating"}`}
                     style={{
                       width: "min(99vw, 44rem)",
@@ -473,7 +490,7 @@ export default function Debates() {
                   >
                     <div className="flex flex-col gap-3">
                       <div className="flex items-center justify-between">
-                        <div className="flex -space-x-2">
+                        <div className="flex -gap-x-2">
                           {debate.speakers.slice(0, 4).map((speaker) => (
                             <Avatar
                               key={speaker.speaker_id}
@@ -496,7 +513,7 @@ export default function Debates() {
                           }}
                           className="rounded-md bg-rose-500/10 p-2 text-rose-400 transition-colors hover:bg-rose-500/20"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="size-4" />
                         </button>
                         <button
                           onClick={(e) => {
@@ -505,7 +522,7 @@ export default function Debates() {
                           }}
                           className="rounded-md bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20"
                         >
-                          <RotateCcw className="w-4 h-4" />
+                          <RotateCcw className="size-4" />
                         </button>
                       </div>
                       <h3 className="line-clamp-2 text-base font-heading font-black uppercase tracking-[0.08em] leading-snug text-foreground">
@@ -553,7 +570,7 @@ export default function Debates() {
                       }
                       className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
                     >
-                      <SkipBack className="w-5 h-5 font-light" />
+                      <SkipBack className="size-5 font-light" />
                     </button>
 
                     <AudioPlayerPlayButton className="[&::part(icon)]:w-6! [&::part(icon)]:h-6!" />
@@ -566,7 +583,7 @@ export default function Debates() {
                       }
                       className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
                     >
-                      <SkipForward className="w-5 h-5 font-light" />
+                      <SkipForward className="size-5 font-light" />
                     </button>
                   </div>
 
@@ -586,7 +603,7 @@ export default function Debates() {
                           className="flex cursor-pointer items-center justify-center p-1 text-text-secondary outline-none transition-colors hover:text-foreground"
                           title={t("debates.download_audio")}
                         >
-                          <Download className="w-4 h-4" />
+                          <Download className="size-4" />
                         </a>
                         <AudioPlayerMuteButton className="[&::part(icon)]:w-5! [&::part(icon)]:h-5!" />
                         <div className="w-20 lg:w-28 hidden md:block">
@@ -605,7 +622,7 @@ export default function Debates() {
                       }
                       className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
                     >
-                    <SkipBack className="w-5 h-5 font-light" />
+                    <SkipBack className="size-5 font-light" />
                   </button>
 
                   <AudioPlayerPlayButton className="[&::part(icon)]:w-6! [&::part(icon)]:h-6!" />
@@ -618,7 +635,7 @@ export default function Debates() {
                       }
                       className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
                     >
-                    <SkipForward className="w-5 h-5 font-light" />
+                    <SkipForward className="size-5 font-light" />
                   </button>
 
                   {activeDebate?.audio_url && (
@@ -631,7 +648,7 @@ export default function Debates() {
                         className="flex cursor-pointer items-center justify-center p-1 text-text-secondary outline-none transition-colors hover:text-foreground"
                         title={t("debates.download_audio")}
                       >
-                        <Download className="w-4 h-4" />
+                        <Download className="size-4" />
                       </a>
                       <AudioPlayerMuteButton className="[&::part(icon)]:w-5! [&::part(icon)]:h-5!" />
                     </>
@@ -646,7 +663,7 @@ export default function Debates() {
       <div className="h-[42%] min-h-0 w-full overflow-hidden p-2 md:h-full md:w-[32%] md:p-4">
         <aside className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border bg-surface-page/95 shadow-floating backdrop-blur-md">
           <div className="shrink-0 border-b border-border px-4 py-3 md:px-5 md:py-5">
-            <h2 className="text-center font-heading text-sm font-black uppercase tracking-[0.08em] leading-snug text-foreground md:text-lg">
+            <h2 className="text-center font-heading text-sm font-semibold uppercase tracking-[0.08em] leading-snug text-foreground md:text-lg">
               {t("debates.interventions_title")}
             </h2>
             <p className="mt-2 mb-3 truncate text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary md:mb-4">
@@ -658,7 +675,7 @@ export default function Debates() {
               {Object.entries(EMOTION_COLORS).map(([emotion, color]) => (
                 <div key={emotion} className="flex items-center gap-1.5">
                   <span
-                    className="w-1.5 h-1.5 rounded-none"
+                    className="size-1.5 rounded-none"
                     style={{ backgroundColor: color }}
                   />
                   <span className="text-[8px] uppercase tracking-widest text-text-secondary">

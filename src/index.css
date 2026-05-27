@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/onest";
+@import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource/micro-5";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -8,7 +8,7 @@
 
 @theme inline {
   --font-heading: "Micro 5", sans-serif;
-  --font-body: "Onest Variable", sans-serif;
+  --font-body: "JetBrains Mono Variable", sans-serif;
 
   --font-sans: var(--font-body);
   --font-mono: var(--font-body);

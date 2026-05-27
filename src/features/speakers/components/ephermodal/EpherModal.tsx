@@ -1,5 +1,5 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 
 import EpherForm from "./CreateEpherForm";
@@ -41,7 +41,7 @@ export default function EpherModal({
 
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <DialogPanel
-          as={motion.div}
+          as={m.div}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
@@ -49,7 +49,7 @@ export default function EpherModal({
         >
           <div className="p-6">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={currentView?.type}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -57,7 +57,7 @@ export default function EpherModal({
                 transition={{ duration: 0.15 }}
               >
                 {currentContent}
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </DialogPanel>

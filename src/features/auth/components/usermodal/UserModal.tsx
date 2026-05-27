@@ -1,5 +1,5 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import DeleteAccountForm from "./DeleteAccountForm";
 
@@ -30,14 +30,14 @@ export default function UserModal({
 
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <DialogPanel
-          as={motion.div}
+          as={m.div}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           className="w-full max-w-md overflow-hidden rounded-md border border-border bg-surface-page/95 p-6 text-foreground shadow-floating backdrop-blur-md md:p-8"
         >
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={view}
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
@@ -45,7 +45,7 @@ export default function UserModal({
               transition={{ duration: 0.18 }}
             >
               {views[view]}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </DialogPanel>
       </div>

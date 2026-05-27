@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { motion, type HTMLMotionProps, type Transition } from "motion/react";
+import { m, type HTMLMotionProps, type Transition } from "motion/react";
 import type { VariantProps } from "class-variance-authority";
 
 import { cn } from "@/core/lib/utils";
@@ -72,7 +72,7 @@ function RippleButton({
   );
 
   return (
-    <motion.button
+    <m.button
       ref={buttonRef}
       data-slot="ripple-button"
       onClick={handleClick}
@@ -85,9 +85,9 @@ function RippleButton({
     >
       {children}
       {ripples.map((ripple) => (
-        <motion.span
+        <m.span
           key={ripple.id}
-          initial={{ scale: 0, opacity: 0.5 }}
+          initial={{ scale: 0.95, opacity: 0 }}
           animate={{ scale, opacity: 0 }}
           transition={transition}
           className="pointer-events-none absolute size-5 rounded-full bg-current"
@@ -97,7 +97,7 @@ function RippleButton({
           }}
         />
       ))}
-    </motion.button>
+    </m.button>
   );
 }
 

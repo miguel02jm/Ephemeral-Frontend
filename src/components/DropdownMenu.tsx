@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Link } from "react-router-dom";
 
 import { cn } from "../core/lib/utils";
@@ -41,10 +41,10 @@ export const MenuItem = ({
 
     if (isActive) {
       document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("touchstart", handleClickOutside);
+      document.addEventListener("touchstart", handleClickOutside, { passive: true });
       return () => {
         document.removeEventListener("mousedown", handleClickOutside);
-        document.removeEventListener("touchstart", handleClickOutside);
+        document.removeEventListener("touchstart", handleClickOutside, { passive: true });
       };
     }
   }, [isActive, setActive]);
@@ -56,12 +56,23 @@ export const MenuItem = ({
       onMouseEnter={() => window.innerWidth >= 768 && setActive(itemKey)}
       onMouseLeave={() => window.innerWidth >= 768 && setActive(null)}
     >
-      <div onClick={handleClick} className="cursor-pointer">
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={handleClick}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleClick(e as unknown as React.MouseEvent);
+          }
+        }}
+        className="cursor-pointer"
+      >
         {trigger}
       </div>
 
       {isActive && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
@@ -71,7 +82,7 @@ export const MenuItem = ({
           <div className="overflow-hidden rounded-md border border-border bg-surface-panel shadow-floating">
             <div className="py-2">{children}</div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </div>
   );
@@ -95,7 +106,18 @@ export const HoveredLink = ({
   }
 
   return (
-    <div className={cn(baseClasses, className)} onClick={onClick}>
+    <div
+      role="button"
+      tabIndex={0}
+      className={cn(baseClasses, className)}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick?.();
+        }
+      }}
+    >
       {children}
     </div>
   );

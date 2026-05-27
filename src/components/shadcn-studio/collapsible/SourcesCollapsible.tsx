@@ -58,8 +58,8 @@ export default function SourcesCollapsible({
           <li className="flex flex-col gap-2">
             <CollapsibleTrigger className="flex w-full items-center justify-between gap-4 p-2 hover:bg-bg-tertiary rounded transition-colors border border-text-tertiary">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center">
-                  <Sparkles className="w-4 h-4 text-primary" />
+                <div className="size-8 rounded-full bg-primary/20 flex items-center justify-center">
+                  <Sparkles className="size-4 text-primary" />
                 </div>
                 <span className="font-primary text-text-primary">
                   {t("general_mode") || "General"}
@@ -90,7 +90,7 @@ export default function SourcesCollapsible({
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 w-7 p-0 hover:bg-bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="size-7 p-0 hover:bg-bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
                         onClick={(e) => {
                           e.stopPropagation();
                           onDeleteSource(source.source_id);
@@ -115,7 +115,7 @@ export default function SourcesCollapsible({
             <li className="flex flex-col gap-2">
               <CollapsibleTrigger className="flex w-full items-center justify-between gap-4 p-2 hover:bg-bg-tertiary rounded transition-colors border border-text-tertiary">
                 <div className="flex items-center gap-2">
-                  <Avatar className="h-8 w-8">
+                  <Avatar className="size-8">
                     <AvatarImage
                       src={speaker.avatar_download_url || undefined}
                       alt={speaker.name}
@@ -155,7 +155,7 @@ export default function SourcesCollapsible({
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 w-7 p-0 hover:bg-bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="size-7 p-0 hover:bg-bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
                             onClick={(e) => {
                               e.stopPropagation();
                               onDeleteSource(source.source_id);

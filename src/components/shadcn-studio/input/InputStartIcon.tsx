@@ -1,4 +1,3 @@
-import { forwardRef } from "react";
 import type { ReactNode } from "react";
 
 import { Input } from "@/components/ui/input";
@@ -10,8 +9,9 @@ interface InputStartIconProps extends React.InputHTMLAttributes<HTMLInputElement
   showLabel?: boolean;
 }
 
-const InputStartIcon = forwardRef<HTMLInputElement, InputStartIconProps>(
-  ({ icon, label, showLabel = false, className, ...rest }, ref) => {
+const InputStartIcon = (
+  { icon, label, showLabel = false, className, ref, ...rest }: InputStartIconProps & { ref?: React.Ref<HTMLInputElement> },
+) => {
     return (
       <div className="w-full">
         {showLabel && label && (
@@ -33,8 +33,7 @@ const InputStartIcon = forwardRef<HTMLInputElement, InputStartIconProps>(
         </div>
       </div>
     );
-  },
-);
+};
 
 InputStartIcon.displayName = "InputStartIcon";
 

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import {
-  motion,
+  m,
   AnimatePresence,
   LayoutGroup,
   type Transition,
@@ -193,7 +193,7 @@ type FloatingContextType = {
 const [FloatingProvider, useFloatingContext] =
   getStrictContext<FloatingContextType>("FloatingContext");
 
-const MotionTooltipArrow = motion.create(FloatingArrow);
+const MotionTooltipArrow = m.create(FloatingArrow);
 
 type TooltipArrowProps = Omit<
   React.ComponentProps<typeof MotionTooltipArrow>,
@@ -280,7 +280,7 @@ function TooltipOverlay() {
   }, [referenceElRef, refs, update, rendered.data]);
 
   const ready = x != null && y != null;
-  const Component = rendered.data?.contentAsChild ? Slot : motion.div;
+  const Component = rendered.data?.contentAsChild ? Slot : m.div;
   const resolvedSide = getResolvedSide(context.placement);
 
   return (
@@ -317,7 +317,7 @@ function TooltipOverlay() {
                   layoutId={`tooltip-content-${globalId}`}
                   initial={{
                     opacity: 0,
-                    scale: 0,
+                    scale: 0.95,
                     ...initialFromSide(rendered.data.side),
                   }}
                   animate={
@@ -325,13 +325,13 @@ function TooltipOverlay() {
                       ? { opacity: 1, scale: 1, x: 0, y: 0 }
                       : {
                           opacity: 0,
-                          scale: 0,
+                          scale: 0.95,
                           ...initialFromSide(rendered.data.side),
                         }
                   }
                   exit={{
                     opacity: 0,
-                    scale: 0,
+                    scale: 0.95,
                     ...initialFromSide(rendered.data.side),
                   }}
                   onAnimationComplete={() => {
@@ -537,7 +537,7 @@ function TooltipTrigger({
     [hideTooltip, onBlur],
   );
 
-  const Component = asChild ? Slot : motion.div;
+  const Component = asChild ? Slot : m.div;
 
   return (
     <Component

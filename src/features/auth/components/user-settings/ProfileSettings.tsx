@@ -143,7 +143,7 @@ const ProfileSettings: React.FC = () => {
           <img
             src={displayImage ?? placeholderUrl}
             alt={t("user.profile_avatar_alt")}
-            className="h-32 w-32 rounded-full border-2 border-border object-cover"
+            className="size-32 rounded-full border-2 border-border object-cover"
           />
         </div>
 

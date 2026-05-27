@@ -1,12 +1,14 @@
 import { Textarea } from "@/components/ui/textarea";
-import { forwardRef } from "react";
 
 interface TextAreaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  ref?: React.Ref<HTMLTextAreaElement>;
+}
 
-export default forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
-  { className, ...props },
-  ref
-) {
+export default function TextArea({
+  className,
+  ref,
+  ...props
+}: TextAreaProps) {
   return <Textarea ref={ref} className={className} {...props} />;
-});
+}

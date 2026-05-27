@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, type Transition } from "motion/react";
+import { AnimatePresence, m, type Transition } from "motion/react";
 
 import { cn } from "@/core/lib/utils";
 
@@ -48,7 +48,7 @@ const HighlightContext = React.createContext<
 >(undefined);
 
 function useHighlight<T extends string>(): HighlightContextType<T> {
-  const context = React.useContext(HighlightContext);
+  const context = React.use(HighlightContext);
   if (!context) {
     throw new Error("useHighlight must be used within a HighlightProvider");
   }
@@ -263,7 +263,7 @@ function Highlight<T extends React.ElementType = "div">({
         >
           <AnimatePresence initial={false} mode="wait">
             {boundsState && (
-              <motion.div
+              <m.div
                 data-slot="motion-highlight"
                 animate={{
                   top: boundsState.top,
@@ -328,7 +328,7 @@ function Highlight<T extends React.ElementType = "div">({
           ? render(children)
           : render(
               React.Children.map(children, (child, index) => (
-                <HighlightItem key={index} className={props?.itemsClassName}>
+                <HighlightItem key={(child as React.ReactElement).key ?? index} className={props?.itemsClassName}>
                   {child}
                 </HighlightItem>
               )),
@@ -527,7 +527,7 @@ function HighlightItem<T extends React.ElementType>({
         <>
           <AnimatePresence initial={false} mode="wait">
             {isActive && !isDisabled && (
-              <motion.div
+              <m.div
                 layoutId={`transition-background-${contextId}`}
                 data-slot="motion-highlight"
                 style={{
@@ -589,7 +589,7 @@ function HighlightItem<T extends React.ElementType>({
       {mode === "children" && (
         <AnimatePresence initial={false} mode="wait">
           {isActive && !isDisabled && (
-            <motion.div
+            <m.div
               layoutId={`transition-background-${contextId}`}
               data-slot="motion-highlight"
               style={{

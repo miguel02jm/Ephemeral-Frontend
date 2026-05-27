@@ -1,6 +1,5 @@
-import { motion, type Variants } from "motion/react";
+import { m, type Variants } from "motion/react";
 import { cn } from "../../core/lib/utils";
-import { useState, useEffect } from "react";
 
 interface LettersPullUpProps {
   text: string;
@@ -8,11 +7,9 @@ interface LettersPullUpProps {
 }
 
 export function LettersPullUp({ text, className = "" }: LettersPullUpProps) {
-  const [isTouch, setIsTouch] = useState(false);
-
-  useEffect(() => {
-    setIsTouch(window.matchMedia("(hover: none)").matches);
-  }, []);
+  const isTouch =
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: none)").matches;
 
   const splittedText = text.split("");
 
@@ -35,15 +32,15 @@ export function LettersPullUp({ text, className = "" }: LettersPullUpProps) {
   };
 
   return (
-    <motion.div
+    <m.div
       variants={container}
       initial="initial"
       whileHover={!isTouch ? "hover" : undefined}
       className="cursor-pointer"
     >
       {splittedText.map((char, i) => (
-        <motion.span
-          key={i}
+        <m.span
+          key={`${i}-${char}`}
           variants={letter}
           className={cn(
             "inline-block font-secondary text-text-primary",
@@ -51,8 +48,8 @@ export function LettersPullUp({ text, className = "" }: LettersPullUpProps) {
           )}
         >
           {char === " " ? "\u00A0" : char}
-        </motion.span>
+        </m.span>
       ))}
-    </motion.div>
+    </m.div>
   );
 }

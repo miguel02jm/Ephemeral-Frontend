@@ -145,7 +145,6 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
         `data:${generated.mime_type};base64,${generated.image_base64}`,
       );
 
-      // Keep generated avatar as the selected visual source until user uploads another file.
       setValue("avatar", null, { shouldValidate: false });
     } catch (err: any) {
       setError(err.message || "Failed to generate avatar preview.");
@@ -268,7 +267,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center text-retro-ink/55">
-                <IconPhotoScan stroke={1} className="h-16 w-16" />
+                <IconPhotoScan stroke={1} className="size-16" />
               </div>
             )}
           </label>
@@ -283,7 +282,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
           <TextArea
             placeholder={t("speaker.avatar_description")}
 {...register("avatar_prompt")}
-            className={`my-1 w-full flex-1 resize-none ${textareaClassName}`}
+            className={`my-1 w-full flex-1 resize-none max-h-40 overflow-y-auto ${textareaClassName}`}
             aria-invalid={errors.avatar_prompt ? "true" : "false"}
           />
           <ErrorMessage message={errors.avatar_prompt?.message} />
@@ -333,7 +332,7 @@ className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/9
             <TextArea
               placeholder={t("speaker.personality_placeholder")}
               {...register("personality")}
-              className={`w-full min-h-25 resize-none ${textareaClassName}`}
+              className={`w-full min-h-32 max-h-64 overflow-y-auto resize-none ${textareaClassName}`}
               aria-invalid={errors.personality ? "true" : "false"}
             />
             <ErrorMessage message={errors.personality?.message} />

@@ -2,6 +2,8 @@ import type { Speaker } from "../types/Speaker";
 import type { SpeakerRelationship } from "../client/speakerApi";
 import SpeakerCarouselCard from "./SpeakerCarouselCard";
 
+const EMPTY_RELATIONSHIPS: SpeakerRelationship[] = [];
+
 interface SpeakerCarouselProps {
   speakers: Speaker[];
   selectedSpeakerId: string | null;
@@ -13,7 +15,7 @@ export default function SpeakerCarousel({
   speakers,
   selectedSpeakerId,
   onSelect,
-  relationships = [],
+  relationships = EMPTY_RELATIONSHIPS,
 }: SpeakerCarouselProps) {
   const maxSpeakers = 10;
 
@@ -32,7 +34,7 @@ export default function SpeakerCarousel({
             {speakers.length}/{maxSpeakers}
           </span>
         </div>
-        <div className="flex max-w-full gap-3 overflow-x-auto px-4 py-4 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full">
+        <div className="flex max-w-full gap-3 overflow-x-auto p-4 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full">
           {speakers.map((speaker) => (
             <SpeakerCarouselCard
               key={speaker.speaker_id}
