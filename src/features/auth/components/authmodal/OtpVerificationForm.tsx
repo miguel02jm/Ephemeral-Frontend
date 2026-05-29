@@ -36,7 +36,7 @@ export default function OtpVerificationForm({
   const setResetOtpCode = useAuthStore((state) => state.setResetOtpCode);
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     handleSubmit,
@@ -165,7 +165,7 @@ export default function OtpVerificationForm({
               ? t("common.sending")
               : t("auth.resend_code")
           }
-          className="h-12 w-full rounded-md bg-transparent px-10 py-5 text-2xl font-heading font-black uppercase tracking-[0.14em] text-foreground transition-colors hover:text-brand-orange"
+          className="h-12 w-full rounded-md bg-transparent px-10 py-5 text-2xl font-body font-black uppercase tracking-[0.14em] text-foreground transition-colors hover:text-brand-orange"
         />
       </div>
 
@@ -179,7 +179,7 @@ export default function OtpVerificationForm({
             setMode?.("verificationAccount");
             switchView("login");
           }}
-          className="cursor-pointer font-heading text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
+          className="cursor-pointer font-body text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
         >
           {t("auth.signin")}
         </button>

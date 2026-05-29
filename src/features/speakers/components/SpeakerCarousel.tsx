@@ -1,3 +1,4 @@
+import { m, useReducedMotion } from "motion/react";
 import type { Speaker } from "../types/Speaker";
 import type { SpeakerRelationship } from "../client/speakerApi";
 import SpeakerCarouselCard from "./SpeakerCarouselCard";
@@ -18,6 +19,7 @@ export default function SpeakerCarousel({
   relationships = EMPTY_RELATIONSHIPS,
 }: SpeakerCarouselProps) {
   const maxSpeakers = 10;
+  const shouldReduceMotion = useReducedMotion();
 
   const getRelationshipWithSpeaker = (speakerId: string) => {
     if (selectedSpeakerId === speakerId) return null;
@@ -35,14 +37,20 @@ export default function SpeakerCarousel({
           </span>
         </div>
         <div className="flex max-w-full gap-3 overflow-x-auto p-4 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full">
-          {speakers.map((speaker) => (
-            <SpeakerCarouselCard
+          {speakers.map((speaker, index) => (
+            <m.div
               key={speaker.speaker_id}
-              speaker={speaker}
-              isSelected={speaker.speaker_id === selectedSpeakerId}
-              onClick={onSelect}
-              relationship={getRelationshipWithSpeaker(speaker.speaker_id)}
-            />
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: "easeOut", delay: shouldReduceMotion ? 0 : index * 0.06 }}
+            >
+              <SpeakerCarouselCard
+                speaker={speaker}
+                isSelected={speaker.speaker_id === selectedSpeakerId}
+                onClick={onSelect}
+                relationship={getRelationshipWithSpeaker(speaker.speaker_id)}
+              />
+            </m.div>
           ))}
         </div>
       </div>

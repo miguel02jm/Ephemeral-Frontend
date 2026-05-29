@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
-import { m } from "motion/react";
+import { m, AnimatePresence, useReducedMotion } from "motion/react";
 import { SkipBack, SkipForward, Download, Trash2, SlidersHorizontal, X, RotateCcw } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import InputSearch from "@/components/shadcn-studio/input/InputSearch";
@@ -56,12 +56,19 @@ export default function Debates() {
   const setActiveDebateId = useDebateStore((s) => s.setActiveDebateId);
   const { t } = useTranslation();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const shouldReduceMotion = useReducedMotion();
 
   const [selectedSpeakers, setSelectedSpeakers] = useState<Option[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [dateFilter, setDateFilter] = useState<"all" | "week" | "month">("all");
   const [debateToDelete, setDebateToDelete] = useState<string | null>(null);
   const [isFiltersModalOpen, setIsFiltersModalOpen] = useState(false);
+
+  const fadeInUp = shouldReduceMotion
+    ? {}
+    : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
+  const staggerDelay = (index: number) =>
+    shouldReduceMotion ? 0 : index * 0.1;
 
   const speakerOptions: Option[] = Array.from(
     new Map(
@@ -214,17 +221,27 @@ export default function Debates() {
 
   if (isAuthenticated && isLoading) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-background px-4 text-center">
+      <m.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="flex h-full w-full items-center justify-center bg-background px-4 text-center"
+      >
         <p className="font-heading text-3xl font-black uppercase tracking-[0.08em] text-text-secondary sm:text-4xl">
           {t("common.loading", "Loading...")}
         </p>
-      </div>
+      </m.div>
     );
   }
 
   if (!isAuthenticated) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-background px-4 text-center">
+      <m.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="flex h-full w-full items-center justify-center bg-background px-4 text-center"
+      >
         <div className="max-w-2xl">
           <h2 className="font-heading text-3xl font-semibold uppercase tracking-[0.08em] text-text-secondary sm:text-4xl">
             {t("debates.guest_heading")}
@@ -233,13 +250,18 @@ export default function Debates() {
             {t("debates.guest_subtext")}
           </p>
         </div>
-      </div>
+      </m.div>
     );
   }
 
   if (isAuthenticated && !isLoading && debates.length === 0) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-background px-4 text-center">
+      <m.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="flex h-full w-full items-center justify-center bg-background px-4 text-center"
+      >
         <div className="max-w-2xl">
           <h2 className="font-heading text-3xl font-semibold uppercase tracking-[0.08em] text-text-secondary sm:text-4xl">
             {t("debates.no_debates_yet")}
@@ -248,14 +270,18 @@ export default function Debates() {
             {t("debates.no_debates_yet_sub")}
           </p>
         </div>
-      </div>
+      </m.div>
     );
   }
 
   return (
     <div className="flex h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] flex-col overflow-hidden bg-background font-sans select-none md:flex-row">
       <section className="flex h-[58%] min-h-0 w-full flex-col overflow-hidden md:h-full md:w-[68%]">
-        <div className="relative z-50 mx-auto flex w-full max-w-400 shrink-0 flex-col gap-3 overflow-visible px-4 pb-2 pt-4 md:flex-row md:items-center md:gap-4 md:px-8 md:pt-6">
+        <m.div
+          {...fadeInUp}
+          transition={{ duration: 0.4, ease: "easeOut", delay: staggerDelay(0) }}
+          className="relative z-50 mx-auto flex w-full max-w-400 shrink-0 flex-col gap-3 overflow-visible px-4 pb-2 pt-4 md:flex-row md:items-center md:gap-4 md:px-8 md:pt-6"
+        >
           <div className="flex w-full items-center gap-2 md:w-auto md:flex-1">
             <div className="flex-1">
               <InputSearch
@@ -303,7 +329,7 @@ export default function Debates() {
               ))}
             </TabsList>
           </Tabs>
-        </div>
+        </m.div>
 
         <Dialog open={isFiltersModalOpen} onClose={() => setIsFiltersModalOpen(false)} className="relative z-50 md:hidden">
           <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
@@ -367,13 +393,17 @@ export default function Debates() {
               <RippleEffectButton
                 text={t("debates.apply_filters")}
                 onClick={() => setIsFiltersModalOpen(false)}
-                className="mt-6 w-full h-12 rounded-md border border-border bg-brand-orange px-4 font-heading text-xl font-black uppercase tracking-widest text-surface-page transition-colors hover:bg-brand-orange/90"
+                className="mt-6 w-full h-12 rounded-md border border-border bg-brand-orange px-4 font-body text-xl font-black uppercase tracking-widest text-surface-page transition-colors hover:bg-brand-orange/90"
               />
             </DialogPanel>
           </div>
         </Dialog>
 
-        <div className="flex-1 min-h-0 overflow-hidden px-2 py-2 md:px-4 md:py-3">
+        <m.div
+          {...fadeInUp}
+          transition={{ duration: 0.4, ease: "easeOut", delay: staggerDelay(1) }}
+          className="flex-1 min-h-0 overflow-hidden px-2 py-2 md:px-4 md:py-3"
+        >
           <div
             className="relative z-10 w-full h-full overflow-visible"
             style={{ perspective: "1200px" }}
@@ -383,7 +413,7 @@ export default function Debates() {
                 const styles = getCardStyles(index);
 
                 return (
-                  <div
+                  <m.div
                     key={debate.debate_id}
                     role="button"
                     tabIndex={0}
@@ -394,8 +424,11 @@ export default function Debates() {
                         setActiveDebateId(debate.debate_id);
                       }
                     }}
-                    className="group absolute flex h-112 w-96 cursor-pointer flex-col items-center justify-between rounded-md border border-border bg-surface-page/95 p-8 shadow-floating backdrop-blur-md transition-all duration-500 ease-out hover:border-brand-dark/40"
-                    style={styles}
+                    className="group absolute flex h-112 w-96 cursor-pointer flex-col items-center justify-between rounded-md border border-border bg-surface-page/95 p-8 shadow-floating backdrop-blur-md hover:border-brand-dark/40"
+                    animate={styles}
+                    transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 200, damping: 25 }}
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   >
                     <div className="flex w-full flex-1 flex-col items-center justify-center gap-6">
                       <div className="flex -gap-x-3">
@@ -430,7 +463,7 @@ export default function Debates() {
                           if (!debate.website_url) return;
                           window.open(debate.website_url, "_blank", "noopener,noreferrer");
                         }}
-                        className="mt-2 rounded-md border border-border bg-transparent px-6 py-2 text-xl font-heading font-black uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40"
+                        className="mt-2 rounded-md border border-border bg-transparent px-6 py-2 text-xl font-body font-black uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40"
                       />
                     </div>
                     <div className="mt-4 flex w-full items-center justify-between border-t border-border pt-4">
@@ -463,7 +496,7 @@ export default function Debates() {
                         {formatDebateDate(debate.created_at)}
                       </p>
                     </div>
-                  </div>
+                  </m.div>
                 );
               })}
             </div>
@@ -471,7 +504,7 @@ export default function Debates() {
             <div className="h-full w-full overflow-x-auto overflow-y-hidden md:hidden">
               <div className="flex h-full items-stretch gap-2 px-0.5 snap-x snap-mandatory">
                 {filteredDebates.map((debate) => (
-                  <div
+                  <m.div
                     key={debate.debate_id}
                     role="button"
                     tabIndex={0}
@@ -487,6 +520,7 @@ export default function Debates() {
                       width: "min(99vw, 44rem)",
                       minWidth: "min(99vw, 44rem)",
                     }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   >
                     <div className="flex flex-col gap-3">
                       <div className="flex items-center justify-between">
@@ -532,20 +566,31 @@ export default function Debates() {
                         {formatDebateDate(debate.created_at)}
                       </p>
                     </div>
-                  </div>
+                  </m.div>
                 ))}
               </div>
             </div>
           </div>
-        </div>
+        </m.div>
 
-        <div className="mx-auto w-full max-w-300 shrink-0 px-2 pb-2 md:px-4 md:pb-4">
+        <m.div
+          {...fadeInUp}
+          transition={{ duration: 0.4, ease: "easeOut", delay: staggerDelay(2) }}
+          className="mx-auto w-full max-w-300 shrink-0 px-2 pb-2 md:px-4 md:pb-4"
+        >
           <div className="flex flex-col gap-4 rounded-md border border-border bg-surface-page/95 px-4 py-3 shadow-floating backdrop-blur-md md:gap-6 md:px-10 md:py-7">
-            {activeDebate ? (
-              <AudioPlayer
-                key={activeDebate.debate_id}
-                className="w-full flex flex-col gap-5"
-              >
+            <AnimatePresence mode="wait">
+              {activeDebate ? (
+                <m.div
+                  key={activeDebate.debate_id}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                >
+                  <AudioPlayer
+                    className="w-full flex flex-col gap-5"
+                  >
                 {activeDebate.audio_url && (
                   <AudioPlayerElement src={activeDebate.audio_url} />
                 )}
@@ -655,12 +700,18 @@ export default function Debates() {
                   )}
                 </div>
               </AudioPlayer>
-            ) : null}
+                </m.div>
+              ) : null}
+            </AnimatePresence>
           </div>
-        </div>
+        </m.div>
       </section>
 
-      <div className="h-[42%] min-h-0 w-full overflow-hidden p-2 md:h-full md:w-[32%] md:p-4">
+      <m.div
+        {...fadeInUp}
+        transition={{ duration: 0.4, ease: "easeOut", delay: staggerDelay(3) }}
+        className="h-[42%] min-h-0 w-full overflow-hidden p-2 md:h-full md:w-[32%] md:p-4"
+      >
         <aside className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border bg-surface-page/95 shadow-floating backdrop-blur-md">
           <div className="shrink-0 border-b border-border px-4 py-3 md:px-5 md:py-5">
             <h2 className="text-center font-heading text-sm font-semibold uppercase tracking-[0.08em] leading-snug text-foreground md:text-lg">
@@ -724,9 +775,12 @@ export default function Debates() {
                 .trim();
 
               return (
-                <article
+                <m.article
                   key={intervention.intervention_id}
                   className={`flex gap-3 group ${alignRight ? "flex-row-reverse" : "flex-row"}`}
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: alignRight ? 20 : -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.3, ease: "easeOut", delay: index * 0.05 }}
                 >
                   <Avatar className="mt-1 size-9 shrink-0 ring-2 ring-background transition-all hover:scale-105">
                     <AvatarImage
@@ -773,13 +827,13 @@ export default function Debates() {
                       </div>
                     </div>
                   </div>
-                </article>
+                </m.article>
               );
             })
             )}
           </div>
         </aside>
-      </div>
+      </m.div>
 
       <DeleteDebateModal
         isOpen={debateToDelete !== null}

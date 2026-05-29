@@ -81,7 +81,7 @@ export default function EpherDeleteModal({
                 size="sm"
                 onClick={handleClose}
                 disabled={isDeleting}
-                className="h-10 rounded-md border border-border bg-surface-page/90 px-4 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange"
+                className="h-10 rounded-md border border-border bg-surface-page/90 px-4 font-body text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange"
               />
               <RippleEffectButton
                 text={isDeleting ? t("speaker.deleting") : t("speaker.delete")}
@@ -90,7 +90,7 @@ export default function EpherDeleteModal({
                 icon={<Trash2 className="size-4" />}
                 onClick={handleConfirm}
                 disabled={isDeleting}
-                className="h-10 rounded-md border border-rose-400/40 bg-rose-500/10 px-4 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200"
+                className="h-10 rounded-md border border-rose-400/40 bg-rose-500/10 px-4 font-body text-[10px] font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200"
               />
             </div>
           </DialogPanel>

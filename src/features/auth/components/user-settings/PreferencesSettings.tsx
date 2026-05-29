@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useSettingsStore } from "../../../../core/store/settingsStore";
-import { Switch } from "@/components/ui/switch";
+import { RetroSwitch } from "@/components/shadcn-studio/switch/RetroSwitch";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,16 +25,15 @@ export default function PreferencesSettings() {
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-4 rounded-md border border-border bg-surface-page/95 p-4 text-foreground shadow-floating backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <h3 className="font-heading text-base font-black tracking-[0.16em] uppercase sm:text-lg">
+        <h3 className="font-heading text-lg font-black tracking-[0.16em] uppercase sm:text-xl">
           {t("user.appearance")}
         </h3>
 
         <div className="flex items-center gap-3 self-start sm:self-auto">
           <Sun className="size-4 text-text-secondary" />
-          <Switch
+          <RetroSwitch
             checked={isDark}
             onCheckedChange={handleThemeToggle}
-            className="border-border data-checked:bg-brand-dark data-unchecked:bg-surface-muted"
             aria-label={t("user.toggle_theme")}
           />
           <Moon className="size-4 text-text-secondary" />
@@ -42,7 +41,7 @@ export default function PreferencesSettings() {
       </div>
 
       <div className="flex flex-col gap-4 rounded-md border border-border bg-surface-page/95 p-4 text-foreground shadow-floating backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <h3 className="font-heading text-base font-black tracking-[0.16em] uppercase sm:text-lg">
+        <h3 className="font-heading text-lg font-black tracking-[0.16em] uppercase sm:text-xl">
           {t("user.language")}
         </h3>
 
@@ -52,7 +51,7 @@ export default function PreferencesSettings() {
               variant="outline"
               className="w-full min-w-36 justify-between gap-2 rounded-md border-border bg-surface-page/70 text-foreground hover:bg-surface-quiet sm:w-auto"
             >
-              <span className="font-heading text-sm font-black tracking-[0.12em] uppercase">
+              <span className="font-body text-sm font-black tracking-[0.12em] uppercase">
                 {languageLabel}
               </span>
               <ChevronDown className="size-4 text-text-secondary" />
@@ -65,14 +64,14 @@ export default function PreferencesSettings() {
             <DropdownMenuItem
               onClick={() => setLanguage("en")}
               data-active={language === "en"}
-              className="rounded-md font-heading text-sm font-black tracking-[0.12em] uppercase focus:bg-surface-quiet focus:text-foreground data-[active=true]:bg-surface-muted"
+              className="rounded-md font-body text-sm font-black tracking-[0.12em] uppercase focus:bg-surface-quiet focus:text-foreground data-[active=true]:bg-surface-muted"
             >
               {t("user.english")}
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => setLanguage("es")}
               data-active={language === "es"}
-              className="rounded-md font-heading text-sm font-black tracking-[0.12em] uppercase focus:bg-surface-quiet focus:text-foreground data-[active=true]:bg-surface-muted"
+              className="rounded-md font-body text-sm font-black tracking-[0.12em] uppercase focus:bg-surface-quiet focus:text-foreground data-[active=true]:bg-surface-muted"
             >
               {t("user.spanish")}
             </DropdownMenuItem>

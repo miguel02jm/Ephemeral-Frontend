@@ -29,6 +29,12 @@ export default function MouseParticlesEffect({
         size: {
           value: { min: 1.5, max: 3 },
           random: { enable: true, minimumValue: 1.5 },
+          animation: {
+            enable: true,
+            speed: 1.5,
+            minimumValue: 1,
+            sync: false,
+          },
         },
         opacity: {
           value: baseOpacity,
@@ -37,6 +43,16 @@ export default function MouseParticlesEffect({
             minimumValue: baseOpacity * 0.4,
             maximumValue: baseOpacity,
           },
+          animation: {
+            enable: true,
+            speed: 0.4,
+            minimumValue: baseOpacity * 0.3,
+            sync: false,
+          },
+        },
+        rotate: {
+          value: { min: 0, max: 360 },
+          animation: { enable: true, speed: 2, sync: false },
         },
         move: {
           enable: true,
@@ -44,6 +60,14 @@ export default function MouseParticlesEffect({
           direction: "none" as const,
           random: true,
           straight: false,
+          outModes: { default: "out" as const },
+        },
+        links: {
+          enable: true,
+          distance: 120,
+          color: "#f54e00",
+          opacity: 0.15,
+          width: 1,
         },
       },
       interactivity: {
@@ -53,8 +77,8 @@ export default function MouseParticlesEffect({
         },
         modes: {
           grab: {
-            distance: 100,
-            links: { opacity: hoverOpacity, color: "#f54e00", width: 1 },
+            distance: 140,
+            links: { opacity: hoverOpacity, color: "#f54e00", width: 1.5 },
           },
           push: { quantity: 4 },
         },

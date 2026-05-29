@@ -8,7 +8,7 @@ import {
   Plus,
 } from "lucide-react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { m } from "motion/react";
+import { m, AnimatePresence, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { Separator } from "@/components/ui/separator";
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
@@ -122,6 +122,7 @@ export default function EpherSourcesPanel({
   const [deleteScopePending, setDeleteScopePending] = useState<
     "speaker" | "global" | null
   >(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const filteredSources = sources.filter(
     (s) => s.associated_speaker_id === speakerId || s.is_shared,
@@ -181,7 +182,7 @@ export default function EpherSourcesPanel({
   };
 
   return (
-    <div className="flex w-full max-w-100 flex-col">
+    <div className="flex w-full flex-col">
       <div className="rounded-md border border-border bg-surface-page/90 shadow-floating backdrop-blur-md">
         <div className="flex flex-col gap-3 px-4 pb-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-foreground">
@@ -192,7 +193,7 @@ export default function EpherSourcesPanel({
             onClick={onAddSource}
             variant="outline"
             size="sm"
-            className="h-12 w-full justify-center gap-2 rounded-md border border-border bg-brand-dark px-5 font-heading text-sm font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-auto"
+            className="h-12 w-full justify-center gap-2 rounded-md border border-border bg-brand-dark px-5 font-body text-sm font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-auto"
           >
             <Plus size={16} />
             {t("source.add_source")}
@@ -201,22 +202,31 @@ export default function EpherSourcesPanel({
 
         <Separator className="bg-border" />
 
-        <div className="max-h-44 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full">
-          {filteredSources.length === 0 ? (
-            <p className="py-2 text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary">
-              {t("source.no_sources_yet")}
-            </p>
-          ) : (
-            filteredSources.map((source) => (
-              <SourceItem
-                key={source.source_id}
-                source={source}
-                onDelete={handleDeleteRequest}
-                onRename={handleRename}
-              />
-            ))
-          )}
-        </div>
+        <AnimatePresence mode="wait">
+          <m.div
+            key={speakerId}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="max-h-44 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full"
+          >
+            {filteredSources.length === 0 ? (
+              <p className="py-2 text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary">
+                {t("source.no_sources_yet")}
+              </p>
+            ) : (
+              filteredSources.map((source) => (
+                <SourceItem
+                  key={source.source_id}
+                  source={source}
+                  onDelete={handleDeleteRequest}
+                  onRename={handleRename}
+                />
+              ))
+            )}
+          </m.div>
+        </AnimatePresence>
 
         {deleteError && !sourceToDelete && (
           <div className="px-4 pb-3">
@@ -260,7 +270,7 @@ export default function EpherSourcesPanel({
                   text={t("source.cancel")}
                   variant="outline"
                   size="sm"
-                  className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
+                  className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-3 font-body text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                   onClick={() => {
                     if (deleteScopePending) return;
                     setDeleteError(null);
@@ -276,7 +286,7 @@ export default function EpherSourcesPanel({
                   }
                   variant="outline"
                   size="sm"
-                  className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
+                  className="h-10 w-full rounded-md border border-border bg-surface-page/90 px-3 font-body text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                   onClick={() => handleSharedDelete("speaker")}
                   disabled={Boolean(deleteScopePending)}
                 />
@@ -288,7 +298,7 @@ export default function EpherSourcesPanel({
                   }
                   variant="destructive"
                   size="sm"
-                  className="h-10 w-full rounded-md border border-rose-400/40 bg-rose-500/10 px-3 font-heading text-[10px] font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
+                  className="h-10 w-full rounded-md border border-rose-400/40 bg-rose-500/10 px-3 font-body text-[10px] font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200 sm:w-auto"
                   onClick={() => handleSharedDelete("global")}
                   disabled={Boolean(deleteScopePending)}
                 />

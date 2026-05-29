@@ -1,3 +1,4 @@
+import { m, useReducedMotion } from "motion/react";
 import type { Speaker } from "../types/Speaker";
 import type { SpeakerRelationship } from "../client/speakerApi";
 import { cn } from "@/core/lib/utils";
@@ -32,8 +33,10 @@ export default function SpeakerCarouselCard({
   className,
   relationship,
 }: SpeakerCarouselCardProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <div
+    <m.div
       role="button"
       tabIndex={0}
       onClick={() => onClick(speaker.speaker_id)}
@@ -43,8 +46,11 @@ export default function SpeakerCarouselCard({
           onClick(speaker.speaker_id);
         }
       }}
+      whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 300, damping: 25 }}
       className={cn(
-        "group relative h-56 w-40 shrink-0 cursor-pointer overflow-hidden rounded-none transition-all duration-300",
+        "group relative h-53 w-38 shrink-0 cursor-pointer overflow-hidden rounded-none transition-all duration-300",
         isSelected
           ? "z-10 scale-[1.03] border border-border opacity-100 shadow-floating"
           : "border border-border/70 opacity-80 hover:border-border hover:opacity-100",
@@ -102,6 +108,6 @@ export default function SpeakerCarouselCard({
           </div>
         )}
       </div>
-    </div>
+    </m.div>
   );
 }

@@ -27,7 +27,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
     "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     register,
@@ -96,7 +96,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
             setMode?.("verificationAccount");
             switchView("login");
           }}
-          className="cursor-pointer font-heading text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
+          className="cursor-pointer font-body text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
         >
           {t("auth.signin")}
         </button>

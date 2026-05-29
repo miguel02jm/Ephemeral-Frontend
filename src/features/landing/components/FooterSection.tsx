@@ -1,18 +1,42 @@
 import { useTranslation } from "react-i18next";
 import { X, Instagram, Linkedin } from "lucide-react";
+import { m, useReducedMotion } from "motion/react";
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const columnVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
 
 export function FooterSection() {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-surface-panel/40">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 mb-10">
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-1 mb-4">
+        <m.div
+          variants={reduceMotion ? undefined : containerVariants}
+          initial={reduceMotion ? false : "hidden"}
+          whileInView={reduceMotion ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 mb-10"
+        >
+          <m.div
+            variants={reduceMotion ? undefined : columnVariants}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-1"
+          >
+            <div className="flex items-center gap-3 mb-4">
               <img
-                src="/logo.svg"
+                src="/logo.png"
                 alt="Ephemeral Logo"
                 className="h-10 w-auto text-brand-orange"
                 style={{
@@ -28,102 +52,186 @@ export function FooterSection() {
               {t("footer.branding.description")}
             </p>
             <div className="flex items-center gap-4 text-text-secondary">
-              <button
-                className="hover:text-brand-orange transition-colors cursor-pointer"
+              <m.button
+                whileHover={
+                  reduceMotion ? undefined : { y: -2, color: "#f54e00" }
+                }
+                whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                className="cursor-pointer"
                 aria-label={t("footer.social.x")}
               >
                 <X className="size-5" />
-              </button>
-              <button
-                className="hover:text-brand-orange transition-colors cursor-pointer"
+              </m.button>
+              <m.button
+                whileHover={
+                  reduceMotion ? undefined : { y: -2, color: "#f54e00" }
+                }
+                whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                className="cursor-pointer"
                 aria-label={t("footer.social.instagram")}
               >
                 <Instagram className="size-5" />
-              </button>
-              <button
-                className="hover:text-brand-orange transition-colors cursor-pointer"
+              </m.button>
+              <m.button
+                whileHover={
+                  reduceMotion ? undefined : { y: -2, color: "#f54e00" }
+                }
+                whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                className="cursor-pointer"
                 aria-label={t("footer.social.linkedin")}
               >
                 <Linkedin className="size-5" />
-              </button>
+              </m.button>
             </div>
-          </div>
+          </m.div>
 
-          <div>
+          <m.div
+            variants={reduceMotion ? undefined : columnVariants}
+            transition={{ duration: 0.5 }}
+          >
             <h3 className="text-xs font-semibold uppercase tracking-widest text-text-primary mb-4">
               {t("footer.downloads.title")}
             </h3>
             <ul className="space-y-3">
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.downloads.chrome")}
-                </button>
+                </m.button>
               </li>
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.downloads.firefox")}
-                </button>
+                </m.button>
               </li>
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.downloads.edge")}
-                </button>
+                </m.button>
               </li>
             </ul>
-          </div>
+          </m.div>
 
-          <div>
+          <m.div
+            variants={reduceMotion ? undefined : columnVariants}
+            transition={{ duration: 0.5 }}
+          >
             <h3 className="text-xs font-semibold uppercase tracking-widest text-text-primary mb-4">
               {t("footer.platform.title")}
             </h3>
             <ul className="space-y-3">
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.platform.buy_credits")}
-                </button>
+                </m.button>
               </li>
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.platform.account")}
-                </button>
+                </m.button>
               </li>
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.platform.changelog")}
-                </button>
+                </m.button>
               </li>
             </ul>
-          </div>
+          </m.div>
 
-          <div>
+          <m.div
+            variants={reduceMotion ? undefined : columnVariants}
+            transition={{ duration: 0.5 }}
+          >
             <h3 className="text-xs font-semibold uppercase tracking-widest text-text-primary mb-4">
               {t("footer.legal.title")}
             </h3>
             <ul className="space-y-3">
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.legal.privacy")}
-                </button>
+                </m.button>
               </li>
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.legal.terms")}
-                </button>
+                </m.button>
               </li>
               <li>
-                <button className="text-sm text-text-secondary hover:text-brand-orange transition-colors cursor-pointer">
+                <m.button
+                  whileHover={
+                    reduceMotion ? undefined : { x: 4, color: "#f54e00" }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="text-sm text-text-secondary cursor-pointer"
+                >
                   {t("footer.legal.usage_guide")}
-                </button>
+                </m.button>
               </li>
             </ul>
-          </div>
-        </div>
+          </m.div>
+        </m.div>
 
-        <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <m.div
+          initial={reduceMotion ? false : { opacity: 0 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
           <p className="text-sm text-text-secondary">
             &copy; {currentYear} {t("footer.copyright")}
           </p>
-        </div>
+        </m.div>
       </div>
     </footer>
   );

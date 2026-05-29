@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { User } from "lucide-react";
-import { m, AnimatePresence } from "motion/react";
+import { m, AnimatePresence, useReducedMotion } from "motion/react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useReducedMotion } from "motion/react";
 import { testimonials } from "@/features/landing/data/testimonials";
 
 const ITEMS_PER_VIEW = 3;
 const TOTAL_DOTS = 3;
+const AUTO_ADVANCE_MS = 5000;
 
 export function TestimonialsSection() {
   const { t } = useTranslation();
@@ -16,7 +16,6 @@ export function TestimonialsSection() {
   const isPausedRef = useRef(false);
   const [direction, setDirection] = useState(1);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
   const maxIndex = testimonials.length - ITEMS_PER_VIEW;
   const currentDotIndex = Math.floor(activeIndex / ITEMS_PER_VIEW);
 
@@ -35,7 +34,7 @@ export function TestimonialsSection() {
         const next = prev + ITEMS_PER_VIEW;
         return next > maxIndex ? 0 : next;
       });
-    }, 5000);
+    }, AUTO_ADVANCE_MS);
   }, [clearIntervalSafe, maxIndex]);
 
   useEffect(() => {
@@ -65,14 +64,17 @@ export function TestimonialsSection() {
     enter: (dir: number) => ({
       x: dir > 0 ? 100 : -100,
       opacity: 0,
+      scale: 0.95,
     }),
     center: {
       x: 0,
       opacity: 1,
+      scale: 1,
     },
     exit: (dir: number) => ({
       x: dir > 0 ? -100 : 100,
       opacity: 0,
+      scale: 0.95,
     }),
   };
 
@@ -110,7 +112,12 @@ export function TestimonialsSection() {
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                type: "spring",
+                stiffness: 260,
+                damping: 26,
+                mass: 0.8,
+              }}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {visibleTestimonials.map((testimonial) => (
@@ -125,17 +132,17 @@ export function TestimonialsSection() {
                           <User className="size-4 text-text-secondary" />
                         </AvatarFallback>
                       </Avatar>
-                      <span className="font-heading text-2xl font-bold uppercase tracking-wider text-text-primary">
+                      <span className="font-body text-2xl font-bold uppercase tracking-wider text-text-primary">
                         {testimonial.name}
                       </span>
                     </div>
                     <blockquote className="flex-1">
-                      <p className="text-base leading-6 text-text-secondary italic">
-                        "{testimonial.quote}"
+                      <p className="font-body text-base leading-6 text-text-secondary italic">
+                        &ldquo;{testimonial.quote}&rdquo;
                       </p>
                     </blockquote>
                     <div className="mt-4 pt-4 border-t border-border">
-                      <span className="font-heading text-lg font-bold uppercase tracking-widest text-brand-orange">
+                      <span className="font-body text-lg font-bold uppercase tracking-widest text-brand-orange">
                         Beta Tester
                       </span>
                     </div>

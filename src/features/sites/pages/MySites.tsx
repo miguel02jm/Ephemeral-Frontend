@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
+import { m, AnimatePresence, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import {
   CheckCircle2,
   CircleAlert,
   ChevronDown,
   Copy,
-  Globe,
   ShieldCheck,
 } from "lucide-react";
 
@@ -26,6 +26,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 
 export default function MySites() {
   const { t } = useTranslation();
@@ -43,6 +44,13 @@ export default function MySites() {
   const [siteSpeakerSelections, setSiteSpeakerSelections] = useState<
     Record<string, string>
   >({});
+  const shouldReduceMotion = useReducedMotion();
+
+  const fadeInUp = shouldReduceMotion
+    ? {}
+    : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
+  const staggerDelay = (index: number) =>
+    shouldReduceMotion ? 0 : index * 0.1;
 
   useEffect(() => {
     if (!speakerId && speakers.length > 0) {
@@ -172,19 +180,22 @@ export default function MySites() {
   return (
     <div className="w-full h-full min-h-0 overflow-y-auto bg-background p-4 text-foreground md:p-8">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 md:gap-6">
-        <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-          <div>
-            <h1 className="font-heading text-3xl font-semibold tracking-[0.08em] uppercase sm:text-4xl md:text-5xl">
-              {t("sites.title")}
-            </h1>
-            <p className="mt-2 max-w-3xl font-mono text-[10px] tracking-[0.12em] uppercase text-text-secondary sm:text-xs">
-              {t("sites.subtitle")}
-            </p>
-          </div>
-          <Globe className="size-8 shrink-0 self-end text-text-secondary sm:size-10 sm:self-auto" />
-        </header>
+        <m.header
+          {...fadeInUp}
+          transition={{ duration: 0.35, ease: "easeOut", delay: staggerDelay(0) }}
+        >
+          <h1 className="font-heading text-3xl font-semibold tracking-[0.08em] uppercase sm:text-4xl md:text-5xl">
+            {t("sites.title")}
+          </h1>
+        </m.header>
 
-        <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
+        <Separator className="bg-border" />
+
+        <m.section
+          {...fadeInUp}
+          transition={{ duration: 0.35, ease: "easeOut", delay: staggerDelay(1) }}
+          className={`${panelClassName} flex flex-col gap-4 text-foreground`}
+        >
           <h2 className="font-heading text-xl font-semibold tracking-[0.08em] uppercase sm:text-2xl">
             {t("sites.register_title")}
           </h2>
@@ -244,56 +255,69 @@ export default function MySites() {
           </div>
 
           <Button
-            className="h-12 w-full rounded-md border border-border bg-brand-dark px-5 font-heading text-sm font-black tracking-widest uppercase text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-fit"
+            className="h-12 w-full rounded-md border border-border bg-brand-dark px-5 font-body text-sm font-black tracking-widest uppercase text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-fit"
             onClick={handleRegisterSite}
             disabled={isBusy || speakers.length === 0}
           >
             {t("sites.register_button")}
           </Button>
 
-          {message && (
-            <p
-              className="rounded-md border border-border bg-surface-page/80 px-3 py-2 font-mono text-xs tracking-widest uppercase text-foreground/80"
-              role="status"
-            >
+          <AnimatePresence mode="wait">
+            {message && (
+              <m.p
+                key={message}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="rounded-md border border-border bg-surface-page/80 px-3 py-2 font-mono text-xs tracking-widest uppercase text-foreground/80"
+                role="status"
+              >
               {message}
-            </p>
-          )}
-        </section>
+              </m.p>
+            )}
+          </AnimatePresence>
+        </m.section>
 
-        <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
-          <h2 className="font-heading text-xl font-semibold tracking-[0.08em] uppercase sm:text-2xl">
-            {t("sites.instructions_title")}
-          </h2>
-          <ol className="list-decimal space-y-2 pl-5 font-mono text-[11px] tracking-[0.08em] uppercase text-text-secondary sm:text-xs">
-            <li>{t("sites.instructions_step_1")}</li>
-            <li>{t("sites.instructions_step_2")}</li>
-            <li>{t("sites.instructions_step_3")}</li>
-          </ol>
-        </section>
-
-        <section className={`${panelClassName} flex flex-col gap-4 text-foreground`}>
+        <m.section
+          {...fadeInUp}
+          transition={{ duration: 0.35, ease: "easeOut", delay: staggerDelay(2) }}
+          className={`${panelClassName} flex flex-col gap-4 text-foreground`}
+        >
           <h2 className="font-heading text-xl font-semibold tracking-[0.08em] uppercase sm:text-2xl">
             {t("sites.my_sites_title")}
           </h2>
 
           {sitesQuery.isLoading ? (
-            <p className="font-mono text-xs tracking-[0.12em] uppercase text-text-secondary">
+            <m.p
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.2 }}
+              className="font-mono text-xs tracking-[0.12em] uppercase text-text-secondary"
+            >
               {t("common.loading")}
-            </p>
+            </m.p>
           ) : sortedSites.length === 0 ? (
-            <p className="font-mono text-xs tracking-[0.12em] uppercase text-text-secondary">
+            <m.p
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="font-mono text-xs tracking-[0.12em] uppercase text-text-secondary"
+            >
               {t("sites.empty")}
-            </p>
+            </m.p>
           ) : (
             <div className="flex flex-col gap-4">
-              {sortedSites.map((site) => {
+              {sortedSites.map((site, index) => {
                 const selectedSpeaker =
                   siteSpeakerSelections[site.site_id] ?? site.speaker_id;
 
                 return (
-                  <article
+                  <m.article
                     key={site.site_id}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, ease: "easeOut", delay: shouldReduceMotion ? 0 : index * 0.06 }}
                     className="flex flex-col gap-3 rounded-md border border-border bg-surface-page/70 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -369,7 +393,7 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 w-full justify-center rounded-md border border-border bg-surface-page/70 font-heading text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
+                        className="h-10 w-full justify-center rounded-md border border-border bg-surface-page/70 font-body text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                         onClick={() => copyMetaTag(site.meta_tag)}
                         disabled={isBusy}
                       >
@@ -380,7 +404,7 @@ export default function MySites() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-10 w-full justify-center rounded-md border border-border bg-surface-page/70 font-heading text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
+                        className="h-10 w-full justify-center rounded-md border border-border bg-surface-page/70 font-body text-xs font-black tracking-widest uppercase text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange sm:w-auto"
                         onClick={() =>
                           handleUpdateSiteSpeaker(site.domain, site.site_id)
                         }
@@ -391,7 +415,7 @@ export default function MySites() {
 
                       <Button
                         size="sm"
-                        className="h-10 w-full justify-center rounded-md border border-border bg-brand-dark font-heading text-xs font-black tracking-widest uppercase text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-auto"
+                        className="h-10 w-full justify-center rounded-md border border-border bg-brand-dark font-body text-xs font-black tracking-widest uppercase text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page sm:w-auto"
                         onClick={() => handleVerifySite(site.domain)}
                         disabled={isBusy}
                       >
@@ -399,12 +423,12 @@ export default function MySites() {
                         {t("sites.verify_button")}
                       </Button>
                     </div>
-                  </article>
+                  </m.article>
                 );
               })}
             </div>
           )}
-        </section>
+        </m.section>
       </div>
     </div>
   );

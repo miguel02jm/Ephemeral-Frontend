@@ -30,7 +30,7 @@ export default function ResetPasswordForm({
     "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-heading font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
+    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     register,
@@ -98,7 +98,7 @@ export default function ResetPasswordForm({
             setMode?.("resetPassword");
             switchView("email");
           }}
-          className="font-heading text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
+          className="font-body text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
         >
           {t("auth.back_to_email")}
         </button>

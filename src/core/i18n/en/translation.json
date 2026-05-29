@@ -3,7 +3,7 @@
     "platform": "Platform",
     "debates": "Debates",
     "ephers_lab": "Ephers Lab",
-    "developer_sites": "Developer / My Sites",
+    "developer_sites": "My Web Sites",
     "documentation": "Documentation",
     "introduction": "Introduction",
     "first_steps": "First Steps",
@@ -200,8 +200,7 @@
   },
 
   "sites": {
-    "title": "Developer / My Sites",
-    "subtitle": "Register a domain, verify ownership with a metadata tag, and assign one official Epher to represent your website.",
+    "title": "My Web Sites",
     "guest_heading": "Developer Area",
     "guest_subtext": "Sign in to manage domain verifications and official Epher associations.",
     "register_title": "Register Domain",
@@ -212,10 +211,6 @@
     "register_validation": "Please provide a domain and select an Epher.",
     "register_success": "Domain {{domain}} saved successfully.",
     "register_error": "Failed to save domain.",
-    "instructions_title": "Instructions for Developers",
-    "instructions_step_1": "Copy the meta tag snippet shown for your domain.",
-    "instructions_step_2": "Paste it inside the <head> section of your website homepage.",
-    "instructions_step_3": "Publish your changes and click Verify Site to complete ownership validation.",
     "my_sites_title": "My Registered Sites",
     "empty": "You have no registered sites yet.",
     "status_verified": "Verified",
@@ -314,7 +309,7 @@
       "terms": "Terms of Service",
       "usage_guide": "Legitimate Use Guide"
     },
-    "copyright": "Ephemeral Audio Technologies. All rights reserved."
+    "copyright": "Ephemeral Technologies. All rights reserved."
   },
 
   "emotions": {
@@ -375,6 +370,7 @@
     "faq": {
       "title": "Frequently Asked Questions",
       "subtitle": "Common questions about Ephemeral",
+      "questions_title": "Questions & Answers",
       "q_visit_website": "What happens when I associate an Epher to my web page? Will visitors hear my Epher automatically?",
       "a_visit_website": "Exactly. The Epher will be associated to the tertulias that are generated on said web page, although the rest of the users can deactivate it.",
       "q_audio_issue": "Why does the debate generation fail?",

@@ -79,7 +79,7 @@ export default function DeleteDebateModal({
                 text={isDeleting ? t("debates.deleting") : t("debates.delete")}
                 onClick={handleConfirm}
                 disabled={isDeleting}
-                className="h-14 rounded-md border border-rose-400/40 bg-rose-500/10 px-8 py-4 text-base font-heading font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200"
+                className="h-14 rounded-md border border-rose-400/40 bg-rose-500/10 px-8 py-4 text-base font-body font-black uppercase tracking-widest text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200"
               />
             </div>
           </DialogPanel>

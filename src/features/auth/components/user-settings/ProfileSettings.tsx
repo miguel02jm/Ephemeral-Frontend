@@ -255,7 +255,7 @@ const ProfileSettings: React.FC = () => {
           <RippleEffectButton
             type="submit"
             disabled={isSaving}
-            className="h-12 w-full rounded-md border border-border bg-brand-dark px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 sm:w-auto"
+            className="h-12 w-full rounded-md border border-border bg-brand-dark px-5 text-sm font-body font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 sm:w-auto"
           >
             {isSaving ? t("user.saving") : t("user.save_changes")}
           </RippleEffectButton>
@@ -263,7 +263,7 @@ const ProfileSettings: React.FC = () => {
           <RippleEffectButton
             type="button"
             onClick={() => setIsDeleteModalOpen(true)}
-            className="h-12 w-full rounded-md border border-destructive/60 bg-destructive/15 px-5 text-sm font-heading font-black uppercase tracking-[0.14em] text-destructive transition-colors hover:bg-destructive/25 sm:w-auto"
+            className="h-12 w-full rounded-md border border-destructive/60 bg-destructive/15 px-5 text-sm font-body font-black uppercase tracking-[0.14em] text-destructive transition-colors hover:bg-destructive/25 sm:w-auto"
           >
             {t("user.delete_account")}
           </RippleEffectButton>

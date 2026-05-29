@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { FileText, Globe, Swords, Users } from "lucide-react";
-import { m, AnimatePresence, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 
 const features = [
   {
@@ -34,148 +34,26 @@ const features = [
   },
 ];
 
-function useIsDesktop(minWidth = 1024) {
-  const [isDesktop, setIsDesktop] = useState(false);
+function useIsMobile(maxWidth = 768) {
+  const [isMobile, setIsMobile] = useState(true);
   useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.innerWidth >= minWidth);
-    checkDesktop();
-    window.addEventListener("resize", checkDesktop);
-    return () => window.removeEventListener("resize", checkDesktop);
-  }, [minWidth]);
-  return isDesktop;
+    const check = () => setIsMobile(window.innerWidth < maxWidth);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [maxWidth]);
+  return isMobile;
 }
-
-const FLUID_SPRING = {
-  type: "spring" as const,
-  bounce: 0.12,
-  duration: 0.7,
-};
-
-type AnimationStep =
-  | "carousel"
-  | "center-small"
-  | "center-large"
-  | "center-large-content";
 
 export function FeaturesSection() {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
-  const isDesktop = useIsDesktop(1024);
-
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [step, setStep] = useState<AnimationStep>("carousel");
-
-  const abortControllerRef = useRef<AbortController | null>(null);
-  const manualSwitchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
-    null,
-  );
-
-  useEffect(() => {
-    if (!isDesktop || reduceMotion) return;
-
-    const controller = new AbortController();
-    abortControllerRef.current = controller;
-
-    const wait = (ms: number) =>
-      new Promise<void>((resolve) => {
-        if (controller.signal.aborted) return resolve();
-        const timer = setTimeout(() => {
-          controller.signal.removeEventListener("abort", onAbort);
-          resolve();
-        }, ms);
-        const onAbort = () => {
-          clearTimeout(timer);
-          resolve();
-        };
-        controller.signal.addEventListener("abort", onAbort, { once: true });
-      });
-
-    const runSequence = async () => {
-      setStep("center-small");
-      await wait(500);
-      if (controller.signal.aborted) return;
-
-      setStep("center-large");
-      await wait(400);
-      if (controller.signal.aborted) return;
-
-      setStep("center-large-content");
-      await wait(8000);
-      if (controller.signal.aborted) return;
-
-      setStep("center-large");
-      await wait(300);
-      if (controller.signal.aborted) return;
-
-      setStep("center-small");
-      await wait(450);
-      if (controller.signal.aborted) return;
-
-      setStep("carousel");
-      await wait(700);
-
-      if (!controller.signal.aborted) {
-        setActiveIndex((prev) => (prev + 1) % features.length);
-      }
-    };
-
-    runSequence();
-    return () => {
-      controller.abort();
-      if (manualSwitchTimeoutRef.current)
-        clearTimeout(manualSwitchTimeoutRef.current);
-    };
-  }, [activeIndex, isDesktop, reduceMotion]);
-
-  const handleSelect = (index: number) => {
-    if (reduceMotion || index === activeIndex) return;
-    if (abortControllerRef.current) abortControllerRef.current.abort();
-    if (manualSwitchTimeoutRef.current)
-      clearTimeout(manualSwitchTimeoutRef.current);
-
-    setStep("carousel");
-    manualSwitchTimeoutRef.current = setTimeout(() => {
-      setActiveIndex(index);
-    }, 600);
-  };
-
-  if (!isDesktop || reduceMotion) {
-    return (
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 className="text-4xl font-semibold uppercase mb-12 text-center md:text-left">
-          {t("landing.features_title")}
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          {features.map((feature) => (
-            <article
-              key={feature.id}
-              className="rounded-3xl border border-border bg-surface-page p-8 shadow-sm"
-            >
-              <feature.icon className="size-10 text-brand-orange mb-4" />
-              <h3 className="text-2xl font-black uppercase mb-2">
-                {t(feature.titleKey)}
-              </h3>
-              <p className="text-text-secondary leading-relaxed">
-                {t(feature.descriptionKey)}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-    );
-  }
-
-  const activeFeature = features[activeIndex];
-  const ActiveIcon = activeFeature.icon;
-  const isCenterLarge =
-    step === "center-large" || step === "center-large-content";
-  const showContent = step === "center-large-content";
-  const isCenter = step !== "carousel";
+  const isMobile = useIsMobile();
 
   return (
     <section
       id="features"
-      className="relative overflow-hidden border-b border-border bg-surface-panel/40 flex flex-col py-16"
+      className="relative border-b border-border bg-surface-panel/40 py-16"
     >
       <m.div
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
@@ -189,104 +67,53 @@ export function FeaturesSection() {
         </h2>
       </m.div>
 
-      <div className="flex items-center justify-center px-4 relative z-20 min-h-[450px]">
-        {isCenter && (
-          <m.div
-            key={`center-box-${activeFeature.id}`}
-            layoutId={`box-${activeFeature.id}`}
-            layout
-            transition={FLUID_SPRING}
-            className={`relative border-2 border-brand-orange bg-surface-page overflow-hidden flex flex-col
-              ${isCenterLarge ? "w-full max-w-2xl p-10 items-start justify-start" : "w-52 h-36 p-6 items-center justify-center"}
-            `}
-            style={{ borderRadius: isCenterLarge ? 12 : 4 }}
-          >
-            <m.div
-              layoutId={`icon-${activeFeature.id}`}
-              layout
-              className={isCenterLarge ? "mb-6" : "mb-2"}
-            >
-              <ActiveIcon
-                className={`text-brand-orange transition-all duration-500 ${isCenterLarge ? "size-16" : "size-10"}`}
-              />
-            </m.div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-6 md:grid-cols-2">
+          {features.map((feature, index) => {
+            const Icon = feature.icon;
+            const isLeft = index % 2 === 0;
 
-            <AnimatePresence mode="popLayout">
-              {!isCenterLarge && (
-                <m.span
-                  key={`title-${activeFeature.id}`}
-                  layoutId={`title-${activeFeature.id}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="text-lg font-heading font-bold uppercase tracking-widest text-text-secondary text-center leading-tight"
-                >
-                  {t(activeFeature.titleKey)}
-                </m.span>
-              )}
-            </AnimatePresence>
+            const initial = reduceMotion
+              ? false
+              : isMobile
+                ? { opacity: 0, y: 24 }
+                : { opacity: 0, x: isLeft ? "-100%" : "100%" };
 
-            <AnimatePresence>
-              {showContent && (
-                <m.div
-                  key={`content-${activeFeature.id}`}
-                  initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: 5, filter: "blur(2px)" }}
-                  transition={{ duration: 0.4 }}
-                  className="flex flex-col w-full"
-                >
-                  <h3 className="font-heading text-3xl font-black uppercase tracking-tight text-text-primary">
-                    {t(activeFeature.titleKey)}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-text-secondary">
-                    {t(activeFeature.descriptionKey)}
+            const animate = reduceMotion
+              ? undefined
+              : isMobile
+                ? { opacity: 1, y: 0 }
+                : { opacity: 1, x: 0 };
+
+            return (
+              <m.article
+                key={feature.id}
+                initial={initial}
+                whileInView={animate}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.15,
+                  ease: [0.25, 0.46, 0.45, 0.94],
+                }}
+                className="rounded-3xl border-2 border-border bg-surface-page p-8 shadow-sm hover:border-brand-orange transition-colors duration-300"
+              >
+                <Icon className="size-10 text-brand-orange mb-4" />
+                <h3 className="text-2xl font-black uppercase mb-2">
+                  {t(feature.titleKey)}
+                </h3>
+                <p className="text-text-secondary leading-relaxed mb-4">
+                  {t(feature.descriptionKey)}
+                </p>
+                <div className="border-t border-border pt-4">
+                  <p className="text-sm leading-relaxed text-text-secondary font-medium italic">
+                    {t(feature.detailKey)}
                   </p>
-                  <div className="mt-6 border-t border-border pt-6">
-                    <p className="text-sm leading-relaxed text-text-secondary font-medium italic">
-                      {t(activeFeature.detailKey)}
-                    </p>
-                  </div>
-                </m.div>
-              )}
-            </AnimatePresence>
-          </m.div>
-        )}
-      </div>
-
-      <div className="flex justify-center flex-wrap gap-4 px-4 z-10">
-        {features.map((feature, index) => {
-          const Icon = feature.icon;
-          const isActive = index === activeIndex;
-          const isHiddenInCarousel = isActive && isCenter;
-
-          return (
-            <div key={feature.id} className="relative w-48 h-32">
-              <div className="absolute inset-0 rounded-[4px] border-2 border-dashed border-border/40 bg-surface-page/5" />
-
-              {!isHiddenInCarousel && (
-                <m.button
-                  key={`btn-${feature.id}`}
-                  layoutId={`box-${feature.id}`}
-                  onClick={() => handleSelect(index)}
-                  transition={FLUID_SPRING}
-                  className="absolute inset-0 flex flex-col items-center justify-center border-2 border-border bg-surface-page hover:bg-surface-page/90 p-4 cursor-pointer overflow-hidden shadow-sm"
-                  style={{ borderRadius: 4 }}
-                >
-                  <m.div layoutId={`icon-${feature.id}`} className="mb-2">
-                    <Icon className="size-10 text-brand-orange" />
-                  </m.div>
-                  <m.span
-                    layoutId={`title-${feature.id}`}
-                    className="text-lg font-heading font-bold uppercase tracking-widest text-text-secondary text-center leading-tight"
-                  >
-                    {t(feature.titleKey)}
-                  </m.span>
-                </m.button>
-              )}
-            </div>
-          );
-        })}
+                </div>
+              </m.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

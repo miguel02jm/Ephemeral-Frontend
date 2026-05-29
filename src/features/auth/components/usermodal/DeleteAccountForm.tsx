@@ -40,7 +40,7 @@ export default function DeleteAccountForm({
 
       <RippleEffectButton
         text={t("user.delete_account")}
-        className="mt-2 block h-12 w-full rounded-md border border-destructive/60 bg-destructive/15 px-4 text-sm font-heading font-black tracking-[0.14em] uppercase text-destructive transition-colors hover:bg-destructive/25"
+        className="mt-2 block h-12 w-full rounded-md border border-destructive/60 bg-destructive/15 px-4 text-sm font-body font-black tracking-[0.14em] uppercase text-destructive transition-colors hover:bg-destructive/25"
         onClick={onSubmit}
       />
     </div>

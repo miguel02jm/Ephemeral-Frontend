@@ -1,7 +1,14 @@
+import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
-import { m, useReducedMotion } from "motion/react";
+import {
+  m,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "motion/react";
 
 import { HeartBeatButton } from "@/components/shadcn-studio/button/HeartBeatButton";
 import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
@@ -14,6 +21,7 @@ export function HeroSection() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const setIsAuthModalOpen = useSidebarStore(
     (state) => state.setIsAuthModalOpen,
@@ -26,6 +34,22 @@ export function HeroSection() {
   );
   const setFromExtension = useSidebarStore((state) => state.setFromExtension);
   const setOpen = useSidebarStore((state) => state.setOpen);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const rawLogoY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const rawLogoScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+  const rawTextY = useTransform(scrollYProgress, [0, 1], [0, 30]);
+
+  const logoY = useSpring(rawLogoY, { stiffness: 100, damping: 30 });
+  const logoScale = useSpring(rawLogoScale, { stiffness: 100, damping: 30 });
+  const textY = useSpring(rawTextY, { stiffness: 100, damping: 30 });
+
+  const parallaxLogo = reduceMotion ? {} : { y: logoY, scale: logoScale };
+  const parallaxText = reduceMotion ? {} : { y: textY };
 
   const handlePrimaryCta = () => {
     setOpen(false);
@@ -46,7 +70,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-border flex flex-col min-h-[60vh] md:min-h-[calc(100vh-4rem)]">
+    <section ref={sectionRef} className="relative overflow-hidden border-b border-border flex flex-col min-h-[60vh] md:min-h-[calc(100vh-4rem)]">
       <MouseParticlesEffect
         particleCount={200}
         baseOpacity={0.4}
@@ -55,15 +79,22 @@ export function HeroSection() {
 />
       <div className="relative z-10 flex w-full max-w-7xl mx-auto flex-col justify-center px-4 pt-12 pb-8 md:py-16 sm:px-6 lg:px-8 flex-grow">
         <div className="w-full flex justify-center mt-2 md:-mt-8 lg:-mt-12 mb-12 md:mb-16 lg:mb-20">
-          <div className="flex flex-col items-center">
+          <m.div
+            className="flex flex-col items-center"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             <span className="font-body text-[18px] sm:text-[20px] md:text-[24px] lg:text-[28px] uppercase tracking-[0.24em] text-text-secondary font-semibold text-center">
               {t("landing.kicker")}
             </span>
-          </div>
+          </m.div>
         </div>
 
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <m.div
+            style={parallaxText}
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
@@ -96,30 +127,45 @@ export function HeroSection() {
               {t("landing.hero_description")}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <HeartBeatButton
-                onClick={handlePrimaryCta}
-                size="lg"
-                className="px-10 py-5 bg-brand-orange hover:bg-brand-orange font-heading text-2xl uppercase"
+              <m.div
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.45, delay: 0.3 }}
               >
-                <span className="flex items-center gap-3">
-                  {isAuthenticated
-                    ? t("landing.cta_dashboard")
-                    : t("landing.cta_login")}
-                  <ArrowRight className="size-6" />
-                </span>
-              </HeartBeatButton>
-              <RippleEffectButton
-                variant="outline"
-                size="lg"
-                className="px-10 py-5 font-heading text-2xl uppercase"
-                onClick={scrollToFeatures}
+                <HeartBeatButton
+                  onClick={handlePrimaryCta}
+                  size="lg"
+                  className="px-10 py-5 bg-brand-orange hover:bg-brand-orange font-body text-2xl uppercase"
+                >
+                  <span className="flex items-center gap-3">
+                    {isAuthenticated
+                      ? t("landing.cta_dashboard")
+                      : t("landing.cta_login")}
+                    <ArrowRight className="size-6" />
+                  </span>
+                </HeartBeatButton>
+              </m.div>
+              <m.div
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.45, delay: 0.45 }}
               >
-                {t("landing.cta_learn_more")}
-              </RippleEffectButton>
+                <RippleEffectButton
+                  variant="outline"
+                  size="lg"
+                  className="px-10 py-5 font-body text-2xl uppercase"
+                  onClick={scrollToFeatures}
+                >
+                  {t("landing.cta_learn_more")}
+                </RippleEffectButton>
+              </m.div>
             </div>
           </m.div>
 
           <m.div
+            style={parallaxLogo}
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={reduceMotion ? undefined : { opacity: 1 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
@@ -141,7 +187,7 @@ export function HeroSection() {
               }}
             >
               <img
-                src="/logo.svg"
+                src="/logo.png"
                 alt="Ephemeral App"
                 className="w-[675px] max-w-full drop-shadow-2xl"
                 style={{

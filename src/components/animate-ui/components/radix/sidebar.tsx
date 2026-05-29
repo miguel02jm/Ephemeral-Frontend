@@ -4,7 +4,7 @@ import * as React from "react";
 import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Menu } from "lucide-react";
-import { type Transition } from "motion/react";
+import { type Transition, m } from "motion/react";
 
 import { useIsMobile } from "@/core/hooks/use-mobile";
 import { cn } from "@/core/lib/utils";
@@ -224,11 +224,14 @@ function Sidebar({
     );
   }
 
+  const isCollapsed = state === "collapsed";
+  const collapseSpring: Transition = { type: "spring", stiffness: 250, damping: 25 };
+
   return (
     <div
       className="group peer text-sidebar-foreground hidden md:block"
       data-state={state}
-      data-collapsible={state === "collapsed" ? collapsible : ""}
+      data-collapsible={isCollapsed ? collapsible : ""}
       data-variant={variant}
       data-side={side}
       data-slot="sidebar"
@@ -236,7 +239,7 @@ function Sidebar({
       <div
         data-slot="sidebar-gap"
         className={cn(
-          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-400 ease-[cubic-bezier(0.7,-0.15,0.25,1.15)]",
+          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
           "group-data-[collapsible=offcanvas]:w-0",
           "group-data-[side=right]:rotate-180",
           variant === "floating" || variant === "inset"
@@ -244,18 +247,27 @@ function Sidebar({
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
         )}
       />
-      <div
+      <m.div
         data-slot="sidebar-container"
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-400 ease-[cubic-bezier(0.75,0,0.25,1)] md:flex",
+          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) md:flex",
           side === "left"
-            ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
-            : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
+            ? "left-0"
+            : "right-0",
           variant === "floating" || variant === "inset"
             ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
           className,
         )}
+        animate={{
+          left: side === "left"
+            ? (isCollapsed && collapsible === "offcanvas" ? "calc(var(--sidebar-width) * -1)" : "0px")
+            : undefined,
+          right: side === "right"
+            ? (isCollapsed && collapsible === "offcanvas" ? "calc(var(--sidebar-width) * -1)" : "0px")
+            : undefined,
+        }}
+        transition={collapseSpring}
         {...props}
       >
         <Highlight
@@ -275,7 +287,7 @@ function Sidebar({
             {children}
           </div>
         </Highlight>
-      </div>
+      </m.div>
     </div>
   );
 }

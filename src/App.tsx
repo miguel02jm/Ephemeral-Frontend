@@ -6,7 +6,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import { LazyMotion, domAnimation } from "motion/react";
+import { LazyMotion, domAnimation, AnimatePresence, m, useReducedMotion } from "motion/react";
 import { Menu } from "lucide-react";
 
 import { AuthInitializer } from "@/features/auth/components/AuthInitializer";
@@ -102,6 +102,7 @@ function GlobalAuthModal() {
 function AppShell() {
   const location = useLocation();
   const { open, setOpen } = useSidebarStore();
+  const shouldReduceMotion = useReducedMotion();
 
   const showSidebar =
     location.pathname !== "/" && location.pathname !== "/auth/callback";
@@ -119,7 +120,20 @@ function AppShell() {
 
   return (
     <SidebarProvider open={open} onOpenChange={setOpen}>
-      <AppSidebar />
+      <AnimatePresence mode="wait">
+        {showSidebar && (
+          <m.div
+            key="sidebar"
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, x: -20 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="contents"
+          >
+            <AppSidebar />
+          </m.div>
+        )}
+      </AnimatePresence>
 
       <div className="pointer-events-none fixed inset-y-0 left-0 z-60 hidden md:block">
         <SidebarTrigger

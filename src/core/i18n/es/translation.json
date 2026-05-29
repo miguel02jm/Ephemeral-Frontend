@@ -3,7 +3,7 @@
     "platform": "Plataforma",
     "debates": "Debates",
     "ephers_lab": "Ephers Lab",
-    "developer_sites": "Desarrollador / Mis Sitios",
+    "developer_sites": "Mis Sitios Web",
     "documentation": "Documentación",
     "introduction": "Introducción",
     "first_steps": "Primeros Pasos",
@@ -198,8 +198,7 @@
   },
 
   "sites": {
-    "title": "Desarrollador / Mis Sitios",
-    "subtitle": "Registra un dominio, verifica la propiedad con una etiqueta meta y asigna un Epher oficial para representar tu sitio web.",
+    "title": "Mis Sitios Web",
     "guest_heading": "Área de Desarrollador",
     "guest_subtext": "Inicia sesión para administrar verificaciones de dominios y asociaciones de Ephers oficiales.",
     "register_title": "Registrar Dominio",
@@ -210,10 +209,6 @@
     "register_validation": "Por favor proporciona un dominio y selecciona un Epher.",
     "register_success": "Dominio {{domain}} guardado exitosamente.",
     "register_error": "Error al guardar el dominio.",
-    "instructions_title": "Instrucciones para Desarrolladores",
-    "instructions_step_1": "Copia el fragmento de etiqueta meta mostrado para tu dominio.",
-    "instructions_step_2": "Pégalo dentro de la sección <head> de la página principal de tu sitio web.",
-    "instructions_step_3": "Publica tus cambios y haz clic en Verificar Sitio para completar la validación de propiedad.",
     "my_sites_title": "Mis Sitios Registrados",
     "empty": "Aún no tienes sitios registrados.",
     "status_verified": "Verificado",
@@ -312,7 +307,7 @@
       "terms": "Términos de Servicio",
       "usage_guide": "Guía de Uso Legítimo"
     },
-    "copyright": "Ephemeral Audio Technologies. Todos los derechos reservados."
+    "copyright": "Ephemeral Technologies. Todos los derechos reservados."
   },
 
   "emotions": {
@@ -373,6 +368,7 @@
     "faq": {
       "title": "Preguntas Frecuentes",
       "subtitle": "Preguntas comunes sobre Ephemeral",
+      "questions_title": "Preguntas y Respuestas",
       "q_visit_website": "¿Qué ocurre cuando asocio un Epher a mi página web? ¿Los visitantes escucharán mi Epher automáticamente?",
       "a_visit_website": "Exacto. El Epher estará asociado a las tertulias que se generen en dicha página web, aunque el resto de usuarios pueden desactivarlo",
       "q_audio_issue": "¿Por qué no falla la generación del debate?",

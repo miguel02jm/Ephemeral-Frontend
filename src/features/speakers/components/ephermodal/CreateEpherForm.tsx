@@ -25,7 +25,7 @@ import type { EditSpeakerData, Speaker } from "../../types/Speaker";
 import { IconPhotoScan } from "@tabler/icons-react";
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import AudioRecorderInline from "../AudioRecorder";
-import SwitchSquare from "@/components/shadcn-studio/switch/switch-14";
+import { RetroSwitch } from "@/components/shadcn-studio/switch/RetroSwitch";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -306,7 +306,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
             type="button"
             onClick={handleGenerateAvatar}
             disabled={generateAvatarPreviewMutation.isPending || !avatarPrompt}
-className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-heading text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
+className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/90 px-4 font-body text-xs font-black tracking-[0.12em] uppercase text-retro-ink/70"
           />
         </div>
 
@@ -386,7 +386,7 @@ className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/9
           </div>
 
           <div className="flex items-center gap-3">
-            <SwitchSquare
+            <RetroSwitch
               checked={includeSharedSources}
               onCheckedChange={(value) =>
                 setValue("include_shared_sources", value, {
@@ -411,7 +411,7 @@ className="h-10 w-full rounded-none border border-retro-ink/45 bg-retro-canvas/9
               }
               type="submit"
               disabled={isSubmitting}
-              className="h-12 rounded-none border border-retro-ink bg-retro-ink px-8 font-heading text-sm font-black uppercase tracking-[0.14em] text-retro-canvas hover:bg-retro-ink/90 hover:text-retro-canvas"
+              className="h-12 rounded-none border border-retro-ink bg-retro-ink px-8 font-body text-sm font-black uppercase tracking-[0.14em] text-retro-canvas hover:bg-retro-ink/90 hover:text-retro-canvas"
             />
           </div>
         </div>

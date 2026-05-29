@@ -9,7 +9,7 @@ import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectBu
 import InputStartIcon from "@/components/shadcn-studio/input/InputStartIcon";
 import ErrorMessage from "../../../../components/ErrorMessage";
 import InputFile from "@/components/shadcn-studio/input/inputFile";
-import SwitchSquare from "@/components/shadcn-studio/switch/switch-14";
+import { RetroSwitch } from "@/components/shadcn-studio/switch/RetroSwitch";
 import {
   useCreateSourceMutation,
   useSourceUploadUrlMutation,
@@ -163,7 +163,7 @@ export default function CreateSourceModal({
               </div>
 
               <div className="flex items-center gap-3">
-                <SwitchSquare
+                <RetroSwitch
                   checked={isShared}
                   onCheckedChange={(val) =>
                     setValue("is_shared", val, { shouldValidate: false })
@@ -185,7 +185,7 @@ export default function CreateSourceModal({
                   size="sm"
                   type="submit"
                   disabled={isSubmitting}
-                  className="h-12 rounded-md border border-border bg-brand-dark px-6 font-heading text-sm font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page"
+                  className="h-12 rounded-md border border-border bg-brand-dark px-6 font-body text-sm font-black uppercase tracking-[0.14em] text-surface-page transition-colors hover:bg-brand-dark/90 hover:text-surface-page"
                 />
               </div>
             </form>
