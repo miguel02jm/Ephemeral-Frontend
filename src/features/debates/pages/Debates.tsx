@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { m, AnimatePresence, useReducedMotion } from "motion/react";
 import { SkipBack, SkipForward, Download, Trash2, SlidersHorizontal, X, RotateCcw } from "lucide-react";
@@ -49,6 +49,12 @@ function formatDebateDate(date: string) {
   });
 }
 
+function decodeHtmlEntities(text: string): string {
+  const textarea = document.createElement("textarea");
+  textarea.innerHTML = text;
+  return textarea.value;
+}
+
 export default function Debates() {
   const { data: debates = [], isLoading } = useDebatesQuery();
   const regenerateMutation = useRegenerateAudioMutation();
@@ -63,6 +69,9 @@ export default function Debates() {
   const [dateFilter, setDateFilter] = useState<"all" | "week" | "month">("all");
   const [debateToDelete, setDebateToDelete] = useState<string | null>(null);
   const [isFiltersModalOpen, setIsFiltersModalOpen] = useState(false);
+  const titleWrapperRef = useRef<HTMLDivElement>(null);
+  const titleTextRef = useRef<HTMLSpanElement>(null);
+  const [overflowPx, setOverflowPx] = useState(0);
 
   const fadeInUp = shouldReduceMotion
     ? {}
@@ -164,6 +173,34 @@ export default function Debates() {
 
   const activeDebate =
     filteredDebates[resolvedActiveIndex] ?? filteredDebates[0];
+
+  useEffect(() => {
+    const wrapper = titleWrapperRef.current;
+    const textEl = titleTextRef.current;
+    if (!wrapper || !textEl || !activeDebate?.title) {
+      setOverflowPx(0);
+      return;
+    }
+    const overflow = Math.max(0, textEl.scrollWidth - wrapper.clientWidth);
+    setOverflowPx(overflow);
+
+    const scrollWidth = textEl.scrollWidth;
+    if (overflow <= 0) return;
+
+    const animation = textEl.animate(
+      [
+        { transform: "translateX(0)", opacity: 1 },
+        { transform: `translateX(-${scrollWidth}px)`, opacity: 1, offset: 0.6 },
+        { opacity: 0, offset: 0.62 },
+        { transform: "translateX(0)", opacity: 0, offset: 0.64 },
+        { transform: "translateX(0)", opacity: 1, offset: 1 },
+      ],
+      { duration: 18000, iterations: Infinity, easing: "linear" },
+    );
+
+    return () => animation.cancel();
+  }, [activeDebate?.title, activeDebate?.debate_id]);
+
   const interventionsQuery = useDebateInterventionsQuery(
     activeDebate?.debate_id ?? null,
   );
@@ -453,7 +490,7 @@ export default function Debates() {
                         ))}
                       </div>
                       <h3 className="text-center font-heading text-lg font-black uppercase tracking-[0.08em] leading-snug text-foreground">
-                        {debate.title}
+                        {decodeHtmlEntities(debate.title)}
                       </h3>
                       <RippleEffectButton
                         text={t("debates.visit_website")}
@@ -560,7 +597,7 @@ export default function Debates() {
                         </button>
                       </div>
                       <h3 className="line-clamp-2 text-base font-heading font-black uppercase tracking-[0.08em] leading-snug text-foreground">
-                        {debate.title}
+                        {decodeHtmlEntities(debate.title)}
                       </h3>
                       <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
                         {formatDebateDate(debate.created_at)}
@@ -714,22 +751,34 @@ export default function Debates() {
       >
         <aside className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border bg-surface-page/95 shadow-floating backdrop-blur-md">
           <div className="shrink-0 border-b border-border px-4 py-3 md:px-5 md:py-5">
-            <h2 className="text-center font-heading text-sm font-semibold uppercase tracking-[0.08em] leading-snug text-foreground md:text-lg">
+            <h2 className="text-center font-heading text-xl font-semibold uppercase tracking-[0.08em] leading-snug text-foreground md:text-2xl">
               {t("debates.interventions_title")}
             </h2>
-            <p className="mt-2 mb-3 truncate text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary md:mb-4">
-              {activeDebate?.title ??
-                t("debates.interventions_empty")}
-            </p>
+            {shouldReduceMotion || !activeDebate?.title ? (
+              <p className="mt-2 mb-3 truncate text-center font-mono text-sm uppercase tracking-widest text-text-secondary md:mb-4">
+                {activeDebate?.title
+                  ? decodeHtmlEntities(activeDebate.title)
+                  : t("debates.interventions_empty")}
+              </p>
+            ) : (
+              <div
+                ref={titleWrapperRef}
+                className={`overflow-hidden whitespace-nowrap mt-2 mb-3 font-mono text-sm uppercase tracking-widest text-text-secondary md:mb-4 ${overflowPx > 0 ? "" : "text-center"}`}
+              >
+                <span ref={titleTextRef} className="inline-block whitespace-nowrap">
+                  {decodeHtmlEntities(activeDebate.title)}
+                </span>
+              </div>
+            )}
 
             <div className="mt-4 hidden flex-wrap justify-center gap-x-4 gap-y-2 border-t border-border px-2 pt-4 md:flex">
               {Object.entries(EMOTION_COLORS).map(([emotion, color]) => (
                 <div key={emotion} className="flex items-center gap-1.5">
                   <span
-                    className="size-1.5 rounded-none"
+                    className="size-2.5 rounded-none"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-[8px] uppercase tracking-widest text-text-secondary">
+                  <span className="text-xs uppercase tracking-widest text-text-secondary">
                     {t(`emotions.${emotion}`)}
                   </span>
                 </div>
