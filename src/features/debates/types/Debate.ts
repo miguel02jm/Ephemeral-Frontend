@@ -1,8 +1,6 @@
 export type DebateStatus =
-	| "PENDING"
 	| "GENERATING_SCRIPT"
 	| "GENERATING_AUDIO"
-	| "PROCESSING"
 	| "FAILED"
 	| "COMPLETED";
 

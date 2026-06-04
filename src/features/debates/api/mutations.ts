@@ -17,11 +17,11 @@ export function useDeleteDebateMutation() {
   });
 }
 
-export function useRegenerateAudioMutation() {
+export function useRegenerateDebateMutation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (debateId: string) => debateApi.regenerateAudio(debateId),
+    mutationFn: (debateId: string) => debateApi.regenerateDebate(debateId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: debatesQueryKeys.list });
     },

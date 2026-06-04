@@ -52,13 +52,13 @@ export async function deleteDebate(
   }
 }
 
-export async function regenerateAudio(
+export async function regenerateDebate(
   debateId: string,
 ): Promise<DeleteDebateResponse> {
   try {
-    const response = await apiClient.post(`/debates/regenerate-audio/${debateId}`);
+    const response = await apiClient.post(`/debates/regenerate-debate/${debateId}`);
     return deleteDebateResponseSchema.parse(response.data);
   } catch (error) {
-    throw new Error(toApiErrorMessage(error, "Failed to regenerate audio"));
+    throw new Error(toApiErrorMessage(error, "Failed to regenerate debate"));
   }
 }

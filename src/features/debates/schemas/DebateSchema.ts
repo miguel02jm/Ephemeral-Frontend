@@ -1,10 +1,8 @@
 import { z } from "zod";
 
 export const debateStatusSchema = z.enum([
-  "PENDING",
   "GENERATING_SCRIPT",
   "GENERATING_AUDIO",
-  "PROCESSING",
   "FAILED",
   "COMPLETED",
 ]);
