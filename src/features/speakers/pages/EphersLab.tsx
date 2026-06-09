@@ -18,7 +18,6 @@ import { Separator } from "@/components/ui/separator";
 import EpherSourcesPanel from "../components/EpherSourcesPanel";
 import { useSpeakerStore } from "../store/speakerStore";
 import { useSpeakersQuery, useSpeakerRelationshipsQuery } from "../api/useSpeakers";
-import type { SpeakerRelationship } from "../client/speakerApi";
 import EpherModal from "../components/ephermodal/EpherModal";
 import EpherDeleteModal from "../components/ephermodal/DeleteEpherModal";
 import CreateSourceModal from "../components/ephermodal/CreateSourceModal";
@@ -147,12 +146,16 @@ export default function EphersLab() {
 
   if (isAuthenticated && speakers.length === 0) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-background">
-        <div className="mx-4 flex w-full max-w-2xl flex-col items-center gap-6 rounded-md border border-border bg-surface-page/90 p-8 text-foreground shadow-floating">
+      <m.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="flex h-full w-full items-center justify-center bg-background">
+        <div className="mx-4 flex w-full max-w-2xl flex-col items-center gap-6 rounded-md border border-border bg-surface-page/90 px-8 py-16 text-foreground shadow-floating text-center">
           <h2 className="font-heading text-4xl font-semibold uppercase tracking-[0.08em] text-foreground">
             {t("speaker.no_speakers_yet")}
           </h2>
-          <p className="max-w-lg text-center font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
+          <p className="max-w-lg font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
             {t(
               "speaker.no_speakers_yet_sub",
               "Create your first Epher to start generating voices and content.",
@@ -173,7 +176,7 @@ export default function EphersLab() {
           view={modalView}
           closeModal={closeModal}
         />
-      </div>
+      </m.div>
     );
   }
 

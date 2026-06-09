@@ -11,6 +11,16 @@ export function useDebatesQuery() {
     queryFn: debateApi.listDebates,
     enabled: isAuthenticated,
     refetchOnWindowFocus: false,
+    refetchInterval: (query) => {
+      const data = query.state.data;
+      if (!data || data.length === 0) return false;
+      const hasPending = data.some(
+        (d) =>
+          d.status === "GENERATING_SCRIPT" ||
+          d.status === "GENERATING_AUDIO",
+      );
+      return hasPending ? 15000 : false;
+    },
   });
 }
 
@@ -33,5 +43,10 @@ export function useDebateInterventionsQuery(debateId: string | null) {
     queryFn: () => debateApi.listDebateInterventions(debateId as string),
     enabled: isAuthenticated && Boolean(debateId),
     refetchOnWindowFocus: false,
+    refetchInterval: (query) => {
+      const data = query.state.data;
+      if (!data || data.length === 0) return 15000;
+      return false;
+    },
   });
 }

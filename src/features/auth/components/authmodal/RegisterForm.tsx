@@ -34,10 +34,10 @@ export default function RegisterForm({
     "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
+    "h-10 w-full rounded-md border border-border bg-brand-orange px-4 py-2 text-base text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const secondaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-surface-page/70 px-10 py-5 text-2xl text-black dark:text-white font-body font-black uppercase tracking-[0.12em] transition-colors hover:bg-surface-quiet hover:text-brand-orange";
+    "h-10 w-full rounded-md border border-border bg-surface-page/70 px-4 py-2 text-base text-black dark:text-white font-body font-black uppercase tracking-[0.12em] transition-colors hover:bg-surface-quiet hover:text-brand-orange";
 
   const {
     register,
@@ -68,7 +68,7 @@ export default function RegisterForm({
         <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.signup")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
+        <DialogDescription className="mt-2 font-body text-base tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.signup_description")}
         </DialogDescription>
       </div>
@@ -139,7 +139,7 @@ export default function RegisterForm({
             setMode?.("verificationAccount");
             switchView("login");
           }}
-          className="cursor-pointer font-body text-base font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
+          className="cursor-pointer font-body text-sm font-black uppercase tracking-widest text-foreground transition-colors hover:text-brand-orange"
         >
           {t("auth.signin")}
         </button>

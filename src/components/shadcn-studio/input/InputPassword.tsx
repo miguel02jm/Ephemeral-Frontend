@@ -63,10 +63,12 @@ const InputPassword = (
             variant="ghost"
             size="icon"
             onClick={togglePassword}
-            className="text-muted-foreground focus-visible:ring-ring/50 absolute inset-y-0 right-0 rounded-l-none hover:bg-transparent"
+            className="text-muted-foreground focus-visible:ring-ring/50 absolute inset-y-0 right-0 my-auto flex h-full items-center justify-center rounded-l-none hover:bg-transparent"
             tabIndex={-1}
           >
-            {isVisible ? <EyeOffIcon /> : <EyeIcon />}
+            <span className="flex items-center justify-center">
+              {isVisible ? <EyeOffIcon /> : <EyeIcon />}
+            </span>
             <span className="sr-only">
               {isVisible ? t("common.hide_password") : t("common.show_password")}
             </span>

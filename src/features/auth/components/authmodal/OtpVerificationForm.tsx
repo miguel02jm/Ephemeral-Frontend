@@ -36,7 +36,7 @@ export default function OtpVerificationForm({
   const setResetOtpCode = useAuthStore((state) => state.setResetOtpCode);
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
+    "h-10 w-full rounded-md border border-border bg-brand-orange px-4 py-2 text-base text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     handleSubmit,
@@ -88,9 +88,30 @@ export default function OtpVerificationForm({
         switchView("resetPassword");
       }
     } catch (error) {
-      setServerError(
-        error instanceof Error ? error.message : t("auth.verify_otp_failed"),
-      );
+      const errorMessage =
+        error instanceof Error ? error.message : t("auth.verify_otp_failed");
+
+      // Max OTP attempts reached — auto-resend new code
+      if (
+        error instanceof Error &&
+        (error.message.includes("max_otp_attempts") ||
+          error.message.includes("Maximum OTP attempts"))
+      ) {
+        try {
+          await resendOtpMutation.mutateAsync(currentEmail);
+          setResendSuccess(true);
+          return;
+        } catch {
+          setServerError(
+            error instanceof Error
+              ? error.message
+              : t("auth.resend_otp_failed"),
+          );
+          return;
+        }
+      }
+
+      setServerError(errorMessage);
     }
   };
 
@@ -100,7 +121,7 @@ export default function OtpVerificationForm({
         <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.verification_code")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
+        <DialogDescription className="mt-2 font-body text-base tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.verification_code_description")}
         </DialogDescription>
       </div>
@@ -165,12 +186,12 @@ export default function OtpVerificationForm({
               ? t("common.sending")
               : t("auth.resend_code")
           }
-          className="h-12 w-full rounded-md bg-transparent px-10 py-5 text-2xl font-body font-black uppercase tracking-[0.14em] text-foreground transition-colors hover:text-brand-orange"
+          className="h-10 w-full rounded-md bg-transparent px-4 py-2 text-base font-body font-black uppercase tracking-[0.14em] text-foreground transition-colors hover:text-brand-orange"
         />
       </div>
 
       <div className="text-center text-sm">
-        <span className="text-text-secondary tracking-wide">
+        <span className="text-text-secondary text-sm tracking-wide">
           {t("auth.login_question")}{" "}
         </span>
         <button
@@ -179,7 +200,7 @@ export default function OtpVerificationForm({
             setMode?.("verificationAccount");
             switchView("login");
           }}
-          className="cursor-pointer font-body text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
+          className="cursor-pointer font-body text-sm font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
         >
           {t("auth.signin")}
         </button>

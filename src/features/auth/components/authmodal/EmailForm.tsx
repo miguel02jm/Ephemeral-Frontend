@@ -27,7 +27,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
     "h-11 border-border bg-surface-page/80 text-foreground placeholder:text-text-tertiary focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/30";
 
   const primaryButtonClassName =
-    "h-12 w-full rounded-md border border-border bg-brand-orange px-10 py-5 text-2xl text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
+    "h-10 w-full rounded-md border border-border bg-brand-orange px-4 py-2 text-base text-surface-page font-body font-black uppercase tracking-[0.14em] transition-colors hover:bg-brand-orange/90 hover:text-surface-page";
 
   const {
     register,
@@ -60,7 +60,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
         <DialogTitle className="font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase md:text-5xl">
           {t("auth.recovery_email")}
         </DialogTitle>
-        <DialogDescription className="mt-2 font-body text-xs tracking-[0.12em] uppercase text-text-secondary">
+        <DialogDescription className="mt-2 font-body text-base tracking-[0.12em] uppercase text-text-secondary">
           {t("auth.recovery_email_description")}
         </DialogDescription>
       </div>
@@ -87,7 +87,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
       </form>
 
       <div className="text-center text-sm">
-        <span className="text-text-secondary tracking-wide">
+        <span className="text-text-secondary text-sm tracking-wide">
           {t("auth.login_question")}{" "}
         </span>
         <button
@@ -96,7 +96,7 @@ export default function EmailForm({ switchView, setMode }: BaseAuthFormProps) {
             setMode?.("verificationAccount");
             switchView("login");
           }}
-          className="cursor-pointer font-body text-base font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
+          className="cursor-pointer font-body text-sm font-black uppercase tracking-widest text-brand-orange transition-colors hover:text-brand-orange/80"
         >
           {t("auth.signin")}
         </button>

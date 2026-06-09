@@ -136,13 +136,13 @@ export function HeroSection() {
                 <HeartBeatButton
                   onClick={handlePrimaryCta}
                   size="lg"
-                  className="px-10 py-5 bg-brand-orange hover:bg-brand-orange font-body text-2xl uppercase"
+                  className="px-8 py-4 bg-brand-orange hover:bg-brand-orange font-body text-base uppercase"
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex items-center gap-2">
                     {isAuthenticated
                       ? t("landing.cta_dashboard")
                       : t("landing.cta_login")}
-                    <ArrowRight className="size-6" />
+                    <ArrowRight className="size-5" />
                   </span>
                 </HeartBeatButton>
               </m.div>
@@ -155,7 +155,7 @@ export function HeroSection() {
                 <RippleEffectButton
                   variant="outline"
                   size="lg"
-                  className="px-10 py-5 font-body text-2xl uppercase"
+                  className="px-8 py-4 font-body text-base uppercase"
                   onClick={scrollToFeatures}
                 >
                   {t("landing.cta_learn_more")}

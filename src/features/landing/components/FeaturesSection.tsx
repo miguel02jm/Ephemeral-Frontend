@@ -62,7 +62,7 @@ export function FeaturesSection() {
         transition={{ duration: 0.45 }}
         className="max-w-4xl text-center px-4 mx-auto mb-12"
       >
-        <h2 className="font-heading text-4xl font-semibold uppercase tracking-[0.06em]">
+        <h2 className="font-heading text-5xl font-semibold uppercase tracking-[0.06em]">
           {t("landing.features_title")}
         </h2>
       </m.div>

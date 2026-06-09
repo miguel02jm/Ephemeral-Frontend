@@ -88,7 +88,7 @@ export function TestimonialsSection() {
           transition={{ duration: 0.45 }}
           className="max-w-4xl text-center px-4 mx-auto mb-12"
         >
-          <h2 className="font-heading text-4xl font-semibold uppercase tracking-[0.06em] sm:text-4xl">
+          <h2 className="font-heading text-5xl font-semibold uppercase tracking-[0.06em]">
             {t("landing.testimonials_title")}
           </h2>
         </m.div>
@@ -132,7 +132,7 @@ export function TestimonialsSection() {
                           <User className="size-4 text-text-secondary" />
                         </AvatarFallback>
                       </Avatar>
-                      <span className="font-body text-2xl font-bold uppercase tracking-wider text-text-primary">
+                      <span className="font-body text-lg font-bold uppercase tracking-wider text-text-primary">
                         {testimonial.name}
                       </span>
                     </div>

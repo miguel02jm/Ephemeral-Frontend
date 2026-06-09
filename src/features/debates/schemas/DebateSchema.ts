@@ -28,9 +28,12 @@ export const debateSchema = z.object({
   status: debateStatusSchema,
   audio_file_key: z.string().nullable(),
   audio_url: z.string().nullable(),
+  is_favorite: z.boolean(),
   created_at: z.string(),
   updated_at: z.string().nullable(),
 });
+
+export const toggleFavoriteResponseSchema = debateSchema;
 
 export const debatesListSchema = z.array(debateSchema);
 

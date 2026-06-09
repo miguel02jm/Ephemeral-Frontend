@@ -179,6 +179,10 @@
     "filter_month": "Month",
     "visit_website": "Visit Website",
     "regenerate_debate": "Regenerate Debate",
+    "toggle_favorite": "Toggle favorite",
+    "filter_favorites": "Show favorites only",
+    "status_generating_script": "Generating script...",
+    "status_generating_audio": "Generating audio...",
     "regenerate_debate_success": "Debate regeneration enqueued",
     "no_source_url": "No source URL",
     "download_audio": "Download audio",
@@ -239,7 +243,7 @@
     },
     "hero_description": "Create fully customizable speakers, generate high-quality debates, and connect your agents to your own websites.",
     "cta_dashboard": "Go to Debates",
-    "cta_login": "Create account — free",
+    "cta_login": "Log in / Create account",
     "cta_learn_more": "Learn more",
     "hero_card_label": "Live Snapshot",
     "hero_metrics": {
@@ -275,7 +279,7 @@
     },
 
     "testimonials_kicker": "Beta Feedback",
-    "testimonials_title": "What Our Beta Testers Say",
+    "testimonials_title": "What Our Users Say",
 
     "final_kicker": "Get started",
     "final_title": "Ready to generate your first debate?",

@@ -1,13 +1,14 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { m, AnimatePresence, useReducedMotion } from "motion/react";
-import { SkipBack, SkipForward, Download, Trash2, SlidersHorizontal, X, RotateCcw } from "lucide-react";
+import { SkipBack, SkipForward, Download, Trash2, SlidersHorizontal, RotateCcw, Bookmark } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import InputSearch from "@/components/shadcn-studio/input/InputSearch";
 import MultipleSelector, { type Option } from "@/components/ui/multi-select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { useDebateStore } from "../store/debateStore";
+import type { Debate } from "../types/Debate";
 import {
   useDebateInterventionsQuery,
   useDebatesQuery,
@@ -26,7 +27,7 @@ import {
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
 import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import DeleteDebateModal from "../components/DeleteDebateModal";
-import { useRegenerateDebateMutation } from "../api/mutations";
+import { useRegenerateDebateMutation, useToggleFavoriteMutation } from "../api/mutations";
 
 const EMOTION_COLORS: Record<string, string> = {
   HAPPY: "var(--emotion-happy)",
@@ -55,9 +56,163 @@ function decodeHtmlEntities(text: string): string {
   return textarea.value;
 }
 
+const AudioSection = React.memo(
+  function AudioSection({
+    activeDebate,
+    filteredDebatesLength,
+    resolvedActiveIndex,
+    onPrev,
+    onNext,
+    t,
+    shouldReduceMotion,
+  }: {
+    activeDebate: Debate | null;
+    filteredDebatesLength: number;
+    resolvedActiveIndex: number;
+    onPrev: () => void;
+    onNext: () => void;
+    t: (key: string, fallback?: string) => string;
+    shouldReduceMotion: boolean;
+  }) {
+    if (!activeDebate) return null;
+
+    return (
+      <AnimatePresence mode="wait">
+        {activeDebate ? (
+          <m.div
+            key={activeDebate.debate_id}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+          >
+            <AudioPlayer className="w-full flex flex-col gap-5">
+              {activeDebate.audio_url && (
+                <AudioPlayerElement src={activeDebate.audio_url} />
+              )}
+
+              <div className="w-full flex items-center gap-4 mb-4">
+                <AudioPlayerTimeDisplay />
+                <div className="flex-1 h-1 relative flex items-center">
+                  <AudioPlayerTimeRange />
+                </div>
+                <AudioPlayerDurationDisplay />
+              </div>
+
+              <div className="hidden md:flex items-center justify-between">
+                <div className="w-1/3"></div>
+
+                <div className="flex items-center justify-center gap-8 w-1/3">
+                  <button
+                    onClick={onPrev}
+                    disabled={
+                      filteredDebatesLength === 0 ||
+                      resolvedActiveIndex === 0
+                    }
+                    className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    <SkipBack className="size-5 font-light" />
+                  </button>
+
+                  <AudioPlayerPlayButton className="[&::part(icon)]:w-6! [&::part(icon)]:h-6!" />
+
+                  <button
+                    onClick={onNext}
+                    disabled={
+                      filteredDebatesLength === 0 ||
+                      resolvedActiveIndex >= filteredDebatesLength - 1
+                    }
+                    className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    <SkipForward className="size-5 font-light" />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-end gap-4 w-1/3">
+                  {!activeDebate?.audio_url && (
+                    <p className="mr-4 text-[10px] uppercase text-text-secondary">
+                      {activeDebate?.status === "GENERATING_AUDIO" ||
+                      activeDebate?.status === "GENERATING_SCRIPT"
+                        ? t("debates.status_generating_audio")
+                        : t("debates.no_audio_available")}
+                    </p>
+                  )}
+                  {activeDebate?.audio_url && (
+                    <>
+                      <a
+                        href={activeDebate.audio_url}
+                        download={`debate_${activeDebate.debate_id}.mp3`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex cursor-pointer items-center justify-center p-1 text-text-secondary outline-none transition-colors hover:text-foreground"
+                        title={t("debates.download_audio")}
+                      >
+                        <Download className="size-4" />
+                      </a>
+                      <AudioPlayerMuteButton className="[&::part(icon)]:w-5! [&::part(icon)]:h-5!" />
+                      <div className="w-20 lg:w-28 hidden md:block">
+                        <AudioPlayerVolumeRange />
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="md:hidden flex items-center justify-center gap-8">
+                <button
+                  onClick={onPrev}
+                  disabled={
+                    filteredDebatesLength === 0 || resolvedActiveIndex === 0
+                  }
+                  className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <SkipBack className="size-5 font-light" />
+                </button>
+
+                <AudioPlayerPlayButton className="[&::part(icon)]:w-6! [&::part(icon)]:h-6!" />
+
+                <button
+                  onClick={onNext}
+                  disabled={
+                    filteredDebatesLength === 0 ||
+                    resolvedActiveIndex >= filteredDebatesLength - 1
+                  }
+                  className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <SkipForward className="size-5 font-light" />
+                </button>
+
+                {activeDebate?.audio_url && (
+                  <>
+                    <a
+                      href={activeDebate.audio_url}
+                      download={`debate_${activeDebate.debate_id}.mp3`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex cursor-pointer items-center justify-center p-1 text-text-secondary outline-none transition-colors hover:text-foreground"
+                      title={t("debates.download_audio")}
+                    >
+                      <Download className="size-4" />
+                    </a>
+                    <AudioPlayerMuteButton className="[&::part(icon)]:w-5! [&::part(icon)]:h-5!" />
+                  </>
+                )}
+              </div>
+            </AudioPlayer>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    );
+  },
+  (prev, next) =>
+    prev.activeDebate?.debate_id === next.activeDebate?.debate_id &&
+    prev.activeDebate?.audio_url === next.activeDebate?.audio_url,
+);
+
 export default function Debates() {
   const { data: debates = [], isLoading } = useDebatesQuery();
   const regenerateMutation = useRegenerateDebateMutation();
+  const toggleFavoriteMutation = useToggleFavoriteMutation();
   const activeDebateId = useDebateStore((s) => s.activeDebateId);
   const setActiveDebateId = useDebateStore((s) => s.setActiveDebateId);
   const { t } = useTranslation();
@@ -67,6 +222,7 @@ export default function Debates() {
   const [selectedSpeakers, setSelectedSpeakers] = useState<Option[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [dateFilter, setDateFilter] = useState<"all" | "week" | "month">("all");
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [debateToDelete, setDebateToDelete] = useState<string | null>(null);
   const [isFiltersModalOpen, setIsFiltersModalOpen] = useState(false);
   const titleWrapperRef = useRef<HTMLDivElement>(null);
@@ -127,6 +283,9 @@ export default function Debates() {
       monthAgo.setMonth(monthAgo.getMonth() - 1);
       result = result.filter((d) => new Date(d.created_at) >= monthAgo);
     }
+    if (showFavoritesOnly) {
+      result = result.filter((d) => d.is_favorite);
+    }
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLowerCase();
       result = result.filter((d) => d.title.toLowerCase().includes(q));
@@ -147,6 +306,15 @@ export default function Debates() {
   const handleDateFilter = (val: string) => {
     setDateFilter(val as "all" | "week" | "month");
     setActiveDebateId(null);
+  };
+
+  const handleFavoritesFilterToggle = () => {
+    setShowFavoritesOnly((prev) => !prev);
+    setActiveDebateId(null);
+  };
+
+  const handleToggleFavorite = (debateId: string) => {
+    toggleFavoriteMutation.mutate(debateId);
   };
 
   useEffect(() => {
@@ -297,13 +465,13 @@ export default function Debates() {
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="flex h-full w-full items-center justify-center bg-background px-4 text-center"
+        className="flex h-full w-full items-center justify-center bg-background px-4"
       >
-        <div className="max-w-2xl">
-          <h2 className="font-heading text-3xl font-semibold uppercase tracking-[0.08em] text-text-secondary sm:text-4xl">
+        <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 rounded-md border border-border bg-surface-page/90 px-8 py-16 text-foreground text-center shadow-floating">
+          <h2 className="font-heading text-3xl font-semibold uppercase tracking-[0.08em] sm:text-4xl">
             {t("debates.no_debates_yet")}
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-text-secondary sm:text-base">
+          <p className="max-w-lg font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">
             {t("debates.no_debates_yet_sub")}
           </p>
         </div>
@@ -320,6 +488,20 @@ export default function Debates() {
           className="relative z-50 mx-auto flex w-full max-w-400 shrink-0 flex-col gap-3 overflow-visible px-4 pb-2 pt-4 md:flex-row md:items-center md:gap-4 md:px-8 md:pt-6"
         >
           <div className="flex w-full items-center gap-2 md:w-auto md:flex-1">
+            <button
+              onClick={handleFavoritesFilterToggle}
+              className={`flex h-11 shrink-0 items-center justify-center rounded-md border px-3 transition-colors hover:bg-surface-quiet hover:text-foreground ${
+                showFavoritesOnly
+                  ? "border-brand-dark/60 bg-brand-dark/10 text-brand-dark"
+                  : "border-border bg-surface-page/80 text-text-secondary"
+              }`}
+              title={t("debates.filter_favorites")}
+            >
+              <Bookmark
+                className="size-5"
+                fill={showFavoritesOnly ? "currentColor" : "none"}
+              />
+            </button>
             <div className="flex-1">
               <InputSearch
                 value={searchQuery}
@@ -514,7 +696,7 @@ export default function Debates() {
                             setDebateToDelete(debate.debate_id);
                           }}
                         />
-                        {debate.status === "FAILED" && (
+                        {debate.status === "FAILED" ? (
                           <IconButtonSoft
                             icon={RotateCcw}
                             srText={t("debates.regenerate_debate")}
@@ -524,12 +706,37 @@ export default function Debates() {
                               regenerateMutation.mutate(debate.debate_id);
                             }}
                           />
+                        ) : (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleToggleFavorite(debate.debate_id);
+                            }}
+                            className={`rounded-md p-2 transition-colors ${
+                              debate.is_favorite
+                                ? "bg-brand-orange/10 text-brand-orange hover:bg-brand-orange/20"
+                                : "bg-text-secondary/5 text-text-secondary hover:bg-text-secondary/15"
+                            }`}
+                          >
+                            <Bookmark
+                              className="size-4"
+                              fill={debate.is_favorite ? "currentColor" : "none"}
+                            />
+                          </button>
                         )}
-                        <div className="flex gap-1">
-                          <div className="size-1.5 bg-text-secondary/40"></div>
-                          <div className="size-1.5 bg-text-secondary/40"></div>
-                          <div className="size-1.5 bg-text-secondary/20"></div>
-                        </div>
+                        {debate.status === "COMPLETED" ? (
+                          <div className="flex gap-1">
+                            <div className="size-1.5 bg-text-secondary/40"></div>
+                            <div className="size-1.5 bg-text-secondary/40"></div>
+                            <div className="size-1.5 bg-text-secondary/20"></div>
+                          </div>
+                        ) : debate.status !== "FAILED" ? (
+                          <span className="text-[9px] font-mono uppercase tracking-widest text-amber-400">
+                            {debate.status === "GENERATING_SCRIPT"
+                              ? t("debates.status_generating_script")
+                              : t("debates.status_generating_audio")}
+                          </span>
+                        ) : null}
                       </div>
                       <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
                         {formatDebateDate(debate.created_at)}
@@ -588,7 +795,7 @@ export default function Debates() {
                         >
                           <Trash2 className="size-4" />
                         </button>
-                        {debate.status === "FAILED" && (
+                        {debate.status === "FAILED" ? (
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -598,14 +805,40 @@ export default function Debates() {
                           >
                             <RotateCcw className="size-4" />
                           </button>
+                        ) : (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleToggleFavorite(debate.debate_id);
+                            }}
+                            className={`rounded-md p-2 transition-colors ${
+                              debate.is_favorite
+                                ? "bg-brand-orange/10 text-brand-orange hover:bg-brand-orange/20"
+                                : "bg-text-secondary/5 text-text-secondary hover:bg-text-secondary/15"
+                            }`}
+                          >
+                            <Bookmark
+                              className="size-4"
+                              fill={debate.is_favorite ? "currentColor" : "none"}
+                            />
+                          </button>
                         )}
                       </div>
                       <h3 className="line-clamp-2 text-base font-heading font-black uppercase tracking-[0.08em] leading-snug text-foreground">
                         {decodeHtmlEntities(debate.title)}
                       </h3>
-                      <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
-                        {formatDebateDate(debate.created_at)}
-                      </p>
+                      <div className="flex items-center gap-2">
+                        <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
+                          {formatDebateDate(debate.created_at)}
+                        </p>
+                        {debate.status !== "COMPLETED" && debate.status !== "FAILED" && (
+                          <span className="text-[9px] font-mono uppercase tracking-widest text-amber-400">
+                            {debate.status === "GENERATING_SCRIPT"
+                              ? t("debates.status_generating_script")
+                              : t("debates.status_generating_audio")}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </m.div>
                 ))}
@@ -620,130 +853,15 @@ export default function Debates() {
           className="mx-auto w-full max-w-300 shrink-0 px-2 pb-2 md:px-4 md:pb-4"
         >
           <div className="flex flex-col gap-4 rounded-md border border-border bg-surface-page/95 px-4 py-3 shadow-floating backdrop-blur-md md:gap-6 md:px-10 md:py-7">
-            <AnimatePresence mode="wait">
-              {activeDebate ? (
-                <m.div
-                  key={activeDebate.debate_id}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                >
-                  <AudioPlayer
-                    className="w-full flex flex-col gap-5"
-                  >
-                {activeDebate.audio_url && (
-                  <AudioPlayerElement src={activeDebate.audio_url} />
-                )}
-
-                <div className="w-full flex items-center gap-4 mb-4">
-                  <AudioPlayerTimeDisplay />
-                  <div className="flex-1 h-1 relative flex items-center">
-                    <AudioPlayerTimeRange />
-                  </div>
-                  <AudioPlayerDurationDisplay />
-                </div>
-
-                <div className="hidden md:flex items-center justify-between">
-                  <div className="w-1/3"></div>
-
-                  <div className="flex items-center justify-center gap-8 w-1/3">
-                    <button
-                      onClick={handlePrev}
-                      disabled={
-                        filteredDebates.length === 0 ||
-                        resolvedActiveIndex === 0
-                      }
-                      className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
-                    >
-                      <SkipBack className="size-5 font-light" />
-                    </button>
-
-                    <AudioPlayerPlayButton className="[&::part(icon)]:w-6! [&::part(icon)]:h-6!" />
-
-                    <button
-                      onClick={handleNext}
-                      disabled={
-                        filteredDebates.length === 0 ||
-                        resolvedActiveIndex >= filteredDebates.length - 1
-                      }
-                      className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
-                    >
-                      <SkipForward className="size-5 font-light" />
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-end gap-4 w-1/3">
-                    {!activeDebate?.audio_url && (
-                      <p className="mr-4 text-[10px] uppercase text-text-secondary">
-                        {t("debates.no_audio_available")}
-                      </p>
-                    )}
-                    {activeDebate?.audio_url && (
-                      <>
-                        <a
-                          href={activeDebate.audio_url}
-                          download={`debate_${activeDebate.debate_id}.mp3`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex cursor-pointer items-center justify-center p-1 text-text-secondary outline-none transition-colors hover:text-foreground"
-                          title={t("debates.download_audio")}
-                        >
-                          <Download className="size-4" />
-                        </a>
-                        <AudioPlayerMuteButton className="[&::part(icon)]:w-5! [&::part(icon)]:h-5!" />
-                        <div className="w-20 lg:w-28 hidden md:block">
-                          <AudioPlayerVolumeRange />
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                <div className="md:hidden flex items-center justify-center gap-8">
-                    <button
-                      onClick={handlePrev}
-                      disabled={
-                        filteredDebates.length === 0 || resolvedActiveIndex === 0
-                      }
-                      className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
-                    >
-                    <SkipBack className="size-5 font-light" />
-                  </button>
-
-                  <AudioPlayerPlayButton className="[&::part(icon)]:w-6! [&::part(icon)]:h-6!" />
-
-                    <button
-                      onClick={handleNext}
-                      disabled={
-                        filteredDebates.length === 0 ||
-                        resolvedActiveIndex >= filteredDebates.length - 1
-                      }
-                      className="text-foreground outline-none transition-colors hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
-                    >
-                    <SkipForward className="size-5 font-light" />
-                  </button>
-
-                  {activeDebate?.audio_url && (
-                    <>
-                      <a
-                        href={activeDebate.audio_url}
-                        download={`debate_${activeDebate.debate_id}.mp3`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex cursor-pointer items-center justify-center p-1 text-text-secondary outline-none transition-colors hover:text-foreground"
-                        title={t("debates.download_audio")}
-                      >
-                        <Download className="size-4" />
-                      </a>
-                      <AudioPlayerMuteButton className="[&::part(icon)]:w-5! [&::part(icon)]:h-5!" />
-                    </>
-                  )}
-                </div>
-              </AudioPlayer>
-                </m.div>
-              ) : null}
-            </AnimatePresence>
+            <AudioSection
+              activeDebate={activeDebate}
+              filteredDebatesLength={filteredDebates.length}
+              resolvedActiveIndex={resolvedActiveIndex}
+              onPrev={handlePrev}
+              onNext={handleNext}
+              t={t}
+              shouldReduceMotion={shouldReduceMotion}
+            />
           </div>
         </m.div>
       </section>
@@ -797,7 +915,9 @@ export default function Debates() {
               </p>
             ) : interventions.length === 0 ? (
               <p className="mt-10 text-center text-[10px] uppercase tracking-widest text-text-secondary text-balance">
-            {t("debates.interventions_none")}
+            {activeDebate?.status === "GENERATING_SCRIPT"
+              ? t("debates.status_generating_script")
+              : t("debates.interventions_none")}
           </p>
         ) : (
           interventions

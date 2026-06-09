@@ -5,6 +5,7 @@ import {
   debatesListSchema,
   deleteDebateResponseSchema,
   interventionsListSchema,
+  toggleFavoriteResponseSchema,
 } from "../schemas/DebateSchema";
 import type {
   Debate,
@@ -60,5 +61,25 @@ export async function regenerateDebate(
     return deleteDebateResponseSchema.parse(response.data);
   } catch (error) {
     throw new Error(toApiErrorMessage(error, "Failed to regenerate debate"));
+  }
+}
+
+export async function toggleFavoriteDebate(
+  debateId: string,
+): Promise<Debate> {
+  try {
+    const response = await apiClient.post(`/debates/${debateId}/toggle-favorite`);
+    return toggleFavoriteResponseSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to toggle favorite"));
+  }
+}
+
+export async function listFavoriteDebates(): Promise<Debate[]> {
+  try {
+    const response = await apiClient.get("/debates/favorites");
+    return debatesListSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to list favorite debates"));
   }
 }
