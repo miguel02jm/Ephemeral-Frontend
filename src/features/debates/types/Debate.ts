@@ -25,6 +25,10 @@ export interface Debate {
   status: DebateStatus;
   audio_file_key: string | null;
   audio_url: string | null;
+  audio_generation_progress?: {
+    intervention_index: number;
+    total_interventions: number;
+  };
   is_favorite: boolean;
   created_at: string;
   updated_at: string | null;
@@ -46,3 +50,27 @@ export interface DebateIntervention {
 	order: number;
 	created_at: string;
 }
+
+export interface DebateStatusEvent {
+	type: "status";
+	debate_id: string;
+	status: DebateStatus;
+	updated_at: string;
+}
+
+export interface DebateProgressEvent {
+	type: "audio_generation_progress";
+	debate_id: string;
+	intervention_index: number;
+	total_interventions: number;
+}
+
+export interface InterventionsAvailableEvent {
+	type: "interventions_available";
+	debate_id: string;
+}
+
+export type DebateStreamEvent =
+	| DebateStatusEvent
+	| DebateProgressEvent
+	| InterventionsAvailableEvent;

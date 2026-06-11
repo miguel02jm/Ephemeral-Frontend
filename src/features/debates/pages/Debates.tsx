@@ -12,6 +12,7 @@ import type { Debate } from "../types/Debate";
 import {
   useDebateInterventionsQuery,
   useDebatesQuery,
+  useDebateStatusStream,
 } from "../api/useDebates";
 import { useTranslation } from "react-i18next";
 import {
@@ -131,8 +132,7 @@ const AudioSection = React.memo(
                 <div className="flex items-center justify-end gap-4 w-1/3">
                   {!activeDebate?.audio_url && (
                     <p className="mr-4 text-[10px] uppercase text-text-secondary">
-                      {activeDebate?.status === "GENERATING_AUDIO" ||
-                      activeDebate?.status === "GENERATING_SCRIPT"
+                      {activeDebate?.status === "GENERATING_AUDIO"
                         ? t("debates.status_generating_audio")
                         : t("debates.no_audio_available")}
                     </p>
@@ -206,7 +206,8 @@ const AudioSection = React.memo(
   },
   (prev, next) =>
     prev.activeDebate?.debate_id === next.activeDebate?.debate_id &&
-    prev.activeDebate?.audio_url === next.activeDebate?.audio_url,
+    prev.activeDebate?.audio_url === next.activeDebate?.audio_url &&
+    prev.activeDebate?.status === next.activeDebate?.status,
 );
 
 export default function Debates() {
@@ -218,6 +219,7 @@ export default function Debates() {
   const { t } = useTranslation();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const shouldReduceMotion = useReducedMotion();
+  useDebateStatusStream();
 
   const [selectedSpeakers, setSelectedSpeakers] = useState<Option[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -684,6 +686,17 @@ export default function Debates() {
                         }}
                         className="mt-2 rounded-md border border-border bg-transparent px-6 py-2 text-xl font-body font-black uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40"
                       />
+                      {debate.status !== "COMPLETED" && debate.status !== "FAILED" && (
+                        <m.span
+                          animate={shouldReduceMotion ? { opacity: 1 } : { opacity: [1, 0.3, 1] }}
+                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                          className="text-sm font-mono uppercase tracking-widest text-brand-orange"
+                        >
+                          {debate.status === "GENERATING_SCRIPT"
+                            ? t("debates.status_generating_script")
+                            : t("debates.status_generating_audio")}
+                        </m.span>
+                      )}
                     </div>
                     <div className="mt-4 flex w-full items-center justify-between border-t border-border pt-4">
                       <div className="flex items-center gap-3">
@@ -724,19 +737,6 @@ export default function Debates() {
                             />
                           </button>
                         )}
-                        {debate.status === "COMPLETED" ? (
-                          <div className="flex gap-1">
-                            <div className="size-1.5 bg-text-secondary/40"></div>
-                            <div className="size-1.5 bg-text-secondary/40"></div>
-                            <div className="size-1.5 bg-text-secondary/20"></div>
-                          </div>
-                        ) : debate.status !== "FAILED" ? (
-                          <span className="text-[9px] font-mono uppercase tracking-widest text-amber-400">
-                            {debate.status === "GENERATING_SCRIPT"
-                              ? t("debates.status_generating_script")
-                              : t("debates.status_generating_audio")}
-                          </span>
-                        ) : null}
                       </div>
                       <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/60">
                         {formatDebateDate(debate.created_at)}

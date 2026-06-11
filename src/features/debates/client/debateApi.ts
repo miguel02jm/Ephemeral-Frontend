@@ -83,3 +83,11 @@ export async function listFavoriteDebates(): Promise<Debate[]> {
     throw new Error(toApiErrorMessage(error, "Failed to list favorite debates"));
   }
 }
+
+export function getDebateStatusStreamUrl(debateId: string, accessToken: string): string {
+  return `${import.meta.env.VITE_API_URL}/debates/${debateId}/status-stream?token=${encodeURIComponent(accessToken)}`;
+}
+
+export function getUserStreamUrl(accessToken: string): string {
+  return `${import.meta.env.VITE_API_URL}/debates/user-stream?token=${encodeURIComponent(accessToken)}`;
+}
