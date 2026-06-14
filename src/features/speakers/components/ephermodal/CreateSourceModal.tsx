@@ -150,10 +150,13 @@ export default function CreateSourceModal({
                   <label className={labelClassName}>{t("speaker.source_file")}</label>
                   <InputFile
                     id="source-file-upload"
-                    accept=".pdf"
+                    accept=".pdf,.docx,.md,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/markdown,text/plain"
                     onChange={handleFileChange}
                     className={inputClassName}
                   />
+                  <p className="font-mono text-[10px] tracking-[0.1em] text-text-tertiary">
+                    {t("source.accepted_formats")} &middot; {t("source.size_limit")}
+                  </p>
                   {errors.sourceFile && (
                     <ErrorMessage
                       message={errors.sourceFile.message as string}

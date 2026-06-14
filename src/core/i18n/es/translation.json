@@ -160,7 +160,9 @@
     "delete_shared_description": "Elige si eliminar \"{{name}}\" solo de este Epher o de todos los Ephers.",
     "delete_only_this_epher": "Solo este Epher",
     "delete_for_all_ephers": "Todos los Ephers",
-    "no_sources_yet": "Aún no hay fuentes"
+    "no_sources_yet": "Aún no hay fuentes",
+    "accepted_formats": "Formatos aceptados: PDF, DOCX, MD, TXT",
+    "size_limit": "Tamaño máximo: 100 MB"
   },
 
   "debates": {
