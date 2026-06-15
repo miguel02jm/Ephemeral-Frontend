@@ -6,6 +6,10 @@ import {
   Pencil,
   Trash2,
   Plus,
+  Check,
+  X,
+  Loader2,
+  Circle,
 } from "lucide-react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { m, AnimatePresence, useReducedMotion } from "motion/react";
@@ -68,6 +72,28 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
         />
       ) : (
         <span className="flex-1 truncate font-mono">{source.name}</span>
+      )}
+
+      {source.processing_status === "PENDING" && (
+        <span title={t("source.status_pending")}>
+          <Circle size={10} className="shrink-0 fill-text-tertiary text-text-tertiary" />
+        </span>
+      )}
+
+      {source.processing_status === "PROCESSING" && (
+        <span title={t("source.status_processing")}>
+          <Loader2 size={12} className="shrink-0 animate-spin text-text-secondary" />
+        </span>
+      )}
+
+      {source.processing_status === "SUCCEEDED" && (
+        <Check size={12} className="shrink-0 text-emerald-500" />
+      )}
+
+      {source.processing_status === "FAILED" && (
+        <span title={t("source.status_error")}>
+          <X size={12} className="shrink-0 text-rose-400" />
+        </span>
       )}
 
       <DropdownMenu>

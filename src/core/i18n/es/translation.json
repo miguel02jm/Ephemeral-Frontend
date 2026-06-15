@@ -162,7 +162,18 @@
     "delete_for_all_ephers": "Todos los Ephers",
     "no_sources_yet": "Aún no hay fuentes",
     "accepted_formats": "Formatos aceptados: PDF, DOCX, MD, TXT",
-    "size_limit": "Tamaño máximo: 100 MB"
+    "size_limit": "Tamaño máximo: 100 MB",
+    "type_web_url": "URL Web",
+    "type_web_url_desc": "Extraer contenido de cualquier página web",
+    "type_upload_file": "Subir Archivo",
+    "type_upload_file_desc": "PDF, DOCX, Markdown o TXT",
+    "remote_source_title": "Agregar Fuente Remota",
+    "source_url": "URL",
+    "source_url_placeholder": "https://ejemplo.com/articulo",
+    "back": "Volver",
+    "status_pending": "Pendiente",
+    "status_processing": "Procesando...",
+    "status_error": "Error"
   },
 
   "debates": {

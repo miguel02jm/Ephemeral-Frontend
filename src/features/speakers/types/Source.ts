@@ -1,3 +1,6 @@
+export type SourceType = "file" | "remote";
+export type ProcessingStatus = "PENDING" | "PROCESSING" | "SUCCEEDED" | "FAILED";
+
 export interface SourceSummary {
   source_id: string;
   name: string;
@@ -15,6 +18,13 @@ export interface SourceFileUploadUrlResponse {
 export interface CreateSourceData {
   name: string;
   file_key: string;
+  is_shared?: boolean;
+  speaker_id?: string | null;
+}
+
+export interface RemoteSourceData {
+  url: string;
+  name: string;
   is_shared?: boolean;
   speaker_id?: string | null;
 }

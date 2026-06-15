@@ -21,6 +21,12 @@ export function useSpeakerSourcesQuery(speakerId: string | null) {
     queryKey: speakersQueryKeys.sources(speakerId),
     queryFn: () => sourceApi.listSources(speakerId as string),
     enabled: isAuthenticated && Boolean(speakerId),
+    refetchInterval: (query) =>
+      query.state.data?.some(
+        (s) => s.processing_status === "PENDING" || s.processing_status === "PROCESSING",
+      )
+        ? 3000
+        : false,
   });
 }
 

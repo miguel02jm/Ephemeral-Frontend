@@ -26,3 +26,16 @@ export const createSourceSchema = z.object({
 
 export type CreateSourceFormInput = z.input<typeof createSourceSchema>;
 export type CreateSourceFormValues = z.output<typeof createSourceSchema>;
+
+export const remoteSourceSchema = z.object({
+  url: z.string().url("Must be a valid URL").max(2048, "URL is too long"),
+  name: z
+    .string()
+    .min(1, "Source name is required")
+    .max(100, "Name must be at most 100 characters"),
+  is_shared: z.boolean().default(false),
+  speaker_id: z.string().nullable().optional(),
+});
+
+export type RemoteSourceFormInput = z.input<typeof remoteSourceSchema>;
+export type RemoteSourceFormValues = z.output<typeof remoteSourceSchema>;

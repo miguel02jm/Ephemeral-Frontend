@@ -20,7 +20,7 @@ import { useSpeakerStore } from "../store/speakerStore";
 import { useSpeakersQuery, useSpeakerRelationshipsQuery } from "../api/useSpeakers";
 import EpherModal from "../components/ephermodal/EpherModal";
 import EpherDeleteModal from "../components/ephermodal/DeleteEpherModal";
-import CreateSourceModal from "../components/ephermodal/CreateSourceModal";
+import SourceTypePickerModal from "../components/ephermodal/SourceTypePickerModal";
 import type { ModalView } from "../types/ModalView";
 import type { Speaker } from "../types/Speaker";
 import SpeakerCarousel from "../components/SpeakerCarousel";
@@ -392,7 +392,7 @@ export default function EphersLab() {
         onClose={closeDelete}
       />
 
-      <CreateSourceModal
+      <SourceTypePickerModal
         isOpen={addSourceTarget !== null}
         speaker={addSourceTarget}
         onClose={() => setAddSourceTarget(null)}
