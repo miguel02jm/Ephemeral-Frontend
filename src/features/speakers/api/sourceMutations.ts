@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type {
   CreateSourceData,
+  RemoteSourceData,
   SourceDeleteScope,
   UpdateSourceData,
 } from "../types/Source";
@@ -19,6 +20,19 @@ export function useCreateSourceMutation() {
 
   return useMutation({
     mutationFn: (payload: CreateSourceData) => sourceApi.createSource(payload),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: speakersQueryKeys.sources(variables.speaker_id ?? null),
+      });
+    },
+  });
+}
+
+export function useCreateRemoteSourceMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: RemoteSourceData) => sourceApi.createRemoteSource(payload),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
         queryKey: speakersQueryKeys.sources(variables.speaker_id ?? null),

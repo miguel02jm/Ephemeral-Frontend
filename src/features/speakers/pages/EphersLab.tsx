@@ -332,7 +332,7 @@ export default function EphersLab() {
           <m.div
             {...fadeInUp}
             transition={{ duration: 0.35, ease: "easeOut", delay: staggerDelay(2) }}
-            className="w-full min-w-0 md:self-stretch md:justify-self-end"
+            className="flex min-h-0 w-full min-w-0 flex-col md:self-stretch md:justify-self-end"
           >
             <EpherSourcesPanel
               speakerId={selected!.speaker_id}

@@ -208,8 +208,8 @@ export default function EpherSourcesPanel({
   };
 
   return (
-    <div className="flex w-full flex-col">
-      <div className="rounded-md border border-border bg-surface-page/90 shadow-floating backdrop-blur-md">
+    <div className="flex w-full flex-1 flex-col">
+      <div className="flex flex-1 flex-col rounded-md border border-border bg-surface-page/90 shadow-floating backdrop-blur-md">
         <div className="flex flex-col gap-3 px-4 pb-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-foreground">
             <Brain size={13} />
@@ -235,7 +235,7 @@ export default function EpherSourcesPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="max-h-44 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full"
+            className="flex-1 min-h-0 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full"
           >
             {filteredSources.length === 0 ? (
               <p className="py-2 text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary">

@@ -4,6 +4,7 @@ import { toApiErrorMessage } from "@/lib/apiError";
 import type {
   CreateSourceData,
   PresignedUrlResponseSource,
+  RemoteSourceData,
   Source,
   SourceDeleteScope,
   UpdateSourceData,
@@ -71,6 +72,15 @@ export async function createSource(data: CreateSourceData) {
     return sourceMutationResponseSchema.parse(response.data);
   } catch (error) {
     throw new Error(toApiErrorMessage(error, "Failed to create source"));
+  }
+}
+
+export async function createRemoteSource(data: RemoteSourceData) {
+  try {
+    const response = await apiClient.post("/sources/create-remote-source", data);
+    return sourceMutationResponseSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to create remote source"));
   }
 }
 
