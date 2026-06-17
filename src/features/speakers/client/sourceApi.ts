@@ -13,6 +13,7 @@ import type {
 const sourceSummarySchema = z.object({
   source_id: z.string(),
   name: z.string(),
+  source_type: z.enum(["file", "remote"]),
   is_shared: z.boolean(),
   associated_speaker_id: z.string().nullable().optional(),
 });
@@ -34,6 +35,7 @@ function mapSource(apiSource: z.infer<typeof sourceSummarySchema>): Source {
   return {
     source_id: apiSource.source_id,
     name: apiSource.name,
+    source_type: apiSource.source_type,
     is_shared: apiSource.is_shared,
     associated_speaker_id: apiSource.associated_speaker_id ?? null,
   };

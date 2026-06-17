@@ -4,6 +4,7 @@ export type ProcessingStatus = "PENDING" | "PROCESSING" | "SUCCEEDED" | "FAILED"
 export interface SourceSummary {
   source_id: string;
   name: string;
+  source_type: "file" | "remote";
   is_shared: boolean;
   associated_speaker_id: string | null;
 }

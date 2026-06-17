@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   Brain,
   FileText,
+  Globe,
   MoreHorizontal,
   Pencil,
   Trash2,
@@ -53,8 +54,12 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
   };
 
   return (
-    <div className="group flex items-center gap-2 rounded-md border border-border bg-surface-page/70 px-2.5 py-2 text-[10px] uppercase tracking-widest text-foreground/80">
-      <FileText size={12} className="shrink-0 text-text-secondary" />
+    <div className="group flex items-center gap-3 rounded-md border border-border bg-surface-page/70 px-4 py-4 text-xs uppercase tracking-widest text-foreground/80">
+      {source.source_type === "remote" ? (
+        <Globe size={18} className="shrink-0 text-text-secondary" />
+      ) : (
+        <FileText size={18} className="shrink-0 text-text-secondary" />
+      )}
 
       {editing ? (
         <input
@@ -68,7 +73,7 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
               setEditing(false);
             }
           }}
-          className="flex-1 border-b border-border bg-transparent font-mono text-[10px] tracking-widest text-foreground outline-none"
+          className="flex-1 border-b border-border bg-transparent font-mono text-xs tracking-widest text-foreground outline-none"
         />
       ) : (
         <span className="flex-1 truncate font-mono">{source.name}</span>
@@ -76,23 +81,23 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
 
       {source.processing_status === "PENDING" && (
         <span title={t("source.status_pending")}>
-          <Circle size={10} className="shrink-0 fill-text-tertiary text-text-tertiary" />
+          <Circle size={14} className="shrink-0 fill-text-tertiary text-text-tertiary" />
         </span>
       )}
 
       {source.processing_status === "PROCESSING" && (
         <span title={t("source.status_processing")}>
-          <Loader2 size={12} className="shrink-0 animate-spin text-text-secondary" />
+          <Loader2 size={16} className="shrink-0 animate-spin text-text-secondary" />
         </span>
       )}
 
       {source.processing_status === "SUCCEEDED" && (
-        <Check size={12} className="shrink-0 text-emerald-500" />
+        <Check size={16} className="shrink-0 text-emerald-500" />
       )}
 
       {source.processing_status === "FAILED" && (
         <span title={t("source.status_error")}>
-          <X size={12} className="shrink-0 text-rose-400" />
+          <X size={16} className="shrink-0 text-rose-400" />
         </span>
       )}
 
@@ -111,17 +116,17 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
           className="min-w-40 rounded-md border border-border bg-surface-page p-0 text-foreground shadow-floating"
         >
           <DropdownMenuItem
-            className="cursor-pointer gap-2 rounded-md px-3 py-2 text-[10px] uppercase tracking-widest text-foreground/80 focus:bg-surface-quiet focus:text-foreground"
+            className="cursor-pointer gap-2 rounded-md px-3 py-2.5 text-xs uppercase tracking-widest text-foreground/80 focus:bg-surface-quiet focus:text-foreground"
             onSelect={() => setEditing(true)}
           >
-            <Pencil size={13} />
+            <Pencil size={14} />
             {t("source.edit_title")}
           </DropdownMenuItem>
           <DropdownMenuItem
-            className="cursor-pointer gap-2 rounded-md px-3 py-2 text-[10px] uppercase tracking-widest text-rose-300 focus:bg-rose-500/20 focus:text-rose-200"
+            className="cursor-pointer gap-2 rounded-md px-3 py-2.5 text-xs uppercase tracking-widest text-rose-300 focus:bg-rose-500/20 focus:text-rose-200"
             onSelect={() => onDelete(source)}
           >
-            <Trash2 size={13} />
+            <Trash2 size={14} />
             {t("source.delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -235,10 +240,10 @@ export default function EpherSourcesPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="flex-1 min-h-0 space-y-2 overflow-y-auto px-4 pb-3 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full"
+            className="flex-1 min-h-0 space-y-2.5 overflow-y-auto px-4 pb-4 pt-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border hover:[&::-webkit-scrollbar-thumb]:bg-text-secondary [&::-webkit-scrollbar-thumb]:rounded-full"
           >
             {filteredSources.length === 0 ? (
-              <p className="py-2 text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary">
+              <p className="py-4 text-center font-mono text-xs uppercase tracking-widest text-text-secondary">
                 {t("source.no_sources_yet")}
               </p>
             ) : (
