@@ -213,7 +213,12 @@
     "filters": "Filters",
     "apply_filters": "Apply Filters",
     "date_range": "Date Range",
-    "speakers": "Speakers"
+    "speakers": "Speakers",
+    "view_sources": "Sources",
+    "sources_title": "RAG Sources",
+    "no_sources_data": "No sources used in this debate",
+    "no_speaker_sources": "No sources",
+    "open_source_link": "Open"
   },
 
   "sites": {

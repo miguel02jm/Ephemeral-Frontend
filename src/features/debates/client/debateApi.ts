@@ -5,12 +5,14 @@ import {
   debatesListSchema,
   deleteDebateResponseSchema,
   interventionsListSchema,
+  speakerSourcesListSchema,
   toggleFavoriteResponseSchema,
 } from "../schemas/DebateSchema";
 import type {
   Debate,
   DebateIntervention,
   DeleteDebateResponse,
+  SpeakerSourcesResponse,
 } from "../types/Debate";
 
 export async function listDebates(): Promise<Debate[]> {
@@ -90,4 +92,15 @@ export function getDebateStatusStreamUrl(debateId: string, accessToken: string):
 
 export function getUserStreamUrl(accessToken: string): string {
   return `${import.meta.env.VITE_API_URL}/debates/user-stream?token=${encodeURIComponent(accessToken)}`;
+}
+
+export async function getSpeakerSources(
+  debateId: string,
+): Promise<SpeakerSourcesResponse[]> {
+  try {
+    const response = await apiClient.get(`/debates/${debateId}/speaker-sources`);
+    return speakerSourcesListSchema.parse(response.data);
+  } catch (error) {
+    throw new Error(toApiErrorMessage(error, "Failed to get speaker sources"));
+  }
 }

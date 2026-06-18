@@ -4,7 +4,7 @@ import * as debateApi from "../client/debateApi";
 import { debatesQueryKeys } from "./queryKeys";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { createSSEClient } from "@/lib/sseClient";
-import type { Debate, DebateStreamEvent } from "../types/Debate";
+import type { Debate, DebateStreamEvent, SpeakerSourcesResponse } from "../types/Debate";
 
 export function useDebatesQuery() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -208,4 +208,15 @@ export function useDebateStatusStream() {
       clientsRef.current.clear();
     };
   }, [isAuthenticated, accessToken, queryClient]);
+}
+
+export function useSpeakerSourcesQuery(debateId: string | null) {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+  return useQuery({
+    queryKey: debatesQueryKeys.speakerSources(debateId),
+    queryFn: () => debateApi.getSpeakerSources(debateId as string),
+    enabled: isAuthenticated && Boolean(debateId),
+    refetchOnWindowFocus: false,
+  });
 }

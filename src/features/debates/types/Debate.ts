@@ -74,3 +74,16 @@ export type DebateStreamEvent =
 	| DebateStatusEvent
 	| DebateProgressEvent
 	| InterventionsAvailableEvent;
+
+export interface SourceSummary {
+	source_id: string;
+	name: string;
+	source_type: string;
+	remote_url: string | null;
+}
+
+export interface SpeakerSourcesResponse {
+	speaker_id: string;
+	speaker_name: string;
+	sources: SourceSummary[];
+}

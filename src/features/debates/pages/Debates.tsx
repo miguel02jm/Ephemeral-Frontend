@@ -28,6 +28,8 @@ import {
 import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
 import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import DeleteDebateModal from "../components/DeleteDebateModal";
+import RagSourcesModal from "../components/RagSourcesModal";
+import { useSpeakerSourcesQuery } from "../api/queries";
 import { useRegenerateDebateMutation, useToggleFavoriteMutation } from "../api/mutations";
 
 const EMOTION_COLORS: Record<string, string> = {
@@ -227,6 +229,7 @@ export default function Debates() {
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [debateToDelete, setDebateToDelete] = useState<string | null>(null);
   const [isFiltersModalOpen, setIsFiltersModalOpen] = useState(false);
+  const [isSourcesModalOpen, setIsSourcesModalOpen] = useState(false);
   const titleWrapperRef = useRef<HTMLDivElement>(null);
   const titleTextRef = useRef<HTMLSpanElement>(null);
   const [overflowPx, setOverflowPx] = useState(0);
@@ -375,6 +378,10 @@ export default function Debates() {
     activeDebate?.debate_id ?? null,
   );
   const interventions = interventionsQuery.data ?? [];
+
+  const speakerSourcesQuery = useSpeakerSourcesQuery(
+    activeDebate?.debate_id ?? null,
+  );
 
   const getCardStyles = (index: number) => {
     const offset = index - resolvedActiveIndex;
@@ -873,9 +880,17 @@ export default function Debates() {
       >
         <aside className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border bg-surface-page/95 shadow-floating backdrop-blur-md">
           <div className="shrink-0 border-b border-border px-4 py-3 md:px-5 md:py-5">
-            <h2 className="text-center font-heading text-xl font-semibold uppercase tracking-[0.08em] leading-snug text-foreground md:text-2xl">
-              {t("debates.interventions_title")}
-            </h2>
+            <div className="flex items-center justify-between">
+              <h2 className="font-heading text-xl font-semibold uppercase tracking-[0.08em] leading-snug text-foreground md:text-2xl">
+                {t("debates.interventions_title")}
+              </h2>
+              <button
+                onClick={() => setIsSourcesModalOpen(true)}
+                className="flex h-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface-page/80 px-3 font-mono text-[10px] uppercase tracking-widest text-text-secondary transition-colors hover:border-brand-dark/40 hover:text-brand-orange"
+              >
+                {t("debates.view_sources")}
+              </button>
+            </div>
             {shouldReduceMotion || !activeDebate?.title ? (
               <p className="mt-2 mb-3 truncate text-center font-mono text-sm uppercase tracking-widest text-text-secondary md:mb-4">
                 {activeDebate?.title
@@ -1012,6 +1027,14 @@ export default function Debates() {
         isOpen={debateToDelete !== null}
         debate={debates.find((d) => d.debate_id === debateToDelete) ?? null}
         onClose={() => setDebateToDelete(null)}
+      />
+
+      <RagSourcesModal
+        isOpen={isSourcesModalOpen}
+        onClose={() => setIsSourcesModalOpen(false)}
+        debateTitle={activeDebate?.title ?? ""}
+        data={speakerSourcesQuery.data}
+        isLoading={speakerSourcesQuery.isLoading}
       />
     </div>
   );

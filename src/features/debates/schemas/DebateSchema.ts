@@ -55,3 +55,18 @@ export const interventionSchema = z.object({
 });
 
 export const interventionsListSchema = z.array(interventionSchema);
+
+export const sourceSummarySchema = z.object({
+	source_id: z.string(),
+	name: z.string(),
+	source_type: z.string(),
+	remote_url: z.string().nullable(),
+});
+
+export const speakerSourcesResponseSchema = z.object({
+	speaker_id: z.string(),
+	speaker_name: z.string(),
+	sources: z.array(sourceSummarySchema),
+});
+
+export const speakerSourcesListSchema = z.array(speakerSourcesResponseSchema);
