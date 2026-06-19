@@ -199,7 +199,6 @@
     "regenerate_debate_success": "Debate regeneration enqueued",
     "no_source_url": "No source URL",
     "download_audio": "Download audio",
-    "interventions_title": "Interventions",
     "interventions_empty": "Select a debate",
     "interventions_none": "No interventions yet",
     "deleted_speaker": "Epher deleted",
@@ -218,7 +217,15 @@
     "sources_title": "RAG Sources",
     "no_sources_data": "No sources used in this debate",
     "no_speaker_sources": "No sources",
-    "open_source_link": "Open"
+    "open_source_link": "Open",
+    "view_settings": "Settings",
+    "settings_title": "Debate Settings",
+    "param_rag_relevance_threshold": "Relevance Threshold",
+    "param_hybrid_balance": "Search Balance",
+    "param_rag_rerank_top_k": "Rerank Top K",
+    "param_script_temperature": "Temperature",
+    "param_chunks_per_speaker": "Chunks per Speaker",
+    "param_target_words": "Target Words"
   },
 
   "sites": {

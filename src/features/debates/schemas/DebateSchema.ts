@@ -31,6 +31,13 @@ export const debateSchema = z.object({
   is_favorite: z.boolean(),
   created_at: z.string(),
   updated_at: z.string().nullable(),
+  rag_relevance_threshold: z.number().nullable().optional(),
+  rag_hybrid_cosine_weight: z.number().nullable().optional(),
+  rag_hybrid_bm25_weight: z.number().nullable().optional(),
+  rag_rerank_top_k: z.number().int().nullable().optional(),
+  script_temperature: z.number().nullable().optional(),
+  chunks_per_speaker: z.number().int().nullable().optional(),
+  target_total_words: z.number().int().nullable().optional(),
 });
 
 export const toggleFavoriteResponseSchema = debateSchema;

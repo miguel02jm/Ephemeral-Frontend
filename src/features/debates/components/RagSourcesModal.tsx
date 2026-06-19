@@ -32,7 +32,7 @@ export default function RagSourcesModal({
           className="w-full max-w-lg rounded-md border border-border bg-surface-page/95 text-foreground shadow-floating backdrop-blur-md"
         >
           <DialogPanel className="flex max-h-[80vh] flex-col gap-4 p-6">
-            <DialogTitle className="truncate font-heading text-2xl font-black uppercase tracking-[0.08em] text-foreground">
+            <DialogTitle className="truncate font-heading text-4xl font-black leading-none tracking-[0.08em] uppercase text-foreground">
               {t("debates.sources_title")}
             </DialogTitle>
 

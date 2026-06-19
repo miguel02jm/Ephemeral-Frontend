@@ -29,6 +29,7 @@ import IconButtonSoft from "@/components/shadcn-studio/button/IconButtonSoft";
 import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import DeleteDebateModal from "../components/DeleteDebateModal";
 import RagSourcesModal from "../components/RagSourcesModal";
+import DebateSettingsModal from "../components/DebateSettingsModal";
 import { useSpeakerSourcesQuery } from "../api/queries";
 import { useRegenerateDebateMutation, useToggleFavoriteMutation } from "../api/mutations";
 
@@ -230,6 +231,7 @@ export default function Debates() {
   const [debateToDelete, setDebateToDelete] = useState<string | null>(null);
   const [isFiltersModalOpen, setIsFiltersModalOpen] = useState(false);
   const [isSourcesModalOpen, setIsSourcesModalOpen] = useState(false);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const titleWrapperRef = useRef<HTMLDivElement>(null);
   const titleTextRef = useRef<HTMLSpanElement>(null);
   const [overflowPx, setOverflowPx] = useState(0);
@@ -652,7 +654,7 @@ export default function Debates() {
                         setActiveDebateId(debate.debate_id);
                       }
                     }}
-                    className="group absolute flex h-112 w-96 cursor-pointer flex-col items-center justify-between rounded-md border border-border bg-surface-page/95 p-8 shadow-floating backdrop-blur-md hover:border-brand-dark/40"
+                    className="group absolute flex h-128 w-112 cursor-pointer flex-col items-center justify-between rounded-md border border-border bg-surface-page/95 p-8 shadow-floating backdrop-blur-md hover:border-brand-dark/40"
                     animate={styles}
                     transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 200, damping: 25 }}
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
@@ -680,7 +682,7 @@ export default function Debates() {
                           </Avatar>
                         ))}
                       </div>
-                      <h3 className="text-center font-heading text-lg font-black uppercase tracking-[0.08em] leading-snug text-foreground">
+                      <h3 className="max-w-full text-center font-heading text-2xl font-black uppercase tracking-[0.08em] leading-snug text-foreground break-words line-clamp-3">
                         {decodeHtmlEntities(debate.title)}
                       </h3>
                       <RippleEffectButton
@@ -691,7 +693,7 @@ export default function Debates() {
                           if (!debate.website_url) return;
                           window.open(debate.website_url, "_blank", "noopener,noreferrer");
                         }}
-                        className="mt-2 rounded-md border border-border bg-transparent px-6 py-2 text-xl font-body font-black uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40"
+                        className="mt-2 rounded-md border border-border bg-transparent px-5 py-1.5 text-sm font-body font-black uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-surface-quiet hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40"
                       />
                       {debate.status !== "COMPLETED" && debate.status !== "FAILED" && (
                         <m.span
@@ -831,7 +833,7 @@ export default function Debates() {
                           </button>
                         )}
                       </div>
-                      <h3 className="line-clamp-2 text-base font-heading font-black uppercase tracking-[0.08em] leading-snug text-foreground">
+                      <h3 className="line-clamp-2 text-lg font-heading font-black uppercase tracking-[0.08em] leading-snug text-foreground">
                         {decodeHtmlEntities(debate.title)}
                       </h3>
                       <div className="flex items-center gap-2">
@@ -880,33 +882,40 @@ export default function Debates() {
       >
         <aside className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border bg-surface-page/95 shadow-floating backdrop-blur-md">
           <div className="shrink-0 border-b border-border px-4 py-3 md:px-5 md:py-5">
-            <div className="flex items-center justify-between">
-              <h2 className="font-heading text-xl font-semibold uppercase tracking-[0.08em] leading-snug text-foreground md:text-2xl">
-                {t("debates.interventions_title")}
-              </h2>
-              <button
-                onClick={() => setIsSourcesModalOpen(true)}
-                className="flex h-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface-page/80 px-3 font-mono text-[10px] uppercase tracking-widest text-text-secondary transition-colors hover:border-brand-dark/40 hover:text-brand-orange"
-              >
-                {t("debates.view_sources")}
-              </button>
-            </div>
-            {shouldReduceMotion || !activeDebate?.title ? (
-              <p className="mt-2 mb-3 truncate text-center font-mono text-sm uppercase tracking-widest text-text-secondary md:mb-4">
-                {activeDebate?.title
-                  ? decodeHtmlEntities(activeDebate.title)
-                  : t("debates.interventions_empty")}
-              </p>
-            ) : (
-              <div
-                ref={titleWrapperRef}
-                className={`overflow-hidden whitespace-nowrap mt-2 mb-3 font-mono text-sm uppercase tracking-widest text-text-secondary md:mb-4 ${overflowPx > 0 ? "" : "text-center"}`}
-              >
-                <span ref={titleTextRef} className="inline-block whitespace-nowrap">
-                  {decodeHtmlEntities(activeDebate.title)}
-                </span>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex-1 min-w-0">
+                {shouldReduceMotion || !activeDebate?.title ? (
+                  <p className="truncate font-mono text-sm uppercase tracking-widest text-text-secondary">
+                    {activeDebate?.title
+                      ? decodeHtmlEntities(activeDebate.title)
+                      : t("debates.interventions_empty")}
+                  </p>
+                ) : (
+                  <div
+                    ref={titleWrapperRef}
+                    className={`overflow-hidden whitespace-nowrap font-mono text-sm uppercase tracking-widest text-text-secondary ${overflowPx > 0 ? "" : "text-center"}`}
+                  >
+                    <span ref={titleTextRef} className="inline-block whitespace-nowrap">
+                      {decodeHtmlEntities(activeDebate.title)}
+                    </span>
+                  </div>
+                )}
               </div>
-            )}
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => setIsSourcesModalOpen(true)}
+                  className="flex h-9 items-center justify-center rounded-md border border-border bg-surface-page/80 px-3 font-mono text-[10px] uppercase tracking-widest text-text-secondary transition-colors hover:border-brand-dark/40 hover:text-brand-orange"
+                >
+                  {t("debates.view_sources")}
+                </button>
+                <button
+                  onClick={() => setIsSettingsModalOpen(true)}
+                  className="flex h-9 items-center justify-center rounded-md border border-border bg-surface-page/80 px-3 font-mono text-[10px] uppercase tracking-widest text-text-secondary transition-colors hover:border-brand-dark/40 hover:text-brand-orange"
+                >
+                  {t("debates.view_settings")}
+                </button>
+              </div>
+            </div>
 
             <div className="mt-4 hidden flex-wrap justify-center gap-x-4 gap-y-2 border-t border-border px-2 pt-4 md:flex">
               {Object.entries(EMOTION_COLORS).map(([emotion, color]) => (
@@ -1035,6 +1044,21 @@ export default function Debates() {
         debateTitle={activeDebate?.title ?? ""}
         data={speakerSourcesQuery.data}
         isLoading={speakerSourcesQuery.isLoading}
+      />
+
+      <DebateSettingsModal
+        isOpen={isSettingsModalOpen}
+        onClose={() => setIsSettingsModalOpen(false)}
+        debateTitle={activeDebate?.title ?? ""}
+        settings={{
+          rag_relevance_threshold: activeDebate?.rag_relevance_threshold ?? null,
+          rag_hybrid_cosine_weight: activeDebate?.rag_hybrid_cosine_weight ?? null,
+          rag_hybrid_bm25_weight: activeDebate?.rag_hybrid_bm25_weight ?? null,
+          rag_rerank_top_k: activeDebate?.rag_rerank_top_k ?? null,
+          script_temperature: activeDebate?.script_temperature ?? null,
+          chunks_per_speaker: activeDebate?.chunks_per_speaker ?? null,
+          target_total_words: activeDebate?.target_total_words ?? null,
+        }}
       />
     </div>
   );

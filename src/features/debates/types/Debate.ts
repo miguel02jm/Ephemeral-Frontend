@@ -32,6 +32,13 @@ export interface Debate {
   is_favorite: boolean;
   created_at: string;
   updated_at: string | null;
+  rag_relevance_threshold?: number | null;
+  rag_hybrid_cosine_weight?: number | null;
+  rag_hybrid_bm25_weight?: number | null;
+  rag_rerank_top_k?: number | null;
+  script_temperature?: number | null;
+  chunks_per_speaker?: number | null;
+  target_total_words?: number | null;
 }
 
 export interface DeleteDebateResponse {
