@@ -106,7 +106,6 @@ interface DebateSettingsModalProps {
         rag_hybrid_bm25_weight: number | null;
         rag_rerank_top_k: number | null;
         script_temperature: number | null;
-        chunks_per_speaker: number | null;
         target_total_words: number | null;
       }
     | undefined;
@@ -163,11 +162,6 @@ export default function DebateSettingsModal({
                 value={settings?.script_temperature ?? null}
                 defaultValue={0.5}
                 decimals={2}
-              />
-              <SettingsRow
-                label={t("debates.param_chunks_per_speaker")}
-                value={settings?.chunks_per_speaker ?? null}
-                defaultValue={8}
               />
               <SettingsRow
                 label={t("debates.param_target_words")}

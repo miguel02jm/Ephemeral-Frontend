@@ -41,10 +41,10 @@ export const MenuItem = ({
 
     if (isActive) {
       document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("touchstart", handleClickOutside, { passive: true });
+      document.addEventListener("touchstart", handleClickOutside, { passive: true } as AddEventListenerOptions);
       return () => {
         document.removeEventListener("mousedown", handleClickOutside);
-        document.removeEventListener("touchstart", handleClickOutside, { passive: true });
+        document.removeEventListener("touchstart", handleClickOutside, { passive: true } as AddEventListenerOptions);
       };
     }
   }, [isActive, setActive]);

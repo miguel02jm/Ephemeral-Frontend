@@ -224,7 +224,6 @@
     "param_hybrid_balance": "Search Balance",
     "param_rag_rerank_top_k": "Rerank Top K",
     "param_script_temperature": "Temperature",
-    "param_chunks_per_speaker": "Chunks per Speaker",
     "param_target_words": "Target Words"
   },
 

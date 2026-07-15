@@ -79,7 +79,7 @@ export default function EpherForm({ closeModal, speaker }: EpherFormProps) {
       avatar: null,
       avatar_prompt: "",
       voice: null,
-      audio_language: speaker?.audio_language || "es",
+      audio_language: (speaker?.audio_language || "es") as "en" | "es",
       include_shared_sources: isEditing ? false : true,
     },
   });

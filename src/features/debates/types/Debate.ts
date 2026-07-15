@@ -37,7 +37,6 @@ export interface Debate {
   rag_hybrid_bm25_weight?: number | null;
   rag_rerank_top_k?: number | null;
   script_temperature?: number | null;
-  chunks_per_speaker?: number | null;
   target_total_words?: number | null;
 }
 

@@ -75,7 +75,7 @@ const AudioSection = React.memo(
     resolvedActiveIndex: number;
     onPrev: () => void;
     onNext: () => void;
-    t: (key: string, fallback?: string) => string;
+    t: (key: string | string[], options?: Record<string, unknown>) => string;
     shouldReduceMotion: boolean;
   }) {
     if (!activeDebate) return null;
@@ -563,14 +563,14 @@ export default function Debates() {
 
         <Dialog open={isFiltersModalOpen} onClose={() => setIsFiltersModalOpen(false)} className="relative z-50 md:hidden">
           <div className="fixed inset-0 flex items-center justify-center bg-bg-scrim/65 backdrop-blur-[2px]">
-            <DialogPanel
-              as={m.div}
+            <m.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               className="w-full max-w-sm rounded-md border border-border bg-surface-page/95 p-6 text-foreground shadow-floating backdrop-blur-md"
             >
+              <DialogPanel>
               <div className="mb-6">
                 <h3 className="font-heading text-2xl font-black uppercase tracking-[0.08em]">
                   {t("debates.filters")}
@@ -625,7 +625,8 @@ export default function Debates() {
                 onClick={() => setIsFiltersModalOpen(false)}
                 className="mt-6 w-full h-12 rounded-md border border-border bg-brand-orange px-4 font-body text-xl font-black uppercase tracking-widest text-surface-page transition-colors hover:bg-brand-orange/90"
               />
-            </DialogPanel>
+              </DialogPanel>
+            </m.div>
           </div>
         </Dialog>
 
@@ -869,7 +870,7 @@ export default function Debates() {
               onPrev={handlePrev}
               onNext={handleNext}
               t={t}
-              shouldReduceMotion={shouldReduceMotion}
+              shouldReduceMotion={shouldReduceMotion ?? false}
             />
           </div>
         </m.div>
@@ -1056,7 +1057,6 @@ export default function Debates() {
           rag_hybrid_bm25_weight: activeDebate?.rag_hybrid_bm25_weight ?? null,
           rag_rerank_top_k: activeDebate?.rag_rerank_top_k ?? null,
           script_temperature: activeDebate?.script_temperature ?? null,
-          chunks_per_speaker: activeDebate?.chunks_per_speaker ?? null,
           target_total_words: activeDebate?.target_total_words ?? null,
         }}
       />

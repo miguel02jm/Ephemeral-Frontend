@@ -73,7 +73,7 @@ export default function MySites() {
 
   const sortedSites = useMemo(
     () =>
-      (sitesQuery.data ?? []).toSorted((a, b) =>
+      [...(sitesQuery.data ?? [])].sort((a, b) =>
         a.domain.localeCompare(b.domain),
       ),
     [sitesQuery.data],

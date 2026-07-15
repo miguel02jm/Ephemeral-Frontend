@@ -6,7 +6,7 @@ import { useTranslation, Trans } from "react-i18next";
 import { useDeleteDebateMutation } from "../api/mutations";
 import RippleEffectButton from "@/components/shadcn-studio/button/RippleEffectButton";
 import ErrorMessage from "@/components/ErrorMessage";
-import type { Debate } from "../../types/Debate";
+import type { Debate } from "../types/Debate";
 
 interface DeleteDebateModalProps {
   isOpen: boolean;

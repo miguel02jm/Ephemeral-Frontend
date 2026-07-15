@@ -162,6 +162,9 @@ function Sidebar({
   animateOnHover = true,
   containerClassName,
   transition = { type: "spring", stiffness: 350, damping: 35 },
+  onDrag: _onDrag,
+  onDragEnd: _onDragEnd,
+  onDragStart: _onDragStart,
   ...props
 }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
@@ -268,7 +271,7 @@ function Sidebar({
             : undefined,
         }}
         transition={collapseSpring}
-        {...props}
+        {...(props as Record<string, unknown>)}
       >
         <Highlight
           containerClassName={cn("size-full", containerClassName)}

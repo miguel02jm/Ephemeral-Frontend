@@ -18,14 +18,6 @@ function getRelationshipColor(affinity: number, tension: number): string {
   return "text-red-400";
 }
 
-function getRelationshipLabel(affinity: number, tension: number): string {
-  if (affinity >= 0 && tension <= 50) return "Ally";
-  if (affinity >= 0 && tension > 50) return "Rival";
-  if (affinity < 0 && tension <= 50) return "Cold";
-  if (affinity >= 0 && tension > 50) return "Hostile";
-  return "Neutral";
-}
-
 export default function SpeakerCarouselCard({
   speaker,
   isSelected,

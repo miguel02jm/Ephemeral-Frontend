@@ -4,7 +4,7 @@ import * as debateApi from "../client/debateApi";
 import { debatesQueryKeys } from "./queryKeys";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { createSSEClient } from "@/lib/sseClient";
-import type { Debate, DebateStreamEvent, SpeakerSourcesResponse } from "../types/Debate";
+import type { Debate, DebateStreamEvent } from "../types/Debate";
 
 export function useDebatesQuery() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -147,7 +147,7 @@ export function useDebateStatusStream() {
       if (!debates) return;
 
       const pendingDebates = debates.filter(
-        (d) => d.status === "GENERATING_SCRIPT" || d.status === "GENERATING_AUDIO",
+        (d) => (d.status === "GENERATING_SCRIPT" || d.status === "GENERATING_AUDIO") && d.debate_id != null,
       );
 
       const currentIds = new Set(pendingDebates.map((d) => d.debate_id));
@@ -163,7 +163,7 @@ export function useDebateStatusStream() {
 
       // Connect new pending debates
       for (const debate of pendingDebates) {
-        if (clientsRef.current.has(debate.debate_id)) continue;
+        if (!debate.debate_id || !accessToken || clientsRef.current.has(debate.debate_id)) continue;
         const client = createSSEClient({
           url: debateApi.getDebateStatusStreamUrl(debate.debate_id, accessToken),
           eventTypes: ["status", "audio_generation_progress", "interventions_available"],

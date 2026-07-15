@@ -272,7 +272,7 @@ const MultipleSelector = ({
   const [inputValue, setInputValue] = React.useState("");
   const debouncedSearchTerm = useDebounce(inputValue, delay || 500);
 
-  const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+  const handleClickOutside = (event: Event) => {
     if (
       dropdownRef.current &&
       !dropdownRef.current.contains(event.target as Node) &&
@@ -320,15 +320,15 @@ const MultipleSelector = ({
   useEffect(() => {
     if (open) {
       document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("touchend", handleClickOutside, { passive: true });
+      document.addEventListener("touchend", handleClickOutside, { passive: true } as AddEventListenerOptions);
     } else {
       document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchend", handleClickOutside, { passive: true });
+      document.removeEventListener("touchend", handleClickOutside, { passive: true } as AddEventListenerOptions);
     }
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchend", handleClickOutside, { passive: true });
+      document.removeEventListener("touchend", handleClickOutside, { passive: true } as AddEventListenerOptions);
     };
   }, [open]);
 
