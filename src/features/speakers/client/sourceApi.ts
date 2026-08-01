@@ -16,6 +16,7 @@ const sourceSummarySchema = z.object({
   source_type: z.enum(["file", "remote"]),
   is_shared: z.boolean(),
   associated_speaker_id: z.string().nullable().optional(),
+  processing_status: z.enum(["PENDING", "PROCESSING", "SUCCEEDED", "FAILED"]).optional(),
 });
 
 const sourceListSchema = z.array(sourceSummarySchema);
@@ -38,6 +39,7 @@ function mapSource(apiSource: z.infer<typeof sourceSummarySchema>): Source {
     source_type: apiSource.source_type,
     is_shared: apiSource.is_shared,
     associated_speaker_id: apiSource.associated_speaker_id ?? null,
+    processing_status: apiSource.processing_status,
   };
 }
 

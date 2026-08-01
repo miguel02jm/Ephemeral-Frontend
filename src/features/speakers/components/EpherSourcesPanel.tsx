@@ -8,7 +8,7 @@ import {
   Trash2,
   Plus,
   Check,
-  X,
+  CircleAlert,
   Loader2,
   Circle,
 } from "lucide-react";
@@ -54,7 +54,11 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
   };
 
   return (
-    <div className="group flex items-center gap-3 rounded-md border border-border bg-surface-page/70 px-4 py-4 text-xs uppercase tracking-widest text-foreground/80">
+    <div className={`group flex items-center gap-3 rounded-md border px-4 py-4 text-xs uppercase tracking-widest text-foreground/80 ${
+      source.processing_status === "FAILED"
+        ? "border-rose-400/40 bg-rose-500/10"
+        : "border-border bg-surface-page/70"
+    }`}>
       {source.source_type === "remote" ? (
         <Globe size={18} className="shrink-0 text-text-secondary" />
       ) : (
@@ -97,7 +101,7 @@ function SourceItem({ source, onDelete, onRename }: SourceItemProps) {
 
       {source.processing_status === "FAILED" && (
         <span title={t("source.status_error")}>
-          <X size={16} className="shrink-0 text-rose-400" />
+          <CircleAlert size={16} className="shrink-0 text-rose-400" />
         </span>
       )}
 
